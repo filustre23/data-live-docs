@@ -290,5 +290,5 @@ hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE times
 ```
 hive> SHOW PARTITIONS corp.employees
 partition_column=2018-10-01
-partition_column=
+partition_column=2018-11-01</
 ```
