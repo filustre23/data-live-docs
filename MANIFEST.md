@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-11-30T05:36+00:00_
+_Generated 2026-11-30T23:59+00:00_
 
-**9 sources, 4923 topics total**
+**9 sources, 4930 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_965 topics_
+_972 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -780,8 +780,10 @@ _965 topics_
 - `anthropic-sdk/manage-claude/access-transparency-log`
 - `anthropic-sdk/manage-claude/admin-api`
 - `anthropic-sdk/manage-claude/admin-api-keys`
+- `anthropic-sdk/manage-claude/administering-claude`
 - `anthropic-sdk/manage-claude/analytics-api`
 - `anthropic-sdk/manage-claude/api-and-data-retention`
+- `anthropic-sdk/manage-claude/api-keys`
 - `anthropic-sdk/manage-claude/app-attest`
 - `anthropic-sdk/manage-claude/authentication`
 - `anthropic-sdk/manage-claude/claude-code-analytics-api`
@@ -816,6 +818,7 @@ _965 topics_
 - `anthropic-sdk/manage-claude/compliance-security-posture/send-events`
 - `anthropic-sdk/manage-claude/compliance-sessions`
 - `anthropic-sdk/manage-claude/data-residency`
+- `anthropic-sdk/manage-claude/enterprise-admin-api-key-scopes`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/customer-managed-keys`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/customer-owned-storage`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/external-storage`
@@ -858,6 +861,10 @@ _965 topics_
 - `anthropic-sdk/manage-claude/user-management`
 - `anthropic-sdk/manage-claude/user-profiles`
 - `anthropic-sdk/manage-claude/user-profiles-verification-portal`
+- `anthropic-sdk/manage-claude/user-profiles/attribute-requests`
+- `anthropic-sdk/manage-claude/user-profiles/how-user-profiles-work`
+- `anthropic-sdk/manage-claude/user-profiles/manage-profiles`
+- `anthropic-sdk/manage-claude/user-profiles/platforms`
 - `anthropic-sdk/manage-claude/wif-admin-api`
 - `anthropic-sdk/manage-claude/wif-providers/aws`
 - `anthropic-sdk/manage-claude/wif-providers/azure`
@@ -4520,10 +4527,10 @@ _400 topics_
 - `openai-agents/ja/results`
 - `openai-agents/ja/running_agents`
 - `openai-agents/ja/sandbox/clients`
+- `openai-agents/ja/sandbox/custom-providers`
 - `openai-agents/ja/sandbox/guide`
 - `openai-agents/ja/sandbox/memory`
 - `openai-agents/ja/sandbox_agents`
-- `openai-agents/ja/sessions`
 - `openai-agents/ja/sessions/advanced_sqlite_session`
 - `openai-agents/ja/sessions/encrypted_session`
 - `openai-agents/ja/sessions/index`
@@ -4558,10 +4565,10 @@ _400 topics_
 - `openai-agents/ko/results`
 - `openai-agents/ko/running_agents`
 - `openai-agents/ko/sandbox/clients`
+- `openai-agents/ko/sandbox/custom-providers`
 - `openai-agents/ko/sandbox/guide`
 - `openai-agents/ko/sandbox/memory`
 - `openai-agents/ko/sandbox_agents`
-- `openai-agents/ko/sessions`
 - `openai-agents/ko/sessions/advanced_sqlite_session`
 - `openai-agents/ko/sessions/encrypted_session`
 - `openai-agents/ko/sessions/index`
@@ -4874,10 +4881,10 @@ _400 topics_
 - `openai-agents/zh/results`
 - `openai-agents/zh/running_agents`
 - `openai-agents/zh/sandbox/clients`
+- `openai-agents/zh/sandbox/custom-providers`
 - `openai-agents/zh/sandbox/guide`
 - `openai-agents/zh/sandbox/memory`
 - `openai-agents/zh/sandbox_agents`
-- `openai-agents/zh/sessions`
 - `openai-agents/zh/sessions/advanced_sqlite_session`
 - `openai-agents/zh/sessions/encrypted_session`
 - `openai-agents/zh/sessions/index`

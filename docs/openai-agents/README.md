@@ -33,10 +33,10 @@ Mirrored from <https://openai.github.io/openai-agents-python/>. Do not edit by h
 - ja/results
 - ja/running_agents
 - ja/sandbox/clients
+- ja/sandbox/custom-providers
 - ja/sandbox/guide
 - ja/sandbox/memory
 - ja/sandbox_agents
-- ja/sessions
 - ja/sessions/advanced_sqlite_session
 - ja/sessions/encrypted_session
 - ja/sessions/index
@@ -71,10 +71,10 @@ Mirrored from <https://openai.github.io/openai-agents-python/>. Do not edit by h
 - ko/results
 - ko/running_agents
 - ko/sandbox/clients
+- ko/sandbox/custom-providers
 - ko/sandbox/guide
 - ko/sandbox/memory
 - ko/sandbox_agents
-- ko/sessions
 - ko/sessions/advanced_sqlite_session
 - ko/sessions/encrypted_session
 - ko/sessions/index
@@ -387,10 +387,10 @@ Mirrored from <https://openai.github.io/openai-agents-python/>. Do not edit by h
 - zh/results
 - zh/running_agents
 - zh/sandbox/clients
+- zh/sandbox/custom-providers
 - zh/sandbox/guide
 - zh/sandbox/memory
 - zh/sandbox_agents
-- zh/sessions
 - zh/sessions/advanced_sqlite_session
 - zh/sessions/encrypted_session
 - zh/sessions/index
