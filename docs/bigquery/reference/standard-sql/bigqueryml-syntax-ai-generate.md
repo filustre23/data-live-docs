@@ -50,10 +50,16 @@ of input:
 
 * Text data from standard tables.
 * [`ObjectRef` values](/bigquery/docs/work-with-objectref).
-  You can create an `ObjectRef` value by passing a Cloud Storage URI
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive URI
   to the
   [`OBJ.MAKE_REF` function](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)
   or using an `ObjectRef` column from a table.
+
+  **Note:** To use this function with Google Drive, you must be added to the
+  allowlist. To request access for your project, send an email to
+  [bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com)
+  with your project ID.
 * Combinations of unstructured data, including text, images, audio, video, and
   PDFs, represented by a `STRUCT` that contains
   `STRING`, `ARRAY<STRING>`, `ObjectRef`, and `ARRAY<ObjectRef>` values.
@@ -70,7 +76,7 @@ for projects inside a perimeter, so the function returns the error
 in the `status` field of its output. To analyze the object, pass a
 single-argument `OBJ.MAKE_REF(uri)` value instead, which uses
 [direct access](/bigquery/docs/work-with-objectref#direct-access) and sends the
-Cloud Storage URI to the model without generating a signed URL.
+Cloud Storage or Google Drive URI to the model without generating a signed URL.
 
 When you analyze unstructured data, that data must meet the following
 requirements:
@@ -345,9 +351,3 @@ The result is similar to the following:
 
 The following query extracts information about customer complaints. The query
 uses the `output_schema` argument to set custom fields in the output:
-
-```
-SELECT
-  complaint_id,
-  AI.GENERATE
-```

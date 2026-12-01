@@ -60,10 +60,15 @@ of input:
 
 * Text data from standard tables.
 * [`ObjectRef` values](/bigquery/docs/work-with-objectref).
-  You can create an `ObjectRef` value by passing a Cloud Storage URI
-  to the
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive URI to the
   [`OBJ.MAKE_REF` function](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)
   or using an `ObjectRef` column from a table.
+
+  **Note:** To use this function with Google Drive, you must be added to the
+  allowlist. To request access for your project, send an email to
+  [bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com)
+  with your project ID.
 * Combinations of unstructured data, including text, images, audio, video, and
   PDFs, represented by a `STRUCT` that contains
   `STRING`, `ARRAY<STRING>`, `ObjectRef`, and `ARRAY<ObjectRef>` values.
@@ -269,6 +274,26 @@ The result is similar to the following:
 +---------+--------+
 ```
 
+### Process files in a Google Drive folder
+
+The following query lists files in a Google Drive folder, filters out
+sub-folders and shortcuts, and scores each file between `0.0` and `1.0`:
+
+```
+SELECT
+  uri,
+  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+  AI.GENERATE_DOUBLE(
+    ('Give a score between 0.0 and 1.0 on how clear this file is:', ref)
+  ).result AS clarity_score
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type NOT IN (
+    'application/vnd.google-apps.folder',
+    'application/vnd.google-apps.shortcut');
+```
+
 ### Disable the thinking budget
 
 Disabling the thinking budget is useful for tasks that don't require
@@ -319,48 +344,4 @@ To use Provisioned Throughput,
 and then
 [purchase Provisioned Throughput](/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput)
 quota before running the `AI.GENERATE_DOUBLE` function. When you purchase
-Provisioned Throughput, do the following:
-
-* For **Model**, select the same Gemini model as the one used
-  by the remote model that you reference in the `AI.GENERATE_DOUBLE` function.
-* For **Region**, select the same region as the dataset that contains
-  the remote model that you reference in the `AI.GENERATE_DOUBLE` function, with
-  the following exceptions:
-
-  + If the dataset is in the `US` multi-region, select the `us-central1`
-    region.
-  + If the dataset is in the `EU` multi-region, select the `europe-west4`
-    region.
-
-After you submit the order, wait for the order to be approved and appear on the
-[**Orders**](https://console.cloud.google.com/vertex-ai/provisioned-throughput) page.
-
-After you have purchased Provisioned Throughput quota, use the
-`REQUEST_TYPE` argument to determine how the `AI.GENERATE_DOUBLE` function uses
-the quota.
-
-## Locations
-
-You can run `AI.GENERATE_DOUBLE` in all of the
-[regions](/vertex-ai/generative-ai/docs/learn/locations#google_model_endpoint_locations)
-that support Gemini models, and also in the `US` and `EU`
-multi-regions.
-
-## Quotas and limits
-
-For quota and limit information, see
-[Generative AI functions](/bigquery/quotas#generative_ai_functions) in the
-BigQuery quotas and limits reference.
-For information about managing the cost of this function, see
-[Control costs with token quotas](/bigquery/docs/control-genai-costs).
-
-## What's next
-
-* For more information about using Agent Platform models to
-  generate text and embeddings, see
-  [Generative AI overview](/bigquery/docs/generative-ai-overview).
-* For more information about using Cloud AI APIs to perform AI tasks, see
-  [AI application overview](/bigquery/docs/ai-application-overview).
-* For more information about supported SQL statements and functions for
-  generative AI models, see
-  [End-to-end user journeys for generative AI models](/bigquery/docs/e2e-journey-genai).
+Provisioned Thr

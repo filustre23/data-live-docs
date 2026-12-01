@@ -45,10 +45,15 @@ of input:
 
 * Text data from standard tables.
 * [`ObjectRef` values](/bigquery/docs/work-with-objectref).
-  You can create an `ObjectRef` value by passing a Cloud Storage URI
-  to the
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive ([Preview](/products#product-launch-stages)) URI to the
   [`OBJ.MAKE_REF` function](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)
   or using an `ObjectRef` column from a table.
+
+  **Note:** To use this function with Google Drive, you must be added to the
+  allowlist. To request access for your project, send an email to
+  [bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com)
+  with your project ID.
 
 When you analyze unstructured data, that data must meet the following
 requirements:
@@ -316,79 +321,37 @@ AI.GENERATE_TABLE( MODEL `mydataset.gemini`,
   STRUCT ( "image_description STRING" AS output_schema ));
 ```
 
-## Details
+### Process images in a Cloud Storage bucket
 
-The model and input table must be in the same region.
-
-## Output
-
-`AI.GENERATE_TABLE` returns the following columns:
-
-* All columns in the input table.
-* All columns specified in the `output_response` argument.
-* `full_response`: this is the
-  [JSON response](/vertex-ai/generative-ai/docs/reference/rest/v1/GenerateContentResponse)
-  from the
-  [`projects.locations.endpoints.generateContent`](/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.endpoints/generateContent)
-  call to the model. The generated data is in the `text` element.
-* `status`: a `STRING` value that contains the API response
-  status for the corresponding row. This value is empty if the operation was
-  successful.
-
-## Locations
-
-`AI.GENERATE_TABLE` must run in the same
-[region or multi-region](/bigquery/docs/locations) as the remote model that the
-function references.
-
-You can create remote models over Gemini models in the
-[supported regions](/vertex-ai/generative-ai/docs/learn/locations#available-regions)
-for the given Gemini model, and also in the `US` and `EU` multi-regions.
-
-## Quotas and limits
-
-See [Vertex AI and Cloud AI service functions quotas and limits](/bigquery/quotas#cloud_ai_service_functions).
-
-## Known issues
-
-This section contains information about known issues.
-
-### Resource exhausted errors
-
-Sometimes after a query job that uses this function finishes successfully,
-some returned rows contain the following error message:
+The following query creates an external table from images of pet products
+stored in a publicly available Cloud Storage bucket, and then uses the
+`AI.GENERATE_TABLE` function to generate structured descriptions for matching
+images:
 
 ```
-A retryable error occurred: RESOURCE EXHAUSTED error from <remote endpoint>
+CREATE OR REPLACE EXTERNAL TABLE mydataset.product_images
+  WITH CONNECTION DEFAULT OPTIONS (
+    object_metadata = 'SIMPLE',
+    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']);
+
+SELECT
+  uri,
+  signed_url,
+  image_description,
+  entities_in_the_image
+FROM
+  AI.GENERATE_TABLE(
+    MODEL `mydataset.gemini_model`,
+    (
+      SELECT
+        uri,
+        OBJ.GET_READ_URL(ref).url AS signed_url,
+        ('What is this: ', ref) AS prompt
+      FROM
+        mydataset.product_images
+      WHERE
+        uri LIKE '%aquarium%'
+    ),
+    STRUCT(
+      'image_description STRING, entities_in_the_image ARRAY<STRING>'
 ```
-
-This issue occurs because BigQuery query jobs finish successfully
-even if the function fails for some of the rows. The function fails when the
-volume of API calls to the remote endpoint exceeds the quota limits for that
-service. This issue occurs most often when you are running multiple parallel
-batch queries. BigQuery retries these calls, but if the retries
-fail, the `resource exhausted` error message is returned.
-
-To iterate through inference calls until all rows are successfully processed,
-you can use the
-[BigQuery remote inference SQL scripts](https://github.com/GoogleCloudPlatform/bigquery-ml-utils/tree/master/sql_scripts/remote_inference)
-or the
-[BigQuery remote inference pipeline Dataform package](https://github.com/dataform-co/dataform-bqml).
-
-## What's next
-
-* Get step-by-step instructions on how to
-  [generate structured data](/bigquery/docs/generate-table) using your own data.
-* For more information about using Agent Platform models to
-  generate text and embeddings, see
-  [Generative AI overview](/bigquery/docs/generative-ai-overview).
-* For more information about using Cloud AI APIs to perform AI tasks, see
-  [AI application overview](/bigquery/docs/ai-application-overview).
-* For more information about supported SQL statements and functions for
-  generative AI models, see
-  [End-to-end user journeys for generative AI models](/bigquery/docs/e2e-journey-genai).
-
-
-
-
-Send feedback

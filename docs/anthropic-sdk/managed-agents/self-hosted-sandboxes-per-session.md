@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -62,14 +61,18 @@ The chart runs on GKE, Amazon EKS, and other clusters. Set up the following befo
 
 * **In the cluster:** The [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) controller (on GKE, the Agent Sandbox add-on), nodes that run gVisor, and a network plugin that enforces NetworkPolicy.
 * **In your own namespace:** Restricted Pod Security Standard labels, a Secret with the environment ID and [environment key](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes#run-your-first-session), and the dispatcher’s TLS certificate.
+* **On GKE:** GKE 1.35, or 1.36.3-gke.1767000 or a later 1.36 version, and a [maintenance exclusion](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) that blocks minor version upgrades.
 
 The [install guide on GitHub](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md) has the setup steps for each kind of cluster. It also covers upgrades and key rotation.
+
+On GKE, sandboxes can fail after an automatic upgrade to the next minor version. The exclusion lasts at most until the end of support for the cluster’s minor version. Before it ends, upgrade the cluster yourself with the steps in [Upgrading a GKE cluster](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#upgrading-a-gke-cluster) in the install guide.
 
 Save your settings as `cma-values.yaml`. The install fails without the three settings in this file:
 
 <File filename="cma-values.yaml">
   ```yaml
   platform: gke             # or eks, or generic for any other cluster
+  # A GKE cluster on Cloud DNS or with NodeLocal DNSCache also needs a gke setting.
   egress:
     # The chart already blocks the private ranges. List your other addresses
     # that sandboxes must not reach.
@@ -80,14 +83,20 @@ Save your settings as `cma-values.yaml`. The install fails without the three set
   ```
 </File>
 
-The install guide lists the settings that depend on your cluster, such as `gke.dns` on GKE Autopilot. It also says when `egress.clusterIsPrivate: true` takes the place of `egress.clusterCIDRs`.
+On GKE, your cluster’s DNS setup determines whether the file also needs a top-level `gke` setting. Autopilot clusters need one, and so do new Standard clusters by default. On a new Standard cluster with the default setup, the install succeeds without it, but sandboxes can’t resolve hostnames.
+
+* **Cloud DNS for GKE, with or without NodeLocal DNSCache:** `gke: {dns: cloudDns}`. Autopilot clusters use Cloud DNS. For a Standard cluster, the **DNS provider** field on the cluster’s page in the Google Cloud console shows the provider.
+* **kube-dns with [NodeLocal DNSCache](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache):** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. To print the address, run `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`. New Standard clusters have this setup by default. A kube-dns cluster runs the cache if `kubectl -n kube-system get pods` lists `node-local-dns` pods.
+* **kube-dns without the cache:** No `gke` setting is necessary.
+
+The install guide lists the other settings that depend on your cluster. It also says when `egress.clusterIsPrivate: true` takes the place of `egress.clusterCIDRs`.
 
 Then, install the chart:
 
 ```bash
 helm install cma \
   oci://us-docker.pkg.dev/anthropic-public-registry/sandboxes/charts/cma-sandboxes \
-  --version 0.1.0 \
+  --version 0.1.1 \
   --namespace cma \
   -f cma-values.yaml \
   --wait
@@ -124,7 +133,7 @@ A poller on the host claims work and calls your script once for each work item. 
     <File filename="Dockerfile">
       ```dockerfile
       FROM your-base-image
-      ARG ANT_VERSION=2.14.0
+      ARG ANT_VERSION=2.14.1
       ARG TARGETARCH
       RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \

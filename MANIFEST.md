@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-11-30T23:59+00:00_
+_Generated 2026-12-01T14:25+00:00_
 
-**9 sources, 4930 topics total**
+**9 sources, 4950 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_972 topics_
+_992 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -86,6 +86,16 @@ _972 topics_
 - `anthropic-sdk/api/beta/agents/update`
 - `anthropic-sdk/api/beta/agents/versions`
 - `anthropic-sdk/api/beta/agents/versions/list`
+- `anthropic-sdk/api/beta/compliance`
+- `anthropic-sdk/api/beta/compliance/review`
+- `anthropic-sdk/api/beta/compliance/review/cases`
+- `anthropic-sdk/api/beta/compliance/review/cases/list`
+- `anthropic-sdk/api/beta/compliance/review/cases/respond`
+- `anthropic-sdk/api/beta/compliance/review/cases/retrieve`
+- `anthropic-sdk/api/beta/compliance/review/items`
+- `anthropic-sdk/api/beta/compliance/review/items/retrieve`
+- `anthropic-sdk/api/beta/compliance/review/notices`
+- `anthropic-sdk/api/beta/compliance/review/notices/list`
 - `anthropic-sdk/api/beta/deployment_runs`
 - `anthropic-sdk/api/beta/deployment_runs/list`
 - `anthropic-sdk/api/beta/deployment_runs/retrieve`
@@ -298,6 +308,12 @@ _972 topics_
 - `anthropic-sdk/api/beta/organization/plugins/versions/download`
 - `anthropic-sdk/api/beta/organization/plugins/versions/list`
 - `anthropic-sdk/api/beta/organization/plugins/versions/retrieve`
+- `anthropic-sdk/api/beta/organization/providers`
+- `anthropic-sdk/api/beta/organization/providers/google`
+- `anthropic-sdk/api/beta/organization/providers/google/projects`
+- `anthropic-sdk/api/beta/organization/providers/google/projects/data_controls`
+- `anthropic-sdk/api/beta/organization/providers/google/projects/data_controls/retrieve`
+- `anthropic-sdk/api/beta/organization/providers/google/projects/data_controls/update`
 - `anthropic-sdk/api/beta/organization/rate_limits`
 - `anthropic-sdk/api/beta/organization/rate_limits/list`
 - `anthropic-sdk/api/beta/organization/rbac_groups`
@@ -440,6 +456,11 @@ _972 topics_
 - `anthropic-sdk/api/beta/user_profiles/create_enrollment_url`
 - `anthropic-sdk/api/beta/user_profiles/delete`
 - `anthropic-sdk/api/beta/user_profiles/list`
+- `anthropic-sdk/api/beta/user_profiles/providers`
+- `anthropic-sdk/api/beta/user_profiles/providers/google`
+- `anthropic-sdk/api/beta/user_profiles/providers/google/data_controls`
+- `anthropic-sdk/api/beta/user_profiles/providers/google/data_controls/retrieve`
+- `anthropic-sdk/api/beta/user_profiles/providers/google/data_controls/update`
 - `anthropic-sdk/api/beta/user_profiles/retrieve`
 - `anthropic-sdk/api/beta/user_profiles/update`
 - `anthropic-sdk/api/beta/vaults`
@@ -951,7 +972,6 @@ _972 topics_
 - `anthropic-sdk/models/opus-5-5/whats-new-opus-5-5`
 - `anthropic-sdk/models/opus-5/overview`
 - `anthropic-sdk/models/overview`
-- `anthropic-sdk/models/sonnet-4-5/overview`
 - `anthropic-sdk/models/sonnet-4-6/overview`
 - `anthropic-sdk/models/sonnet-5-5/migration-guide`
 - `anthropic-sdk/models/sonnet-5-5/overview`

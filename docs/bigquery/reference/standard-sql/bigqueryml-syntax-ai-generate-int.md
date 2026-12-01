@@ -60,10 +60,15 @@ of input:
 
 * Text data from standard tables.
 * [`ObjectRef` values](/bigquery/docs/work-with-objectref).
-  You can create an `ObjectRef` value by passing a Cloud Storage URI
-  to the
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive URI to the
   [`OBJ.MAKE_REF` function](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)
   or using an `ObjectRef` column from a table.
+
+  **Note:** To use this function with Google Drive, you must be added to the
+  allowlist. To request access for your project, send an email to
+  [bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com)
+  with your project ID.
 * Combinations of unstructured data, including text, images, audio, video, and
   PDFs, represented by a `STRUCT` that contains
   `STRING`, `ARRAY<STRING>`, `ObjectRef`, and `ARRAY<ObjectRef>` values.
@@ -269,105 +274,49 @@ The result is similar to the following:
 +---------+----------+
 ```
 
-### Disable the thinking budget
+### Process images in a Cloud Storage bucket
 
-Disabling the thinking budget is useful for tasks that don't require
-complex reasoning. By setting the `thinking_budget` to `0`, you can reduce the
-model's response latency and lower the cost of the request by avoiding
-additional "thinking" tokens. For more information, see
-[Thinking budgets](https://ai.google.dev/gemini-api/docs/thinking#set-budget).
+The following query creates an external table from images of pet products
+stored in a publicly available Cloud Storage bucket:
 
-The following query shows how to set the `model_params` argument to set the
-model's thinking budget to `0` for the request:
+```
+CREATE SCHEMA IF NOT EXISTS bqml_tutorial;
+
+CREATE OR REPLACE EXTERNAL TABLE bqml_tutorial.product_images
+  WITH CONNECTION DEFAULT OPTIONS (
+    object_metadata = 'SIMPLE',
+    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']);
+```
+
+To count how many pet products appear in each image, call the
+`AI.GENERATE_INT` function and select the `result` field in the output by
+running the following query:
 
 ```
 SELECT
-  city,
-  AI.GENERATE_INT(('What is the population of ', city),
-    model_params => JSON '{"generation_config":{"thinking_config": {"thinking_budget": 0}}}')
-FROM mydataset.cities;
+  uri,
+  OBJ.GET_READ_URL(ref).url AS signed_url,
+  AI.GENERATE_INT(('How many pet products are shown in this image?', ref)).result AS item_count
+FROM bqml_tutorial.product_images
+WHERE uri LIKE '%cat%';
 ```
 
-## Manage inference costs
+### Process files in a Google Drive folder
 
-Inference using the Vertex AI Gemini model can be a
-relatively expensive operation. Due to the nature of query processing in
-BigQuery, the actual number of rows processed by the model might differ
-from what you expect, particularly when running complex queries, such as
-`JOIN` or `ORDER BY ... LIMIT` clauses. To strictly control the number of rows
-processed by your complex queries, we
-recommended that you write the results of your query
-to a separate table beforehand, and then
-perform the Gemini inference directly on that materialized table.
-For information about how to view inference charges that you incur in Agent Platform, see
-[Track costs](/bigquery/docs/generative-ai-overview#track_costs). To estimate
-the token count of text input, use the
-[`AI.COUNT_TOKENS` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-count-tokens).
+The following query lists files in a Google Drive folder, filters out
+sub-folders and shortcuts, and uses the `AI.GENERATE_INT` function to count the
+pages or distinct items in each file:
 
-## Use Agent Platform Provisioned Throughput
-
-You can use
-[Agent Platform Provisioned Throughput](/vertex-ai/generative-ai/docs/provisioned-throughput/overview)
-with the `AI.GENERATE_INT` function to provide consistent high throughput for
-requests. The remote model that you reference in the `AI.GENERATE_INT` function
-must use a
-[supported Gemini model](/vertex-ai/generative-ai/docs/provisioned-throughput/supported-models)
-in order for you to use Provisioned Throughput.
-
-To use Provisioned Throughput,
-[calculate your Provisioned Throughput requirements](/vertex-ai/generative-ai/docs/provisioned-throughput/measure-provisioned-throughput)
-and then
-[purchase Provisioned Throughput](/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput)
-quota before running the `AI.GENERATE_INT` function. When you purchase
-Provisioned Throughput, do the following:
-
-* For **Model**, select the same Gemini model as the one used
-  by the remote model that you reference in the `AI.GENERATE_INT` function.
-* For **Region**, select the same region as the dataset that contains
-  the remote model that you reference in the `AI.GENERATE_INT` function, with
-  the following exceptions:
-
-  + If the dataset is in the `US` multi-region, select the `us-central1`
-    region.
-  + If the dataset is in the `EU` multi-region, select the `europe-west4`
-    region.
-
-After you submit the order, wait for the order to be approved and appear on the
-[**Orders**](https://console.cloud.google.com/vertex-ai/provisioned-throughput) page.
-
-After you have purchased Provisioned Throughput quota, use the
-`REQUEST_TYPE` argument to determine how the `AI.GENERATE_INT` function uses
-the quota.
-
-## Locations
-
-You can run `AI.GENERATE_INT` in all of the
-[regions](/vertex-ai/generative-ai/docs/learn/locations#google_model_endpoint_locations)
-that support Gemini models, and also in the `US` and `EU`
-multi-regions.
-
-## Quotas and limits
-
-For quota and limit information, see
-[Generative AI functions](/bigquery/quotas#generative_ai_functions) in the
-BigQuery quotas and limits reference.
-For information about managing the cost of this function, see
-[Control costs with token quotas](/bigquery/docs/control-genai-costs).
-
-## What's next
-
-* For more information about using Agent Platform models to
-  generate text and embeddings, see
-  [Generative AI overview](/bigquery/docs/generative-ai-overview).
-* For more information about using Cloud AI APIs to perform AI tasks, see
-  [AI application overview](/bigquery/docs/ai-application-overview).
-* For more information about supported SQL statements and functions for
-  generative AI models, see
-  [End-to-end user journeys for generative AI models](/bigquery/docs/e2e-journey-genai).
-
-
-
-
-Send feedback
-
-Except as otherwise noted, the content of this page
+```
+SELECT
+  uri,
+  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
+  AI.GENERATE_INT(
+    ('How many pages or distinct items are in this file?', ref)
+  ).result AS item_count
+FROM
+  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
+WHERE
+  content_type NOT IN (
+    'application/vnd.google-apps.folder',
+```

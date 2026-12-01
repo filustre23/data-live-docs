@@ -61,8 +61,8 @@ of input:
 
 * Text data from standard tables.
 * [`ObjectRef` values](/bigquery/docs/work-with-objectref).
-  You can create an `ObjectRef` value by passing a Cloud Storage URI
-  to the
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive ([Preview](/products#product-launch-stages)) URI to the
   [`OBJ.MAKE_REF` function](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)
   or using an `ObjectRef` column from a table.
 * Unstructured data from an object table.
@@ -469,5 +469,3 @@ possible to the model.
 * `MAX_OUTPUT_TOKENS`: an `INT64` value that sets
   the maximum number of tokens that can be generated in the response.
   A token might be smaller than a word and is
-  approximately four characters. One hundred tokens correspond to
-  approxi

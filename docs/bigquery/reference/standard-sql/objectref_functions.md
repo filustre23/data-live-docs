@@ -46,11 +46,11 @@ for a Cloud Storage object.
 
 | Name | Summary |
 | --- | --- |
-| [`OBJ.FETCH_METADATA`](/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata) | Fetches Cloud Storage metadata for a partially populated `ObjectRef` value. |
+| [`OBJ.FETCH_METADATA`](/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata) | Fetches Cloud Storage or Google Drive ([Preview](https://cloud.google.com/products#product-launch-stages)) metadata for a partially populated `ObjectRef` value. |
 | [`OBJ.GET_ACCESS_URL`](/bigquery/docs/reference/standard-sql/objectref_functions#objget_access_url) | Returns access URLs for a Cloud Storage object. |
 | [`OBJ.GET_READ_URL`](/bigquery/docs/reference/standard-sql/objectref_functions#objget_read_url) | Returns a read URL and status for a Cloud Storage object. |
-| [`OBJ.LIST`](/bigquery/docs/reference/standard-sql/objectref_functions#objlist) | Returns a table of metadata and `ObjectRef` values for files stored in Cloud Storage. |
-| [`OBJ.MAKE_REF`](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) | Creates an `ObjectRef` value that contains reference information for a Cloud Storage object. |
+| [`OBJ.LIST`](/bigquery/docs/reference/standard-sql/objectref_functions#objlist) | Returns a table of metadata and `ObjectRef` values for files stored in Cloud Storage and Google Drive ([Preview](https://cloud.google.com/products#product-launch-stages)). |
+| [`OBJ.MAKE_REF`](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref) | Creates an `ObjectRef` value that contains reference information for a Cloud Storage or Google Drive ([Preview](https://cloud.google.com/products#product-launch-stages)) object. |
 
 ## `OBJ.FETCH_METADATA`
 
@@ -68,14 +68,21 @@ OBJ.FETCH_METADATA(
 
 **Description**
 
-The `OBJ.FETCH_METADATA` function returns Cloud Storage metadata for a partially
-populated
+To use this function with Google Drive, you must be added to the
+allowlist. To request access for your project, send an email to
+[bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com) with
+your project ID.
+
+The `OBJ.FETCH_METADATA` function returns Cloud Storage or Google Drive metadata
+for a partially populated
 [`ObjectRef` value](/bigquery/docs/work-with-objectref).
 
-This function lets the `ObjectRef` value use either
+For Cloud Storage, this function lets the `ObjectRef` value use either
 [direct access](/bigquery/docs/work-with-objectref#direct-access) or
 [delegated access](/bigquery/docs/work-with-objectref#delegated-access) to the
 object.
+
+For Google Drive, this function uses end-user credentials.
 
 This function still succeeds if there is a problem fetching metadata. In this
 case, the `details` field contains an `error` field with the
@@ -96,8 +103,8 @@ error message, as shown in the following example:
 **Definitions**
 
 * `objectref`: A partially populated `ObjectRef` value, in which the `uri`
-  field is populated, the `authorizer` field is optional, and the `details`
-  field is not populated.
+  field is populated, the `authorizer` field is optional (Cloud Storage only),
+  and the `details` field is not populated.
 
 **Output**
 
@@ -134,8 +141,8 @@ SELECT
 ```
 
 The following query populates the metadata fields for each `ObjectRef` value in
-the input array. The result is a single row that contains an array of `ObjectRef`
-values.
+the input array. The result is a single row that contains an array of
+`ObjectRef` values.
 
 ```
 SELECT
@@ -164,6 +171,16 @@ SELECT
  |                             |                  |                          |   }                                              |
  |                             |                  |                          | }                                                |
  +-----------------------------+------------------+--------------------------+--------------------------------------------------*/
+```
+
+The following query populates the metadata fields for an `ObjectRef` value
+based on a Google Drive file:
+
+```
+SELECT
+  OBJ.FETCH_METADATA(
+    OBJ.MAKE_REF("https://drive.google.com/file/d/1A2b3C4d5E6f7G8h9I0j")
+  ) AS object;
 ```
 
 **Limitations**
@@ -196,6 +213,7 @@ information for the input
 [`ObjectRef`](/bigquery/docs/work-with-objectref)
 value, and also
 access URLs that you can use to read or modify the Cloud Storage object.
+This function isn't supported for Google Drive objects.
 
 This function requires you to use
 [delegated access](/bigquery/docs/work-with-objectref#delegated-access)
@@ -291,7 +309,7 @@ OBJ.GET_READ_URL(objectref)
 
 The `OBJ.GET_READ_URL` function returns a `STRUCT` value that contains a read
 URL that you can use to read the Cloud Storage object. The URL expires after
-45 minutes.
+45 minutes. This function isn't supported for Google Drive objects.
 
 This function requires you to use
 [delegated access](/bigquery/docs/work-with-objectref#delegated-access) to read
@@ -319,28 +337,5 @@ with the films:
 
 ```
 SELECT
-  OBJ.GET_READ_URL(poster) AS read_url
-FROM mydataset.films;
-
-/*----------------------------------------------------------------+-----------------+
- | read_url.url                                                   | read_url.status |
- +----------------------------------------------------------------+-----------------+
- | https://storage.googleapis.com/posters/poster-1.jpg?X-Goog-... | NULL            |
- +----------------------------------------------------------------+-----------------*/
-```
-
-When you run this query in Studio, the `read_url.url` column
-displays the images corresponding to the read URLs. To view the text of the
-URLs, select the **JSON** tab in the **Query results** pane.
-
-**Limitations**
-
-You can't have more than 20 connections in the project and region in which
-your query accesses object data as `ObjectRef` values.
-
-## `OBJ.LIST`
-
-```
-OBJ.LIST(
-  uri
+  OBJ.GET_READ_URL(poster) AS
 ```

@@ -57,10 +57,15 @@ of input:
 
 * Text data from standard tables.
 * [`ObjectRef` values](/bigquery/docs/work-with-objectref).
-  You can create an `ObjectRef` value by passing a Cloud Storage URI
-  to the
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive URI to the
   [`OBJ.MAKE_REF` function](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)
   or using an `ObjectRef` column from a table.
+
+  **Note:** To use this function with Google Drive, you must be added to the
+  allowlist. To request access for your project, send an email to
+  [bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com)
+  with your project ID.
 * Combinations of unstructured data, including text, images, audio, video, and
   PDFs, represented by a `STRUCT` that contains
   `STRING`, `ARRAY<STRING>`, `ObjectRef`, and `ARRAY<ObjectRef>` values.
@@ -318,6 +323,5 @@ and select the `result` field in the output by running the following query:
 ```
 SELECT
   uri,
-  OBJ.GET_READ_URL(ref).url AS signed_url,
-  AI.GENERATE_BOOL(("Is this cat
+  OBJ.GET_READ_URL(ref).url AS
 ```

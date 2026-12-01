@@ -58,6 +58,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 | `scaling_mode` | `STRING` | 預留項目的擴充模式，決定預留項目如何從基準擴充至 `max_slots`。使用者指定這個欄位，即可使用[預留項目可預測性功能](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#predictable)。 |
 | `period_autoscale_slot_seconds` | `INTEGER` | 自動調度資源在特定分鐘內收費的運算單元秒數總計 (每個資料列對應一分鐘)。 |
 | `is_creation_region` | `BOOLEAN` | 指定目前區域是否為預留項目的建立位置。這個位置會用來決定基準預留項目運算單元的價格。如果是容錯移轉[災難復原 (DR)](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery?hl=zh-tw) 預留項目，`TRUE` 值代表原始主要位置；如果是非 DR 預留項目，`TRUE` 值則代表預留項目的位置。  如果是非容錯移轉預留項目，這個值一律為 `TRUE`。如果是容錯移轉預留項目，值會因區域而異：原始主要區域為 `TRUE`，原始次要區域為 `FALSE`。 |
+| `scheduling_policy` | `STRUCT` | 使用預留項目的各項專案預設[專案上限](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#scheduling-policies)，如未設定則為 `NULL`。欄位包括：   * `max_slots`：使用預留項目的各項專案執行查詢時，運算單元用量的預設上限；如未設定，則為 `NULL`。 * `concurrency`：使用預留項目的各項專案，可同時執行的查詢數量預設上限。如未設定，則為 `NULL`。 |
 
 為確保穩定性，建議您在資訊結構定義查詢中明確列出資料欄，而非使用萬用字元 (`SELECT *`)。明確列出資料欄可避免查詢在基礎結構定義變更時中斷。
 
@@ -69,7 +70,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 | --- | --- | --- |
 | `` [PROJECT_ID.]`region-REGION`.INFORMATION_SCHEMA.RESERVATIONS_TIMELINE[_BY_PROJECT] `` | 專案層級 | `REGION` |
 
-請替換下列項目：
+請更改下列內容：
 
 * 選用：`PROJECT_ID`： Google Cloud 專案的 ID。如未指定，則會使用預設專案。
 * `REGION`：任何[資料集區域名稱](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。例如：`` `region-us` ``。**注意：**您必須使用[區域限定詞](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#region_qualifier)，才能查詢 `INFORMATION_SCHEMA` 檢視表。查詢執行位置必須與 `INFORMATION_SCHEMA` 檢視表的區域相符。
@@ -135,7 +136,5 @@ WHERE
     BETWEEN TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
         AND CURRENT_TIMESTAMP()
   AND res.period_start
-    BETWEEN TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
-        AND CURRENT_TIMESTAMP()
-  AND res.reservation_id =
+    BETWEEN TIMESTAMP_SUB(CURRENT_T
 ```

@@ -27,8 +27,8 @@ You can create embeddings for the following types of data:
 
 * Text data from standard tables.
 * [`ObjectRef` values](/bigquery/docs/work-with-objectref).
-  You can create an `ObjectRef` value by passing a Cloud Storage URI
-  to the
+  You can create an `ObjectRef` value by passing a Cloud Storage or
+  Google Drive URI to the
   [`OBJ.MAKE_REF` function](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref)
   or using an `ObjectRef` column from a table.
 * Visual data in [object tables](/bigquery/docs/object-table-introduction).
@@ -314,5 +314,4 @@ ML.GENERATE_EMBEDDING(
   + If you use the `gemini-embedding-2` model,
     you can also specify a `STRUCT` column that contains a
     combination of `STRING`, `ARRAY<STRING>`, `ObjectRef`,
-    and `ARRAY<ObjectRef>` values.
-    <
+    and `ARRAY<ObjectRef><`

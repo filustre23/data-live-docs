@@ -20,7 +20,7 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 
 您可以管理整個專案的資料品質掃描作業，或[管理特定資料表的資料品質掃描作業](#start-from-table)。如要進一步瞭解自動資料品質，請參閱「[自動資料品質總覽](https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview?hl=zh-tw)」。
 
-**提示：**本文步驟說明在 BigQuery 中處理特定資料表時，如何建立及管理資料品質掃描作業。如要管理整個專案的資料品質掃描作業，請使用 Knowledge Catalog (請參閱「[掃描資料品質問題](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw)」)。
+**提示：**本文件中的步驟說明在 BigQuery 中處理特定資料表時，如何建立及管理資料品質掃描作業。如要管理整個專案的資料品質掃描作業，請使用 Knowledge Catalog (請參閱「[掃描資料品質問題](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw)」)。
 
 ## 事前準備
 
@@ -42,7 +42,7 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 如要取得執行及管理資料品質掃描作業所需的權限，請要求管理員授予您下列 IAM 角色：
 
 * 對 BigQuery 資料表執行資料品質掃描：
-  + 專案的 [BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`)，用於執行掃描工作
+  + 專案的 [BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`)，可執行掃描工作
   + 要掃描的 BigQuery 資料表 [BigQuery 資料檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataViewer) (`roles/bigquery.dataViewer`)
 * 將資料品質掃描結果發布至 Knowledge Catalog：
   + 掃描資料表的 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
@@ -50,7 +50,7 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 * 對 `DataScan` 資源執行特定工作：
   + 專案的 [Dataplex DataScan 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.dataScanAdmin) (`roles/dataplex.dataScanAdmin`)，可取得完整存取權
   + 專案的 [Dataplex DataScan 建立者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.dataScanCreator) (`roles/dataplex.dataScanCreator`)，可建立掃描作業
-  + 專案的 [Dataplex DataScan 編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.dataScanEditor) (`roles/dataplex.dataScanEditor`) 角色，可取得寫入權限
+  + 專案的 [Dataplex DataScan 編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.dataScanEditor) (`roles/dataplex.dataScanEditor`)，可取得寫入權限
   + 專案的 [Dataplex DataScan 檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.dataScanViewer) (`roles/dataplex.dataScanViewer`)，可讀取掃描中繼資料
   + 專案的 [Dataplex DataScan 資料檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.dataScanDataViewer) (`roles/dataplex.dataScanDataViewer`)，可讀取掃描資料，包括規則和結果
 
@@ -65,13 +65,13 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 * 對 BigQuery 資料表執行資料品質掃描：
   + 專案的 `bigquery.jobs.create`，以便執行掃描工作
   + `bigquery.tables.get`
-    (針對要掃描的 BigQuery 資料表)
+    要掃描的 BigQuery 資料表
   + `bigquery.tables.getData`
-    (針對要掃描的 BigQuery 資料表)
+    要掃描的 BigQuery 資料表
 * 將資料品質掃描結果發布至 Knowledge Catalog：
-  + 掃描資料表上的 `bigquery.tables.update`
+  + 掃描資料表中的 `bigquery.tables.update`
   + `dataplex.entryGroups.useDataQualityScorecardAspect`
-    在與資料表相同位置的 `@bigquery` 項目群組上
+    在與資料表位於相同位置的 `@bigquery` 項目群組上
 * 在專案上建立 `DataScan`：`dataplex.datascans.create`
 * 刪除專案的 `DataScan`：`dataplex.datascans.delete`
 * 查看專案的 `DataScan` 中繼資料：`dataplex.datascans.get`
@@ -87,7 +87,7 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
-如要存取受 BigQuery 資料欄層級存取政策保護的資料欄，您也需要這些資料欄的權限。
+如需存取受 BigQuery 資料欄層級存取政策保護的資料欄，您也需要這些資料欄的權限。
 
 **注意：**Knowledge Catalog 不會在專案中建立 BigQuery 資料品質掃描工作。不過，您必須具備 `bigquery.jobs.create` 權限，才能建立 `DryRun` 工作，檢查資料表的權限。
 
@@ -97,16 +97,15 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 
 如果您尚未建立任何資料品質或資料剖析掃描作業，或這項專案中沒有 Knowledge Catalog 湖泊，請執行下列指令來建立服務 ID：`gcloud beta services identity create --service=dataplex.googleapis.com`。如果 Knowledge Catalog 服務 ID 存在，這個指令會傳回該 ID。
 
-為確保包含資料品質掃描作業的專案 Knowledge Catalog 服務帳戶具備必要權限，可讀取各種來源的資料並匯出結果，請要求管理員將下列 IAM 角色授予包含資料品質掃描作業的專案 Knowledge Catalog 服務帳戶：
+為確保含有資料品質掃描作業的專案 Knowledge Catalog 服務帳戶具備必要權限，可從各種來源讀取資料及匯出結果，請要求管理員將下列 IAM 角色授予含有資料品質掃描作業的專案 Knowledge Catalog 服務帳戶：
 
 **重要事項：**您必須將這些角色授予含有資料品質掃描作業的專案 Knowledge Catalog 服務帳戶，*而非*您的使用者帳戶。如果未將角色授予正確的主體，可能會發生權限錯誤。
 
-* 讀取 BigQuery 資料表資料：要掃描的資料表和規則中參照的其他資料表，須具備 [BigQuery 資料檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataViewer) (`roles/bigquery.dataViewer`) 角色
-* 讀取 Google Cloud Lakehouse 資料表資料中的 Iceberg REST 目錄、SAP Business Data Cloud Delta Lake 和 Apache Hive：
-  [BigLake 檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/biglake?hl=zh-tw#biglake.viewer) (`roles/biglake.viewer`)
-  對要掃描的各個資料表，以及規則中參照的其他資料表
+* 讀取 BigQuery 資料表資料：針對要掃描的資料表，以及規則中參照的其他資料表，授予 [BigQuery 資料檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataViewer) (`roles/bigquery.dataViewer`) 角色
+* 讀取 Iceberg REST 目錄、SAP Business Data Cloud Delta Lake 和 Apache Hive Google Cloud Lakehouse 資料表資料：
+  對要掃描的各個資料表，以及規則中參照的其他資料表，授予 [BigLake 檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/biglake?hl=zh-tw#biglake.viewer) (`roles/biglake.viewer`) 角色
 * 將掃描結果匯出至 BigQuery 資料表：結果資料集和資料表的 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
-* 掃描 Knowledge Catalog 湖泊中整理的 BigQuery 資料：
+* 掃描 Knowledge Catalog 資料湖中整理的 BigQuery 資料：
   + Dataplex 資源的 [Dataplex 中繼資料讀取者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.metadataReader) (`roles/dataplex.metadataReader`)
   + Dataplex 資源的 [Dataplex 檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataplex?hl=zh-tw#dataplex.viewer) (`roles/dataplex.viewer`)
 * 從 Cloud Storage 掃描 BigQuery 外部資料表：Cloud Storage bucket 的 [Storage 物件檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.objectViewer) (`roles/storage.objectViewer`)
@@ -117,7 +116,7 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 
 #### 所需權限
 
-如要從各種來源讀取資料並匯出結果，必須具備下列權限：
+您必須具備下列權限，才能從各種來源讀取資料及匯出結果：
 
 * 讀取 BigQuery 資料表資料：
   + `bigquery.tables.get`
@@ -137,40 +136,36 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
     結果資料集和資料表
   + `bigquery.tables.updateData`
     結果資料集和資料表
-* + `dataplex.lakes.list`
+* 掃描 Knowledge Catalog 湖泊中整理的 BigQuery 資料：
+  + Dataplex 資源的`dataplex.lakes.list`
+  + Dataplex 資源的`dataplex.lakes.get`
+  + Dataplex 資源的`dataplex.zones.list`
+  + Dataplex 資源的`dataplex.zones.get`
+  + `dataplex.entities.list`
     Dataplex 資源
-  + `dataplex.lakes.get`
-    Dataplex 資源
-  + `dataplex.zones.list`
-    Dataplex 資源
-  + `dataplex.zones.get`
-    Dataplex 資源
-  + Dataplex 資源的`dataplex.entities.list`
-  + `dataplex.entities.get`
-    Dataplex 資源
-  + `dataplex.operations.get`
-    Dataplex 資源
+  + Dataplex 資源的`dataplex.entities.get`
+  + Dataplex 資源的`dataplex.operations.get`
 * 掃描 Cloud Storage 中的 BigQuery 外部資料表：
   + Cloud Storage bucket 上的 `storage.buckets.get`
   + Cloud Storage bucket 上的 `storage.objects.get`
 
 管理員或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，將這些權限授予專案的 Knowledge Catalog 服務帳戶，該專案包含資料品質掃描作業。
 
-如要存取受 BigQuery 資料欄層級存取政策保護的資料欄，請為 Knowledge Catalog 服務帳戶指派這些資料欄的權限。
+如要存取受 BigQuery 資料欄層級存取政策保護的資料欄，請為這些資料欄指派 Knowledge Catalog 服務帳戶權限。
 
-如果資料表已啟用 BigQuery 資料列層級存取權政策，您只能掃描 Knowledge Catalog 服務帳戶可查看的資料列。請注意，系統不會針對資料列層級政策評估個別使用者的存取權限。
+如果資料表已啟用 BigQuery 資料列層級存取權政策，您只能掃描 Knowledge Catalog 服務帳戶可查看的資料列。請注意，系統不會評估個別使用者的資料列層級政策存取權限。
 
-## 建立資料品質掃描
+## 建立資料品質掃描作業
 
 ### 控制台
 
-1. 在 Google Cloud 控制台，前往「Knowledge Catalog」的「Data profiling & quality」(資料剖析與品質) 頁面。
+1. 在 Google Cloud 控制台，前往 Knowledge Catalog 的「Data profiling & quality」(資料剖析與品質) 頁面。
 
    [前往「Data profiling & quality」(資料剖析與品質) 頁面](https://console.cloud.google.com/dataplex/govern/data-profiling-and-quality?hl=zh-tw)
 2. 點選「建立資料品質掃描作業」。
 3. 在「Define scan」(定義掃描) 視窗中，填寫下列欄位：
 
-   1. 選用：輸入**顯示名稱**。
+   1. (選用) 輸入**顯示名稱**。
    2. 輸入 ID。請參閱[資源命名慣例](https://docs.cloud.google.com/compute/docs/naming-resources?hl=zh-tw#resource-name-format)。
    3. 選用：輸入**說明**。
    4. 在「Table」(資料表) 欄位中，按一下「Browse」(瀏覽)。選擇要掃描的資料表，然後按一下「Select」(選取)。僅支援標準 BigQuery、Iceberg REST 目錄、SAP BDC Delta 和 Hive on Google CloudLakehouse 資料表。
@@ -180,22 +175,22 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
       如要瀏覽 Knowledge Catalog 湖泊中的資料表，請按一下「Browse within Knowledge Catalog Lakes」(在 Knowledge Catalog 湖泊中瀏覽)。
    5. 在「Scope」(範圍) 欄位中，選擇「Incremental」(增量) 或「Entire data」(完整資料)。
 
-      * 如果選擇「Incremental」(增量)：在「Timestamp column」(時間戳記欄) 欄位中，從 BigQuery 資料表選取 `DATE` 或 `TIMESTAMP` 類型的資料欄，這類資料欄會隨著新記錄的加入而遞增，並能用來識別新的記錄。也可以是資料表的分區依據。
+      * 如果選擇「Incremental」(增量)：在「Timestamp column」(時間戳記欄) 欄位中，從 BigQuery 資料表選取 `DATE` 或 `TIMESTAMP` 類型的資料欄，這類資料欄會隨著新記錄的加入而遞增，並能用來識別新的記錄。也可以是將資料表分區的資料欄。
    6. 選用：如要篩選資料，請勾選「篩選資料列」核取方塊。提供由有效 SQL 運算式組成的資料列篩選器，該運算式可做為 [GoogleSQL 語法中 `WHERE` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#where_clause)的一部分。例如：`col1 >= 0`。篩選器可以由多個資料欄條件組合而成。例如：`col1 >= 0 AND col2 < 10`。
-   7. 如要對資料進行取樣，請在「Sampling size」(取樣大小) 清單中選取取樣百分比。請選擇介於 0.0% 至 100.0% 之間的百分比值，最多可到小數點後 3 位。如果資料集較大，請選擇較低的取樣百分比。舉例來說，如果資料表大小為 1 PB，您輸入的值介於 0.1% 至 1.0% 之間，資料品質掃描作業就會取樣 1 至 10 TB 的資料。如果是增量資料掃描，資料品質掃描會對最新增量資料進行取樣。
+   7. 如要對資料進行取樣，請在「Sampling size」(取樣大小) 清單中選取取樣百分比。請選擇介於 0.0% 至 100.0% 之間的百分比值，最多可到小數點後 3 位。如果資料集較大，請選擇較低的取樣百分比。舉例來說，如果資料表大小為 1 PB，您輸入的值介於 0.1% 至 1.0% 之間，資料品質掃描作業就會掃描 1 至 10 TB 的資料。如果是增量資料掃描，資料品質掃描會對最新增量進行取樣。
    8. 選用：如要將資料品質掃描結果發布為 Knowledge Catalog 中繼資料，請勾選「Publish results to Knowledge Catalog」(將結果發布至 Knowledge Catalog) 核取方塊。
 
-      您可以在來源資料表的 BigQuery 和 Knowledge Catalog 頁面中，透過「Data quality」(資料品質) 分頁查看最新的掃描結果。如要讓使用者存取已發布的掃描結果，請參閱本文的「[授予資料品質掃描結果存取權](#share-results)」一節。
+      您可以在來源資料表的 BigQuery 和 Knowledge Catalog 頁面中，透過「資料品質」分頁查看最新的掃描結果。如要讓使用者存取已發布的掃描結果，請參閱本文的「[授予資料品質掃描結果存取權](#share-results)」一節。
    9. 如需「憑證類型」，請參閱「[設定執行身分](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#configure-execution-identity)」。
-   10. 如要[使用規則建立資料品質掃描作業](https://docs.cloud.google.com/knowledge-catalog/docs/reuse-data-quality-rules?hl=zh-tw#create-scan-catalog)，請依序選取
+   10. 如要[使用目錄規則建立資料品質掃描](https://docs.cloud.google.com/knowledge-catalog/docs/apply-reusable-data-quality-rules?hl=zh-tw#create-scan-catalog)，請依序選取
        **「Rule type」(規則類型) >「Create with entry based rule」(使用項目規則建立)**。
    11. 在「Schedule」(排程) 部分，選擇下列其中一個選項：
 
-       * **重複**：按照排程執行資料品質掃描作業，包括每小時、每天、每週、每月或自訂。指定掃描作業的執行頻率和時間。如果選擇自訂，請使用 [cron](https://en.wikipedia.org/wiki/Cron) 格式指定排程。
-       * **依需求**：依需求執行資料品質掃描。
-       * **執行一次**：立即執行資料品質掃描一次，並在自動刪除時間後移除掃描。這項功能為[預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
+       * **重複**：按照排程執行資料品質掃描作業，可選擇每小時、每天、每週、每月或自訂。指定掃描作業的執行頻率和時間。如果選擇自訂，請使用 [cron](https://en.wikipedia.org/wiki/Cron) 格式指定排程。
+       * **隨選**：隨選執行資料品質掃描。
+       * **單次執行**：立即執行資料品質掃描作業一次，並在自動刪除時間後移除掃描作業。這項功能為[預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
 
-         + **設定掃描後結果自動刪除**：自動刪除時間是指從執行掃描到刪除掃描的時間範圍。如果未指定自動刪除時間，資料品質掃描作業會在執行 24 小時後自動刪除。自動刪除時間可介於 0 秒 (立即刪除) 到 365 天。
+         + **設定掃描後結果自動刪除**：自動刪除時間是指從執行掃描到刪除掃描的時間範圍。如果未指定自動刪除時間，資料品質掃描作業會在執行 24 小時後自動刪除。自動刪除時間範圍為 0 秒 (立即刪除) 到 365 天。
    12. 按一下「繼續」。
 4. 在「Data quality rules」(資料品質規則) 視窗中，定義要為這項資料品質掃描作業設定的規則。
 
@@ -205,25 +200,25 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
 
         1. **選擇資料欄**：選取要取得建議規則的資料欄。
         2. **選擇掃描專案**：如果資料剖析掃描作業與您建立資料品質掃描作業的專案不同，請選取要從哪個專案提取剖析掃描作業。
-        3. **選擇資料剖析結果**：選取一或多個資料剖析結果，然後按一下「OK」。系統會填入建議規則清單，方便您踏出第一步。
+        3. **選取資料剖析結果**：選取一或多個資料剖析結果，然後按一下「OK」。系統會填入建議規則清單，供您做為起點。
         4. 勾選要新增的規則，然後按一下「Select」(選取)。選取後，規則會新增至目前的規則清單。接著，您就可以編輯規則。
       * **內建規則類型**：根據預先定義的規則建立規則。請參閱[預先定義規則](https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview?hl=zh-tw#predefined-rules)清單。
 
         1. **選擇資料欄**：選取要套用規則的資料欄。
-        2. **選擇規則類型**：選取要選擇的規則類型，然後按一下「確定」。顯示的規則類型取決於所選資料欄。
+        2. **選擇規則類型**：選取要選擇的規則類型，然後按一下「確定」。顯示的規則類型取決於您選取的資料欄。
         3. 勾選要新增的規則，然後按一下「Select」(選取)。選取後，規則會新增至目前的規則清單。接著，您就可以編輯規則。
-      * **SQL 資料列檢查規則**：建立要套用至各資料列的自訂 SQL 規則。
+      * **SQL 資料列檢查規則**：建立自訂 SQL 規則，並套用至各個資料列。
 
         1. 在「維度」中選擇一個維度。
         2. 在「Passing threshold」(通過門檻) 中，選擇必須通過檢查的記錄百分比。
         3. 在「Column name」(資料欄名稱) 中選擇資料欄。
-        4. 在「Provide a SQL expression」(提供 SQL 運算式) 欄位中，輸入評估布林值 `true` (通過) 或 `false` (失敗) 的 SQL 運算式。詳情請參閱「[支援的自訂 SQL 規則類型](https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview?hl=zh-tw#supported-custom-sql-rule-types)」和「[定義資料品質規則](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#sample-rules)」中的範例。
+        4. 在「Provide a SQL expression」(提供 SQL 運算式) 欄位中，輸入評估布林值的 SQL 運算式，`true` 代表通過檢查，`false` 則代表檢查失敗。詳情請參閱「[支援的自訂 SQL 規則類型](https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview?hl=zh-tw#supported-custom-sql-rule-types)」，以及「[定義資料品質規則](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#sample-rules)」中的範例。
         5. 按一下「新增」。
       * **SQL 匯總檢查規則**：建立自訂 SQL 資料表條件規則。
 
         1. 在「維度」中選擇一個維度。
         2. 在「Column name」(資料欄名稱) 中選擇資料欄。
-        3. 在「Provide a SQL expression」(提供 SQL 運算式) 欄位中，輸入評估布林值 `true` (通過) 或 `false` (失敗) 的 SQL 運算式。詳情請參閱「[支援的自訂 SQL 規則類型](https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview?hl=zh-tw#supported-custom-sql-rule-types)」和「[定義資料品質規則](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#sample-rules)」中的範例。
+        3. 在「Provide a SQL expression」(提供 SQL 運算式) 欄位中，輸入評估布林值的 SQL 運算式，`true` 代表通過檢查，`false` 則代表檢查失敗。詳情請參閱「[支援的自訂 SQL 規則類型](https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview?hl=zh-tw#supported-custom-sql-rule-types)」，以及「[定義資料品質規則](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#sample-rules)」中的範例。
         4. 按一下「新增」。
       * **SQL 斷言規則**：建立自訂 SQL 斷言規則，檢查資料是否處於無效狀態。
 
@@ -238,23 +233,23 @@ Knowledge Catalog 的自動資料品質功能可讓您定義及衡量 BigQuery �
    3. 重複上述步驟，在資料品質掃描作業中新增其他規則。完成後，按一下「繼續」。
 5. 選用：將掃描結果匯出至 BigQuery 標準資料表。在「Export scan results to BigQuery table」(將掃描結果匯出至 BigQuery 資料表) 專區中，執行下列操作：
 
-   1. 在「選取 BigQuery 資料集」欄位中，點選「瀏覽」。選取 BigQuery 資料集，用於儲存資料品質掃描結果。
+   1. 在「選取 BigQuery 資料集」欄位中，點選「瀏覽」。選取要儲存資料品質掃描結果的 BigQuery 資料集。
    2. 在「BigQuery table」(BigQuery 資料表) 欄位中，指定要儲存資料品質掃描結果的資料表。如果使用現有資料表，請確認該資料表與[匯出資料表結構定義](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#table-schema)相容。如果指定的資料表不存在，Knowledge Catalog 會為您建立。
 
-      **注意：**您可以將多項資料品質掃描作業的結果，儲存至同一個資料表。
+      **注意：**您可以將多項資料品質掃描作業的結果，儲存至同一個結果資料表。
 6. 選用：新增標籤。標籤是鍵/值組合，可用來將相關物件分組，或與其他 Google Cloud 資源組合。
-7. 選用：設定電子郵件通知報表，向使用者通知資料品質掃描工作的狀態和結果。在「Notification report」(通知報表) 部分，按一下「add Add email ID」(新增電子郵件 ID)，然後輸入最多五個電子郵件地址。接著，選取要傳送報表的情境：
+7. 選用：設定電子郵件通知報表，提醒使用者資料品質掃描工作的狀態和結果。在「Notification report」(通知報表) 部分，按一下「Add email ID」(新增電子郵件 ID) add，然後輸入最多五個電子郵件地址。接著，選取要傳送報表的情境：
 
    * **品質分數 (<=)**：如果工作成功，但資料品質分數低於指定目標分數，系統就會傳送報表。請輸入 0 到 100 之間的目標品質分數。
-   * **工作失敗**：無論資料品質結果為何，只要工作本身失敗，就會傳送報表。
+   * **工作失敗**：無論資料品質結果為何，只要工作本身失敗，就會傳送報告。
    * **工作完成 (成功或失敗)**：無論資料品質結果為何，都會在工作結束時傳送報表。
 8. 如要建立掃描作業，請按一下「Create」(建立)。
 
-   如果將時間表設為 radio\_button\_checked「On-demand」(依需求)，也可以點選「Run scan」(執行掃描)，立即執行掃描。
+   如果將排程設為radio\_button\_checked「隨選」，也可以點選「執行掃描」，立即執行掃描。
 
 ### gcloud
 
-如要建立資料品質掃描作業，請使用 [`gcloud dataplex datascans create data-quality` 指令](https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/datascans/create/data-quality?hl=zh-tw)。
+如要建立資料品質掃描，請使用 [`gcloud dataplex datascans create data-quality` 指令](https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/datascans/create/data-quality?hl=zh-tw)。
 
 如果來源資料是以 Knowledge Catalog 湖泊的形式組織，請加入 `--data-source-entity` 旗標：
 
@@ -278,7 +273,7 @@ gcloud dataplex datascans create data-quality DATASCAN \
 
 * `DATASCAN`：資料品質掃描作業的 ID。
 * `LOCATION`：要建立資料品質掃描作業的 Google Cloud 區域。
-* `DATA_QUALITY_SPEC_FILE`：JSON 或 YAML 檔案的路徑，內含資料品質掃描規格。檔案可以是本機檔案，也可以是前置字串為 `gs://` 的 Cloud Storage 路徑。請使用這個檔案指定掃描作業的資料品質規則。您也可以在這個檔案中指定其他詳細資料，例如篩選器、取樣百分比，以及掃描後動作 (例如匯出至 BigQuery 或傳送電子郵件通知報告)。請參閱 [JSON 表示法的說明文件](https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/DataQualitySpec?hl=zh-tw)和 [YAML 表示法範例](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#create-scan-using-gcloud)。
+* `DATA_QUALITY_SPEC_FILE`：JSON 或 YAML 檔案的路徑，其中包含資料品質掃描的規格。檔案可以是本機檔案，也可以是前置字串為 `gs://` 的 Cloud Storage 路徑。請使用這個檔案指定掃描作業的資料品質規則。您也可以在這個檔案中指定其他詳細資料，例如篩選器、取樣百分比，以及掃描後動作 (例如匯出至 BigQuery 或傳送電子郵件通知報告)。請參閱 [JSON 表示法的說明文件](https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/DataQualitySpec?hl=zh-tw)和 [YAML 表示法範例](https://docs.cloud.google.com/knowledge-catalog/docs/use-auto-data-quality?hl=zh-tw#create-scan-using-gcloud)。
 * `DATA_SOURCE_ENTITY`：包含資料品質掃描資料的 Knowledge Catalog 實體。例如：`projects/test-project/locations/test-location/lakes/test-lake/zones/test-zone/entities/test-entity`。
 * `DATA_SOURCE_RESOURCE`：資源名稱，內含資料品質掃描作業的資料。例如：`//bigquery.googleapis.com/projects/test-project/datasets/test-dataset/tables/test-table`。
 
@@ -714,7 +709,7 @@ POST https://dataplex.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/d
 
 ### 控制台
 
-1. 在 Google Cloud 控制台，前往「Knowledge Catalog」的「Data profiling & quality」(資料剖析與品質) 頁面。
+1. 在 Google Cloud 控制台，前往 Knowledge Catalog 的「Data profiling & quality」(資料剖析與品質) 頁面。
 
    [前往「Data profiling & quality」(資料剖析與品質) 頁面](https://console.cloud.google.com/dataplex/govern/data-profiling-and-quality?hl=zh-tw)
 2. 按一下要執行的資料品質掃描作業。
@@ -960,22 +955,24 @@ with DAG(
 * `REGION`：建立資料品質掃描作業的 Google Cloud 區域。
 * `DATASCAN_ID`：資料品質掃描作業的 ID。
 
-**注意：**如果資料品質掃描作業的時間表設為一次性，則不支援執行。
+**注意：**如果資料品質掃描作業的時間表為一次性，則不支援執行。
 
 ## 查看資料品質掃描結果
 
 ### 控制台
 
-1. 在 Google Cloud 控制台，前往「Knowledge Catalog」的「Data profiling & quality」(資料剖析與品質) 頁面。
+1. 在 Google Cloud 控制台，前往 Knowledge Catalog 的「Data profiling & quality」(資料剖析與品質) 頁面。
 
    [前往「Data profiling & quality」(資料剖析與品質) 頁面](https://console.cloud.google.com/dataplex/govern/data-profiling-and-quality?hl=zh-tw)
 2. 按一下資料品質掃描作業的名稱。
 
    * 「Overview」(總覽) 區段會顯示最近工作的相關資訊，包括掃描執行時間、每項工作掃描的記錄數量、是否通過所有資料品質檢查，以及失敗的資料品質檢查數量 (如有)。
    * 「Data quality scan configuration」(資料品質掃描設定) 專區會顯示掃描作業的詳細資料。
-3. 如要查看工作的詳細資訊，例如資料品質分數 (代表通過的規則百分比)、失敗的規則和工作記錄，請按一下「Jobs history」(工作記錄) 分頁標籤。然後點選工作 ID。
+3. 如要查看工作的詳細資訊，例如資料品質分數 (指出通過的規則百分比)、失敗的規則和工作記錄，請按一下「Jobs history」(工作記錄) 分頁標籤。然後點選工作 ID。
 
-**注意：**如果您將掃描結果匯出至 BigQuery 資料表，也可以從資料表存取掃描結果。如果您將掃描結果發布為 Knowledge Catalog 中繼資料，就能查看資料品質分數。
+**注意：**如果您將掃描結果匯出至 BigQuery 資料表，也可以從資料表存取掃描結果。
+
+如果您將掃描結果發布為 Knowledge Catalog 中繼資料，就能查看資料品質分數。
 
 ### gcloud
 
@@ -990,7 +987,7 @@ gcloud dataplex datascans jobs describe JOB \
 
 請替換下列變數：
 
-* `JOB`：資料品質掃描工作的工作 ID。
+* `JOB`：資料品質掃描工作的 ID。
 * `LOCATION`：建立資料品質掃描作業的 Google Cloud 區域。
 * `DATASCAN`：工作所屬資料品質掃描作業的 ID。
 * `--view=FULL`：如要查看掃描工作結果，請指定 `FULL`。
@@ -999,4 +996,25 @@ gcloud dataplex datascans jobs describe JOB \
 
 ### C#
 
-在試用這個範例之前，請先按照「
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 Knowledge Catalog 快速入門導覽課程](https://docs.cloud.google.com/knowledge-catalog/docs/reference/libraries?hl=zh-tw)」中的 C# 設定說明操作。詳情請參閱 [Knowledge Catalog C# API 參考文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Dataplex.V1/latest?hl=zh-tw)。
+
+如要向 Knowledge Catalog 進行驗證，請設定應用程式預設憑證。詳情請參閱「[為本機開發環境設定驗證機制](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
+
+```
+using Google.Cloud.Dataplex.V1;
+
+public sealed partial class GeneratedDataScanServiceClientSnippets
+{
+    /// <summary>Snippet for GetDataScan</summary>
+    /// <remarks>
+    /// This snippet has been automatically generated and should be regarded as a code template only.
+    /// It will require modifications to work:
+    /// - It may require correct/in-range values for request initialization.
+    /// - It may require specifying regional endpoints when creating the service client as shown in
+    ///   https://cloud.google.com/dotnet/docs/reference/help/client-configuration#endpoint.
+    /// </remarks>
+    public void GetDataScanRequestObject()
+    {
+        // Create client
+        DataScanServiceClient dataScanServiceClient = DataScanServiceClient.
+```
