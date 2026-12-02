@@ -1,6 +1,6 @@
 # data-live-docs — index
 
-_Generated 2026-12-01T14:25+00:00_
+_Generated 2026-12-02T15:55+00:00_
 
 **9 sources, 4950 topics total**
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_992 topics_
+_993 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -898,6 +898,7 @@ _992 topics_
 - `anthropic-sdk/manage-claude/workload-identity-federation`
 - `anthropic-sdk/manage-claude/workspaces`
 - `anthropic-sdk/managed-agents/agent-setup`
+- `anthropic-sdk/managed-agents/amazon-bedrock`
 - `anthropic-sdk/managed-agents/budgets`
 - `anthropic-sdk/managed-agents/choosing-an-environment`
 - `anthropic-sdk/managed-agents/cloud-sandboxes-reference`
@@ -2519,7 +2520,7 @@ _1497 topics_
 
 Upstream: <https://code.claude.com/docs/en/>
 
-_220 topics_
+_219 topics_
 
 - `claude-code/accessibility`
 - `claude-code/admin-setup`
@@ -2726,7 +2727,6 @@ _220 topics_
 - `claude-code/ship-command`
 - `claude-code/ship-command-troubleshooting`
 - `claude-code/skills`
-- `claude-code/slack`
 - `claude-code/statusline`
 - `claude-code/sub-agents`
 - `claude-code/terminal-config`
@@ -3714,6 +3714,7 @@ _1183 topics_
 - `dbt-core/reference/node-selection/test-selection-examples`
 - `dbt-core/reference/node-selection/yaml-selectors`
 - `dbt-core/reference/parsing`
+- `dbt-core/reference/platform-specific-configs`
 - `dbt-core/reference/programmatic-invocations`
 - `dbt-core/reference/project-configs/analysis-paths`
 - `dbt-core/reference/project-configs/asset-paths`
@@ -3786,7 +3787,6 @@ _1183 topics_
 - `dbt-core/reference/resource-configs/ibm-db2-config`
 - `dbt-core/reference/resource-configs/ibm-netezza-config`
 - `dbt-core/reference/resource-configs/impala-configs`
-- `dbt-core/reference/resource-configs/infer-configs`
 - `dbt-core/reference/resource-configs/invalidate_hard_deletes`
 - `dbt-core/reference/resource-configs/lag-tolerance`
 - `dbt-core/reference/resource-configs/latest_version_pointer`

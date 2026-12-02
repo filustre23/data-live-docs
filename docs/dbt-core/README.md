@@ -970,6 +970,7 @@ Mirrored from <https://docs.getdbt.com/docs/>. Do not edit by hand — regenerat
 - reference/node-selection/test-selection-examples
 - reference/node-selection/yaml-selectors
 - reference/parsing
+- reference/platform-specific-configs
 - reference/programmatic-invocations
 - reference/project-configs/analysis-paths
 - reference/project-configs/asset-paths
@@ -1042,7 +1043,6 @@ Mirrored from <https://docs.getdbt.com/docs/>. Do not edit by hand — regenerat
 - reference/resource-configs/ibm-db2-config
 - reference/resource-configs/ibm-netezza-config
 - reference/resource-configs/impala-configs
-- reference/resource-configs/infer-configs
 - reference/resource-configs/invalidate_hard_deletes
 - reference/resource-configs/lag-tolerance
 - reference/resource-configs/latest_version_pointer
