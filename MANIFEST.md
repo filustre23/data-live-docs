@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-02T15:55+00:00_
+_Generated 2026-12-03T20:18+00:00_
 
-**9 sources, 4950 topics total**
+**9 sources, 4952 topics total**
 
 ## airflow
 
@@ -2746,7 +2746,7 @@ _219 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1183 topics_
+_1185 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -3265,6 +3265,7 @@ _1183 topics_
 - `dbt-core/docs/platform/secure/private-connectivity/azure/databricks`
 - `dbt-core/docs/platform/secure/private-connectivity/azure/fabric`
 - `dbt-core/docs/platform/secure/private-connectivity/azure/ingress`
+- `dbt-core/docs/platform/secure/private-connectivity/azure/ingress-private-only`
 - `dbt-core/docs/platform/secure/private-connectivity/azure/overview`
 - `dbt-core/docs/platform/secure/private-connectivity/azure/postgres`
 - `dbt-core/docs/platform/secure/private-connectivity/azure/self-hosted`
@@ -3786,6 +3787,7 @@ _1183 topics_
 - `dbt-core/reference/resource-configs/hive-configs`
 - `dbt-core/reference/resource-configs/ibm-db2-config`
 - `dbt-core/reference/resource-configs/ibm-netezza-config`
+- `dbt-core/reference/resource-configs/ignore-external-modifications`
 - `dbt-core/reference/resource-configs/impala-configs`
 - `dbt-core/reference/resource-configs/invalidate_hard_deletes`
 - `dbt-core/reference/resource-configs/lag-tolerance`

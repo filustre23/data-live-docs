@@ -16,10 +16,11 @@ You can configure Hex to authenticate users through your chosen SSO provider usi
 
 ## Configuring SSO[​](#configuring-sso "Direct link to Configuring SSO")
 
-To configure SSO in Hex, there are two primary steps:
+To configure SSO in Hex, there are three primary steps:
 
 1. Creating the OIDC application in your SSO provider's administrative platform
 2. Configuring Hex to integrate with your SSO provider via Hex's workspace settings page
+3. Adding users in Hex whose emails match the `email` claim from your SSO provider
 
 ### Create an OIDC Application in an SSO Provider[​](#create-an-oidc-application-in-an-sso-provider "Direct link to Create an OIDC Application in an SSO Provider")
 
@@ -51,7 +52,34 @@ For many providers, you will follow a set of steps similar to those below:
 8. Fill out any additional required fields per your SSO provider's documentation
 9. Save the application configuration
 
-Once configured, the SSO provider will generate a **Client ID** and **Client Secret** for the app. You will need to enter these, along with the **Issuer**, into Hex's platform to complete the configuration. See the Configuring Hex to Integrate With Your SSO Provider section below for more detail.
+Once configured, the SSO provider will generate a **Client ID** and **Client Secret** for the app. You will need to enter these, along with the **Issuer**, into Hex's platform to complete the configuration. See [Configure Hex to integrate with your SSO provider](#configure-hex-to-integrate-with-your-sso-provider) below for more detail.
+
+Hex identifies users from the `email` claim in the ID token. Confirm that your SSO provider includes `email` in the token it returns to Hex. Missing or mismatched emails are a common cause of failed SSO logins.
+
+#### Microsoft Entra email claim and API permissions[​](#microsoft-entra-email-claim-and-api-permissions "Direct link to Microsoft Entra email claim and API permissions")
+
+Microsoft Entra does not always include `email` in ID tokens unless you add it. After you create the Hex app registration, complete both of the following steps.
+
+**Add `email` as an optional claim**
+
+1. Open the app registration in the Microsoft Entra admin center.
+2. Under **Manage**, select **Token configuration**.
+3. Select **Add optional claim**.
+4. Select **ID** as the token type.
+5. Select the **email** claim, then select **Add**.
+
+If Entra prompts you to turn on the Microsoft Graph `email` permission, accept that prompt.
+
+**Include `email` in API permissions**
+
+1. Under **Manage**, select **API permissions**.
+2. Select **Add a permission**.
+3. Select **Microsoft Graph**, then **Delegated permissions**.
+4. Select **email**. Also select **openid** and **profile** if they are not already granted.
+5. Select **Add permissions**.
+6. If your tenant requires it, select **Grant admin consent**.
+
+Assign users or groups to the Hex enterprise application so they are allowed to authenticate. Hex still needs those people as workspace users, which is covered in [Configure users in Hex](#configure-users-in-hex).
 
 #### Redirect URIs[​](#redirect-uris "Direct link to Redirect URIs")
 
@@ -100,6 +128,20 @@ When SSO is enforced, the login page will only display the SSO button. The email
 
 Hex strongly recommends testing your SSO login flow before enabling enforcement. If your SSO provider becomes misconfigured and workspace Admins are locked out, they can navigate directly to `https://app.hex.tech/<YOUR-ORG-NAME>/login?password=true` to access a password login form. This URL is not linked anywhere in the Hex UI and is intended only as a last-resort emergency option—it will only work for workspace Admin accounts. Note that password-based login is planned for deprecation in the future.
 
+### Configure users in Hex[​](#configure-users-in-hex "Direct link to Configure users in Hex")
+
+SSO controls how users authenticate. It does not, by itself, add people to your Hex workspace.
+
+Hex matches each SSO login to a workspace user by email. The `email` claim from your SSO provider must match the email address on the user's Hex account.
+
+To give people access:
+
+1. Add each user in Hex with that same email, using a [workspace invite](/docs/administration/workspace_settings/overview#workspace-invites), an [allowed domain](/docs/administration/workspace_settings/overview#allowed-domains), or [directory sync](/docs/administration/workspace_settings/directory-sync).
+2. Assign a [workspace role](/docs/administration/workspace_settings/overview#add-and-manage-users).
+3. Confirm they can sign in with SSO before you **Enforce SSO**.
+
+If someone can authenticate with your SSO provider but is not a member of the Hex workspace, they cannot access Hex. If they are a member but the IdP `email` claim does not match their Hex email, Hex cannot match the login to their account.
+
 #### Common SSO Provider Configuration Endpoint Formats[​](#common-sso-provider-configuration-endpoint-formats "Direct link to Common SSO Provider Configuration Endpoint Formats")
 
 The response from the configuration endpoint will give you the Issuer. This will look like a URL that ends in `/.well-known/openid-configuration`.
@@ -116,3 +158,4 @@ It's important to note that the actual issuer URL may vary based on your specifi
 * [Configuring SSO](#configuring-sso)
   + [Create an OIDC Application in an SSO Provider](#create-an-oidc-application-in-an-sso-provider)
   + [Configure Hex to Integrate With Your SSO Provider](#configure-hex-to-integrate-with-your-sso-provider)
+  + [Configure users in Hex](#configure-users-in-hex)

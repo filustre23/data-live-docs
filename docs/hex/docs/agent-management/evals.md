@@ -95,7 +95,7 @@ Credits are attributed to the user who starts the suite run. Hex uses that user�
 
 ## Bootstrap a suite with your coding agent[​](#bootstrap-prompt "Direct link to Bootstrap a suite with your coding agent")
 
-To build a suite grounded in how your workspace is used, hand this prompt to your coding agent. It walks the agent through installing the Hex CLI, reading your workspace topics and threads, and creating a starter `evals.yaml` for you to run.
+To build a suite grounded in how your workspace is used, hand this prompt to your coding agent. It walks the agent through installing the Hex CLI, drawing eval questions from your workspace topics and threads, and creating a starter `evals.yaml` for you to run. The agent grounds each judging criterion in your guides, semantic models, or [Verified knowledge](/docs/hex-4-0/knowledge-engine#how-knowledge-is-created) rather than in past agent answers, flags any criterion it can't ground, and checks the criteria with you before writing the file.
 
 info
 
@@ -104,7 +104,7 @@ Bootstrapping from workspace usage requires the Manager or Admin role, which is 
 Bootstrap prompt
 
 ```
-You're going to help me bootstrap an eval suite for our Hex agent, grounded in how our workspace is actually used, so we can test and improve our agent's context. Build the suite from our real usage where it exists, and fall back to our key tables where usage is thin. Follow these steps in order.
+You're going to help me bootstrap an eval suite for our Hex agent so we can test and improve our agent's context. Take the questions from how our workspace is actually used, falling back to our key tables where usage is thin. Take what counts as a correct answer from our versioned context, not from how the agent has answered before: past answers are what we're testing, so treating them as the answer key would only lock in current behavior. Follow these steps in order.
 
 
 
@@ -124,19 +124,39 @@ Then run `hex auth status`. If I'm not authenticated, stop and tell me to run `h
 
 
 
-2. Install the Hex agent skill and read it. Run `hex install agent-skill` with the flag for your agent environment (`--claude`, `--codex`, or `--path <dir>`), then read the installed SKILL.md, especially the evals section — it documents the `hex eval` commands and how async runs work. For the full `evals.yaml` schema (every case and rubric field), read https://learn.hex.tech/docs/agent-management/evals; the example in step 5 covers the essentials. `hex eval run` validates the file and reports schema errors before starting a run.
+2. Install the Hex agent skill and read it. Run `hex install agent-skill` with the flag for your agent environment (`--claude`, `--codex`, or `--path <dir>`), then read the installed SKILL.md, especially the evals section — it documents the `hex eval` commands and how async runs work. For the full `evals.yaml` schema (every case and rubric field), read https://learn.hex.tech/docs/agent-management/evals; the example in step 6 covers the essentials. `hex eval run` validates the file and reports schema errors before starting a run.
 
 
 
-3. Find how the workspace is actually used. Hex already classifies threads into workspace topics, so use those instead of inventing categories. Run `hex context topic list --json`, then `hex thread list --topic-ids <id> --num-days 30 -n 100 --json` for each. The list isn't ranked, so rank it yourself by distinct question intent, not raw count: duplicates and our own test/eval runs inflate it, and widen `--num-days` if 30 days looks thin. Pick the 3 to 6 most-used topics and gather about 25 representative threads, reading each with `hex thread get <thread_id> --json` for its `resources` array (the exact tables and semantic models it touched) and `hex thread messages <thread_id> --json` for the conversation, where the agent's replies usually include the SQL it ran. Those two are what make the suite specific to us rather than generically plausible, so don't skip them. Keep notes in a scratch file outside any repo, delete it when you're done, and never copy thread content into evals.yaml. If there are no topics, or usage looks thin, duplicated or synthetic, stop and confirm with me that we should build from expected usage of our key tables instead.
+3. Find what people actually ask. Hex already classifies threads into workspace topics, so use those instead of inventing categories. Run `hex context topic list --json`, then `hex thread list --topic-ids <id> --num-days 30 -n 100 --json` for each. The list isn't ranked, so rank it yourself by distinct question intent, not raw count: duplicates and our own test/eval runs inflate it, and widen `--num-days` if 30 days looks thin. Pick the 3 to 6 most-used topics and gather about 25 representative threads, reading each with `hex thread get <thread_id> --json` for its `resources` array (the tables and semantic models the agent chose) and `hex thread messages <thread_id> --json` for the conversation, where the agent's replies usually include the SQL it ran. Use threads for which questions get asked and how they're phrased, and as leads on which tables and traps matter. Don't use them as an answer key: they show what our agent did, not whether it was right. Keep notes in a scratch file outside any repo, delete it when you're done, and never copy thread content into evals.yaml. If there are no topics, or usage looks thin, duplicated or synthetic, stop and confirm with me that we should build from expected usage of our key tables instead.
 
 
 
-4. Ground the schema and characterize each topic. For each topic or table theme, note how the question gets phrased and what a correct answer depends on: which tables, metrics, and filters the agent should reach for, and any known traps (dedup rules, excluding test/internal rows, valid-order filters, unit mismatches like cents vs dollars). Ground table and column names, in order of preference, in: (1) our workspace guides or context docs, if we maintain them (read these first); (2) the `resources` and message SQL from the threads you read in step 3; (3) the connection's prose description from `hex connection get` as a last resort. Mark any identifier you couldn't confirm against real usage with a `# TODO-verify` comment.
+4. Ground each expected answer in versioned context. For each topic or table theme, work out what a correct answer depends on: which tables, metrics, and filters the agent should reach for, and any known traps (dedup rules, excluding test/internal rows, valid-order filters, unit mismatches like cents vs dollars). Every expected source and criterion must trace back to context we author and review:
 
 
 
-5. Generate `evals.yaml` as a judge-only starter suite. If an `evals.yaml` already exists, show it to me and ask before replacing it. Aim for 5 to 10 cases total. The file has a top-level `name` and a `cases:` list. Each case needs:
+- Guides: if this repo has a Hex context config (`hex_context.config.json` or `.yaml`), read the guide files it points to. Otherwise ask me where our guides live; the CLI can't read published guides.
+
+
+
+- Semantic projects: `hex context semantic-project list --json`, then `hex context semantic-project get <id> --include-fields --json` for their models, measures, and dimensions.
+
+
+
+- Verified knowledge: if our workspace uses the Knowledge Engine, Verified knowledge (Context Studio, then Knowledge) is backed by guides, semantic models, or endorsed projects. You can't read it from the CLI, so ask me to check it for anything the first two don't cover.
+
+
+
+Don't ground criteria in thread `resources` or SQL, the agent's past answers, or knowledge that isn't Verified: all of these come from the agent we're evaluating. The connection description from `hex connection get` can help you find table names but doesn't establish what's correct. Where a thread disagrees with versioned context, follow the context and note the case, since it likely points at a real gap. If you can't ground a criterion, keep the case only if it's important, mark it with a `# UNGROUNDED: <what's missing>` comment, and list it for me in step 5.
+
+
+
+5. Check the judging criteria with me before writing the file. Show me a short table of the cases you plan to write: the prompt, what the rubric will check, and the source that grounds it (guide, semantic model, or Verified knowledge). Call out every ungrounded criterion and every place where threads and context disagree. Ask me to confirm or correct each criterion, and wait for my answers. If I correct a criterion, my answer is its source; if a correction changes something agents should always do, suggest adding it to a guide.
+
+
+
+6. Generate `evals.yaml` as a judge-only starter suite. If an `evals.yaml` already exists, show it to me and ask before replacing it. Aim for 5 to 10 cases total. The file has a top-level `name` and a `cases:` list. Each case needs:
 
 
 
@@ -148,19 +168,19 @@ Then run `hex auth status`. If I'm not authenticated, stop and tell me to run `h
 
 
 
-- `attempts` from 1 to 5 (higher surfaces run-to-run variance)
+- `attempts` from 1 to 3 by default, up to 5 when measuring consistency (each attempt is a billed thread)
 
 
 
-- 1 to 2 `rubrics`, defaulting to `judge_thread`. Give each a yes/no `criterion` naming the expected sources and the trap to avoid, drawing on steps 3 and 4. `judge_thread` grades against the whole conversation, so it can check method: which tables the agent reached for, whether it deduplicated, whether it excluded test rows. Use `judge_final_answer` only when the criterion is about the delivered answer itself, such as whether it states a single number.
+- 1 to 2 `rubrics`, defaulting to `judge_thread`. Give each a yes/no `criterion` naming the expected sources and the trap to avoid, as grounded in step 4 and confirmed in step 5. `judge_thread` grades against the whole conversation, so it can check method: which tables the agent reached for, whether it deduplicated, whether it excluded test rows. Use `judge_final_answer` only when the criterion is about the delivered answer itself, such as whether it states a single number.
 
 
 
-For a case with a deterministic answer, you can also give the judge ground truth: add an `expectedSql` block to the rubric with `sql` and `dataConnectionId` keys, taking the `dataConnectionId` from `hex connection list --json` (ask me if it's ambiguous). The query runs at grade time and the judge sees its result alongside the conversation. Only do this with identifiers I've confirmed. For a strict numeric check with an explicit tolerance instead of a judge's call, see `numeric_value` in the docs from step 2.
+For a case with a deterministic answer, you can also give the judge ground truth: add an `expectedSql` block to the rubric with `sql` and `dataConnectionId` keys, taking the `dataConnectionId` from `hex connection list --json` (ask me if it's ambiguous). The query runs at grade time and the judge sees its result alongside the conversation. Only do this with identifiers from versioned context or that I've confirmed. For a strict numeric check with an explicit tolerance instead of a judge's call, see `numeric_value` in the docs from step 2.
 
 
 
-If my instructions conflict with your recommendation (for example, building from synthetic threads you'd have skipped), say so, proceed as I ask, and note the suite's trust level in a top-of-file comment. Here's the minimal shape:
+If my instructions conflict with your recommendation (for example, building from synthetic threads you'd have skipped, or keeping criteria you couldn't ground), say so, proceed as I ask, and note the suite's trust level in a top-of-file comment. Here's the minimal shape:
 
 
 
@@ -228,7 +248,7 @@ criterion: Counts distinct customers, deduplicating fragmented ids and excluding
 
 
 
-6. Don't run the evals yourself. When you're done, tell me to review evals.yaml and then start a run with `hex eval run evals.yaml`. Runs are async; results show up in Hex under Context Studio, then Evals (or via `hex eval get <run_id>`). As a next step, to test whether a context change (guides, warehouse descriptions) improves the agent, compare a baseline run against a run using `--preview-id` before publishing the change.
+7. Don't run the evals yourself. When you're done, tell me to review evals.yaml, including any `# UNGROUNDED` comments, and then start a run with `hex eval run evals.yaml`. Runs are async; results show up in Hex under Context Studio, then Evals (or via `hex eval get <run_id>`). As a next step, to test whether a context change (guides, warehouse descriptions) improves the agent, compare a baseline run against a run using `--preview-id` before publishing the change.
 ```
 
 ## Review results[​](#review-results "Direct link to Review results")
