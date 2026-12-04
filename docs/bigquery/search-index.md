@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -571,6 +572,7 @@ DROP SEARCH INDEX my_index ON dataset.simple_table;
 
 * 如需简要了解搜索索引用例、价格、所需权限和限制，请参阅 [BigQuery 搜索简介](https://docs.cloud.google.com/bigquery/docs/search-intro?hl=zh-cn)。
 * 如需了解如何高效搜索已编入索引的列，请参阅[使用索引进行搜索](https://docs.cloud.google.com/bigquery/docs/search?hl=zh-cn)。
+
 
 
 

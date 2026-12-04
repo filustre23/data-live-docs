@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將 Amazon S3 資料載入 BigQuery
 
@@ -40,7 +41,7 @@ Amazon S3 資料移轉作業有下列限制：
 
 建立 Amazon S3 資料移轉作業前：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * 請[建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存您的資料。
 * [建立資料移轉的目的地資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create_an_empty_table_with_a_schema_definition)，並指定結構定義。目的地資料表的名稱必須符合[資料表命名規則](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#table_naming)，目的地資料表名稱也支援[參數](https://docs.cloud.google.com/bigquery/docs/s3-transfer-parameters?hl=zh-tw)。您可以建立 BigQuery 資料表或[建立 Iceberg 代管資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-tables?hl=zh-tw#create-iceberg-tables)。
 * 擷取 Amazon S3 URI、存取金鑰 ID 和私密存取金鑰。如要瞭解如何管理存取金鑰，請參閱 [AWS 說明文件](https://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html)。
@@ -169,12 +170,12 @@ bq mk \
     `s3://mybucket/myfolder/...`
 
     URI 也支援[參數](https://docs.cloud.google.com/bigquery/docs/s3-transfer-parameters?hl=zh-tw)。
-  + access\_key\_id：必填，您的存取金鑰 ID。
+  + access\_key\_id：必填，存取金鑰 ID。
   + secret\_access\_key：必填，您的私密存取金鑰。
   + file\_format：選用。指出要移轉的檔案類型：`CSV`、`JSON`、`AVRO`、`PARQUET` 或 `ORC`。預設值為 `CSV`。
   + write\_disposition：選用。`WRITE_APPEND` 只會移轉上次成功執行後修改過的檔案。`WRITE_TRUNCATE` 會轉移所有相符的檔案，包括先前執行時轉移的檔案。預設值為 `WRITE_APPEND`。
   + max\_bad\_records：選用。允許的不良記錄數量。預設值為 `0`。
-  + decimal\_target\_types：選用。以半形逗號分隔的清單，列出來源小數值可能轉換成的 SQL 資料類型。如果未提供這個欄位，ORC 的資料類型預設為「NUMERIC,STRING」，其他檔案格式則為「NUMERIC」。
+  + decimal\_target\_types：選用。以半形逗號分隔的清單，內含來源小數值可能轉換成的 SQL 資料類型。如果未提供這個欄位，ORC 的資料類型預設為「NUMERIC,STRING」，其他檔案格式則為「NUMERIC」。
   + ignore\_unknown\_values：選用，如果 file\_format 不是 `JSON` 或 `CSV`，則會忽略。是否忽略資料中的不明值。
   + field\_delimiter：選用，僅在 `file_format` 為 `CSV` 時適用。分隔欄位的字元。預設值為半形逗號。
   + skip\_leading\_rows：選用，僅在 file\_format 為 `CSV` 時適用。指出您不想匯入的標題列數。預設值為 `0`。
@@ -211,7 +212,7 @@ follow the instructions to retrieve an authentication code.`
 
 請按照指示進行操作，並在指令列中貼上驗證碼。
 
-**注意：**使用指令列工具建立 Amazon S3 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 24 小時) 設定移轉作業。
+**注意：**使用指令列工具建立 Amazon S3 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 24 小時) 設定移轉設定。
 
 ### API
 

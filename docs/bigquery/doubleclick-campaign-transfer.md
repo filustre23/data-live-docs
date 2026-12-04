@@ -16,7 +16,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 將 Campaign Manager 資料載入 BigQuery
 
-您可以使用 Campaign Manager 連接器的 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)，將資料從 Campaign Manager 載入 BigQuery。透過 BigQuery 資料移轉服務，您可以安排週期性移轉工作，將 Campaign Manager 的最新資料新增至 BigQuery。
+您可以使用 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)的 Campaign Manager 連接器，將資料從 Campaign Manager 載入 BigQuery。您可以使用 BigQuery 資料移轉服務，安排週期性移轉工作，將 Campaign Manager 的最新資料新增至 BigQuery。
 
 ## 連接器總覽
 
@@ -27,9 +27,9 @@ Campaign Manager 連接器適用的 BigQuery 資料移轉服務，支援下列�
 | 資料移轉選項 | 支援 |
 | --- | --- |
 | 受支援的報表 | Campaign Manager 連接器支援從下列報表移轉資料：   * [資料移轉 2.0 版 (Campaign Manager DTv2) 檔案](https://developers.google.com/doubleclick-advertisers/dtv2/reference/file-format?hl=zh-tw) * [資料移轉 2.0 版 (Campaign Manager DTv2) 對照表](https://developers.google.com/doubleclick-advertisers/dtv2/reference/match-tables?hl=zh-tw) |
-| 重複頻率 | Campaign Manager 連接器支援每 8 小時移轉一次資料。    根據預設，Campaign Manager 資料移轉作業會安排在建立資料移轉作業時執行。 |
+| 重複頻率 | Campaign Manager 連接器支援每 8 小時移轉一次資料。    根據預設，Campaign Manager 資料移轉作業會排定在建立資料移轉作業時執行。 |
 | 重新整理時間範圍 | Campaign Manager 連接器會在執行資料移轉時，擷取最多 2 天前的 Campaign Manager 資料。您無法設定這個連接器的重新整理時間範圍。    詳情請參閱「[重新整理時間範圍](#refresh)」。 |
-| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。只要在資料來源的資料保留政策允許範圍內，即可擷取歷來資料。    如要瞭解 Display & Video 360 的資料保留政策，請參閱「[資料刪除和保留控制項](https://support.google.com/campaignmanager/answer/10769131?hl=zh-tw)」。 |
+| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。您可以擷取資料來源資料保留政策允許範圍內的資料。    如要瞭解 Display & Video 360 的資料保留政策，請參閱「[資料刪除和保留控制項](https://support.google.com/campaignmanager/answer/10769131?hl=zh-tw)」。 |
 
 ## 從 Campaign Manager 移轉作業擷取資料
 
@@ -37,7 +37,7 @@ Campaign Manager 連接器適用的 BigQuery 資料移轉服務，支援下列�
 
 ### 重新整理時間範圍
 
-「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果更新時間範圍為三天，且每天都會進行移轉，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
+「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果重新整理時間範圍為三天，且每天執行移轉作業，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
 
 首次執行資料移轉作業時，系統會擷取重新整理期間內的所有可用來源資料。舉例來說，如果更新時間範圍為三天，且您首次執行資料移轉作業，BigQuery 資料移轉服務會擷取三天內的所有來源資料。
 
@@ -47,7 +47,7 @@ Campaign Manager 連接器適用的 BigQuery 資料移轉服務，支援下列�
 
 建立 Campaign Manager 資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * [建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)，用於儲存 Campaign Manager 資料。
 * **確認貴機構有權存取 Campaign Manager 資料移轉**
   **第 2 版 (Campaign Manager DTv2) 檔案。**Campaign Manager 團隊會將這些檔案傳送至 Cloud Storage bucket。如要存取 Campaign Manager DTv2 檔案，請根據您是否與 Campaign Manager 直接簽訂合約，採取相應的後續步驟。無論是哪一種情況，都可能需要支付額外費用。
@@ -138,7 +138,7 @@ Campaign Manager 連接器適用的 BigQuery 資料移轉服務，支援下列�
    * 在「Schedule options」(排程選項) 區段中，針對「Schedule」(排程) 保留預設值 ([Start now] (立即開始))，或按一下 [Start at a set time] (於設定的時間開始)。
 
      + 在「Repeats」(重複頻率) 選擇移轉作業的執行頻率。如果您不是選取「Daily」(每天)，會需要進一步選擇細項。例如，您選了「Weekly」(每週)，接著就要選取星期幾。
-     + 在「Start date and run time」(開始日期和執行時間)，輸入開始資料移轉的日期和時間。如果選取「Start now」(立即開始)，這個選項就會停用。
+     + 在「Start date and run time」(開始日期和執行時間)，輸入開始移轉資料的日期和時間。如果選取「Start now」(立即開始)，這個選項就會停用。
    * 在「Destination settings」(目的地設定) 部分，「Destination dataset」(目的地資料集) 請選取您為了儲存資料而建立的資料集。
    * 在「Data source details」(資料來源詳細資料) 區段：
 
@@ -177,7 +177,7 @@ bq mk --transfer_config \
 * parameters 包含已建立資料移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。如果是 Campaign Manager，則必須提供 `bucket` 和 `network_id` 參數。`bucket` 是包含 Campaign Manager DTv2 檔案的 Cloud Storage bucket。`network_id` 是您的聯播網、Floodlight 或廣告主 ID。
 * data\_source 是資料來源，`dcm_dt` (Campaign Manager)。
 
-**注意：** 您無法使用指令列工具設定通知。
+**注意：**您無法使用指令列工具設定通知。
 
 您還可以提供 `--project_id` 標記來指定特定專案。如果未指定 `--project_id`，系統會採用預設專案。
 
@@ -200,7 +200,7 @@ follow the instructions to retrieve an authentication code.`
 
 請按照指示進行操作，並在指令列中貼上驗證碼。
 
-**注意：**使用指令列工具建立 Campaign Manager 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 8 小時) 設定移轉設定。
+**注意：**使用指令列工具建立 Campaign Manager 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 8 小時) 設定移轉作業。
 
 ### API
 

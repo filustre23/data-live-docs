@@ -20,7 +20,7 @@ tip
 
 Hex's Python 3.12 image supports `pandas==2.3.3`, `numpy==2.4.2`, and `duckdb==1.4.4`, while also significantly reducing the overall image size and number of pre-installed packages, resulting in lower kernel startup time generally and fewer version conflicts, making in-notebook package installs easier!
 
-If you are missing an expected package, you may need to `!uv pip install` it in your notebook, or change your Image to an earlier Python version -- only 3.11 and 3.12 will be fully patched with the latest fixes for security vulnerabilities in third-party packages.
+If you are missing an expected package, you will need to `!uv pip install` it in your notebook.
 
 #### Size[​](#size "Direct link to Size")
 

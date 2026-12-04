@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -354,4 +355,5 @@ FROM
     ),
     STRUCT(
       'image_description STRING, entities_in_the_image ARRAY<STRING>'
+        AS
 ```

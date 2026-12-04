@@ -16,7 +16,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 使用資料欄層級存取控管機制限制存取權
 
-本頁說明如何使用 BigQuery 資料欄層級存取控管機制，限制存取資料欄層級的 BigQuery 資料。如需資料欄層級存取控管的一般資訊，請參閱「[BigQuery 資料欄層級存取控管簡介](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw)」。
+本頁說明如何使用 BigQuery 資料欄層級存取控管機制，限制存取資料欄層級的 BigQuery 資料。如要瞭解資料欄層級存取控管的一般資訊，請參閱「[BigQuery 資料欄層級存取控管簡介](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw)」。
 
 本頁的操作說明會同時使用 BigQuery 和 Data Catalog。
 
@@ -26,7 +26,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * `tables.insert` API 方法。
 * Google Cloud 控制台中的「Create table」(建立資料表) 頁面。如果使用Google Cloud 控制台，則必須在新增或編輯結構定義時，選取「Edit as text」(以文字形式編輯)。
 
-**注意：** 您無法使用 DDL `CREATE TABLE` 陳述式指定政策標記。
+**注意：**您無法使用 DDL `CREATE TABLE` 陳述式指定政策標記。
 
 如要強化資料欄層級存取控管，您可以選擇使用[動態資料遮蓋](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro?hl=zh-tw)。資料遮蓋功能可讓您遮蓋機密資料，方法是以空值、預設值或雜湊內容取代資料欄的實際值。
 
@@ -51,7 +51,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the Data Catalog and BigQuery Data Policy APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -82,7 +83,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the Data Catalog and BigQuery Data Policy APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -113,7 +115,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 * 管理政策標記的使用者或服務帳戶，必須具備 Data Catalog 政策標記管理員角色。政策標記管理員角色可以管理分類和政策標記，以及授予或移除與政策標記相關聯的 IAM 角色。
 * 使用者或服務帳戶如要[強制執行資料欄層級存取控管](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw#enforce_access_control)，必須具備 BigQuery 管理員角色或 BigQuery 資料擁有者角色。BigQuery 角色可以管理資料政策，用於強制執行分類的存取控管。
-* 如要在Google Cloud 控制台中查看組織內所有專案的分類和政策標記，使用者必須具備組織檢視者角色。否則，控制台只會顯示與所選專案相關聯的分門別類和政策標記。
+* 如要在Google Cloud 控制台中查看組織內所有專案的分類和政策標記，使用者必須具備組織檢視者角色。否則，控制台只會顯示與所選專案相關聯的分類和政策標記。
 * 使用者或服務帳戶如要查詢受資料欄層級存取控管機制保護的資料，必須具備 Data Catalog 精細讀取者角色，才能存取該資料。
 
 如要進一步瞭解所有政策標記相關角色，請參閱「[與資料欄層級存取控管搭配使用的角色](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw#roles)」。
@@ -126,12 +128,12 @@ Data Catalog 政策標記管理員角色可以建立及管理資料政策標記�
 
 1. 前往 Google Cloud 控制台的「IAM」頁面。
 
-   [前往「IAM」頁面](https://console.cloud.google.com/iam-admin/iam?hl=zh-tw)
-2. 如果清單中列有要授予角色的使用者電子郵件地址，請選取該電子郵件地址，然後按一下「edit 編輯」。「Edit access」(編輯權限) 窗格隨即開啟。按一下「Add another role」(新增其他角色)。
+   [前往「IAM」](https://console.cloud.google.com/iam-admin/iam?hl=zh-tw)
+2. 如果清單中已有要授予角色的使用者電子郵件地址，請選取該電子郵件地址，然後按一下「edit 編輯」。「Edit access」(編輯權限) 窗格隨即開啟。按一下「Add another role」(新增其他角色)。
 
    如果清單中沒有使用者的電子郵件地址，請按一下 person\_add「Add」(新增)，然後在「New principals」(新增主體) 方塊中輸入電子郵件地址。
 3. 按一下「Select a role」(選取角色) 下拉式選單。
-4. 在「依產品或服務」中，點選「Data Catalog」。在「Roles」(角色) 中，按一下「Policy Tag Admin」(政策標記管理員)。
+4. 在「依產品或服務」部分，點選「Data Catalog」。在「Roles」(角色) 中，按一下「Policy Tag Admin」(政策標記管理員)。
 5. 按一下「儲存」。
 
 ### BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者角色
@@ -142,8 +144,8 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 
 1. 前往 Google Cloud 控制台的「IAM」頁面。
 
-   [前往「IAM」頁面](https://console.cloud.google.com/iam-admin/iam?hl=zh-tw)
-2. 如果清單中列有要授予角色的使用者電子郵件地址，請選取該電子郵件地址，然後按一下「edit 編輯」。然後點選「新增其他角色」。
+   [前往「IAM」](https://console.cloud.google.com/iam-admin/iam?hl=zh-tw)
+2. 如果清單中包含要授予角色的使用者電子郵件地址，請選取該電子郵件地址，然後按一下 edit「Edit」(編輯)。接著點選「新增其他角色」。
 
    如果清單中沒有使用者的電子郵件地址，請按一下 person\_add「Add」(新增)，然後在「New principals」(新增主體) 方塊中輸入電子郵件地址。
 3. 按一下「Select a role」(選取角色) 下拉式選單。
@@ -184,13 +186,13 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 3. 在「New taxonomy」(新增分類) 頁面中：
 
    1. 在「Taxonomy name」(分類名稱) 中，輸入要建立的分類名稱。
-   2. 在「Description」(說明) 部分輸入說明。
-   3. 如有需要，請變更「Project」(專案) 下方列出的專案。
+   2. 在「說明」部分輸入說明。
+   3. 如有需要，請變更「Project」下方列出的專案。
    4. 如有需要，請變更「位置」下方列出的位置。
    5. 在「政策標記」下方，輸入政策標記名稱和說明。
    6. 如要為政策標記新增子政策標記，請按一下「Add subtag」(新增子標記)。
-   7. 如要新增與其他政策標記同層級的政策標記，請按一下「+ Add policy tag」(+ 新增政策標記)。
-   8. 視分類需要，繼續新增政策標記和子政策標記。
+   7. 如要新增與其他政策標記同層級的新政策標記，請按一下「+ Add policy tag」(+ 新增政策標記)。
+   8. 視分類需求，繼續新增政策標記和子政策標記。
    9. 為階層建立政策標記後，按一下「Create」(建立)。
 
 ### API
@@ -212,7 +214,7 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 2. 按一下包含相關政策標記的分類名稱。
 3. 選取一或多個政策標記。
 4. 如果「資訊面板」處於隱藏狀態，請按一下「顯示資訊面板」。
-5. 在「Info panel」(資訊面板) 中，您可以查看所選政策標記的角色和主體。為建立及管理政策標記的帳戶新增「Policy Tags Admin」(政策標記管理員) 角色。將「Fine-Grained Reader」(精細讀取者) 角色新增至應有權存取受資料欄層級存取控管保護資料的帳戶。您也可以使用這個面板，從帳戶中移除角色或修改其他權限。
+5. 在「Info panel」(資訊面板) 中，您可以查看所選政策標記的角色和主體。為建立及管理政策標記的帳戶新增「Policy Tags Admin」(政策標記管理員) 角色。將「Fine-Grained Reader」(精細讀取者) 角色新增至應可存取受資料欄層級存取控管保護資料的帳戶。您也可以使用這個面板，從帳戶中移除角色或修改其他權限。
 6. 按一下「儲存」。
 
 ### API
@@ -221,11 +223,11 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 
 ### 在資料欄上設定政策標記
 
-設定政策標記的使用者或服務帳戶，必須具備 `datacatalog.taxonomies.get` 和 `bigquery.tables.setCategory` 權限。Data Catalog 政策標記管理員和專案檢視者角色具備 `datacatalog.taxonomies.get`。BigQuery 管理員 (`roles/bigquery.admin`) 和 BigQuery 資料擁有者 (`roles/bigquery.dataOwner`) 角色包含 `bigquery.tables.setCategory`。
+設定政策標記的使用者或服務帳戶，必須具備 `datacatalog.taxonomies.get` 和 `bigquery.tables.setCategory` 權限。Data Catalog 政策標記管理員和專案檢視者角色包含 `datacatalog.taxonomies.get`。BigQuery 管理員 (`roles/bigquery.admin`) 和 BigQuery 資料擁有者 (`roles/bigquery.dataOwner`) 角色包含 `bigquery.tables.setCategory`。
 
-如要在Google Cloud 控制台中查看組織內所有專案的分類和政策標記，使用者需要 `resourcemanager.organizations.get` 權限，該權限包含在組織檢視者角色中。使用 API 或 `bq` 指令列工具時，**不**需要這項權限。
+如要在Google Cloud 控制台中查看組織內所有專案的分類和政策標記，使用者必須具備`resourcemanager.organizations.get`權限，該權限包含在組織檢視者角色中。使用 API 或 `bq` 指令列工具時，則**不**需要這項權限。
 
-**注意：** 每個資料欄只能指派一個政策標記。
+**注意：**每個資料欄只能指派一個政策標記。
 
 ### 控制台
 
@@ -235,7 +237,7 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在 BigQuery 的「Explorer」窗格中，找出並選取要更新的資料表。
-3. 在詳細資料窗格中，依序點選**「編輯」>「編輯結構定義」**。
+3. 在詳細資料窗格中，依序點選**「Edit」(編輯) >「Edit schema」(編輯結構定義)**。
 4. 在「Current schema」(目前結構定義) 畫面中，選取目標資料欄，然後按一下「Add policy tag」(新增政策標記)。
 5. 在「Add a policy tag」(新增政策標記) 畫面中，找出並選取要套用至資料欄的政策標記。
 6. 按一下「選取」。畫面應會出現如下所示的內容：
@@ -255,7 +257,7 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
    * project-id 是您的專案 ID。
    * dataset 是資料集的名稱，其中包含您要更新的資料表。
    * table 是您要更新之資料表的名稱。
-2. 修改 schema.json，為資料欄設定政策標記。針對 `policyTags` 的 `names` 欄位值，請使用[政策標記資源名稱](#retrieve_policy_tag_name)。
+2. 修改 schema.json，在資料欄上設定政策標記。針對 `policyTags` 的 `names` 欄位值，請使用[政策標記資源名稱](#retrieve_policy_tag_name)。
 
    ```
    [
@@ -282,7 +284,7 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 
 如果是現有資料表，請呼叫 [`tables.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch?hl=zh-tw)；如果是新資料表，請呼叫 [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert?hl=zh-tw)。使用傳入的 `Table` 物件 `schema` 屬性，在結構定義定義中設定政策標記。請參閱指令列範例結構定義，瞭解如何設定政策標記。
 
-使用現有資料表時，建議使用 `tables.patch` 方法，因為 `tables.update` 方法會取代整個資料表資源。
+處理現有資料表時，建議使用 `tables.patch` 方法，因為 `tables.update` 方法會取代整個資料表資源。
 
 #### 其他為資料欄設定政策標記的方法
 
@@ -295,13 +297,13 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 
 ### 強制執行存取控管
 
-請按照下列操作說明，啟用或停用存取控管措施。
+請按照下列操作說明，開啟或關閉存取控管強制執行功能。
 
 如要強制執行存取控管，必須建立資料政策。如果您使用Google Cloud 控制台強制執行存取控管，系統會為您執行這項操作。如要使用 BigQuery Data Policy API 強制執行存取控管，則必須明確建立資料政策。
 
 強制執行存取控管的主體必須具備 BigQuery 管理員角色或 BigQuery 資料擁有者角色。主體也必須具備 Data Catalog 管理員角色或 Data Catalog 檢視者角色。
 
-如要停止強制執行存取控管，請按一下「Enforce access control」(強制執行存取控管) 切換控制項。
+如要停止強制執行存取控管，請按一下「Enforce access control」(強制執行存取控管)，切換控管設定。
 
 如果資料政策與分類中的任何政策標記相關聯，您必須先刪除分類中的所有資料政策，才能停止強制執行存取控管。如果使用 BigQuery Data Policy API 刪除資料政策，則必須刪除 `dataPolicyType` 為 `DATA_MASKING_POLICY` 的所有資料政策。詳情請參閱「[刪除資料政策](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw#delete_data_policies)」。
 
@@ -321,7 +323,7 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 
 ### API
 
-請使用 [`create` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigquerydatapolicy/rest/v2/projects.locations.dataPolicies/create?hl=zh-tw)，並傳入 `dataPolicyType` 欄位設為 `COLUMN_LEVEL_SECURITY_POLICY` 的 [`DataPolicy` 資源](https://docs.cloud.google.com/bigquery/docs/reference/bigquerydatapolicy/rest/v2/projects.locations.dataPolicies?hl=zh-tw#resource:-datapolicy)。
+使用 [`create` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigquerydatapolicy/rest/v2/projects.locations.dataPolicies/create?hl=zh-tw)，並傳入 `dataPolicyType` 欄位設為 `COLUMN_LEVEL_SECURITY_POLICY` 的 [`DataPolicy` 資源](https://docs.cloud.google.com/bigquery/docs/reference/bigquerydatapolicy/rest/v2/projects.locations.dataPolicies?hl=zh-tw#resource:-datapolicy)。
 
 #### 取得資料政策
 
@@ -512,7 +514,7 @@ public class GetDataPolicy {
   }
 ```
 
-#### 取得資料政策的身分與存取權管理政策
+#### 取得資料政策的 IAM 政策
 
 如要取得資料政策的 IAM 政策，請按照下列步驟操作：
 

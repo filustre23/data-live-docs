@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,17 +10,18 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 從 Teradata 遷移結構定義和資料
 
-只要搭配使用 BigQuery 資料移轉服務與特別的遷移代理程式，您就能將 Teradata 地端部署資料倉儲執行個體中的資料複製到 BigQuery。本文將逐步說明如何使用 BigQuery 資料移轉服務，從 Teradata 遷移資料。
+只要將 BigQuery 資料移轉服務與專用的遷移代理程式合併使用，即可將 Teradata 地端部署資料倉儲執行個體中的資料複製到 BigQuery。本文逐步說明如何使用 BigQuery 資料移轉服務，從 Teradata 遷移資料。
 
 ## 事前準備
 
-- 登入 Google Cloud 帳戶。如果您是 Google Cloud新手，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自評估產品在實際工作環境中的成效。新客戶還能獲得價值 $300 美元的免費抵免額，可用於執行、測試及部署工作負載。
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗實際使用我們產品的成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
 
@@ -39,7 +40,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Data Transfer Service, Cloud Storage, and Pub/Sub APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -108,7 +110,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Data Transfer Service, Cloud Storage, and Pub/Sub APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -160,15 +163,15 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   5. Click **Close**.
 
 
-如未妥善管理服務帳戶金鑰，可能會產生安全性風險，您有責任保護私密金鑰的安全，並執行「[管理服務帳戶金鑰的最佳做法](https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys?hl=zh-tw)」一文所述的其他作業。假如無法建立服務帳戶金鑰，可能是因為貴組織已停用這項功能。詳情請參閱[這篇文章](https://docs.cloud.google.com/resource-manager/docs/secure-by-default-organizations?hl=zh-tw)。
+如未妥善管理服務帳戶金鑰，可能會產生安全性風險，您有責任保護私密金鑰的安全，並執行「[管理服務帳戶金鑰的最佳做法](https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys?hl=zh-tw)」一文所述的其他作業。假如無法建立服務帳戶金鑰，可能是因為貴組織已停用這項功能。詳情請參閱「[管理預設採用安全設定的組織資源](https://docs.cloud.google.com/resource-manager/docs/secure-by-default-organizations?hl=zh-tw)」。
 
 如果您是從外部來源取得服務帳戶金鑰，必須先驗證金鑰，才能使用。詳情請參閱「[外部來源憑證的安全規定](https://docs.cloud.google.com/docs/authentication/external/externally-sourced-credentials?hl=zh-tw)」一節。
 
 ### 設定必要權限
 
-請確認建立移轉作業的主體在包含移轉作業的專案中，具有下列角色：
+請確認建立移轉作業的主體在包含移轉工作的專案中，具備下列角色：
 
-* 記錄檢視者 (`roles/logging.viewer`)
+* 記錄檢視器 (`roles/logging.viewer`)
 * Storage 管理員 (`roles/storage.admin`)，或授予下列權限的[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)：
   + `storage.objects.create`
   + `storage.objects.get`
@@ -182,45 +185,50 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   + `bigquery.transfers.get`
   + `bigquery.transfers.update`
 
+此外，呼叫主體如要使用代理服務帳戶建立移轉作業，或變更現有移轉作業的代理服務帳戶，必須具備該代理服務帳戶的[服務帳戶使用者角色](https://docs.cloud.google.com/iam/docs/roles-permissions/iam?hl=zh-tw#iam.serviceAccountUser) (`roles/iam.serviceAccountUser`) (此角色包含 `iam.serviceAccounts.actAs` 權限)。這項設定適用於呼叫主體，而非移轉作業的憑證服務帳戶。使用同一專案中的服務
+帳戶，直接透過 `Agent --initialize`
+啟動移轉作業時，系統允許同一專案自我繫結，不必
+授予服務帳戶本身的 `roles/iam.serviceAccountUser`。
+
 ### 建立資料集
 
-[建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存您的資料。您無須建立任何資料表。
+[建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存您的資料。您不需要建立任何資料表。
 
 ### 建立 Cloud Storage bucket
 
-[建立 Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets?hl=zh-tw)，在移轉工作期間暫存資料。
+[建立 Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets?hl=zh-tw)，以便在移轉工作期間暫存資料。
 
 ### 準備本機環境
 
-完成本節中的工作，為轉移作業準備本機環境。
+請完成本節中的工作，為移轉工作準備本機環境。
 
-#### 本機需求條件
+#### 本機電腦需求
 
-* 遷移代理程式會使用 JDBC 連線和 Google Cloud API 連接 Teradata 執行個體。確認網路存取權未遭防火牆封鎖。
-* 如要使用 1.18.0 以上版本的遷移代理，請安裝 Java Runtime Environment (JRE) 21 以上版本。較舊版本的遷移代理程式需要 JRE 8 以上版本。
-* 請確認您選擇的擷取方法有足夠的儲存空間，詳情請參閱「[擷取方法](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview?hl=zh-tw#extraction_method)」。
-* 如果您決定使用 Teradata Parallel Transporter (TPT) 擷取功能，請確認已安裝 [`tbuild`](https://docs.teradata.com/r/Teradata-Parallel-Transporter-Reference/July-2017/Teradata-PT-Utility-Commands/Command-Syntax/tbuild) 公用程式。如要進一步瞭解如何選擇擷取方法，請參閱「[擷取方法](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview?hl=zh-tw#extraction_method)」。
+* 遷移代理程式會使用 JDBC 連線，與 Teradata 執行個體和 Google Cloud API 連結。確認網路存取權未遭防火牆封鎖。
+* 如要使用 1.18.0 以上版本的遷移代理，請安裝 Java Runtime Environment (JRE) 21 以上版本。舊版遷移代理程式則需要 JRE 8 以上版本。
+* 請確認您有足夠的儲存空間，可容納所選擷取方法 (如「[擷取方法](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview?hl=zh-tw#extraction_method)」一節所述)。
+* 如果您決定使用 Teradata Parallel Transporter (TPT) 擷取功能，請務必安裝 [`tbuild`](https://docs.teradata.com/r/Teradata-Parallel-Transporter-Reference/July-2017/Teradata-PT-Utility-Commands/Command-Syntax/tbuild) 公用程式。如要進一步瞭解如何選擇擷取方法，請參閱「[擷取方法](https://docs.cloud.google.com/bigquery/docs/migration/teradata-overview?hl=zh-tw#extraction_method)」。
 
 #### Teradata 連線詳細資料
 
-* 請確認您擁有 Teradata 使用者的使用者名稱和密碼，且該使用者有權讀取系統資料表和要遷移的資料表。
+* 請確認您擁有 Teradata 使用者的使用者名稱和密碼，且該使用者具備系統資料表和遷移資料表的讀取權限。
 
-  系統會透過提示擷取使用者名稱和密碼，並只儲存在 RAM 中。您也可以選擇在後續步驟中，為使用者名稱或密碼建立憑證檔案。使用憑證檔案時，請採取適當步驟來控管對本機檔案系統中儲存憑證檔案的資料夾的存取權，因為憑證檔案未經過加密。
-* 請務必知道要連線至 Teradata 執行個體的主機名稱和通訊埠編號。
+  系統會透過提示擷取使用者名稱和密碼，且只會儲存在 RAM 中。您也可以在後續步驟中，為使用者名稱或密碼建立憑證檔案。使用憑證檔案時，請採取適當步驟，控管本機檔案系統中儲存憑證檔案的資料夾存取權，因為憑證檔案並未加密。
+* 請確認您知道要連線至 Teradata 執行個體的主機名稱和通訊埠編號。
 
-  系統不支援 LDAP 等驗證模式。
+  不支援 LDAP 等驗證模式。
 
 #### 下載 JDBC 驅動程式
 
-從 Teradata [下載](https://downloads.teradata.com/download/connectivity/jdbc-driver) `terajdbc4.jar` JDBC 驅動程式檔案，並儲存到可連線至資料倉儲的電腦。
+[下載](https://downloads.teradata.com/download/connectivity/jdbc-driver) `terajdbc4.jar` JDBC 驅動程式檔案，並從 Teradata 傳送至可連線至資料倉儲的機器。
 
 #### 設定 `GOOGLE_APPLICATION_CREDENTIALS` 變數
 
-[將環境變數 `GOOGLE_APPLICATION_CREDENTIALS`](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw#local-key) 設定為您在「[事前準備](#before_you_begin)」一節中下載的服務帳戶金鑰。
+[將環境變數 `GOOGLE_APPLICATION_CREDENTIALS`](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw#local-key) 設為您在「[事前準備](#before_you_begin)」一節中下載的服務帳戶金鑰。
 
 ### 更新 VPC Service Controls 輸出規則
 
-將與您所在區域對應的 BigQuery 資料移轉服務代管 Google Cloud 專案，新增至 VPC Service Controls 範圍的[輸出規則](https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules?hl=zh-tw#egress_rules_reference)。
+將與您區域對應的 BigQuery 資料移轉服務代管 Google Cloud 專案，新增至 VPC Service Controls 範圍中的[輸出規則](https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules?hl=zh-tw#egress_rules_reference)。
 
 下表列出用於資料移轉的區域位置專案編號。新增與資料集位置對應的專案編號。
 
@@ -233,7 +241,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 #### 地區位置
 
-| 區域說明 | 區域名稱 | 專案編號 |
+| 地區說明 | 區域名稱 | 專案編號 |
 | --- | --- | --- |
 | **美洲** | | |
 | 蒙特婁 | `northamerica-northeast1` | 603911341430  644379120249  665941355665  743643531530  990232121269 |
@@ -256,8 +264,4 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 | 斯德哥爾摩 | `europe-north2` | 264708615094  275871864623  353052212156  915614473443  990232121269 |
 | 馬德里 | `europe-southwest1` | 1035291313153  1048466610864  16585749286  684773867031  990232121269 |
 | 比利時 | `europe-west1` | 311010690362  337985836396  348525528820  874692481832  990232121269 |
-| 柏林 | `europe-west10` | 1014021387408  1021109191575  1076988971454  965306537493  990232121269 |
-| 杜林 | `europe-west12` | 624998300135  664251133452  672417986210  702529954322  990232121269 |
-| 倫敦 | `europe-west2` | 1013046052024  424062913611  625972158490  707263280432  990232121269 |
-| 法蘭克福 | `europe-west3` | 1087781646048  143240061766  312688138599  715827071311  990232121269 |
-| 荷蘭 | `europe-west4` | 1100 |
+| 柏林 | `europe-west10` | 101 |

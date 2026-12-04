@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 遠端函式和 Translation API 教學課程
 
@@ -67,7 +68,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Connection,
   Cloud Translation, Cloud Run functions, Cloud Build, Cloud Logging,
   Cloud Pub/Sub, Artifact Registry, and Cloud Run Admin APIs, if any are not already enabled.
@@ -100,7 +102,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Connection,
   Cloud Translation, Cloud Run functions, Cloud Build, Cloud Logging,
   Cloud Pub/Sub, Artifact Registry, and Cloud Run Admin APIs, if any are not already enabled.
@@ -119,9 +122,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要取得執行本教學課程工作所需的權限，請要求管理員在專案中授予您下列 IAM 角色：
 
-* [BigQuery 資料擁有者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner)  (`roles/bigquery.dataOwner`)
-* [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin)  (`roles/bigquery.connectionAdmin`)
-* [Cloud Functions 開發人員](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudfunctions?hl=zh-tw#cloudfunctions.developer)  (`roles/cloudfunctions.developer`)
+* [BigQuery 資料擁有者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`)
+* [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
+* [Cloud Functions 開發人員](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudfunctions?hl=zh-tw#cloudfunctions.developer) (`roles/cloudfunctions.developer`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -154,24 +157,24 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    [前往「IAM」頁面](https://console.cloud.google.com/projectselector/iam-admin/iam?supportedpurview=project%2Cfolder%2CorganizationId&hl=zh-tw)
 4. 選取專案。
-5. 按一下「person\_add 授予存取權」，然後在「新增主體」欄位中，貼上先前複製的 Compute Engine 預設服務帳戶。
+5. 按一下 person\_add「Grant access」(授予存取權)，然後在「New principals」(新增主體) 欄位中，貼上先前複製的 Compute Engine 預設服務帳戶。
 6. 在「Assign roles」(指派角色) 清單中，搜尋並選取「Cloud Translation API User」(Cloud Translation API 使用者)。
-7. 按一下 [儲存]。
+7. 按一下「儲存」。
 
 ## 建立 Cloud Run 函式
 
-使用 Cloud Run functions 建立函式，將輸入文字翻譯成西班牙文。
+使用 Cloud Run functions 建立函式，將輸入的文字翻譯成西班牙文。
 
 1. [建立 Cloud Run functions 函式](https://docs.cloud.google.com/functions/docs/console-quickstart?hl=zh-tw#create_a_function)，並採用下列規格：
 
-   * 在「Environment」(環境) 中選取「2nd gen」(第 2 代)。
+   * 在「Environment」(環境) 部分，選取「2nd gen」(第 2 代)。
    * 在「Function name」(函式名稱) 中輸入 `translation-handler`。
    * 在「Region」(區域) 中，選取「us-central1」。
-   * 在「Maximum number of instances」(執行個體數量上限) 中輸入 `10`。
+   * 在「Maximum number of instances」(執行個體數量上限) 輸入 `10`。
 
      這項設定位於「Runtime, build, connections and security settings」(執行階段、建構作業、連線和安全性設定) 專區。
 
-     在本教學課程中，我們使用的值低於預設值，以控制傳送至 Translation 的要求比率。
+     在本教學課程中，我們會使用低於預設值的值，控制傳送至 Translation 的要求比率。
    * 在「執行階段」部分，選取「Python 3.10」。
    * 在「Entry point」(進入點) 中輸入 `handle_translation`。
 2. 在檔案清單中選取 **main.py**，然後貼上下列程式碼。
@@ -285,7 +288,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    ```
 
    將 `<your location>` 更新為 `us-central1`。
-3. 在檔案清單中選取「requirements.txt」**requirements.txt**，然後貼上下列文字：
+3. 在檔案清單中選取「requirements.txt」**requirements.txt**，然後貼上以下文字：
 
    ```
    Flask==3.1.3; python_version >= '3.9'
@@ -293,7 +296,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    google-cloud-translate==3.18.0
    Werkzeug==3.1.9; python_version >= '3.10'
    ```
-4. 按一下「部署」，等待函式部署完成。
+4. 點選「部署」，等待函式部署完成。
 5. 按一下「Trigger」(觸發條件) 分頁標籤。
 6. 複製「Trigger URL」值並儲存，稍後會用到。建立 BigQuery 遠端函式時，必須使用這個網址。
 
@@ -312,7 +315,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 1. [建立 Google Cloud 資源連線](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw#create-cloud-resource-connection)，規格如下：
 
    * 在「連線類型」部分，選取「BigLake 與遠端函式 (Cloud 資源)」。
-   * 在「Connection ID」部分輸入 `remote-function-connection`。
+   * 在「Connection ID」(連線 ID) 中輸入 `remote-function-connection`。
    * 在「位置類型」部分，選取「多區域」。
    * 在「多區域」部分，選取「美國 (多個美國地區)」。
 2. [開啟「Connections」(連線) 清單](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#list-connections)
@@ -330,14 +333,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 3. 勾選「**`translation-handler`**」旁的核取方塊。
 4. 在「Permissions」(權限) 面板中，按一下「Add principal」(新增主體)。
 5. 在「新增主體」欄位，輸入先前複製的服務帳戶 ID。
-6. 在「Assign roles」(指派角色) 清單中，搜尋並選取「Cloud Run Invoker」。
-7. 按一下 [儲存]。
+6. 在「Assign roles」(指派角色) 清單中，搜尋並選取「Cloud Run Invoker」(Cloud Run 叫用者)。
+7. 按一下「儲存」。
 
-**注意：** 新權限最多可能需要一分鐘才會生效。
+**注意：**新權限最多可能需要一分鐘才會生效。
 
 ## 建立 BigQuery 遠端函式
 
-如要透過 BigQuery 遠端函式，使用將文字翻譯成西班牙文的 Cloud Run 函式，請完成下列步驟。
+如要透過 BigQuery 遠端函式，使用將文字翻譯成西班牙文的 Cloud Run functions 函式，請完成下列步驟。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -362,7 +365,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    your_project.remote_function_test.translate_text.
    ```
 
-**注意：** 為限制 HTTP 要求中包含的資料列數量，`max_batching_rows` 選項會設為 `10`。如未指定 `max_batching_rows` 選項，BigQuery 會決定 HTTP 要求中包含的資料列數量。
+**注意：**為限制 HTTP 要求中包含的資料列數量，`max_batching_rows` 選項會設為 `10`。如未指定 `max_batching_rows` 選項，BigQuery 會決定 HTTP 要求中包含的資料列數量。
 
 ## 呼叫 BigQuery 遠端函式
 
@@ -385,7 +388,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    | ¡Esta nueva característica es fantástica! |
    +-------------------------------------------+
    ```
-2. 選用：如要在公開資料集測試遠端函式，請輸入下列查詢，然後點選「執行」。如要限制傳回的結果，請使用 `LIMIT` 子句。
+2. 選用：如要在公開資料集測試遠端函式，請輸入下列查詢，然後按一下「Run」(執行)。如要限制傳回的結果，請使用 `LIMIT` 子句。
 
    ```
    SELECT
@@ -434,15 +437,16 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 搭配使用分頁功能和 BigQuery API
 
@@ -342,7 +343,7 @@ end
 
 ## 控制頁面大小
 
-您可以設定頁面大小，指定每個網路要求傳回的資料列數量上限。設定頁面大小有助於最佳化網路用量，或將資料放入記憶體。
+您可以設定頁面大小，指定每項網路要求傳回的資料列數量上限。設定頁面大小有助於最佳化網路用量，或將資料放入記憶體。
 
 在大多數用戶端程式庫中，呼叫 `list_rows` 或 `query` 等方法時，可以使用 `max_results` 或 `page_size` 參數。
 
@@ -352,7 +353,7 @@ end
 
 請改用*頁面權杖*，如下所示：
 
-1. **要求網頁。**呼叫 API，並接收 `pageToken` 參數和資料列。
+1. **要求網頁**。呼叫 API，並接收 `pageToken` 參數和資料列。
 2. **繼續。**在下一個要求中，將相同的 `pageToken` 參數傳回 BigQuery，以擷取下一組資料。
 
 下列範例說明如何擷取頁面權杖，並使用該權杖擷取下一頁的查詢結果。
@@ -526,8 +527,8 @@ for row in rows:
 
 每個 `collection.list` 方法 (`Tabledata` 除外) 都會在結果中傳回 `etag` 屬性。這個屬性是頁面結果的雜湊，可用於確認頁面自上一次要求以來是否變更。當您使用 ETag 值向 BigQuery 提出要求時，BigQuery 會比較 ETag 值與 API 傳回的 ETag 值，並根據 ETag 值是否相符做出回應。您可以使用 ETag 避免重複呼叫清單，方法如下：
 
-* 如要僅傳回已變更的值，請使用 [HTTP `If-None-Match` 標頭](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-none-match)，透過先前儲存的 ETag 呼叫清單。如果 ETag 相符，BigQuery 會傳回 `HTTP 304 Not Modified` 狀態碼，且不傳回任何資料，藉此節省頻寬。
-* 如要僅在值「未」變更時傳回值，請使用 [HTTP `If-Match` 標頭](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match)。如果網頁有所變更，BigQuery 會傳回 `412 Precondition Failed`。
+* 如要僅在值變更時傳回值，請使用 [HTTP `If-None-Match` 標頭](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-none-match)，透過先前儲存的 ETag 呼叫清單。如果 ETag 相符，BigQuery 會傳回 `HTTP 304 Not Modified` 狀態碼，且不會傳回任何資料，藉此節省頻寬。
+* 如要僅在值**未**變更時傳回值，請使用 [HTTP `If-Match` 標頭](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match)。如果網頁有所變更，BigQuery 會傳回 `412 Precondition Failed`。
 
 **備註：**雖然 ETag 是避免進行多餘清單呼叫的好方法，不過您可以採用同樣方式來確定是否有任何已變更的物件。舉例來說，您可以對特定資料表執行「GET」要求，並使用 ETag 判斷資料表是否已變更，然後再傳回完整回應。
 
@@ -544,7 +545,8 @@ for row in rows:
 
 `jobs.getQueryResults` REST API 方法可傳回 20 MB 的資料，除非您透過支援服務明確要求更多資料。
 
-1資料列大小是根據資料列資料的內部表示法計算，因此只是約略值。系統會在查詢工作執行作業的某些階段對資料列大小設定上限。
+1資料列大小是根據資料列資料的內部表示法計算，因此為約略值。系統會在查詢工作執行作業的某些階段對資料列大小設定上限。
+
 
 
 
@@ -553,11 +555,11 @@ for row in rows:
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-17 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-17 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

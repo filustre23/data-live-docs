@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # JOBS\_BY\_ORGANIZATION 檢視表
 
@@ -107,4 +108,4 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 選用：`PROJECT_ID`： Google Cloud 專案的 ID。如未指定，則會使用預設專案。
 * `REGION`：任何[資料集區域名稱](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。例如：`` `region-us` ``。**注意：**您必須使用[區域限定詞](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#region_qualifier)，才能查詢 `INFORMATION_SCHEMA` 檢視表。查詢執行位置必須與 `INFORMATION_SCHEMA` 檢視表的區域相符。
 
-**注意：** 查詢 `INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION` 以找出查詢工作的費用摘要時，請排除 `SCRIPT` 陳述式類型，否則部分值可能會重複計算。
+**注意：** 查詢 `INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION` 以找出查詢工作的費用摘要時，請排除 `SCRIPT` 陳述式類型，否則部分值可能

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 安排查詢
 
@@ -20,13 +21,13 @@ BigQuery 排定查詢可讓您自動執行週期性 [GoogleSQL](https://docs.clo
 
 ## 事前準備
 
-* 排定的查詢會使用 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)的功能。確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
+* 排定的查詢會使用 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)的功能。確認您已完成「[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)」中的所有必要操作。
 * 授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件各項工作所需的權限。
 * 如要指定客戶自行管理的加密金鑰 (CMEK)，請確認[服務帳戶具備加密和解密權限](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#grant_permission)，且您有使用 CMEK 所需的 [Cloud KMS 金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定排定查詢的加密金鑰](#CMEK)」。
 
 ## 限制
 
-* 如果排定的查詢在整點 (例如 09:00) 執行，可能會觸發多次，導致 `INSERT` 作業重複資料等非預期結果。為避免這類非預期結果，請使用非整點排程 (例如 08:58 或 09:03)。
+* 如果排定的查詢在整點 (例如 09:00) 執行，可能會觸發多次，導致非預期的結果，例如 `INSERT` 作業造成資料重複。為避免這類非預期結果，請使用非整點排程 (例如 08:58 或 09:03)。
 
 ### 所需權限
 
@@ -40,7 +41,7 @@ BigQuery 排定查詢可讓您自動執行週期性 [GoogleSQL](https://docs.clo
   + 目標資料集的 `bigquery.datasets.get` 權限。
   + 專案的 `bigquery.jobs.create` 權限。
 
-如要修改或刪除排定的查詢，您必須具備下列其中一項：
+如要修改或刪除排定的查詢，您必須具備下列其中一項權限：
 
 * 專案的 `bigquery.transfers.update` 權限。
 * 如要使用使用者憑證執行排定的查詢，該使用者必須擁有排定的查詢，且您必須具備專案的 `bigquery.jobs.create` 權限。
@@ -94,7 +95,7 @@ LIMIT
 
 如果您使用的是 DDL 或 DML 查詢，請在 Google Cloud 控制台中選擇「Processing location」(處理位置) 或區域。建立目的地資料表的 DDL 或 DML 查詢必須指定處理位置。
 
-如果目的地資料表確實存在，且您使用 `WRITE_APPEND` [寫入偏好設定](#write_preference)，BigQuery 會將資料附加至目的地資料表，並嘗試對應結構定義。BigQuery 會自動允許新增欄位和重新排序，並容許缺少選用欄位。如果資料表結構定義在兩次執行之間變更過多，導致 BigQuery 無法自動處理變更，排定的查詢就會失敗。
+如果目的地資料表確實存在，且您使用 `WRITE_APPEND` [寫入偏好設定](#write_preference)，BigQuery 會將資料附加至目的地資料表，並嘗試對應結構定義。BigQuery 會自動允許新增欄位和重新排序，並容許缺少選用欄位。如果資料表結構定義在執行期間變更過多，導致 BigQuery 無法自動處理變更，排定的查詢就會失敗。
 
 查詢可參照來自不同專案和不同資料集的資料表。設定排程查詢時，資料表名稱不需要包含目的地資料集。目的地資料集會另外指定。
 
@@ -179,7 +180,7 @@ LIMIT
 
 ### 使用服務帳戶
 
-您可以設定排定的查詢，以服務帳戶的身分進行驗證。服務帳戶是與 Google Cloud 專案相關聯的特殊帳戶。服務帳戶可以執行工作，例如排定的查詢或批次處理管道，並使用自己的服務憑證，而非使用者的憑證。
+您可以設定排定的查詢，以服務帳戶的身分進行驗證。服務帳戶是與 Google Cloud 專案相關聯的特殊帳戶。服務帳戶可以使用自己的服務憑證 (而非使用者的憑證) 執行工作，例如排定的查詢或批次處理管道。
 
 如要進一步瞭解如何透過服務帳戶進行驗證，請參閱[驗證功能簡介](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#sa-impersonation)一文。
 
@@ -192,7 +193,7 @@ LIMIT
 
 指定移轉作業的 CMEK 時，BigQuery 資料移轉服務會將 CMEK 套用至任何擷取資料的中繼磁碟快取，確保整個資料移轉工作流程符合 CMEK 規範。
 
-如果移轉作業原本並非使用 CMEK 建立，則無法更新現有移轉作業來新增 CMEK。舉例來說，您無法將原本預設加密的目的地資料表，變更為以 CMEK 加密。反之，您也無法將 CMEK 加密的目的地資料表變更為其他加密類型。
+如果移轉作業最初並非使用 CMEK 建立，則無法更新現有移轉作業來新增 CMEK。舉例來說，您無法將原本預設加密的目的地資料表，變更為使用 CMEK 加密。反之，您也無法將 CMEK 加密的目的地資料表變更為其他加密類型。
 
 如果移轉設定最初是以 CMEK 加密建立，則可更新移轉作業的 CMEK。更新移轉設定的 CMEK 時，BigQuery 資料移轉服務會在下次執行移轉作業時，將 CMEK 傳播至目的地資料表，並在移轉作業執行期間，以新的 CMEK 取代任何過時的 CMEK。詳情請參閱「[更新移轉作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#update_a_transfer)」。
 
@@ -200,7 +201,8 @@ LIMIT
 
 ## 設定排定的查詢
 
-**提示：**您也可以使用[「Pipelines & Connections」(管道與連線) 頁面](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page?hl=zh-tw)設定排定的查詢。這項功能為[預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
+**提示：**您也可以使用「[**Pipelines & Connections**」(管道與連線) 頁面](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page?hl=zh-tw)
+設定排定的查詢。這項功能為[預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
 
 如要排定查詢，請選取下列其中一個選項。如需排程語法的說明，請參閱「[設定排程格式](https://docs.cloud.google.com/appengine/docs/flexible/python/scheduling-jobs-with-cron-yaml?hl=zh-tw#formatting_the_schedule)」。如要進一步瞭解排程語法，請參閱「[資源：`TransferConfig`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs?hl=zh-tw#TransferConfig)」。或者，您也可以[使用 Gemini Cloud Assist 安排查詢](https://docs.cloud.google.com/bigquery/docs/use-cloud-assist?hl=zh-tw#schedule_a_query)，只要在提示中提供排程詳細資料即可。
 
@@ -216,12 +218,12 @@ LIMIT
    * 針對「Name for the scheduled query」(已排定查詢的名稱)，請輸入名稱，例如 `My scheduled query`。排定查詢名稱可以是任何值，只要日後需要修改查詢時能輕鬆識別即可。
    * 選用：根據預設，查詢會排定為「每日」執行。如要變更預設排程，請從「Repeats」(重複) 下拉式選單中選取所需選項：
 
-     + 如要指定自訂頻率，請選取「Custom」(自訂)，然後在「Custom schedule」(自訂排程) 欄位中輸入類似 Cron 的時間規格，例如 `every mon 23:30`、`every 6 hours` 或 `every hour on mon,tue,wed,thu,fri`。如要進一步瞭解有效排程 (包括自訂間隔)，請參閱「[資源：`TransferConfig`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs?hl=zh-tw#TransferConfig)」下方的 `schedule` 欄位。
+     + 如要指定自訂頻率，請選取「Custom」(自訂)，然後在「Custom schedule」(自訂排程) 欄位中輸入類似 Cron 的時間規格，例如 `every mon 23:30`、`every 6 hours` 或 `every hour on mon,tue,wed,thu,fri`。如要進一步瞭解有效排程 (包括自訂間隔)，請參閱「[資源：`TransferConfig`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs?hl=zh-tw#TransferConfig)」下的 `schedule` 欄位。
 
-       **注意：**排定的查詢之間至少須間隔 5 分鐘。
+       **注意：**排定查詢之間的最短時間間隔為 5 分鐘。
      + 如要變更開始時間，請選取「Start at set time」(在所設時間開始執行) 選項，然後輸入所選的開始日期和時間。
 
-       **注意：**如果指定的開始時間晚於排程中的時間，則查詢會在下一個週期首次執行。舉例來說，如果查詢是在 `2022-06-05 23:50` 建立，排程為 `daily 00:00`，開始時間為 `2022-06-06 10:00`，則要到 `2022-06-07 00:00` 才會執行。
+       **注意：**如果指定的開始時間晚於排程時間，則查詢會在下一個週期首次執行。舉例來說，如果查詢是在 `2022-06-05 23:50` 建立，排程為 `daily 00:00`，開始時間為 `2022-06-06 10:00`，則要到 `2022-06-07 00:00` 才會執行。
      + 如要指定結束時間，請選取「Schedule end time」(排定結束時間) 選項，然後輸入所選的結束日期和時間。
      + 如要儲存查詢但不設定排程，以便日後隨選執行，請在「Repeats」(重複) 選單中選取「On-demand」(隨選)。
 5. 如果是 GoogleSQL `SELECT` 查詢，請選取「Set a destination table for query results」(為查詢結果設定目的地資料表) 選項，並提供下列目的地資料集相關資訊。
@@ -232,7 +234,7 @@ LIMIT
 6. 選擇「位置類型」。
 
    * 如果已啟用查詢結果的目的地資料表，可以選取「Automatic location selection」(自動選取位置)，自動選取目的地資料表所在的位置。
-   * 否則，請選擇查詢資料所在的位置。
+   * 否則，請選擇要查詢的資料所在位置。
 7. **進階選項**：
 
    * 選用：CMEK
@@ -247,11 +249,11 @@ LIMIT
 
 ### bq
 
-使用 bq 指令列工具排定查詢有兩種方式。**方法 2**：使用更多選項排定查詢。
+使用 bq 指令列工具排定查詢有兩種方式。**方法 2** 則可讓您使用更多選項排定查詢。
 
 **方法 1：**使用 **`bq query`** 指令。
 
-如要建立排定的查詢，請在 `bq query` 指令中加入 `destination_table` (或 `target_dataset`)、`--schedule` 和 `--display_name` 選項。
+如要建立排定查詢，請在 `bq query` 指令中新增 `destination_table` (或 `target_dataset`)、`--schedule` 和 `--display_name` 選項。
 
 ```
 bq query \
@@ -277,7 +279,7 @@ bq query \
 * `--project_id` 是您的專案 ID。如果未指定 `--project_id`，系統會使用預設專案。
 * 每次執行排定的查詢後，`--replace` 都會以查詢結果覆寫目的地資料表。所有現有資料都會遭到清除。如果是非分區資料表，結構定義也會一併清除。
 * `--append_table` 會將結果附加至目的地資料表。
-* 如果是 DDL 和 DML 查詢，您也可以提供 `--location` 旗標，指定要處理的特定區域。如未指定 `--location`，系統會使用最近的 Google Cloud 位置。
+* 如果是 DDL 和 DML 查詢，您也可以提供 `--location` 旗標，指定要處理的特定區域。如未指定 `--location`，系統會使用最接近的 Google Cloud 位置。
 
 如果在排定查詢時未指定 `--replace` 和 `--append\_table`，則不會設定寫入偏好設定。
 視查詢而定，後續排定的執行作業可能會發生錯誤。
@@ -315,9 +317,9 @@ bq query \
 
 * `--project_id` 是您的專案 ID。如果未指定 `--project_id`，系統會使用預設專案。
 * `--schedule` 是您希望查詢執行的頻率。如未指定 `--schedule`，預設設定為依建立時間計算「every 24 hours」(每 24 小時)。
-* 如果是 DDL 和 DML 查詢，您也可以提供 `--location` 旗標，指定要處理的特定區域。如未指定 `--location`，系統會使用最近的 Google Cloud 位置。
+* 如果是 DDL 和 DML 查詢，您也可以提供 `--location` 旗標，指定要處理的特定區域。如未指定 `--location`，系統會使用最接近的 Google Cloud 位置。
 * `--service_account_name` 是用於透過服務帳戶 (而非個別使用者帳戶) 來驗證排程查詢。
-* 如果您使用客戶自行管理的加密金鑰 (CMEK) 進行這項移轉作業，`--destination_kms_key` 會指定金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定排定查詢的加密金鑰](#CMEK)」。
+* 如果您在這項移轉作業使用客戶自行管理的加密金鑰 (CMEK)，`--destination_kms_key` 會指定金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定排定查詢的加密金鑰](#CMEK)」。
 
 ```
 bq mk \
@@ -331,21 +333,21 @@ bq mk \
 更改下列內容：
 
 * `dataset`：移轉設定的目標資料集。
-  + DDL 和 DML 查詢可視需要使用這個參數。是其他所有查詢的必要參數。
-* `name`：移轉設定的顯示名稱。顯示名稱可以是任何值，方便您日後需要修改查詢時識別。
+  + 這個參數對於 DDL 和 DML 查詢為選用。是其他所有查詢的必要參數。
+* `name`：移轉設定的顯示名稱。顯示名稱可以是任何值，方便您日後需要修改查詢時辨識。
 * `parameters`：包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。
   + 針對排程查詢，您必須提供 `query` 參數。
   + `destination_table_name_template` 參數是目的地資料表的名稱。
-    - DDL 和 DML 查詢可視需要使用這個參數。是其他所有查詢的必要參數。
+    - 這個參數對於 DDL 和 DML 查詢為選用。是其他所有查詢的必要參數。
   + 針對 `write_disposition` 參數，您可以選擇 `WRITE_TRUNCATE` 來截斷 (覆寫) 目的地資料表，或選擇 `WRITE_APPEND` 將查詢結果附加到目的地資料表。
-    - DDL 和 DML 查詢可視需要使用這個參數。是其他所有查詢的必要參數。
+    - 這個參數對於 DDL 和 DML 查詢為選用。是其他所有查詢的必要參數。
 * `data_source`。資料來源：`scheduled_query`。
 * 選用：`--service_account_name` 旗標用於透過服務帳戶 (而非個別使用者帳戶) 進行驗證。
 * 選用：`--destination_kms_key` 指定 Cloud KMS 金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)，例如 `projects/project_name/locations/us/keyRings/key_ring_name/cryptoKeys/key_name`。
 
 **注意：**如要將結果寫入擷取時間分區資料表，請參閱[目的地資料表](#destination_table)一節的操作說明。如果您建立移轉設定時，將 `destination_table_name_template` 參數設為擷取時間分區資料表，排定的查詢就會失敗，同時也會在將 `partitioning_field` 參數設為擷取時間分區資料表時提供錯誤。**注意：**您無法使用指令列工具設定通知。
 
-舉例來說，下列指令會使用查詢 `SELECT 1
+例如，下列指令會使用查詢 `SELECT 1
 from mydataset.test` 建立名為 `My Scheduled Query` 的排定查詢移轉設定。目的地資料表 `mytable` 每次寫入時皆會截斷，而目標資料集為 `mydataset`。排定的查詢會在預設專案中建立，並以服務帳戶的身分進行驗證：
 
 ```
@@ -614,7 +616,7 @@ transfer_config = transfer_client.create_transfer_config(
 print("Created scheduled query '{}'".format(transfer_config.name))
 ```
 
-## 查看排定查詢狀態
+## 查看排定的查詢狀態
 
 ### 控制台
 
@@ -746,7 +748,7 @@ def list_transfer_configs(project_id: str, location: str) -> None:
 2. 在排定查詢清單中，按一下要變更的查詢名稱。
 3. 在開啟的「Scheduled query details」(排定查詢詳細資料) 頁面中，按一下「Edit」(編輯)。
 4. 選用：在查詢編輯器窗格中變更查詢文字。
-5. 依序點選**「File」(檔案)>「Schedule」(排程)>
+5. 依序點選**「File」(檔案) >「Schedule」(排程) >
    「Update scheduled query」(更新排定的查詢)**。
 6. 選用：變更查詢的其他排程選項。
 7. 按一下「儲存」。
@@ -762,7 +764,7 @@ def list_transfer_configs(project_id: str, location: str) -> None:
 * `--project_id` 是您的專案 ID。如果未指定 `--project_id`，系統會使用預設專案。
 * `--schedule` 是您希望查詢執行的頻率。如未指定 `--schedule`，預設設定為依建立時間計算「every 24 hours」(每 24 小時)。
 * `--service_account_name` 只有在同時設定 `--update_credentials` 時才會生效。詳情請參閱「[更新排定查詢憑證](#update_scheduled_query_credentials)」。
-* `--target_dataset` (DDL 和 DML 查詢可選用) 是另一種命名查詢結果目標資料集的方式，可與 DDL 和 DML 查詢搭配使用。
+* `--target_dataset` (DDL 和 DML 查詢可選用) 是與 DDL 和 DML 查詢搭配使用時，為查詢結果指定目標資料集名稱的另一種方式。
 * `--display_name` 是排定查詢的名稱。
 * `--params`：以 JSON 格式建立的移轉設定參數。例如：--params='{"param":"param\_value"}'。
 * 如果您使用客戶自行管理的加密金鑰 (CMEK) 進行這項移轉作業，`--destination_kms_key` 會指定 Cloud KMS 金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解客戶自行管理的加密金鑰 (CMEK) 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定排定查詢的加密金鑰](#CMEK)」。
@@ -778,13 +780,13 @@ RESOURCE_NAME
 
 更改下列內容：
 
-* `dataset`：移轉設定的目標資料集。DDL 和 DML 查詢可視需要使用這個參數。所有其他查詢都必須提供。
-* `name`：移轉設定的顯示名稱。顯示名稱可以是任何值，方便您日後需要修改查詢時識別。
+* `dataset`：移轉設定的目標資料集。這個參數對於 DDL 和 DML 查詢為選用。所有其他查詢都必須提供。
+* `name`：移轉設定的顯示名稱。顯示名稱可以是任何值，方便您日後需要修改查詢時辨識。
 * `parameters`：包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。
   + 針對排程查詢，您必須提供 `query` 參數。
-  + `destination_table_name_template` 參數是目的地資料表的名稱。這個參數對於 DDL 和 DML 查詢為選用。所有其他查詢都必須提供這個參數。
-  + 針對 `write_disposition` 參數，您可以選擇 `WRITE_TRUNCATE` 來截斷 (覆寫) 目的地資料表，或選擇 `WRITE_APPEND` 將查詢結果附加至目的地資料表。如果是 DDL 和 DML 查詢，則可視需要使用這項參數。所有其他查詢都必須提供這個參數。
-* 選用：`--destination_kms_key` 會指定 Cloud KMS 金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)，例如 `projects/project_name/locations/us/keyRings/key_ring_name/cryptoKeys/key_name`。
+  + `destination_table_name_template` 參數是目的地資料表的名稱。DDL 和 DML 查詢可選擇是否使用這個參數。所有其他查詢都必須提供這項資訊。
+  + 在 `write_disposition` 參數中，您可以選擇 `WRITE_TRUNCATE` 來截斷 (覆寫) 目的地資料表，或選擇 `WRITE_APPEND` 將查詢結果附加至目的地資料表。如果是 DDL 和 DML 查詢，則可視需要使用這項參數。所有其他查詢都必須提供這項資訊。
+* 選用：`--destination_kms_key` 指定 Cloud KMS 金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)，例如 `projects/project_name/locations/us/keyRings/key_ring_name/cryptoKeys/key_name`。
 * `RESOURCE_NAME`：移轉作業的資源名稱 (也稱為移轉設定)。如果不知道移轉作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#list_transfer_configurations) 找出資源名稱。
 
 **注意：**如要將結果寫入擷取時間分區資料表，請參閱[目的地資料表](#destination_table)一節的操作說明。如果您建立移轉設定時，將 `destination_table_name_template` 參數設為擷取時間分區資料表，排定的查詢就會失敗，同時也會在將 `partitioning_field` 參數設為擷取時間分區資料表時提供錯誤。**注意：**您無法使用指令列工具設定通知。
@@ -803,7 +805,7 @@ projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c45
 
 ### API
 
-請使用 [`projects.transferConfigs.patch`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.transferConfigs/patch?hl=zh-tw) 方法，並透過 `transferConfig.name` 參數提供轉移作業的資源名稱。如果您不知道移轉作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#viewing_a_scheduled_query) 指令列出所有移轉作業，或呼叫 [`projects.locations.transferConfigs.list`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/list?hl=zh-tw) 方法，並使用 `parent` 參數提供專案 ID。
+請使用 [`projects.transferConfigs.patch`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.transferConfigs/patch?hl=zh-tw) 方法，並透過 `transferConfig.name` 參數提供轉移作業的資源名稱。如果您不知道轉移作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#viewing_a_scheduled_query) 指令列出所有轉移作業，或呼叫 [`projects.locations.transferConfigs.list`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/list?hl=zh-tw) 方法，並使用 `parent` 參數提供專案 ID。
 
 ### Java
 
@@ -894,5 +896,5 @@ def update_transfer_config(
     update_mask = field_mask_pb2.FieldMask(paths=["display_name"])
 
     try:
-        response = client.
+        response
 ```

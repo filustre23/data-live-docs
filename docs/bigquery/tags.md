@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用標記控管存取權
 
@@ -22,7 +23,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 限制
 
-* BigQuery Omni 資料表、隱藏資料集中的資料表或臨時資料表不支援資料表標記。BigQuery Omni 資料集不支援資料集標記。此外，在檢查其他區域資料表的存取控管時，BigQuery Omni 中的跨區域查詢不會使用標記。
+* BigQuery Omni 資料表、隱藏資料集中的資料表或臨時資料表不支援資料表標記。BigQuery Omni 資料集不支援資料集標記。此外，BigQuery Omni 中的跨區域查詢在檢查其他區域資料表的存取控管時，不會使用標記。
 * 一個資料表或資料集最多可附加 50 個標記。
 * 萬用字元查詢中參照的所有資料表，都必須具有完全相同的標記鍵和值組合。
 * 如果使用者對資料集或資料表具有條件式存取權，則無法透過 Google Cloud 控制台修改該資源的權限。只能透過 bq 工具和 BigQuery API 修改權限。
@@ -39,7 +40,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * BigQuery 資料擁有者 (`roles/bigquery.dataOwner`)
 * BigQuery 管理員 (`roles/bigquery.admin`)
 
-[標記使用者角色](https://docs.cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing?hl=zh-tw#required-permissions-attach) (`roles/resourcemanager.tagUser`) 包含新增和移除標記的 Resource Manager 權限。
+[標記使用者角色](https://docs.cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing?hl=zh-tw#required-permissions-attach) (`roles/resourcemanager.tagUser`) 包含新增及移除標記的 Resource Manager 權限。
 
 ### 所需權限
 
@@ -47,19 +48,19 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 | 作業 | BigQuery 介面 (API、CLI、控制台) 和 Terraform | Cloud Resource Manager API 或 gcloud |
 | --- | --- | --- |
-| 將標記附加至資料表或檢視表 | * 資料表或檢視表的 `bigquery.tables.createTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.create` 權限 * `bigquery.tables.create` 權限，以便在建立資料表或檢視表時附加標記 * 更新資料表或檢視表時，需要 `bigquery.tables.update` 權限才能附加標記 | * 資料表或檢視表的 `bigquery.tables.createTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.create` 權限 |
+| 將標記附加至資料表或檢視表 | * 資料表或檢視表的 `bigquery.tables.createTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.create` 權限 * 建立資料表或檢視表時，附加標記所需的 `bigquery.tables.create` 權限 * 更新資料表或檢視表時，需要 `bigquery.tables.update` 權限才能附加標記 | * 資料表或檢視表的 `bigquery.tables.createTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.create` 權限 |
 | 從資料表或檢視表移除標記 | * 資料表或檢視表的 `bigquery.tables.deleteTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.delete` 權限 * `bigquery.tables.update` 權限，才能在更新資料表或檢視表時移除標記 | * 資料表或檢視表的 `bigquery.tables.deleteTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.delete` 權限 |
 | 將標記附加至資料集 | * 資料集的 `bigquery.datasets.createTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.create` 權限 * 建立資料集時附加標記的 `bigquery.datasets.create` 權限 * 更新資料集時，需要 `bigquery.datasets.update` 權限才能附加標記 | * 資料集的 `bigquery.datasets.createTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.create` 權限 |
 | 移除資料集的標記 | * 資料集的 `bigquery.datasets.deleteTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.delete` 權限 * 更新資料集時，需要 `bigquery.datasets.update` 權限才能移除標記 | * 資料集的 `bigquery.datasets.deleteTagBinding` 權限 * 標記值的 `resourcemanager.tagValueBindings.delete` 權限 |
 
 如要在 Google Cloud 控制台列出標記鍵和鍵值，您需要下列權限：
 
-* 如要列出與上層組織或專案相關聯的標記鍵，您必須具備標記鍵上層層級的 `resourcemanager.tagKeys.list` 權限，以及各個標記鍵的 `resourcemanager.tagKeys.get` 權限。如要在 BigQuery 控制台中查看標記鍵清單，請按一下資料集名稱，然後按一下 mode\_edit「Edit details」(編輯詳細資料)，或按一下資料表或檢視表名稱，然後依序按一下「Edit」(編輯)**>「Edit details」(編輯詳細資料)**。
-* 如要列出與上層組織或專案相關聯的索引鍵標記值，您必須具備標記值上層層級的 `resourcemanager.tagValues.list` 權限，以及各個標記值的 `resourcemanager.tagValues.get` 權限。如要在
-  BigQuery 控制台中查看標記鍵值清單，請按一下資料集名稱，然後按一下
+* 如要列出與上層組織或專案相關聯的標記鍵，您必須具備標記鍵上層層級的 `resourcemanager.tagKeys.list` 權限，以及各個標記鍵的 `resourcemanager.tagKeys.get` 權限。如要在 BigQuery 控制台中查看標記鍵清單，
+  請按一下資料集名稱，然後按一下
   mode\_edit
-  **「Edit details」(編輯詳細資料)**，或按一下資料表或檢視表名稱，然後依序按一下
-  **「Edit」(編輯)>「Edit details」(編輯詳細資料)**。
+  **「Edit details」(編輯詳細資料)**，或按一下資料表或
+  檢視表名稱，然後按一下**「Edit」(編輯) >「Edit details」(編輯詳細資料)**。
+* 如要列出與上層組織或專案相關聯的索引鍵標記值，您必須具備標記值上層層級的 `resourcemanager.tagValues.list` 權限，以及各個標記值的 `resourcemanager.tagValues.get` 權限。如要在 BigQuery 控制台查看標記鍵值清單，請點選資料集名稱，然後點選「mode\_edit Edit details」(編輯詳細資料)，或點選資料表或檢視表名稱，然後依序點選「Edit」(編輯) **>「Edit details」(編輯詳細資料)**。
 
 如要在 Cloud Resource Manager API 或 gcloud 中使用標記，您必須具備下列權限：
 
@@ -76,7 +77,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 標記資料集
 
-以下各節說明如何將標記附加至新的和現有資料集、列出附加至資料集的標記，以及從資料集卸載標記。
+以下各節說明如何將標記附加至新的和現有的資料集、列出附加至資料集的標記，以及從資料集卸載標記。
 
 ### 建立新資料集時附加標記
 
@@ -272,7 +273,7 @@ resource "google_bigquery_dataset" "default" {
 
 ### 將標記附加至現有資料集
 
-建立標記後，即可將其附加至現有資料集。對於任何指定的標記鍵，您只能將一個標記值附加至資料集。
+建立標記後，您可以將其附加至現有資料集。對於任何指定的標記鍵，您只能將一個標記值附加至資料集。
 
 ### 控制台
 
@@ -328,7 +329,7 @@ resource "google_bigquery_dataset" "default" {
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
-以下範例使用 `+=` 運算子將標記附加至資料集，而不覆寫現有標記。如果現有標記具有相同的鍵，系統會覆寫該標記。
+下列範例使用 `+=` 運算子將標記附加至資料集，而不覆寫現有標記。如果現有標記具有相同的鍵，系統會覆寫該標記。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -480,7 +481,7 @@ terraform state show google_bigquery_dataset.default
 
 使用 [`INFORMATION_SCHEMA.SCHEMATA_OPTIONS` 檢視畫面](https://docs.cloud.google.com/bigquery/docs/information-schema-datasets-schemata-options?hl=zh-tw)。
 
-舉例來說，下列查詢會顯示區域中所有資料集附加的所有標記。這項查詢會傳回一個資料表，其中包含 `schema_name` (資料集名稱)、`option_name` (一律為 `'tags'`)、`object_type` (一律為 `ARRAY<STRUCT<STRING, STRING>>`) 和 `option_value` 等資料欄，其中包含 `STRUCT` 物件陣列，代表與各資料集相關聯的標記。如果資料集未指派標記，`option_value` 欄會傳回空白陣列。
+舉例來說，下列查詢會顯示區域中所有資料集附加的所有標記。這項查詢會傳回資料表，其中包含 `schema_name` (資料集名稱)、`option_name` (一律為 `'tags'`)、`object_type` (一律為 `ARRAY<STRUCT<STRING, STRING>>`) 和 `option_value` 等資料欄，其中包含 `STRUCT` 物件陣列，代表與各資料集相關聯的標記。如果資料集未指派標記，`option_value` 欄會傳回空白陣列。
 
 ```
 SELECT * from region-REGION.INFORMATION_SCHEMA.SCHEMATA_OPTIONS
@@ -493,7 +494,7 @@ WHERE option_name='tags'
 
 **注意：**您可以使用 [`gcloud resource-manager tags bindings list`](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw#gcloud_1) 指令，依 BigQuery 資料集和資料表列出繼承的標記。
 
-### 從資料集卸離標記
+### 卸離資料集的標記
 
 如要將標記與資源解除繫結，請刪除標記繫結資源。如要刪除標記，請先將標記與資料集分離，再刪除標記。詳情請參閱「[刪除標記](https://docs.cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing?hl=zh-tw#deleting)」。
 
@@ -553,7 +554,7 @@ bq update \
 
 * `REMOVED_TAG`：要從資料集移除的標記。多個標記之間以半形逗號分隔。僅接受不含值組合的鍵。例如：`556741164180/env,myProject/department`。每個標記都必須有[命名空間鍵名稱](https://docs.cloud.google.com/iam/docs/tags-access-control?hl=zh-tw#definitions)。
 * `PROJECT_ID`：資料集所在專案的 ID。
-* `DATASET_ID`：要卸離標記的資料集 ID。
+* `DATASET_ID`：要卸載標記的資料集 ID。
 
 或者，如要從資料集移除「所有」標記，請使用 [`bq update` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_update)和 `--clear_all_tags` 旗標：
 
@@ -590,7 +591,7 @@ gcloud resource-manager tags bindings delete \
 
 ## 標記資料表
 
-以下各節說明如何將標記附加至新資料表和現有資料表、列出附加至資料表的標記，以及從資料表中卸離標記。
+以下各節說明如何將標記附加至新資料表和現有資料表、列出附加至資料表的標記，以及從資料表中卸載標記。
 
 ### 建立新資料表時附加標記
 
@@ -803,7 +804,7 @@ resource "google_bigquery_table" "default" {
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，然後按一下「資料集」。
+3. 在「Explorer」窗格中展開專案，然後點選「資料集」。
 4. 依序點選**「總覽」>「資料表」**，然後選取資料表。
 5. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
 6. 展開「標記」部分。
@@ -908,7 +909,7 @@ gcloud resource-manager tags bindings create \
 
 更改下列內容：
 
-* `TAG_VALUE_NAME`：要附加的標記值永久 ID 或命名空間名稱，例如 `tagValues/4567890123` 或 `1234567/my_tag_key/my_tag_value`。
+* `TAG_VALUE_NAME`：要附加的標記值永久 ID 或命名空間限定名稱，例如 `tagValues/4567890123` 或 `1234567/my_tag_key/my_tag_value`。
 * `RESOURCE_ID`：資料表的完整 ID，包括 API 網域名稱 (`//bigquery.googleapis.com/`)，用於識別資源類型。例如：
   `//bigquery.googleapis.com/projects/my_project/datasets/my_dataset/tables/my_table`
 * `LOCATION`：資料表的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
@@ -931,7 +932,7 @@ gcloud resource-manager tags bindings create \
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，然後按一下「資料集」。
+3. 在「Explorer」窗格中展開專案，然後點選「資料集」。
 4. 依序點選**「總覽」>「資料表」**，然後選取資料表。
 
    標記會顯示在「Details」(詳細資料) 分頁中。
@@ -949,7 +950,7 @@ bq show \
 
 * `PROJECT_ID`：資料表所在專案的 ID。
 * `DATASET_ID`：資料表所在資料集的 ID。
-* `TABLE_ID`：資料表的 ID。
+* `TABLE_ID`：資料表 ID。
 
 ### gcloud
 
@@ -974,7 +975,7 @@ parent: //bigquery.googleapis.com/projects/my_project/datasets/my_dataset
 tagValue: tagValues/4567890123
 ```
 
-您可以使用 `gcloud resource-manager tags bindings list` 列出 BigQuery 資料表繼承的標記。您也可以使用 `namespacedTagValue` 屬性的 [`--filter`](https://docs.cloud.google.com/sdk/gcloud/reference/topic/filters?hl=zh-tw) 選項，根據專案 ID、標記值或標記鍵篩選標記。
+您可以使用 `gcloud resource-manager tags bindings list`，依 BigQuery 資料表列出繼承的標記。您也可以使用 `namespacedTagValue` 屬性的 [`--filter`](https://docs.cloud.google.com/sdk/gcloud/reference/topic/filters?hl=zh-tw) 選項，根據專案 ID、標記值或標記鍵篩選標記。
 
 ```
 gcloud resource-manager tags bindings list \
@@ -1016,7 +1017,7 @@ SELECT * from DATASET_ID.INFORMATION_SCHEMA.TABLE_OPTIONS
 WHERE option_name='tags'
 ```
 
-將 `DATASET_ID` 替換為資料表所在資料集的 ID。
+將 `DATASET_ID` 替換為資料表的資料集 ID。
 
 **注意：**您可以使用 [`gcloud resource-manager tags bindings list`](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw#gcloud_4) 指令，依 BigQuery 資料集和資料表列出繼承的標記。
 
@@ -1030,7 +1031,7 @@ WHERE option_name='tags'
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，然後按一下「資料集」。
+3. 在「Explorer」窗格中展開專案，然後點選「資料集」。
 4. 依序點選**「總覽」>「資料表」**，然後選取資料表。
 5. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
 6. 在「Tags」(標記) 區段中，按一下要刪除的標記旁邊的 delete「Delete item」(刪除項目)。
@@ -1040,7 +1041,7 @@ WHERE option_name='tags'
 
 使用 [`ALTER TABLE SET OPTIONS` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_set_options_statement)。
 
-下列範例使用 `-=` 運算子，從資料表卸離標記。如要從資料表卸載所有標記，可以指定 `tags=NULL` 或 `tags=[]`。
+以下範例使用 `-=` 運算子，從資料表卸載標記。如要從資料表卸載所有標記，可以指定 `tags=NULL` 或 `tags=[]`。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -1057,7 +1058,7 @@ WHERE option_name='tags'
 
    * `PROJECT_ID`：您的專案 ID。
    * `DATASET_ID`：資料表的資料集 ID。
-   * `TABLE_ID`：：要
+   * `TABLE_ID`：要
      卸除標記的資料表名稱。
    * `TAG_KEY_1`：要卸載的第一個標記[命名空間索引鍵名稱](https://docs.cloud.google.com/iam/docs/tags-access-control?hl=zh-tw#definitions)，例如 `'my-project/env'` 或 `'556741164180/department'`。
    * `TAG_VALUE_1`：要卸載的標記值的[簡稱](https://docs.cloud.google.com/iam/docs/tags-access-control?hl=zh-tw#definitions)，例如 `'prod'` 或 `'sales'`。
@@ -1111,7 +1112,7 @@ gcloud resource-manager tags bindings delete \
 
 ### Terraform
 
-從資料表的 `resource_tags` 欄位移除標記，然後使用 `google_bigquery_table` 資源套用更新後的設定。
+從資料表的 `resource_tags` 欄位中移除標記，然後使用 `google_bigquery_table` 資源套用更新後的設定。
 
 ### API
 
@@ -1131,9 +1132,9 @@ gcloud resource-manager tags bindings delete \
 
 ## 範例
 
-假設您是組織的管理員，資料分析師都是 analysts@example.com 群組的成員，該群組在專案 `userData` 中具備 BigQuery 資料檢視者 IAM 角色。公司聘用了一位資料分析師實習生，根據公司政策，該實習生只能查看 `userData` 專案中的 `anonymousData` 資料集。您可以使用標記控管他們的存取權。
+假設您是組織的管理員，資料分析師都是 analysts@example.com 群組的成員，該群組在專案 `userData` 中具備 BigQuery 資料檢視者 IAM 角色。公司聘用了一位資料分析實習生，根據公司政策，他只能查看 `userData` 專案中的 `anonymousData` 資料集。您可以使用標記控管他們的存取權。
 
-1. 使用鍵 `employee_type` 和值 `intern` [建立標記](https://docs.cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing?hl=zh-tw#creating_tag)：
+1. [建立標記](https://docs.cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing?hl=zh-tw#creating_tag)，鍵為 `employee_type`，值為 `intern`：
 2. 前往 Google Cloud 控制台的「IAM」(身分與存取權管理) 頁面。
 
    [前往「IAM」(身分與存取權管理) 頁面](https://console.cloud.google.com/iam-admin/iam?hl=zh-tw)
@@ -1195,7 +1196,7 @@ gcloud resource-manager tags bindings delete \
 * 建立資料治理標記：
   + 專案或組織的[標記管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager?hl=zh-tw#resourcemanager.tagAdmin) (`roles/resourcemanager.tagAdmin`)
   + 組織的[組織檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager?hl=zh-tw#resourcemanager.organizationViewer) (`roles/resourcemanager.organizationViewer`)
-* 將標記附加至資料欄或從資料欄移除標記：
+* 在資料欄中附加或移除標記：
   + 資料表的 [BigQuery 資料擁有者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`)
   + 組織、專案或標記值的[標記使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager?hl=zh-tw#resourcemanager.tagUser) (`roles/resourcemanager.tagUser`)
 * 建立及管理資料政策：專案的 [BigQuery 資料政策管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquerydatapolicy?hl=zh-tw#bigquerydatapolicy.admin) (`roles/bigquerydatapolicy.admin`)
@@ -1210,7 +1211,7 @@ gcloud resource-manager tags bindings delete \
 
 #### 建立標記鍵
 
-如要建立資料治理標記的鍵，請在建立標記鍵時，將 `purpose` 欄位設為 `DATA_GOVERNANCE`。設定這個用途後，系統會將標記分類為資料欄層級安全性或資料遮蓋，並與 BigQuery 中的一般資源標記區分開來。
+如要建立資料治理標記的鍵，請在建立標記鍵時，將 `purpose` 欄位設為 `DATA_GOVERNANCE`。設定這個用途後，系統會將標記分類為資料欄層級安全防護機制或資料遮蓋，並與 BigQuery 中的一般資源標記區分開來。
 
 ### 控制台
 
@@ -1490,7 +1491,7 @@ resource "google_tags_tag_value" "dg_value" {
 
 #### 建立階層式標記值
 
-您也可以建立子項標記值，並以標記值做為父項，建立資料治理標記值的階層樹狀結構。階層最多可達 5 層，如下圖所示：
+您也可以視需要建立子項標記值，並以標記值做為父項，建立資料治理標記值的階層樹狀結構。階層最多可達 5 層，如下圖所示：
 
 ### gcloud
 
@@ -1535,7 +1536,7 @@ curl --request POST \
 
 #### 建立含有標記資料欄的新資料表
 
-如要在建立資料表時附加資料治理標記，請使用 [`CREATE TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement) 陳述式。在資料欄上設定 `data_governance_tags` 選項，即可指定標記。
+如要在建立資料表時附加資料治理標記，請使用 [`CREATE TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement) 陳述式。設定資料欄的 `data_governance_tags` 選項，指定標記。
 
 ```
 CREATE TABLE PROJECT_ID.DATASET_ID.TABLE_ID (
@@ -1773,7 +1774,7 @@ EOF
 
 建立及管理 BigQuery 資料政策，參照資料治理標記，套用遮蓋規則或原始資料存取政策。
 
-為標記資料欄建立資料政策後，只有政策中指定的使用者可以存取該資料欄，前提是他們也有權存取資料表。其他使用者則無法存取。
+為標記的資料欄建立資料政策後，只有政策中指定的使用者可以存取該資料欄，前提是他們也有權存取資料表。其他使用者則無法存取。
 
 #### 建立資料政策
 
@@ -1810,7 +1811,7 @@ resource "google_bigquery_datapolicyv2_data_policy" "mask_policy" {
 
 * `LOCATION`：要建立資料政策的區域。詳情請參閱「[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)」。
 * `POLICY_ID`：資料政策的 ID。
-* `PROJECT_ID`： Google Cloud 專案的 ID。如要提供組織 (而非專案) 做為標記的父項，請改用 `ORGANIZATION_ID` 做為 `key` 格式 (`ORGANIZATION_ID/TAG_KEY`)。
+* `PROJECT_ID`： Google Cloud 專案的 ID。如要提供組織 (而非專案) 做為標記的上層，請使用 `ORGANIZATION_ID`，而非 `key` 格式 (`ORGANIZATION_ID/TAG_KEY`)。
 * `TAG_KEY`：標記鍵的簡稱。
 * `TAG_VALUE`：標記值的簡稱。
 * `EMAIL_ADDRESS`：要授予存取權的使用者或服務帳戶電子郵件地址。
@@ -2012,7 +2013,7 @@ curl --request DELETE \
 
 ### API
 
-如要列出參照標記鍵的資料政策，請使用 `filter` 參數，向 `dataPolicies` 端點傳送 `GET` 要求：
+如要列出參照標記鍵的資料政策，請將 `GET` 要求傳送至 `dataPolicies` 端點，並附上 `filter` 參數：
 
 ```
 curl --request GET \
@@ -2119,7 +2120,7 @@ bq show \
 * 每個資料欄可繫結一個標記，每個資料表最多可繫結 1000 個不重複標記。
 * 如果您使用 BigQuery Storage Read API、`tabledata.list` 呼叫或 Wildcard 資料表查詢已加上標記的資料欄，除非資料政策授予您存取權，否則會收到存取遭拒錯誤。
 * 如果是 `STRUCT` 欄位，您只能將資料治理標記套用至葉欄位。
-* 您可以刪除附加至資料欄的標記值。如果刪除標記值，標記繫結仍會保留在資料欄上，但由於標記值已不存在，您可能無法存取該資料欄。
+* 您可以刪除附加至資料欄的標記值。如果刪除標記值，標記繫結仍會保留在資料欄上，但由於標記值已不存在，您可能會失去資料欄的存取權。
 
 如要進一步瞭解如何排解資料治理標記的常見問題，請參閱「[排解資料治理標記問題](https://docs.cloud.google.com/bigquery/docs/troubleshoot-access-control?hl=zh-tw#troubleshoot-gov-tags)」。
 
@@ -2133,15 +2134,16 @@ bq show \
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用遠端函式
 
@@ -43,10 +44,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   遠端函式不支援 `ARRAY`、`STRUCT`、`INTERVAL` 或 `GEOGRAPHY` 類型。
 * 您無法建立資料表值遠端函式。
 * 建立 materialized view 時，無法使用遠端函式。
-* 遠端函式的傳回值一律視為不確定，因此系統不會快取呼叫遠端函式的查詢結果。
+* 遠端函式的傳回值一律視為不確定，因此不會快取呼叫遠端函式的查詢結果。
 * 即使成功回應，您仍可能會看到端點收到相同資料的重複要求，這是因為暫時性網路錯誤或 BigQuery 內部錯誤所致。
-* 如果因短路而略過某些資料列的遠端函式評估，例如在[條件運算式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions?hl=zh-tw)或含有 `WHEN [NOT] MATCHED` 的 [`MERGE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#merge_statement)中，則遠端函式不會使用批次處理。在本例中，[HTTP 要求主體](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/remote-functions?hl=zh-tw#input_format)中的 `calls` 欄位只有一個元素。
-* 如果與遠端函式相關聯的資料集透過[跨區域資料集複製](https://docs.cloud.google.com/bigquery/docs/data-replication?hl=zh-tw)複製到目的地區域，則只能在建立遠端函式的區域中查詢該函式。
+* 如果因短路而略過某些資料列的遠端函式評估，例如在[條件運算式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions?hl=zh-tw)或含有 `WHEN [NOT] MATCHED` 的 [`MERGE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#merge_statement)中，則遠端函式不會使用批次處理。在這種情況下，[HTTP 要求主體](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/remote-functions?hl=zh-tw#input_format)中的 `calls` 欄位只有一個元素。
+* 如果與遠端函式相關聯的資料集透過[跨區域資料集複製](https://docs.cloud.google.com/bigquery/docs/data-replication?hl=zh-tw)複製到目的地區域，則只能在建立遠端函式的區域中查詢遠端函式。
 * 遠端函式支援端點網址中的自訂路徑。自訂路徑有下列限制：
 
   + 路徑只能使用大寫英文字母 (A-Z)、小寫英文字母 (a-z)、數字 (0-9)、連字號 (`-`) 和底線 (`_`)。
@@ -57,23 +58,23 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要建立可實作商業邏輯的遠端函式，您必須使用 Cloud Run functions 或 Cloud Run 建立 HTTP 端點。端點必須能夠在單一 HTTP POST 要求中處理一批資料列，並以 HTTP 回應的形式傳回該批資料列的結果。遠端函式支援端點網址中的自訂路徑 (請參閱[限制](#custom-path-limitations))。
 
-如果您使用 [BigQuery DataFrames](https://dataframes.bigquery.dev/) 建立遠端函式，則不必手動建立 HTTP 端點，服務會自動為您建立。
+如果您使用 [BigQuery DataFrames](https://dataframes.bigquery.dev/) 建立遠端函式，就不必手動建立 HTTP 端點，服務會自動為您建立。
 
 如要瞭解如何編寫、部署、測試及維護 Cloud Run 函式，請參閱 [Cloud Run functions 教學課程](https://docs.cloud.google.com/functions/docs/tutorials/http?hl=zh-tw)和其他 [Cloud Run functions 說明文件](https://docs.cloud.google.com/functions/docs/writing/http?hl=zh-tw)。
 
 請參閱 [Cloud Run 快速入門導覽課程](https://docs.cloud.google.com/run/docs/quickstarts?hl=zh-tw#build-and-deploy-a-web-service)和其他 [Cloud Run 說明文件](https://docs.cloud.google.com/run/docs/how-to?hl=zh-tw)，瞭解如何編寫、部署、測試及維護 Cloud Run 服務。
 
-建議您保留預設驗證，不要允許未經驗證就叫用 Cloud Run 函式或 Cloud Run 服務。
+建議您保留預設驗證，不要允許未經驗證的 Cloud Run 函式或 Cloud Run 服務叫用。
 
 ### 輸入格式
 
-BigQuery 會傳送 HTTP POST 要求，JSON 主體格式如下：
+BigQuery 會傳送 HTTP POST 要求，其中包含下列格式的 JSON 主體：
 
 | 欄位名稱 | 說明 | 欄位類型 |
 | --- | --- | --- |
-| requestId | 要求的 ID。在 GoogleSQL 查詢中，傳送至這個端點的多個要求不重複。 | 一律提供。字串。 |
-| caller | 呼叫遠端函式的 GoogleSQL 查詢完整工作資源名稱。 | 一律提供。字串。 |
-| sessionUser | 執行 GoogleSQL 查詢的使用者電子郵件地址。 | 一律提供。字串。 |
+| requestId | 要求的 ID。在 GoogleSQL 查詢中，傳送至這個端點的多個要求不重複。 | 一律提供。String。 |
+| caller | 呼叫遠端函式的 GoogleSQL 查詢工作完整資源名稱。 | 一律提供。String。 |
+| sessionUser | 執行 GoogleSQL 查詢的使用者電子郵件地址。 | 一律提供。String。 |
 | userDefinedContext | 在 BigQuery 建立遠端函式時，所使用的使用者定義情境。 | 選用。含有鍵/值組合的 JSON 物件。 |
 | calls | 一批輸入資料。 | 一律提供。JSON 陣列。 每個元素本身都是 JSON 陣列，也就是一個遠端函式呼叫的 JSON 編碼引數清單。 |
 
@@ -126,11 +127,11 @@ BigQuery 預期端點應以下列格式傳回 HTTP 回應，否則 BigQuery 無�
 
 #### HTTP 回應代碼
 
-端點應傳回 HTTP 回應代碼 200，表示回應成功。如果 BigQuery 收到任何其他值，就會將回應視為失敗，並在 HTTP 回應代碼為 408、429、500、503 或 504 時重試，直到達到內部限制為止。
+端點應傳回 HTTP 回應代碼 200，表示回應成功。如果 BigQuery 收到任何其他值，則會將回應視為失敗，並在 HTTP 回應代碼為 408、429、500、503 或 504 時重試，直到達到內部限制。
 
 ### SQL 資料類型的 JSON 編碼
 
-HTTP 要求和回應中的 JSON 編碼，會遵循 [TO\_JSON\_STRING 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#to_json_string)[現有的 BigQuery JSON 編碼](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#json_encodings)。
+HTTP 要求和回應中的 JSON 編碼，會遵循 [TO\_JSON\_STRING 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#to_json_string)的[現有 BigQuery JSON 編碼](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#json_encodings)。
 
 ### Cloud Run 函式程式碼範例
 
@@ -275,7 +276,7 @@ BigQuery 會使用 `CLOUD_RESOURCE` 連線與 Cloud Run 函式互動。如要建
 
    替換下列內容：
 
-   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推論。
+   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推斷。
    * `FRIENDLY_NAME` (選用)：連線的描述性名稱。
    * `DESCRIPTION` (選用)：連線說明。
 3. 按一下「play\_circle 執行」。
@@ -526,7 +527,7 @@ resource "google_bigquery_connection" "default" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -556,7 +557,7 @@ resource "google_bigquery_connection" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -578,7 +579,7 @@ resource "google_bigquery_connection" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -599,7 +600,7 @@ resource "google_bigquery_connection" "default" {
 
    * 如果使用第 1 代 Cloud Run 函式，請依序選取「Cloud 函式」和「Cloud 函式叫用者角色」。
    * 如果使用第 2 代 Cloud Run 函式，請依序選取「Cloud Run」和「Cloud Run 叫用者角色」。
-   * 如果您使用的是 Cloud Run 服務，請選擇「Cloud Run」，然後選取「Cloud Run Invoker role」(Cloud Run 叫用者角色)。
+   * 如果您使用的是 Cloud Run 服務，請選擇「Cloud Run」，然後選取「Cloud Run 叫用者角色」。
 5. 按一下「儲存」。
 
 ### 建立遠端函式
@@ -698,7 +699,7 @@ FROM
 +------+-----+
 ```
 
-**注意：**如果端點採用`internal traffic`[輸入設定](https://docs.cloud.google.com/functions/docs/networking/network-settings?hl=zh-tw#ingress_settings)，您可以使用同一個 Cloud Run 函式端點專案執行 BigQuery 查詢，或[設定 VPC-SC 範圍](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/remote-functions?hl=zh-tw#using_vpc_service_controls)。
+**注意：**如果端點設有`internal traffic`[輸入設定](https://docs.cloud.google.com/functions/docs/networking/network-settings?hl=zh-tw#ingress_settings)，您可以使用同一個 Cloud Run 函式端點專案執行 BigQuery 查詢，或[設定 VPC-SC 範圍](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/remote-functions?hl=zh-tw#using_vpc_service_controls)。
 
 ## 支援的地區
 
@@ -726,7 +727,7 @@ BigQuery 的位置分為兩種類型：
 
 ### 連線
 
-無論是單一區域或多區域位置，您只能在與所用連線相同的位置建立遠端函式。舉例來說，如要在 `US` 多區域建立遠端函式，請使用位於 `US` 多區域的連線。
+無論是單一區域位置或多區域位置，您只能在與所用連線相同的位置建立遠端函式。舉例來說，如要在 `US` 多區域中建立遠端函式，請使用位於 `US` 多區域的連線。
 
 ## 定價
 
@@ -746,19 +747,19 @@ BigQuery 的位置分為兩種類型：
 * 預先篩選輸入內容：如果能在將輸入內容傳遞至遠端函式之前先進行篩選，查詢速度可能會更快，費用也更低。
 * 確保 Cloud Run 函式可擴充。擴充性取決於[執行個體數量下限](https://docs.cloud.google.com/functions/docs/configuring/min-instances?hl=zh-tw)、[執行個體數量上限](https://docs.cloud.google.com/functions/docs/configuring/max-instances?hl=zh-tw)和[並行](https://docs.cloud.google.com/functions/docs/configuring/concurrency?hl=zh-tw)。
 
-  + 請盡可能使用 Cloud Run 函式的預設執行個體數量上限。
+  + 請盡可能使用 Cloud Run 函式的執行個體數量上限預設值。
   + 請注意，第 1 代 HTTP Cloud Run 函式沒有預設限制。為避免第 1 代 HTTP Cloud Run 函式在測試或正式環境中無限制擴充，建議[設定限制](https://docs.cloud.google.com/functions/docs/configuring/max-instances?hl=zh-tw#setting_maximum_instances_limits)，例如 3000。
-* 請按照其他 [Cloud Run 函式提示](https://docs.cloud.google.com/functions/docs/bestpractices/tips?hl=zh-tw)操作，以提升效能。與高延遲 Cloud Run 函式互動的遠端函式查詢可能會因逾時而失敗。
+* 請按照其他 [Cloud Run 函式提示](https://docs.cloud.google.com/functions/docs/bestpractices/tips?hl=zh-tw)操作，提升效能。與高延遲 Cloud Run 函式互動的遠端函式查詢可能會因逾時而失敗。
 * 實作端點，在回應失敗時傳回正確的 HTTP 回應代碼和酬載。
 
-  + 如要盡量減少 BigQuery 的重試次數，請使用 408、429、500、503 和 504 以外的 HTTP 回應代碼來表示失敗的回應，並務必在函式程式碼中擷取所有例外狀況。否則，HTTP 服務架構可能會自動針對任何未擷取的例外狀況傳回 500。當 BigQuery 重試失敗的資料分區或查詢時，您可能仍會看到重試的 HTTP 要求。
+  + 如要盡量減少 BigQuery 的重試次數，請使用 408、429、500、503 和 504 以外的 HTTP 回應代碼來表示失敗的回應，並確保函式程式碼會擷取所有例外狀況。否則，HTTP 服務架構可能會自動針對任何未擷取的例外狀況傳回 500。當 BigQuery 重試失敗的資料分區或查詢時，您可能仍會看到重試的 HTTP 要求。
   + 端點應以定義的格式傳回 JSON 酬載，表示回應失敗。雖然這並非必要，但有助於 BigQuery 區分失敗的回應是來自函式實作，還是 Cloud Run functions/Cloud Run 的基礎架構。如果是後者，BigQuery 可能會以不同的內部限制重試。
 
 ## 配額
 
 請參考下列資訊，排解遠端函式的配額問題。
 
-### 含有遠端函式的並行查詢數量上限
+### 包含遠端函式的並行查詢數量上限
 
 如果含有遠端函式的並行查詢數量超過上限，BigQuery 就會傳回這項錯誤。
 
@@ -780,7 +781,8 @@ this project
 #### 解析度
 
 * 使用遠端函式時，請遵循[遠端函式的最佳做法](https://docs.cloud.google.com/bigquery/docs/remote-functions?hl=zh-tw#best_practices_for_remote_functions)。
-* 如要提高配額，請與[支援團隊](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)或[銷售團隊](https://cloud.google.com/contact?hl=zh-tw)聯絡。審查及處理要求可能需要幾天時間。建議您在要求中說明優先順序、用途和專案 ID。
+* 如要要求提高配額，請與[支援團隊](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)或[銷售團隊](https://cloud.google.com/contact?hl=zh-tw)聯絡。審查及處理要求可能需要幾天時間。建議您在要求中說明優先順序、用途和專案 ID。
+
 
 
 
@@ -789,11 +791,11 @@ this project
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

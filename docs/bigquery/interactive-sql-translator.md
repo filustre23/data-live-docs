@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用互動式 SQL 翻譯器翻譯查詢
 
@@ -147,7 +148,7 @@ echo 'SELECT 1;' | gcloud alpha bq migration translate \
 
 如要套用原本會在「Translation settings」(翻譯設定) 中設定的自訂項目，請使用下列旗標：
 
-* `--translation-config-files`：以半形逗號分隔的[設定 YAML 檔案](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation?hl=zh-tw)清單。檔案名稱必須以 `.config.yaml` 或 `.ai_config.yaml` 結尾。
+* `--translation-config-files`：以半形逗號分隔的[設定 YAML 檔案](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation?hl=zh-tw)清單。檔案名稱結尾必須是 `.config.yaml` 或 `.ai_config.yaml`。
 * `--metadata-gcs-uri`：中繼資料 ZIP 檔案的 Cloud Storage URI。
 
 ### MCP
@@ -185,6 +186,7 @@ Translate this query from DIALECT: QUERY. Use PROJECT_NUMBER and LOCATION.
 * 重寫的來源 SQL：執行翻譯後，或在左側窗格中依序點選「Assist」(輔助) >「View suggestions」(查看建議) 後，會顯示「Preview suggested changes」(預覽建議的變更) 對話方塊。詳情請參閱「[建立及套用 Gemini 強化翻譯規則](#create-apply-rules)」。
 * 重寫的目標 SQL：在右側窗格中，依序點選「Assist」>「View suggestions」。詳情請參閱「[建立及套用 Gemini 強化翻譯規則](#create-apply-rules)」。
 * 翻譯說明：依序點選「輔助」>「分析這段譯文」。詳情請參閱「[說明翻譯](#explain_a_translation)」。
+* 查詢最佳化建議 ([預先發布版](https://docs.cloud.google.com/products?hl=zh-tw#product-launch-stages))：在「Translation results」(翻譯結果) 窗格中，按一下「Log messages」(記錄訊息) 分頁標籤，然後點選「Action」(動作) 欄中的「View optimization」(查看最佳化)。詳情請參閱「[最佳化 GoogleSQL 查詢](#optimize-translated-queries)」。
 
 ### gcloud
 
@@ -199,6 +201,67 @@ Translate this query from DIALECT: QUERY. Use PROJECT_NUMBER and LOCATION.
 * `--source-sql-suggestion-output-file`：本機檔案，用於接收 Gemini 在翻譯前產生的重寫來源 SQL，方法是將 `*.ai_config.yaml` 檔案中的 `SOURCE_SQL` 規則套用至輸入 SQL。
 * `--target-sql-suggestion-output-file`：本機檔案，用於接收 Gemini 產生的重寫目標 SQL。Gemini 會將 `*.ai_config.yaml` 檔案中的 `TARGET_SQL` 規則套用至翻譯後的 SQL，產生重寫目標 SQL。
 * `--explanation-output-file`：本機檔案，用於接收 Gemini 生成的翻譯說明。只有在指定這個旗標時，指令才會產生說明，且不會將說明輸出至標準輸出內容。
+
+## 最佳化 GoogleSQL 查詢
+
+**預覽**
+
+這項產品或功能適用《[服務專屬條款](https://docs.cloud.google.com/terms/service-terms?hl=zh-tw#1)》中「一般服務條款」一節的《正式發布前產品條款》。正式發布前的產品和功能是按照「原樣」提供，支援範圍可能有限。
+詳情請參閱[推出階段說明](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
+
+**注意：**如要尋求支援，或針對這項功能提供意見回饋，請傳送電子郵件至 [bq-edw-migration-support@google.com](mailto:bq-edw-migration-support@google.com)。
+
+您可以在Google Cloud 控制台使用互動式 SQL 翻譯器，最佳化 BigQuery 中現有的 GoogleSQL 查詢。對 GoogleSQL 查詢執行互動式翻譯時，互動式 SQL 翻譯器會建議選用的確定性 SQL 轉換，減少運算單元用量和掃描的位元組。支援的最佳化範例如下：
+
+* 將重複的一般資料表運算式 (CTE) 具體化為臨時資料表。
+* 將獨立純量純量子查詢或複雜常數擷取至 `DECLARE` 變數，以改善分區和叢集剪除。
+* 將函式包裝的日期或時間戳記篩選器，重寫為連續範圍篩選器，以便進行分區剪枝。
+
+每項轉換對效能的影響，取決於資料分布和工作負載。在部署至正式環境前，請先根據原始查詢評估建議的 SQL。
+
+### 必要條件和目錄中繼資料
+
+如果您先前未使用過互動式 SQL 翻譯器，請[啟用 SQL 翻譯並取得必要權限](#before_you_begin)。
+
+查詢最佳化建議會針對您選取 **GoogleSQL** 做為來源方言的指定查詢。如未設定[翻譯中繼資料 ZIP 檔案](#translate-with-additional-configs)，互動式 SQL 翻譯器會自動從 BigQuery 載入目錄中繼資料。
+
+如要自動載入目錄中繼資料，您必須具備參照資料集、資料表或常式的 `bigquery.tables.get` 和 `bigquery.routines.get` 權限。預先定義的 [BigQuery 中繼資料檢視者角色](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.metadataViewer) (`roles/bigquery.metadataViewer`) 包含這些權限。
+
+### 查看並套用最佳化建議
+
+如要在Google Cloud 控制台中查看及套用查詢最佳化建議，請按照下列步驟操作：
+
+1. 如果尚未啟用 SQL 轉譯功能，請在**「Editor」(編輯器)** 窗格中，
+   依序點選**「Tools」(工具)>「Enable SQL translation」(啟用 SQL 轉譯)**。
+2. 在「Translating from」(翻譯來源) 清單中，選取「GoogleSQL」。
+3. 在左側窗格中輸入 GoogleSQL 查詢，然後按一下「Translate」(翻譯)。如需完整的互動式翻譯操作說明，請參閱「[將查詢翻譯成 GoogleSQL](#translate_a_query_into_standard_sql)」。
+4. 在「Translation results」(翻譯結果) 窗格中，按一下「Log messages」(記錄訊息) 分頁標籤。
+5. 找出「類別」欄中含有 `OptimizationTransform`、訊息開頭為 `Potential optimization available: RULE_NAME`，且「動作」欄中含有「查看最佳化建議」的資料列。
+
+   在訊息中，`RULE_NAME` 是最佳化名稱，例如 `REWRITE_CTE_TO_TEMP_TABLE`。如果沒有相符的資料列，表示查詢不適用任何支援的最佳化功能。您可以授予翻譯工具[目錄中繼資料存取權](#optimize-prerequisites)，增加最佳化機會。
+6. 在該列中，按一下「查看最佳化建議」。
+
+   系統會開啟「Query optimization suggestions」(查詢最佳化建議) 對話方塊，並預先選取該規則，其他偵測到的規則則會列在「Available Optimizations」(可用的最佳化建議) 窗格中。
+7. 在「可用的最佳化功能」窗格中，選取或清除最佳化規則。
+
+   「Translated query (Current)」(翻譯查詢 (目前)) 和「Optimized query (Proposed)」(最佳化查詢 (建議)) 窗格的並排比較會自動更新。如要閱讀規則說明，請將游標懸停在規則旁的 help\_outline「Show optimization description」(顯示最佳化說明)。您也可以先在「Optimized query (Proposed)」(最佳化查詢 (建議)) 窗格中直接編輯查詢，再點選「Apply」(套用)。
+8. 如要將編輯器中的翻譯查詢替換為最佳化 GoogleSQL 查詢，請按一下「Apply」(套用)。
+
+   如果重新開啟相同翻譯的對話方塊，先前套用的規則仍會保持選取狀態，且無法清除，但您可以選取其他要套用的規則。
+9. 選用：如要測試最佳化查詢，請按一下「執行」。
+
+   如要比較運算單元用量與原始查詢，請參閱「[查詢計畫和時間軸](https://docs.cloud.google.com/bigquery/docs/query-plan-explanation?hl=zh-tw)」。
+
+### 限制
+
+Google Cloud 控制台中的查詢最佳化建議有下列限制：
+
+* 「Query optimization suggestions」(查詢最佳化建議) 對話方塊只會從 BigQuery 目錄載入中繼資料，不會使用 Cloud Storage 中[設定的翻譯中繼資料](#translate-with-additional-configs)。
+* 如果是其他來源方言，當 BigQuery 中沒有參照的資料表時，可能無法套用結構定義相關規則，且未知的資料欄類型可能會降低輸出品質。
+* 建議只會套用所選的查詢層級轉換，並排除 DDL 轉換，例如 `REWRITE_ZERO_SCALE_NUMERIC_AS_INTEGER` 和 `APPROXIMATE_RANGE_PARTITIONS` 規則。
+* 建議不接受自訂參數，且一律會以預設參數值執行。
+
+如要使用完整的最佳化功能，包括其他來源方言、DDL 轉換和自訂參數，您可以在翻譯期間，使用設定 YAML 檔案中的最佳化工具規則。詳情請參閱「[最佳化及提升翻譯 SQL 的效能](https://docs.cloud.google.com/bigquery/docs/config-yaml-translation?hl=zh-tw#optimize_and_improve_the_performance_of_translated_sql)」。
 
 ## 搭配使用 Gemini 和互動式 SQL 翻譯器
 
@@ -255,12 +318,12 @@ Translate this query from DIALECT: QUERY. Use PROJECT_NUMBER and LOCATION.
 如果 Gemini 可根據規則提供輸出內容建議，程式碼編輯器會顯示通知橫幅。如要查看及套用這些建議，請按照下列步驟操作：
 
 1. 在程式碼編輯器任一側，依序點選「Assist」>「View suggestions」，即可重新查看對應查詢的建議變更。
-2. 在「Suggestions generated by Gemini」(Gemini 生成的建議) 對話方塊中，查看 Gemini 根據翻譯規則對 SQL 查詢所做的變更。
+2. 在「Suggestions generated by Gemini」(Gemini 生成的建議) 對話方塊中，查看 Gemini 根據轉譯規則對 SQL 查詢所做的變更。
 3. 如要將建議變更套用至翻譯輸出內容，請按一下「套用」。
 
 #### 更新 Gemini 設定 YAML 檔案
 
-如要更新現有的 YAML 設定檔，請按照下列步驟操作：
+如要更新現有的設定 YAML 檔案，請按照下列步驟操作：
 
 1. 在「Suggestions generated in Gemini」(Gemini 生成的建議) 對話方塊中，按一下「View Gemini rule config file」(查看 Gemini 規則設定檔)。
 2. 設定編輯器顯示後，選取要編輯的設定 YAML 檔案。
@@ -372,15 +435,16 @@ where table1.id = table2.id;
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-03 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-03 (世界標準時間)。"],[],[]]

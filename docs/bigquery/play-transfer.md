@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,13 +10,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將 Google Play 資料載入 BigQuery
 
-您可以使用 Google Play 專用的 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)連接器，將資料從 Google Play 載入 BigQuery。您可以使用 BigQuery 資料移轉服務，排定週期性移轉工作，將 Google Play 的最新資料新增至 BigQuery。
+您可以使用 Google Play 專用的 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)連接器，將資料從 Google Play 載入 BigQuery。透過 BigQuery 資料移轉服務，您可以排定週期性移轉工作，將 Google Play 的最新資料新增至 BigQuery。
 
 ## 連接器總覽
 
@@ -27,7 +28,7 @@ Google Play 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 | 受支援的報表 | * 詳細報表：   + [評論](https://support.google.com/googleplay/android-developer/answer/6135870?hl=zh-tw#reviews)   + [財務報表](https://support.google.com/googleplay/android-developer/answer/6135870?hl=zh-tw#financial) * 匯總報表：   + [統計資料](https://support.google.com/googleplay/android-developer/answer/6135870?hl=zh-tw#statistics)   + [獲取新客](https://support.google.com/googleplay/android-developer/answer/6135870?hl=zh-tw#acquisition)   如要瞭解 Google Play 報表如何轉換為 BigQuery 資料表和檢視表，請參閱「[Google Play 報表轉換](https://docs.cloud.google.com/bigquery/docs/play-transformation?hl=zh-tw)」。 |
 | 重複頻率 | Google Play 連接器支援每日資料移轉。    根據預設，資料移轉作業會排定在建立資料移轉作業時執行。您可以在[設定資料移轉作業](#setup-transfer)時，設定資料移轉時間。 |
 | 重新整理時間範圍 | 執行資料移轉作業時，Google Play 連接器會擷取最多 7 天前的 Google Play 資料。    詳情請參閱「[重新整理時間範圍](#refresh)」。 |
-| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。只要在資料來源的資料保留政策允許範圍內，即可擷取歷來資料。 |
+| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。您可以擷取資料來源資料保留政策允許範圍內的資料。 |
 
 ## 從 Google Play 移轉作業擷取資料
 
@@ -35,7 +36,7 @@ Google Play 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 
 ### 重新整理時間範圍
 
-「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果更新時間範圍為三天，且每天都會進行移轉，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
+「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果重新整理時間範圍為三天，且每天執行移轉作業，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
 
 首次執行資料移轉作業時，系統會擷取重新整理期間內的所有可用來源資料。舉例來說，如果更新時間範圍為三天，且您首次執行資料移轉作業，BigQuery 資料移轉服務會擷取三天內的所有來源資料。
 
@@ -43,14 +44,14 @@ Google Play 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 
 ## 限制
 
-* 資料移轉作業的排程頻率下限為每 24 小時一次。根據預設，移轉作業會在您建立移轉作業時開始。不過，您可以在[設定移轉作業](https://docs.cloud.google.com/bigquery/docs/play-transfer?hl=zh-tw#setup-transfer)時，指定移轉作業的開始時間。
+* 資料移轉作業的排程頻率最低為每 24 小時一次。根據預設，移轉作業會在您建立移轉作業時開始。不過，您可以在[設定移轉作業](https://docs.cloud.google.com/bigquery/docs/play-transfer?hl=zh-tw#setup-transfer)時，設定移轉作業的開始時間。
 * BigQuery 資料移轉服務不支援在 Google Play 移轉期間進行增量資料移轉。指定資料移轉日期後，系統會移轉該日期可用的所有資料。
 
 ## 事前準備
 
 建立 Google Play 資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * [建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)以儲存 Google Play 資料。
 * 找出 Cloud Storage bucket：
   1. 在 [Google Play 管理中心](https://play.google.com/apps/publish/?hl=zh-tw)，按一下 file\_download「下載報表」，然後選取「評論」、「統計資料」或「財務」。
@@ -59,7 +60,7 @@ Google Play 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
      ```
      gs://pubsite_prod_rev_01234567890987654321/reviews
      ```
-  3. 如要移轉 Google Play 資料，只需複製 `gs://` 和 `/reviews` 之間的專屬 ID：
+  3. 如果是 Google Play 資料移轉作業，您只需要複製 `gs://` 和 `/reviews` 之間的專屬 ID：
 
      ```
      pubsite_prod_rev_01234567890987654321
@@ -106,7 +107,7 @@ Google Play 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 
 如要設定 Google Play 資料移轉作業，您必須具備：
 
-* **Cloud Storage bucket**。如要瞭解如何找出 Cloud Storage bucket，請參閱「[事前準備](https://docs.cloud.google.com/bigquery/docs/play-transfer?hl=zh-tw#before_you_begin)」。Cloud Storage bucket 的開頭為 `pubsite_prod_rev`。例如 `pubsite_prod_rev_01234567890987654321`。
+* **Cloud Storage bucket**。如要瞭解如何找出 Cloud Storage bucket，請參閱「[事前準備](https://docs.cloud.google.com/bigquery/docs/play-transfer?hl=zh-tw#before_you_begin)」一節。Cloud Storage bucket 的開頭為 `pubsite_prod_rev`。例如：`pubsite_prod_rev_01234567890987654321`。
 * **資料表後置字串**：載入相同資料集的所有資料來源，都可使用這個容易使用的名稱。後置字串可用於防止不同的移轉作業寫入同一個資料表。所有將資料載入同個資料集的移轉工作，其資料表後置字串都不能重複，並且後置字串應盡量簡短，避免產生過於冗長的資料表名稱。
 
 如要設定 Google Play 資料移轉作業，請按照下列步驟操作：
@@ -164,12 +165,12 @@ bq mk \
 
 * project\_id 是您的專案 ID。如果未指定 `--project_id`，系統會使用預設專案。
 * dataset 是移轉設定的目標資料集。
-* name 是移轉設定的顯示名稱。資料移轉作業名稱可以是任何值，能讓您辨識移轉作業，方便您日後在必要時進行修改。
+* name 是移轉設定的顯示名稱。資料移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 * parameters 包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。如果是 Google Play，您必須提供 `bucket` 和 `table_suffix` 參數。`bucket` 是包含 Play 報表檔案的 Cloud Storage bucket。
 * data\_source 是資料來源：`play`。
-* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業的 `project_id` 擁有，且應具備所有[必要權限](#required_permissions)。
+* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由用於建立移轉作業的 `project_id` 擁有，且應具備所有[必要權限](#required_permissions)。
 
-**注意：** 您無法使用指令列工具設定通知。
+**注意：**您無法使用指令列工具設定通知。
 
 舉例來說，下列指令會使用 Cloud Storage bucket `pubsite_prod_rev_01234567890987654321` 和目標資料集 `mydataset`，建立名為 `My
 Transfer` 的 Google Play 資料移轉作業。資料移轉作業會在預設專案中建立：
@@ -190,7 +191,7 @@ follow the instructions to retrieve an authentication code.`
 
 請按照訊息中的操作說明進行，在指令列中貼上驗證碼。
 
-**注意：**使用指令列工具建立 Google Play 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 24 小時) 設定移轉設定。
+**注意：**使用指令列工具建立 Google Play 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 24 小時) 設定移轉作業。
 
 ### API
 

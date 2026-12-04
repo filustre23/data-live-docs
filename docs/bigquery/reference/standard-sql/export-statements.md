@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -100,7 +101,7 @@ Amazon S3, or Blob Storage.
 | `field_delimiter` | `STRING`  The delimiter used to separate fields. Default: `','` (comma).  Applies to: CSV. |
 | `format` | `STRING`  Required. The format of the exported data. Supported values include: `AVRO`, `CSV`, `JSON`, `PARQUET`. |
 | `header` | `BOOL`  If `true`, generates column headers for the first row of each data file. Default: `false`.  Applies to: CSV. |
-| `overwrite` | `BOOL`  If `true`, overwrites any existing files with the same URI. Otherwise, if the destination storage bucket is not empty, the statement returns an error. Default: `false`.  Note: When `overwrite` is `true`, files are only overwritten, no files are ever deleted, even if they match the wildcard specified in the URI. |
+| `overwrite` | `BOOL`  If `true`, overwrites any existing files with the same URI. Otherwise, if the destination prefix isn't empty, the statement returns an error. Default: `false`.  Note: When `overwrite` is `true`, files are only overwritten, no files are ever deleted, even if they match the wildcard specified in the URI.  For Cloud Storage exports, when the `overwrite` option is set to `false`, BigQuery checks the destination prefix once before writing shards. Setting the `overwrite` option to `false` doesn't prevent internal backup tasks within the same export job from overwriting shard files during or shortly after job completion. For more information, see [Object generation numbers and overwrites](/bigquery/docs/exporting-data#object-overwrites) and [Configure write-once exports with a staging prefix](/bigquery/docs/exporting-data#staging-to-outbound-pattern). |
 | `uri` | `STRING`  Required. The destination URI for the export. The `uri` option must be a single-wildcard URI as described in [Exporting data into one or more files](/bigquery/docs/exporting-data#exporting_data_into_one_or_more_files). If your query includes an `ORDER BY` clause, the globally sorted rows are distributed sequentially across the generated files.  Examples: `"gs://bucket/path/file_*.csv"` or `"s3://bucket/path/file_*.csv"` |
 | `use_avro_logical_types` | `BOOL`  Whether to use appropriate AVRO logical types when exporting `TIMESTAMP`, `DATETIME`, `TIME` and `DATE` types.  Applies to: AVRO. For more information, see [Avro export details](/bigquery/docs/exporting-data#avro_export_details). |
 
@@ -259,13 +260,4 @@ EXPORT DATA
   OPTIONS (
     format = 'CLOUD_PUBSUB',
     uri = 'https://pubsub.googleapis.com/projects/myproject/topics/taxi-real-time-rides')
-AS (
-  SELECT
-    TO_JSON_STRING(
-      STRUCT(
-        ride_id,
-        timestamp,
-        latitude,
-        longitude)) AS message
-  FROM </
 ```

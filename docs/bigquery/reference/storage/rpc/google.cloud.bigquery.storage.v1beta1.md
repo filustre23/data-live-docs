@@ -140,4 +140,4 @@ Data format for input or output data.
 
 ## FinalizeStreamRequest
 
-Request information for invoking `FinalizeStream`.
+Request information for invoking `FinalizeStream`

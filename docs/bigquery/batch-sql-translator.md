@@ -68,9 +68,9 @@ BigQuery 的批次 SQL 翻譯器可將其他 SQL 方言編寫的指令碼，大�
 
 為協助服務產生更準確的翻譯結果，建議您提供中繼資料檔案。但這不是強制要求。
 
-您可以使用 `dwh-migration-dumper` 指令列擷取工具產生中繼資料資訊。準備好中繼資料檔案後，您可以將這些檔案與來源檔案一併加入翻譯來源資料夾。翻譯工具會自動偵測並運用這些資源翻譯來源檔案，您不需要進行任何額外設定。
+您可以使用 BigQuery 遷移擷取器工具產生中繼資料資訊。準備好中繼資料檔案後，您可以將這些檔案與來源檔案一併加入翻譯來源資料夾。翻譯工具會自動偵測並運用這些資源翻譯來源檔案，您不需要進行任何額外設定。
 
-如要使用 `dwh-migration-dumper` 工具產生中繼資料資訊，請參閱「[產生翻譯中繼資料](https://docs.cloud.google.com/bigquery/docs/generate-metadata?hl=zh-tw)」。
+如要使用遷移擷取器工具產生中繼資料資訊，請參閱「[產生翻譯的中繼資料](https://docs.cloud.google.com/bigquery/docs/generate-metadata?hl=zh-tw)」。
 
 ### 建立 YAML 設定檔
 
@@ -269,7 +269,7 @@ Translate the DIALECT SQL files in SOURCE_URI into GoogleSQL and write the outpu
 
 除了翻譯 SQL 指令碼，您也可以翻譯描述來源資料倉儲的中繼資料。中繼資料翻譯工作會讀取您從來源系統擷取的中繼資料檔案，並寫入 GoogleSQL 資料定義語言 (DDL) 陳述式，在 BigQuery 中重新建立這些物件。
 
-輸入內容是一或多個中繼資料 ZIP 檔案。如要瞭解如何使用 `dwh-migration-dumper` 工具產生這些檔案，請參閱「[產生翻譯中繼資料](https://docs.cloud.google.com/bigquery/docs/generate-metadata?hl=zh-tw)」。
+輸入內容是一或多個中繼資料 ZIP 檔案。如要瞭解如何使用遷移擷取器工具產生這些檔案，請參閱「[產生翻譯中繼資料](https://docs.cloud.google.com/bigquery/docs/generate-metadata?hl=zh-tw)」。
 
 您可以使用 Google Cloud 控制台、gcloud CLI 或 BigQuery Migration Service MCP 伺服器翻譯中繼資料。選取下列其中一個選項：
 
@@ -350,7 +350,7 @@ Translate the DIALECT metadata file METADATA_FILE_URI into BigQuery DDL. Write t
 
 如果來源 SQL 參照的資料表沒有定義，翻譯工具不一定能解析物件，導致 `RelationNotFound` 或 `AttributeNotFound` 問題。
 
-解決這些問題的最佳方法，是提供來源物件的實際定義。對來源系統執行 `dwh-migration-dumper` 工具，並將產生的中繼資料 ZIP 檔案納入翻譯輸入內容。如需操作說明，請參閱「[產生翻譯的中繼資料](https://docs.cloud.google.com/bigquery/docs/generate-metadata?hl=zh-tw)」。擷取的中繼資料會準確描述物件，因此翻譯工具不需猜測即可解析。
+解決這些問題的最佳方法，是提供來源物件的實際定義。對來源系統執行遷移擷取工具，並將產生的中繼資料 ZIP 檔案納入翻譯輸入內容。如需操作說明，請參閱「[產生翻譯的中繼資料](https://docs.cloud.google.com/bigquery/docs/generate-metadata?hl=zh-tw)」。擷取的中繼資料會準確描述物件，因此翻譯工具不需猜測即可解析。
 
 如果無法擷取中繼資料 (例如無法再存取來源系統)，可以問問 Gemini 改為從來源 SQL 推論缺少的 DDL 陳述式。Gemini 會根據物件在查詢中的使用方式推論這些 DDL 陳述式，因此請務必先檢查並驗證這些陳述式，再使用。
 
@@ -606,7 +606,7 @@ gcloud alpha bq migration translate \
 
 如要找出失敗的翻譯，請前往 Google Cloud 控制台 BigQuery 的「Translation details」(翻譯詳細資料) 頁面，然後開啟「Log Messages」(記錄訊息) 分頁。
 
-翻譯服務最適合搭配中繼資料 DDL 使用。如果找不到 SQL 物件定義，轉譯引擎會引發 `RelationNotFound` 或 `AttributeNotFound` 問題。建議使用中繼資料擷取器產生中繼資料套件，確保所有物件定義都存在。建議您先新增中繼資料，再解決大多數翻譯錯誤，因為這個步驟通常可以修正許多因缺少中繼資料而間接造成的其他錯誤。
+翻譯服務最適合搭配中繼資料 DDL 使用。如果找不到 SQL 物件定義，轉譯引擎會引發 `RelationNotFound` 或 `AttributeNotFound` 問題。建議使用中繼資料擷取器產生中繼資料套件，確保所有物件定義都存在。建議您先新增中繼資料，再解決大部分的翻譯錯誤，因為這個步驟通常可以修正許多因缺少中繼資料而間接造成的其他錯誤。
 
 詳情請參閱「[產生翻譯和評估的中繼資料](https://docs.cloud.google.com/bigquery/docs/generate-metadata?hl=zh-tw)」。
 
@@ -830,11 +830,11 @@ bq rm --migration_workflow projects/PROJECT_ID/locations/LOCATION/workflows/WORK
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-24 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-24 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

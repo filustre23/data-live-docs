@@ -24,10 +24,10 @@ Google Ad Manager 連接器的 BigQuery 資料移轉服務支援下列資料移�
 
 | 資料移轉選項 | 支援 |
 | --- | --- |
-| 受支援的報表 | Google Ad Manager 連接器支援從下列報表移轉資料：    * [資料移轉 (Google Ad Manager DT) 檔案](https://support.google.com/admanager/answer/1733124?hl=zh-tw) * [區域資料存取檔案](https://support.google.com/admanager/answer/14260907?hl=zh-tw) * [資料移轉欄位](https://support.google.com/admanager/table/7401123?hl=zh-tw) * [BigQuery 資料移轉服務提供的比對表格](https://docs.cloud.google.com/bigquery/docs/doubleclick-publisher-transformation?hl=zh-tw)。系統會自動建立及更新這些素材資源。 * [使用 PQL 擷取的比對表](https://developers.google.com/doubleclick-publishers/docs/pqlreference?hl=zh-tw#matchtables) * [CompanyService (v201908) 的比對表格](https://developers.google.com/doubleclick-publishers/docs/reference/v201908/CompanyService?hl=zh-tw) * [OrderService (v201908) 的對應表](https://developers.google.com/doubleclick-publishers/docs/reference/v201908/OrderService?hl=zh-tw) * [PlacementService (v201908) 的比對表格](https://developers.google.com/doubleclick-publishers/docs/reference/v201908/PlacementService?hl=zh-tw)   如要瞭解 Google Ad Manager 報表如何轉換為 BigQuery 資料表和檢視表，請參閱「[Google Ad Manager 報表轉換](https://docs.cloud.google.com/bigquery/docs/doubleclick-publisher-transformation?hl=zh-tw)」。 |
+| 受支援的報表 | Google Ad Manager 連接器支援從下列報表移轉資料：    * [資料移轉 (Google Ad Manager DT) 檔案](https://support.google.com/admanager/answer/1733124?hl=zh-tw) * [區域資料存取檔案](https://support.google.com/admanager/answer/14260907?hl=zh-tw) * [資料移轉欄位](https://support.google.com/admanager/table/7401123?hl=zh-tw) * [BigQuery 資料移轉服務提供的比對表格](https://docs.cloud.google.com/bigquery/docs/doubleclick-publisher-transformation?hl=zh-tw)。系統會自動建立及更新這些素材資源。 * [使用 PQL 擷取的比對表格](https://developers.google.com/doubleclick-publishers/docs/pqlreference?hl=zh-tw#matchtables) * [CompanyService (v201908) 的比對表格](https://developers.google.com/doubleclick-publishers/docs/reference/v201908/CompanyService?hl=zh-tw) * [OrderService (v201908) 的比對表格](https://developers.google.com/doubleclick-publishers/docs/reference/v201908/OrderService?hl=zh-tw) * [PlacementService (v201908) 的比對表格](https://developers.google.com/doubleclick-publishers/docs/reference/v201908/PlacementService?hl=zh-tw)   如要瞭解 Google Ad Manager 報表如何轉換為 BigQuery 資料表和檢視表，請參閱「[Google Ad Manager 報表轉換](https://docs.cloud.google.com/bigquery/docs/doubleclick-publisher-transformation?hl=zh-tw)」。 |
 | 重複頻率 | Google Ad Manager 連接器支援每 4 小時移轉一次資料。根據預設，Google Ad Manager 資料移轉作業每 8 小時重複一次。    [設定資料移轉作業](#set_up_a_google_ad_manager_transfer)時，可以設定資料移轉時間。 |
-| 重新整理時間範圍 | 執行資料移轉作業時，Google Ad Manager 連接器會擷取最多 2 天前的 Google Ad Manager 資料。您無法設定這個連接器的重新整理時間範圍。    詳情請參閱「[重新整理時間範圍](#refresh)」。 |
-| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。只要在資料來源的資料保留政策允許範圍內，即可擷取歷來資料。    如要瞭解 Google Ad Manager 的資料保留政策，請參閱「[Google Ad Manager 資料移轉報表](https://support.google.com/admanager/answer/1733124?hl=zh-tw)」。 |
+| 重新整理時間範圍 | 執行資料移轉時，Google Ad Manager 連接器會擷取最多 2 天前的 Google Ad Manager 資料。您無法設定這個連接器的重新整理時間範圍。    詳情請參閱「[重新整理時間範圍](#refresh)」。 |
+| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。您可以擷取資料來源資料保留政策允許範圍內的資料。    如要瞭解 Google Ad Manager 的資料保留政策，請參閱「[Google Ad Manager 資料移轉報表](https://support.google.com/admanager/answer/1733124?hl=zh-tw)」。 |
 
 **注意：**BigQuery 資料移轉服務支援下列 Google Ad Manager DT 檔案分隔符：Tab ( \t )、Pipe ( | )、Caret ( ^ ) 和 Comma ( , )。
 
@@ -37,7 +37,7 @@ Google Ad Manager 連接器的 BigQuery 資料移轉服務支援下列資料移�
 
 ### 重新整理時間範圍
 
-「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果更新時間範圍為三天，且每天都會進行移轉，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
+「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果重新整理時間範圍為三天，且每天執行移轉作業，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
 
 首次執行資料移轉作業時，系統會擷取重新整理期間內的所有可用來源資料。舉例來說，如果更新時間範圍為三天，且您首次執行資料移轉作業，BigQuery 資料移轉服務會擷取三天內的所有來源資料。
 
@@ -45,7 +45,7 @@ Google Ad Manager 連接器的 BigQuery 資料移轉服務支援下列資料移�
 
 ### 資料移轉 (DT) 檔案更新
 
-從 Google Ad Manager 資料移轉 (Google Ad Manager DT) 檔案建立的資料表，可以逐步更新。Google Ad Manager 會將 Google Ad Manager DT 檔案新增至 Cloud Storage bucket。接著，移轉執行作業會將新的 Google Ad Manager DT 檔案，從 Cloud Storage bucket 逐步載入 BigQuery 資料表，不會重新載入已移轉至 BigQuery 資料表的檔案。
+您可以逐步更新從 Google Ad Manager 資料移轉 (Google Ad Manager DT) 檔案建立的資料表。Google Ad Manager 會將 Google Ad Manager DT 檔案新增至 Cloud Storage bucket。接著，移轉執行作業會將新的 Google Ad Manager DT 檔案，從 Cloud Storage bucket 逐步載入 BigQuery 資料表，不會重新載入已移轉至 BigQuery 資料表的檔案。
 
 舉例來說，Google Ad Manager 在凌晨 1:00 將 `file1` 新增至 bucket，並在凌晨 2:00 新增 `file2`。移轉作業在凌晨 3:30 開始，並將 `file1` 和 `file2` 載入 BigQuery。Google Ad Manager 接著會在上午 5:00 新增 `file3`，並在上午 6:00 新增 `file4`。第二次移轉作業會在上午 7:30 開始，並將 `file3` 和 `file4` 附加至 BigQuery，而不是載入所有四個檔案來覆寫資料表。
 
@@ -55,15 +55,15 @@ Google Ad Manager 連接器的 BigQuery 資料移轉服務支援下列資料移�
 
 | 擷取方法 | 說明 | 對照表 |
 | --- | --- | --- |
-| 增量更新 | 每次執行時，都會附加增量更新。舉例來說，當天第一次轉移作業會載入在轉移作業前修改的所有資料，當天第二次轉移作業則會載入在前一次作業後和目前作業前修改的資料。 | `Company`、`Order`、`Placement`、`LineItem`、`AdUnit` |
-| 更新整個表格 | 「更新整個資料表」會每天載入整個資料表一次。舉例來說，當天第一次轉移作業會載入資料表的所有可用資料。當天第二次轉移作業會略過載入這些資料表。 | `AdCategory`、`AudienceSegmentCategory`、`BandwidthGroup`、`Browser`、`BrowserLanguage`、 `DeviceCapability`、`DeviceCategory`、`DeviceManufacturer`、`GeoTarget`、`MobileCarrier`、 `MobileDevice`、`MobileDeviceSubmodel`、`OperatingSystem`、`OperatingSystemVersion`、 `ThirdPartyCompany`、`TimeZone`、`User`、`ProgrammaticBuyer` |
-| 覆寫整個資料表 | 每次執行移轉作業時，整個資料表都會遭到覆寫。 | `AudienceSegment` |
+| 增量更新 | 每次執行時，都會附加增量更新。舉例來說，當天第一次轉移作業會載入轉移作業前修改的所有資料，當天第二次轉移作業則會載入前次作業後和本次作業前修改的資料。 | `Company`、`Order`、`Placement`、`LineItem`、`AdUnit` |
+| 更新整個表格 | 「更新整個資料表」每天會載入整個資料表一次。舉例來說，當天第一次移轉作業會載入資料表的所有可用資料。當天第二次執行移轉作業時，系統會略過載入這些資料表。 | `AdCategory`、`AudienceSegmentCategory`、`BandwidthGroup`、`Browser`、`BrowserLanguage`、 `DeviceCapability`、`DeviceCategory`、`DeviceManufacturer`、`GeoTarget`、`MobileCarrier`、 `MobileDevice`、`MobileDeviceSubmodel`、`OperatingSystem`、`OperatingSystemVersion`、 `ThirdPartyCompany`、`TimeZone`、`User`、`ProgrammaticBuyer` |
+| 覆寫整個資料表 | 每次執行移轉作業時，系統都會覆寫整個資料表。 | `AudienceSegment` |
 
 ## 事前準備
 
 建立 Google Ad Manager 資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * [建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)以儲存 Google Ad Manager 資料。
 * **確認貴機構有權存取 Google Ad Manager 資料移轉 (Google Ad Manager DT) 檔案。**這些檔案會由 Google Ad Manager 團隊傳送至 Cloud Storage bucket。如要存取 Google Ad Manager 資料移轉檔案，請參閱「[Ad Manager 資料移轉報表](https://support.google.com/admanager/answer/1733124?hl=zh-tw)」。Google Ad Manager 小組可能會向您收取額外費用。
 
@@ -118,7 +118,7 @@ Google Ad Manager 連接器的 BigQuery 資料移轉服務支援下列資料移�
   ```
   gdfp-12345678
   ```
-* **網路代碼**：您可以在登入網路時的網址中找出 Google Ad Manager 網路代碼。舉例來說，在網址 `https://admanager.google.com/2032576#delivery` 中，`2032576` 是您的聯播網代碼。詳情請參閱「[開始使用 Google Ad Manager](https://developers.google.com/doubleclick-publishers/docs/start?hl=zh-tw)」。
+* **網路代碼**：您可以在登入網路時的網址中找出 Google Ad Manager 網路代碼。舉例來說，在網址 `https://admanager.google.com/2032576#delivery` 中，`2032576` 就是您的聯播網代碼。詳情請參閱「[開始使用 Google Ad Manager](https://developers.google.com/doubleclick-publishers/docs/start?hl=zh-tw)」。
 
 如要為 Google Ad Manager 建立 BigQuery 資料移轉服務資料移轉作業，請按照下列步驟操作：
 
@@ -157,7 +157,7 @@ Google Ad Manager 連接器的 BigQuery 資料移轉服務支援下列資料移�
 
 選用標記：
 
-* `--service_account_name`：指定要用於 Google Ad Manager 移轉作業驗證的服務帳戶，而非使用者帳戶。
+* `--service_account_name`：指定要用於 Google Ad Manager 移轉驗證的服務帳戶，而非使用者帳戶。
 
 ```
 bq mk --transfer_config \
@@ -175,13 +175,13 @@ bq mk --transfer_config \
 * dataset 是移轉設定的目標資料集。
 * name 是資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改資料移轉時，能夠據此識別即可。
 * parameters 包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。如果是 Google Ad Manager，則必須提供 `bucket` 和 `network_code` 參數。
-  + `bucket`：存放 Google Ad Manager DT 檔案的 Cloud Storage bucket。
+  + `bucket`：包含 Google Ad Manager DT 檔案的 Cloud Storage bucket。
   + `network_code`：聯播網代碼
-  + `load_match_tables`：是否載入對應表。預設為 `True`
+  + `load_match_tables`：是否載入對照表。預設為 `True`
 * data\_source 是資料來源：`dfp_dt` (Google Ad Manager)。
 * service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用的 `project_id` 擁有，且應具備所有[必要權限](#required_permissions)。
 
-**注意：** 您無法使用指令列工具設定通知。
+**注意：**您無法使用指令列工具設定通知。
 
 您還可以提供 `--project_id` 標記來指定特定專案。如果未指定 `--project_id`，系統會採用預設專案。
 

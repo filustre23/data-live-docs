@@ -28,8 +28,8 @@ Google Ads 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 | --- | --- |
 | 受支援的報表 | Google Ads 連接器支援從 [Google Ads API v26](https://developers.google.com/google-ads/api/fields/v26/overview?hl=zh-tw) 的報表轉移資料。 如要瞭解 Google Ads 報表如何轉換為 BigQuery 資料表和檢視表，請參閱「[Google Ads 報表轉換](https://docs.cloud.google.com/bigquery/docs/google-ads-transformation?hl=zh-tw)」。 |
 | 重複頻率 | Google Ads 連接器支援每日資料移轉。    根據預設，資料移轉作業會排定在建立資料移轉作業時執行。您可以在[設定資料移轉作業](#setup-data-transfer)時，設定資料移轉時間。 |
-| 重新整理時間範圍 | 您可以排定資料移轉作業，在執行資料移轉作業時擷取最多 30 天的 Google Ads 廣告資料。[設定資料移轉作業](#setup-data-transfer)時，您可以設定重新整理回溯期的時間長度。    根據預設，Google Ads 連接器的重新整理時間範圍為 7 天。    詳情請參閱「[重新整理時間範圍](#refresh)」。 系統每天會擷取一次[比對表格](https://docs.cloud.google.com/bigquery/docs/google-ads-transformation?hl=zh-tw#google_ads_match_tables)的快照，並儲存在上次執行日期的分區中。 比對表快照不會因回填或使用重新整理回溯期載入的天數而更新。 |
-| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。只要在資料來源的資料保留政策允許範圍內，即可擷取歷來資料。    如要瞭解 Google Ads 的資料保留政策，請參閱「[Google Ads 資料保留政策](https://support.google.com/google-ads/answer/15188209?hl=zh-tw)」。 |
+| 重新整理時間範圍 | 您可以排定資料移轉作業，在執行資料移轉時擷取最多 30 天的 Google Ads 資料。您可以在[設定資料移轉作業](#setup-data-transfer)時，設定重新整理回溯期的時間長度。    根據預設，Google Ads 連接器的重新整理時間範圍為 7 天。    詳情請參閱「[重新整理時間範圍](#refresh)」。 系統每天會擷取一次[比對表格](https://docs.cloud.google.com/bigquery/docs/google-ads-transformation?hl=zh-tw#google_ads_match_tables)的快照，並儲存在上次執行日期的分區中。 系統不會針對回填或使用重新整理時間範圍載入的天數更新對應表快照。 |
+| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。您可以擷取資料來源資料保留政策允許範圍內的資料。    如要瞭解 Google Ads 的資料保留政策，請參閱「[Google Ads 資料保留政策](https://support.google.com/google-ads/answer/15188209?hl=zh-tw)」。 |
 | 每個管理員帳戶的客戶 ID 數 | 8,000  BigQuery 資料移轉服務最多支援每個 Google Ads [管理員帳戶](https://support.google.com/adwords/answer/6139186?hl=zh-tw) (MCC) 有 **8,000 個客戶 ID**。 |
 
 如要將 Google Ads 報表對應到 Google Ads UI 中顯示的項目，請參閱[將報表對應至 Google Ads UI](https://developers.google.com/google-ads/api/docs/conversions/ui-mapping?hl=zh-tw) 一文。
@@ -55,7 +55,7 @@ Google Ads 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 
 建立 Google Ads 資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * [建立 BigQuery 資料移轉服務資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)，用於儲存 Google Ads 廣告資料。
 * 如要設定 Pub/Sub 的移轉作業執行通知，請確認您具備 `pubsub.topics.setIamPolicy` 權限。如果設定電子郵件通知，則不需要 Pub/Sub 權限。詳情請參閱「[BigQuery 資料移轉服務執行通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)」。
 
@@ -91,13 +91,13 @@ Google Ads 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 
 您必須將讀取權限授予移轉設定中使用的 Google Ads 客戶 ID 或[管理員帳戶](https://support.google.com/google-ads/answer/6139186?hl=zh-tw) (MCC)。建立新的移轉設定時，如果使用個別使用者憑證授權，則必須[啟用兩步驟驗證](https://support.google.com/accounts/answer/185839?hl=zh-tw)。
 
-如要授權服務帳戶進行 Google Ads 資料移轉作業，建議您授予服務帳戶 Google Ads 的直接帳戶存取權。詳情請參閱「[直接存取帳戶的授權](https://developers.google.com/google-ads/api/docs/oauth/service-accounts?hl=zh-tw#direct)」。如果移轉設定是透過服務帳戶授權，則不須符合多重驗證 (MFA) 規定，例如兩步驟驗證。
+如要授權服務帳戶進行 Google Ads 資料移轉作業，建議您授予服務帳戶 Google Ads 的直接帳戶存取權。詳情請參閱「[直接存取帳戶的授權](https://developers.google.com/google-ads/api/docs/oauth/service-accounts?hl=zh-tw#direct)」。使用服務帳戶授權的移轉設定，不需要多重驗證 (MFA) 規定，例如兩步驟驗證。
 
 ## 建立 Google Ads 廣告資料移轉作業
 
 如要建立 Google Ads 報表的資料移轉作業，您需要 Google Ads 客戶 ID 或管理員帳戶 (我的客戶中心)。如要瞭解如何擷取 Google Ads 客戶 ID，請參閱「[查看客戶 ID](https://support.google.com/google-ads/answer/1704344?hl=zh-tw)」。
 
-如要為 Google Ads 報表建立資料移轉作業，請選取下列其中一個選項：
+如要建立 Google Ads 報表的資料移轉作業，請選取下列其中一個選項：
 
 ### 控制台
 
@@ -118,7 +118,7 @@ Google Ads 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
       * 如果選取「Custom」(自訂)，請針對要納入這項移轉作業的個別[自訂報表](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#custom_reports)，提供輸出資料表和 Google Ads 查詢。
         + 選用步驟：點選「Add query」(新增查詢) 來新增自訂報表。
         + 選用：在「Refresh window」(重新整理時間範圍) 中，輸入介於 1 至 30 的值。
-5. 在「Destination settings」(目的地設定) 部分，「Dataset」(資料集) 請選取您為了儲存資料而建立的資料集。
+5. 在「Destination settings」(目的地設定) 專區，針對「Dataset」(資料集)選擇您建立來儲存資料的資料集。
 6. 在「Transfer config name」(轉移設定名稱) 部分，「Display name」(顯示名稱) 請輸入資料移轉作業的名稱，例如 `My Transfer`。移轉作業名稱可以是任意值，日後需要修改移轉作業時能夠據此識別。
 7. 在「Schedule options」(排程選項) 專區：
 
@@ -149,11 +149,11 @@ Google Ads 連接器的 BigQuery 資料移轉服務支援下列資料移轉選�
 以下為選用旗標：
 
 * `--project_id`：指定要使用的專案。如未指定旗標，則會使用預設專案。
-* `--table_filter`：指定要納入資料移轉作業的資料表。如未指定旗標，則會納入所有資料表。如要僅納入特定資料表，請使用以逗號分隔的清單 (例如 `Ad`、`Campaign`、`AdGroup`)。如要排除特定資料表，請在值前面加上連字號 (`-`) (例如 `-Ad`、`Campaign`、`AdGroup`)。
+* `--table_filter`：指定要納入資料移轉作業的資料表。如未指定旗標，則會納入所有資料表。如要僅納入特定資料表，請使用以半形逗號分隔的值清單 (例如 `Ad`、`Campaign`、`AdGroup`)。如要排除特定資料表，請在值前面加上連字號 (`-`) (例如 `-Ad`、`Campaign`、`AdGroup`)。
 * `--schedule`：指定查詢的執行頻率。如未指定 `--schedule`，預設值會設為 `every 24 hours`。如要瞭解排程語法，請參閱「[設定排程格式](https://docs.cloud.google.com/appengine/docs/flexible/scheduling-jobs-with-cron-yaml?hl=zh-tw#formatting_the_schedule)」。
 * `--refresh_window_days`：指定移轉設定的重新整理時間範圍 (以天為單位)。預設值為 `7`。
 * `--service_account_name`：指定要用於 Google Ads 移轉驗證的服務帳戶，而非使用者帳戶。
-* `--include_pmax`：指定 `true`，納入最高成效廣告活動報表專屬的資料表。預設值為 `false`。如要進一步瞭解最高成效廣告活動的支援情形，請參閱[最高成效廣告活動支援情形](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#pmax-support)。
+* `--include_pmax`：指定 `true`，納入最高成效廣告活動報表專屬的資料表。預設值為 `false`。如要進一步瞭解最高成效廣告活動的支援情形，請參閱[最高成效廣告活動支援情形](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#pmax-support)的相關說明。
 
 ```
 bq mk \
@@ -185,7 +185,7 @@ bq mk \
 * SCHEDULE 是您希望查詢執行的頻率。如未指定 `--schedule`，預設值為每 24 小時一次，從移轉作業建立時間開始計算。
 * REFRESH\_DAYS 是整數，用於指定移轉設定的重新整理時間範圍 (以天為單位)。預設值為 `7`。
 * SERVICE\_ACCOUNT\_NAME 是用於驗證移轉作業的服務帳戶名稱。服務帳戶必須由用於建立移轉作業的 `project_id` 擁有，且必須具備所有[必要權限](#required_permissions)。
-* PMAX\_ENABLE：指定 `true`，納入最高成效廣告活動報表專屬的資料表。預設值為 `false`。如要進一步瞭解最高成效廣告活動的支援情形，請參閱[最高成效廣告活動支援情形](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#pmax-support)。
+* PMAX\_ENABLE：指定 `true`，納入最高成效廣告活動報表專屬的資料表。預設值為 `false`。如要進一步瞭解最高成效廣告活動的支援情形，請參閱[最高成效廣告活動支援情形](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#pmax-support)的相關說明。
 
 **注意：**您無法使用指令列工具設定通知。
 
@@ -209,4 +209,4 @@ follow the instructions to retrieve an authentication code.`
 
 ### API
 
-請使用 [`projects.locations.transferConfigs.create`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw) 方法，並
+請使用 [`projects.locations.transferConfigs.create`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw) 方

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,27 +10,28 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 執行參數化查詢
 
-BigQuery 的參數化查詢可讓您直接將任意運算式替換為 GoogleSQL 陳述式。傳遞陣列、時間戳記、結構體和範圍等資料類型的參數，可讓您安全地執行使用者輸入內容產生的查詢，同時協助保護資料，防範 [SQL 注入](https://en.wikipedia.org/wiki/SQL_injection)攻擊。
+BigQuery 的參數化查詢可讓您直接將任意運算式替換為 GoogleSQL 陳述式。傳遞陣列、時間戳記、結構體和範圍等資料類型的參數，可讓您安全地執行使用者輸入內容產生的查詢，同時協助保護資料免受 [SQL 注入](https://en.wikipedia.org/wiki/SQL_injection)攻擊。
 
 ## 限制
 
 * 查詢參數僅適用於 [GoogleSQL 語法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql?hl=zh-tw)。
-* 參數無法用來替代 ID、資料欄名稱、資料表名稱或查詢的其他部分。
+* 參數無法取代 ID、資料欄名稱、資料表名稱或查詢的其他部分。
 * 查詢參數值不得為 `NULL`。
 
 ## 在查詢中傳遞參數
 
 如要指定具名參數，請使用 `@` 字元，後接 [ID](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#identifiers)，例如 `@param_name`。或者，您也可以使用預留位置值 `?` 指定位置參數。查詢可以使用位置參數或具名參數，但不能同時使用。
 
-**注意：**為保護可能有機密資訊，當您執行含有參數的查詢時，參數值不會記錄在 BigQuery [記錄](https://docs.cloud.google.com/bigquery/docs/monitoring?hl=zh-tw#logs)中。
+**注意：**為保護可能屬於機密資訊，當您執行含有參數的查詢時，參數值不會記錄在 BigQuery [記錄檔](https://docs.cloud.google.com/bigquery/docs/monitoring?hl=zh-tw#logs)中。
 
-您可以在 BigQuery 中透過下列方式執行參數化查詢：
+您可以在 BigQuery 中，透過下列方式執行參數化查詢：
 
 * Google Cloud 控制台中的 BigQuery Studio 查詢編輯器
 * bq 指令列工具的 `bq query` 指令
@@ -43,7 +44,7 @@ BigQuery 的參數化查詢可讓您直接將任意運算式替換為 GoogleSQL 
 
 如要在 Google Cloud 控制台執行參數化查詢，請在「Query settings」(查詢設定) 中設定參數，然後在 SQL 查詢中參照這些參數，並在每個參數名稱前加上 `@` 字元。
 
-**支援的資料類型**： Google Cloud 控制台僅支援原始資料類型的參數化查詢，例如 `BIGNUMERIC`、`BOOL`、`BYTES`、`DATE`、`DATETIME`、`FLOAT64`、`GEOGRAPHY`、`INT64`、`INTERVAL`、`NUMERIC`、`STRING`、`TIME` 或 `TIMESTAMP`。 Google Cloud 控制台不支援 `ARRAY` 和 `STRUCT` 等複雜資料類型。
+**支援的資料類型**： Google Cloud 控制台僅支援原始資料類型的參數化查詢，例如 `BIGNUMERIC`、`BOOL`、`BYTES`、`DATE`、`DATETIME`、`FLOAT64`、`GEOGRAPHY`、`INT64`、`INTERVAL`、`NUMERIC`、`STRING`、`TIME` 或 `TIMESTAMP`。 Google Cloud 控制台不支援複雜的資料類型，例如`ARRAY`和`STRUCT`。
 
 ## 在 Google Cloud 控制台中新增參數
 
@@ -91,7 +92,7 @@ BigQuery 的參數化查詢可讓您直接將任意運算式替換為 GoogleSQL 
    [啟用 Cloud Shell](https://console.cloud.google.com/?cloudshell=true&hl=zh-tw)
 
    Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw) 工作階段，並顯示指令列提示。Cloud Shell 是已安裝 Google Cloud CLI 的殼層環境，並已設定適用於您目前專案的值。工作階段可能要幾秒鐘的時間才能初始化。
-2. 請使用 `--parameter`，以 `name:type:value` 的格式來提供參數的值。如果名稱留空，則會產生位置參數。如果省略類型，系統會假設為 `STRING`。
+2. 請使用 `--parameter`，以 `name:type:value` 的格式來提供參數的值。如果名稱留空，則會產生位置參數。可以省略類型，假設為 `STRING`。
 
    `--parameter` 旗標必須與 `--use_legacy_sql=false` 旗標搭配使用，才能指定 GoogleSQL 語法。
 
@@ -677,7 +678,7 @@ Google Cloud 控制台不支援參數化查詢中的陣列。
         10;'
    ```
 
-   請務必用單引號括住陣列類型宣告，以免指令輸出意外由 `>` 字元重新導向至檔案。
+   請務必用單引號括住陣列類型宣告，以免指令輸出意外被 `>` 字元重新導向至檔案。
 
 ### API
 
@@ -843,5 +844,5 @@ func queryWithArrayParams(w io.Writer, projectID string) error {
 	if err != nil {
 		return err
 	}
-	if err := status.
+	if err :=
 ```

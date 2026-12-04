@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,17 +10,18 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用 Storage Write API (gRPC) 串流資料
 
-[BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw) 可讓您持續將資料串流至 BigQuery 資料表，以便以最低延遲時間查詢記錄。視工作負載需求而定，您可以使用預設串流進行至少一次寫入，或建立已提交類型的串流，並使用串流偏移量進行僅需處理一次的傳遞。
+[BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw) 可讓您持續將資料串流至 BigQuery 資料表，以便以最短的延遲時間查詢記錄。視工作負載需求而定，您可以使用預設串流進行至少一次寫入，或建立已提交類型的串流，並使用串流偏移量進行僅需處理一次的傳遞。
 
-## 使用預設串流，確保至少一次語意
+## 使用預設串流，確保語意至少執行一次
 
-如果應用程式可以接受目的地資料表出現重複記錄，建議您在串流情境中使用[預設串流](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw#default_stream)。預設串流會使用已提交類型，因此只要伺服器確認寫入要求，即可查詢記錄，不需僅限一次傳送。
+如果應用程式可以接受目的地資料表出現重複記錄，建議在串流情境中使用[預設串流](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw#default_stream)。預設串流會使用已提交類型，因此只要伺服器確認寫入要求，即可查詢記錄，不需僅限一次傳送。
 
 下列程式碼說明如何將資料寫入預設串流：
 
@@ -648,40 +649,40 @@ let writer = client
     .await?;
 ```
 
-## 使用已提交類型，確保僅一次語意
+## 使用已提交類型，確保「僅限一次」語意
 
-如需僅一次寫入語意，請建立已提交類型的寫入串流。在已提交類型中，用戶端收到後端確認後，即可查詢記錄。
+如需僅限一次寫入語意，請建立已提交類型的寫入串流。在已提交類型中，用戶端收到後端確認後，即可查詢記錄。
 
 「已提交」類型會使用記錄偏移，在串流中僅傳送一次訊息。應用程式會使用記錄偏移，在每次呼叫 [`AppendRows`](https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1?hl=zh-tw#google.cloud.bigquery.storage.v1.BigQueryWrite.AppendRows) 時指定下一個附加偏移。只有在偏移值與下一個附加偏移值相符時，系統才會執行寫入作業。詳情請參閱「[管理串流偏移，實現僅一次語意](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw#manage_stream_offsets_to_achieve_exactly-once_semantics)」。
 
-如未提供偏移值，記錄會附加至串流目前的結尾。在這種情況下，如果附加要求傳回錯誤，重試可能會導致記錄在串流中出現多次。
+如未提供偏移，記錄會附加至串流目前的結尾。在這種情況下，如果附加要求傳回錯誤，重試可能會導致記錄在串流中出現多次。
 
 如要使用承諾類型，請按照下列步驟操作：
 
 ### Java
 
 1. 呼叫 `CreateWriteStream`，以已提交類型建立一或多個串流。
-2. 針對每個串流，在迴圈中呼叫 `AppendRows`，以批次寫入記錄。
-3. 為每個串流呼叫 `FinalizeWriteStream`，以釋出串流。呼叫這個方法後，您就無法再將任何資料列寫入串流。在 committed 類型中，這個步驟為選用，但有助於避免超過有效串流的限制。詳情請參閱「[限制串流建立速率](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw#limit_the_rate_of_stream_creation)」。
+2. 針對每個串流，在迴圈中呼叫 `AppendRows`，以寫入多批記錄。
+3. 為每個串流呼叫 `FinalizeWriteStream`，以釋出串流。呼叫這個方法後，您就無法再將任何資料列寫入串流。在 Committed 類型中，這個步驟為選用，但有助於避免超過有效串流的限制。詳情請參閱「[限制串流建立速率](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw#limit_the_rate_of_stream_creation)」。
 
 ### Node.js
 
 1. 呼叫 `createWriteStreamFullResponse`，以已提交類型建立一或多個串流。
-2. 針對每個串流，在迴圈中呼叫 `appendRows`，以批次寫入記錄。
+2. 針對每個串流，在迴圈中呼叫 `appendRows`，以寫入多批記錄。
 3. 為每個串流呼叫 `finalize`，以釋出串流。呼叫這個方法後，您就無法再將任何資料列寫入串流。在 Committed 類型中，這個步驟為選用，但有助於避免超過有效串流的限制。詳情請參閱「[限制串流建立速率](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw#limit_the_rate_of_stream_creation)」。
 
 ### Rust
 
 1. 在 `Write` 用戶端上呼叫 `create_stream`，並建構 `CommittedWriter`，以建立一或多個已提交類型的串流。
-2. 針對每個串流，在迴圈中呼叫 `append`，以批次寫入記錄。
-3. 為每個串流呼叫 `finalize`，以釋出串流。呼叫這個方法後，您就無法再將任何資料列寫入串流。在 committed 類型中，這個步驟為選用，但有助於避免超過有效串流的限制。詳情請參閱「[限制串流建立速率](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw#limit_the_rate_of_stream_creation)」。
+2. 針對每個串流，在迴圈中呼叫 `append`，以寫入多批記錄。
+3. 為每個串流呼叫 `finalize`，以釋出串流。呼叫這個方法後，您就無法再將任何資料列寫入串流。在 Committed 類型中，這個步驟為選用，但有助於避免超過有效串流的限制。詳情請參閱「[限制串流建立速率](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw#limit_the_rate_of_stream_creation)」。
 
 您無法明確刪除串流。串流會遵循系統定義的存留時間 (TTL)：
 
 * 如果串流沒有流量，已修訂串流的存留時間為三天。
-* 如果串流沒有流量，緩衝串流的預設存留時間為七天。
+* 根據預設，如果緩衝串流沒有流量，存留時間為七天。
 
-下列程式碼說明如何使用承諾類型：
+下列程式碼說明如何使用已提交類型：
 
 ### Java
 

@@ -10,19 +10,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 使用矩陣分解模型，根據明確意見回饋建立建議 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
 
-本教學課程說明如何建立[矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw)，並使用 [`movielens1m`](https://grouplens.org/datasets/movielens/1m/) 資料集中的客戶電影評分訓練模型。接著，您可以使用矩陣分解模型，為使用者產生電影推薦。
+您可以在 BigQuery ML 中使用[矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw)，預測使用者偏好並產生個人化推薦。本教學課程說明如何建立矩陣分解模型，並使用 [`movielens1m`](https://grouplens.org/datasets/movielens/1m/) 資料集訓練模型、評估模型效能，以及使用顧客評分做為明確意見回饋，產生電影推薦。
 
-使用顧客提供的評分訓練模型，稱為使用「明確回饋」訓練。當您使用明確回饋做為訓練資料時，系統會使用[交替最小平方法演算法](https://en.wikipedia.org/wiki/Matrix_completion#Alternating_least_squares_minimization)訓練矩陣分解模型。
+使用明確回饋做為訓練資料時，矩陣分解模型會使用[交替最小平方法演算法](https://en.wikipedia.org/wiki/Matrix_completion#Alternating_least_squares_minimization)進行訓練。
 
-**重要事項：**您必須具備預留項目，才能使用矩陣分解模型。詳情請參閱「[定價](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw#pricing)」。
+**重要事項：**您必須具備預留項目，才能使用矩陣分解模型。詳情請參閱[這篇文章](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw#pricing)，瞭解定價相關資訊。
 
 ## 目標
 
-本教學課程會逐步引導您完成下列工作：
-
 * 使用 `CREATE MODEL` 陳述式建立矩陣分解模型。
 * 使用 [`ML.EVALUATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw)評估模型。
-* 使用模型搭配 [`ML.RECOMMEND` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-recommend?hl=zh-tw)，為使用者產生電影推薦。
+* 使用模型搭配 [`ML.RECOMMEND` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-recommend?hl=zh-tw)，為使用者生成電影推薦。
 
 ## 費用
 
@@ -56,7 +54,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
@@ -76,7 +75,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 1. 新專案會自動啟用 BigQuery。如要在現有專案中啟用 BigQuery，請前往
 
@@ -116,14 +116,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -158,7 +158,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -201,7 +201,7 @@ bqclient.create_dataset("bqml_tutorial", exists_ok=True)
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -273,7 +273,7 @@ except google.api_core.exceptions.NotFound:
 
 * `user_id`：使用者 ID。
 * `item_id`：電影 ID。
-* `rating`：使用者給予項目的明確評分 (1 到 5)。
+* `rating`：使用者對項目的明確評分 (1 到 5)。
 
 請按照下列步驟建立模型：
 
@@ -303,7 +303,7 @@ except google.api_core.exceptions.NotFound:
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -346,7 +346,7 @@ ml.create_model(
 
 您也可以在Google Cloud 控制台查看模型的訓練統計資料。
 
-機器學習演算法會使用不同參數，建立多個模型疊代，然後選取[損失](https://en.wikipedia.org/wiki/Loss_function)最低的模型版本。這項程序稱為經驗風險最小化。模型的訓練統計資料會顯示與模型各疊代相關聯的損失。
+機器學習演算法會使用不同參數，建立多個模型疊代，然後選取[損失](https://en.wikipedia.org/wiki/Loss_function)最低的模型版本，藉此建立模型。這項程序稱為經驗風險最小化。模型的訓練統計資料會顯示與模型各疊代相關聯的損失。
 
 請按照下列步驟查看模型的訓練統計資料：
 
@@ -356,8 +356,8 @@ ml.create_model(
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和「`bqml_tutorial`」資料集。
-4. 點按「模型」分頁標籤。
+3. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和 `bqml_tutorial` 資料集。
+4. 按一下「Models」分頁標籤。
 5. 依序點選「`mf_explicit`」模型和「訓練」分頁標籤
 6. 在「檢視方式」部分，按一下「表格」。結果應大致如下：
 
@@ -375,7 +375,7 @@ ml.create_model(
    +-----------+--------------------+--------------------+
    ```
 
-   「Training Data Loss」(訓練資料損失) 欄代表模型訓練後計算出的損失指標。由於這是矩陣分解模型，因此這個資料欄會顯示[均方誤差](https://developers.google.com/machine-learning/glossary/?hl=zh-tw#MSE)。
+   「Training Data Loss」(訓練資料遺失) 欄代表模型訓練後計算出的遺失指標。由於這是矩陣分解模型，因此這個資料欄會顯示[均方誤差](https://developers.google.com/machine-learning/glossary/?hl=zh-tw#MSE)。
 
 您也可以使用 [`ML.TRAINING_INFO` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-train?hl=zh-tw)查看模型訓練統計資料。
 
@@ -418,7 +418,7 @@ ml.create_model(
    +---------------------+---------------------+------------------------+-----------------------+--------------------+--------------------+
    ```
 
-   評估結果中的重要指標是 [R2 分數](https://en.wikipedia.org/wiki/Coefficient_of_determination)。R2 分數是統計測量數，可判斷線性迴歸預測是否接近實際資料。如果值為 `0`，表示模型無法解釋回應資料在平均值附近的變異性。如果值為 `1`，表示模型可解釋平均值附近的所有回應資料變異。
+   評估結果中的重要指標是 [R2 分數](https://en.wikipedia.org/wiki/Coefficient_of_determination)。R2 分數是統計測量數，可判斷線性迴歸預測是否接近實際資料。如果值為 `0`，表示模型無法解釋回應資料在平均值附近的變異性。如果值為 `1`，表示模型可解釋平均值附近所有回應資料的變異性。
 
    如要進一步瞭解 `ML.EVALUATE` 函式輸出內容，請參閱「[輸出內容](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw#output)」。
 
@@ -426,7 +426,7 @@ ml.create_model(
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -453,7 +453,7 @@ ml.evaluate(
 # 0.485403	                0.395052	        0.025515	            0.390573	        0.68343	        0.68343
 ```
 
-## 取得部分使用者與項目組合的預測評分
+## 取得部分使用者/項目組合的預測評分
 
 取得五位使用者對每部電影的預測評分。
 
@@ -499,7 +499,7 @@ ml.evaluate(
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -535,7 +535,7 @@ ml.recommend(
 
 ## 生成建議
 
-使用預測評分，為每位使用者產生前五名推薦電影。
+根據預測評分，為每位使用者產生前五部推薦電影。
 
 ### SQL
 
@@ -544,7 +544,7 @@ ml.recommend(
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 將預測評分寫入資料表。在查詢編輯器中，貼上以下查詢，然後點選「Run」(執行)：
+2. 將預測評分寫入資料表。在查詢編輯器中貼上以下查詢，然後點選「Run」(執行)：
 
    ```
    CREATE OR REPLACE TABLE `bqml_tutorial.recommend`
@@ -554,7 +554,7 @@ ml.recommend(
    FROM
    ML.RECOMMEND(MODEL `bqml_tutorial.mf_explicit`);
    ```
-3. 將預測評分與電影資訊結合，並選取每位使用者前五名的結果。在查詢編輯器中，貼上以下查詢，然後點選「Run」(執行)：
+3. 將預測評分與電影資訊結合，並選取每位使用者前五名的結果。在查詢編輯器中貼上以下查詢，然後點選「Run」(執行)：
 
 ```
   SELECT
@@ -603,12 +603,12 @@ ml.recommend(
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
 
-使用 [`bigframes.bigquery.ml.recommend`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.ml.recommend.html#bigframes.bigquery.ml.recommend) 函式取得預測評分，然後與電影資訊彙整，選出每位使用者的前五名結果。
+使用 [`bigframes.bigquery.ml.recommend`](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.ml.recommend.html#bigframes.bigquery.ml.recommend) 函式取得預測評分，然後與電影資訊彙整，為每位使用者選出前五項結果。
 
 ```
 import bigframes.pandas as bpd
@@ -705,11 +705,11 @@ top_movies[["user_id", "movie_title", "genre", "predicted_rating"]]
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

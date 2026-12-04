@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -505,4 +506,3 @@ the model are used for the warm start run.
 
 In a warm start run, the iteration numbers are reset to start from zero. Use
 the training run or iteration information returned by the
-[<](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-train)

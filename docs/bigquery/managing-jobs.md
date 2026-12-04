@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 管理工作機會
 
@@ -26,7 +27,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 每當您[載入](https://docs.cloud.google.com/bigquery/docs/loading-data?hl=zh-tw)、[匯出](https://docs.cloud.google.com/bigquery/exporting-data-from-bigquery?hl=zh-tw)、[查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw)或[複製資料](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy-table)時，BigQuery 都會自動建立、排定及執行工作，追蹤工作進度。
 
-由於工作可能需要很長時間才能完成，因此會以非同步方式執行，並可輪詢其狀態。較短的動作 (例如列出資源或取得中繼資料) 不會以工作形式管理。
+由於工作可能需要很長時間才能完成，因此會以非同步方式執行，並可輪詢其狀態。較短的動作 (例如列出資源或取得中繼資料) 不會做為工作管理。
 
 提交工作後，工作會處於下列其中一種狀態：
 
@@ -79,7 +80,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * `bigquery.jobs.update`
   ，即可取消任何工作。
 * `bigquery.jobs.listAll`
-  ，即可列出所有工作，並擷取任何使用者提交的工作中繼資料。如要查看所有工作的詳細資料，也必須具備 `bigquery.jobs.list` 權限。
+  ：可列出所有工作，並擷取任何使用者提交的工作中繼資料。如要查看所有工作的詳細資料，也必須具備 `bigquery.jobs.list` 權限。
 * `bigquery.jobs.list`
   ，即可列出所有工作，並擷取任何使用者提交的工作中繼資料。如果是其他使用者提交的工作，詳細資料和中繼資料會經過遮蓋。
 * `bigquery.jobs.listExecutionMetadata`
@@ -97,7 +98,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 您可以使用 Google Cloud 控制台、bq 指令列工具、API 或用戶端程式庫查看工作詳細資料。詳細資料包括資料和中繼資料，例如工作類型、工作狀態和建立工作的使用者。
 
-**注意：**本節說明的工作詳細資料，會提供專案層級的所有工作活動永久記錄。或者，您也可以在 BigQuery Studio 查詢編輯器的「Query results」(查詢結果) 窗格中，查看特定工作階段的近期記錄。
+**注意：**本節說明的工作詳細資料，提供專案層級的所有工作活動永久記錄。或者，您也可以在 BigQuery Studio 查詢編輯器的「Query results」(查詢結果) 窗格中，查看特定工作階段的近期記錄。
 
 如要查看工作詳細資料，請按照下列步驟操作：
 
@@ -145,7 +146,7 @@ bq --location=LOCATION show --job=true JOB_ID
 
 **範例**
 
-下列指令會取得在 `myproject` 執行的工作 `US.bquijob_123x456_123y123z123c` 摘要資訊：
+下列指令會取得在 `myproject` 中執行的工作 `US.bquijob_123x456_123y123z123c` 摘要資訊：
 
 ```
 bq show --job=true myproject:US.bquijob_123x456_123y123z123c
@@ -364,7 +365,7 @@ def get_job(
 
 ## 列出工作
 
-BigQuery 會儲存專案中所有位置、所有工作的六個月工作記錄。工作記錄包含處於 `RUNNING` 狀態的工作，以及 `DONE` 的工作 (狀態會回報為 `SUCCESS` 或 `FAILURE`)。
+BigQuery 會儲存專案中所有工作在所有位置的六個月工作記錄。工作記錄包含處於 `RUNNING` 狀態的工作，以及 `DONE` 的工作 (狀態會回報為 `SUCCESS` 或 `FAILURE`)。
 
 如要列出專案中的工作，請按照下列步驟操作：
 
@@ -375,7 +376,7 @@ BigQuery 會儲存專案中所有位置、所有工作的六個月工作記錄�
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中，點選「工作記錄」。
-4. 如要列出專案中的所有工作，請按一下「Project history」(專案記錄)。如果您不是專案擁有者，可能沒有權限查看專案的所有工作。最近的工作會優先列出。
+4. 如要列出專案中的所有工作，請按一下「Project history」(專案記錄)。如果您不是專案擁有者，可能沒有權限查看專案的所有工作。系統會優先列出最近的工作。
 5. 如要列出工作，請按一下「Personal history」(個人記錄)。
 
 ### bq
@@ -824,9 +825,9 @@ def cancel_job(
     print(f"{job.location}:{job.job_id} cancelled")
 ```
 
-## 刪除工作的中繼資料
+## 刪除工作中繼資料
 
-您可以使用 bq 指令列工具和 Python 用戶端程式庫，刪除特定工作的中繼資料。BigQuery 會保留過去 6 個月內執行的工作記錄。您可以使用這個方法，移除查詢陳述式中可能存在的機密資訊。工作完成後，才能刪除工作中繼資料。如果工作已建立子項工作，子項工作也會一併刪除。不允許刪除子項工作。只能刪除父項或頂層工作。
+您可以使用 bq 指令列工具和 Python 用戶端程式庫，刪除特定工作的中繼資料。BigQuery 會保留過去 6 個月內執行的工作記錄。您可以使用這個方法，移除查詢陳述式中可能存在的機密資訊。工作中繼資料只能在工作完成後刪除。如果工作已建立子項工作，子項工作也會一併刪除。不允許刪除子項工作。只能刪除父項或頂層工作。
 
 如要刪除工作中繼資料，請按照下列步驟操作：
 
@@ -934,15 +935,16 @@ except exceptions.NotFound:
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-19 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-19 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

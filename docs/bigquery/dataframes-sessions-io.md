@@ -20,7 +20,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## BigQuery 工作階段
 
-BigQuery DataFrames 會在內部使用本機工作階段物件來管理中繼資料。每個 [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) 和 [`Series`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.Series.html) 物件都會連線至工作階段，每個工作階段都會連線至[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)，而工作階段中的每個查詢都會在您建立工作階段的位置執行。請使用下列程式碼範例手動建立工作階段，並用於載入資料：
+BigQuery DataFrames 會在內部使用本機會話群組物件來管理中繼資料。每個 [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) 和 [`Series`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.Series.html) 物件都會連線至工作階段，每個工作階段都會連線至[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)，而工作階段中的每項查詢都會在您建立工作階段的位置執行。請使用下列程式碼範例手動建立工作階段，並用於載入資料：
 
 ```
 import bigframes
@@ -40,7 +40,7 @@ df1 = session.read_gbq("bigquery-public-data.ml_datasets.penguins")
 df2 = bpd.DataFrame({"my_col": [1, 2, 3]}, session=session)
 ```
 
-即使使用相同設定初始化多個工作階段例項，也無法合併這些例項的資料。下列程式碼範例顯示，嘗試合併不同工作階段例項的資料會導致錯誤：
+即使使用相同設定初始化，也無法合併多個工作階段例項的資料。下列程式碼範例顯示，嘗試合併不同工作階段例項的資料會導致錯誤：
 
 ```
 import bigframes
@@ -153,7 +153,7 @@ df.to_pandas(dry_run=True)
 
 ## 讀取及寫入檔案
 
-您可以將相容檔案中的資料讀取至 BigQuery DataFrame。這些檔案可以位於本機電腦或 Cloud Storage。請使用下列程式碼範例，從 CSV 檔案讀取資料：
+您可以將相容檔案中的資料讀取至 BigQuery DataFrames。這些檔案可以位於本機電腦或 Cloud Storage 中。請使用下列程式碼範例，從 CSV 檔案讀取資料：
 
 ```
 import bigframes.pandas as bpd
@@ -162,7 +162,7 @@ import bigframes.pandas as bpd
 df = bpd.read_csv("gs://cloud-samples-data/bigquery/us-states/us-states.csv")
 ```
 
-如要使用 [`to_csv`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.to_csv.html) 方法將 BigQuery DataFrame 儲存至本機檔案或 Cloud Storage 檔案，請使用下列程式碼範例：
+如要使用 [`to_csv`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.to_csv.html) 方法將 BigQuery DataFrames 儲存至本機檔案或 Cloud Storage 檔案，請使用下列程式碼範例：
 
 ```
 import bigframes.pandas as bpd
@@ -196,7 +196,7 @@ WHERE sex = 'MALE'
 df = bpd.read_gbq(sql)
 ```
 
-**注意：** 如果在呼叫 [`read_gbq()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq.html)、[`read_gbq_table()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq_table.html) 或 [`read_gbq_query()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq_query.html) 函式時指定資料表，且在呼叫函式前未設定 [`bigframes.pandas.options.bigquery.location`](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html#bigframes._config.BigQueryOptions.location) 屬性，BigQuery DataFrames 會自動將 [`bigframes.pandas.options.bigquery.location`](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html#bigframes._config.BigQueryOptions.location) 屬性設為資料表的位置。如要瞭解如何手動指定位置，請參閱「[全域工作階段](#global-session)」。
+**注意：**如果在呼叫 [`read_gbq()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq.html)、[`read_gbq_table()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq_table.html) 或 [`read_gbq_query()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.read_gbq_query.html) 函式時指定資料表，且在呼叫函式前未設定 [`bigframes.pandas.options.bigquery.location`](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html#bigframes._config.BigQueryOptions.location) 屬性，BigQuery DataFrames 會自動將 [`bigframes.pandas.options.bigquery.location`](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html#bigframes._config.BigQueryOptions.location) 屬性設為資料表的位置。如要瞭解如何手動指定位置，請參閱「[全域工作階段](#global-session)」。
 
 如要將 [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) 物件儲存至 BigQuery 資料表，請使用 [`DataFrame`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.html) 物件的 [`to_gbq()`](https://dataframes.bigquery.dev/reference/api/bigframes.pandas.DataFrame.to_gbq.html) 方法。以下程式碼範例說明如何執行這項操作：
 
@@ -222,11 +222,11 @@ df.to_gbq(f"{YOUR_PROJECT_ID}.{YOUR_DATASET_ID}.{YOUR_TABLE_NAME}")
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

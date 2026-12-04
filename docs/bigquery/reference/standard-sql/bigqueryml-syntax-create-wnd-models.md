@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -433,4 +434,4 @@ An `ARRAY` of `STRUCT` values. Each `STRUCT` contains a
 specifies the weight for that class label. A weight must be present for every
 class label. The weights are not required to add up to 1.
 
-A `CLASS_WEIGHTS` value might look like the following example
+A `CLASS_WEIGHTS` value migh

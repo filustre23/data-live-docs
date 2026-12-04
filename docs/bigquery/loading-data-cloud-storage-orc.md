@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,13 +10,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 從 Cloud Storage 載入 ORC 資料
 
-BigQuery 可讓您將 Cloud Storage 中的 [ORC](http://orc.apache.org) 資料載入新的資料表或分區，或附加至現有資料表或分區，或覆寫現有資料表或分區。ORC 是開放原始碼的欄導向資料格式，廣泛用於 Hadoop 生態系統。在擷取期間，BigQuery 會將資料轉換為 [Capacitor](https://cloud.google.com/blog/products/bigquery/inside-capacitor-bigquerys-next-generation-columnar-storage-format?hl=zh-tw) (BigQuery 的儲存格式) 的資料欄格式，以便查詢和分析。
+BigQuery 可讓您將 Cloud Storage 中的 [ORC](http://orc.apache.org) 資料載入新的資料表或分區，或附加至現有資料表或分區，或覆寫現有資料表或分區。ORC 是開放原始碼的欄式資料格式，廣泛用於 Hadoop 生態系統。在擷取期間，BigQuery 會將資料轉換為 [Capacitor](https://cloud.google.com/blog/products/bigquery/inside-capacitor-bigquerys-next-generation-columnar-storage-format?hl=zh-tw) (BigQuery 的儲存格式) 的欄格式，以便查詢和分析。
 
 如要瞭解如何從本機檔案載入 ORC 資料，請參閱「[從本機資料來源將資料載入 BigQuery](https://docs.cloud.google.com/bigquery/docs/loading-data-local?hl=zh-tw)」。
 
@@ -29,15 +30,15 @@ BigQuery 可讓您將 Cloud Storage 中的 [ORC](http://orc.apache.org) 資料�
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備必要權限，可執行本文件中的各項工作，並建立資料集來儲存資料。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限，並建立資料集來儲存資料。
 
 ### 所需權限
 
-如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如果您是從 Cloud Storage 載入資料，也需要 IAM 權限，才能存取含有資料的 bucket。
+如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如要從 Cloud Storage 載入資料，您也需要 IAM 權限，才能存取含有資料的 bucket。
 
 #### 將資料載入 BigQuery 的權限
 
-如要將資料載入新的 BigQuery 資料表或分區，或附加或覆寫現有資料表或分區，您必須具備下列 IAM 權限：
+如要將資料載入新的 BigQuery 資料表或分區，或附加/覆寫現有資料表或分區，您必須具備下列 IAM 權限：
 
 * `bigquery.tables.create`
 * `bigquery.tables.updateData`
@@ -58,7 +59,7 @@ BigQuery 可讓您將 Cloud Storage 中的 [ORC](http://orc.apache.org) 資料�
 
 ### 從 Cloud Storage 載入資料的權限
 
-如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的[儲存空間管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin)  (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備從 Cloud Storage bucket 載入資料所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -137,26 +138,26 @@ ORC 檔案中的資料上傳至 BigQuery 後，不會保持壓縮狀態。資料
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「資料集資訊」部分，點選 add\_box「建立資料表」。
+3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
 5. 在「建立資料表」窗格中，指定下列詳細資料：
 
 1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Google Cloud Storage」。接著，按照下列步驟操作：
    1. 從 Cloud Storage bucket 選取檔案，或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且該資料集包含您要建立、附加或覆寫的資料表。
-   2. 在「File format」(檔案格式) 選取「ORC」。
+   2. 在「File format」(檔案格式) 部分，選取「ORC」。
 2. 在「Destination」(目的地) 部分，指定下列詳細資料：
-   1. 在「Dataset」(資料集) 部分，選取要在其中建立資料表的資料集。
+   1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
 3. 在「Schema」(結構定義) 區段中，無需採取任何行動。結構定義在 ORC 檔案中會自行描述。
-4. 選用：指定**分區和叢集設定**。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
+4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
 5. 按一下「進階選項」，然後執行下列操作：
    * 讓「Write preference」(寫入偏好設定) 的 [Write if empty] (空白時寫入) 選項維持在已選取狀態。這個選項會建立新資料表，並將資料載入其中。
    * 如要忽略資料列中未出現在資料表結構定義的值，請選取「Unknown values」(不明的值)。
    * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，即可使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 6. 點選「建立資料表」。
 
-**注意：** 使用Google Cloud 控制台將資料載入空白資料表時，您無法新增標籤、說明、資料表到期時間或分區到期時間。  
+**注意：**使用Google Cloud 控制台將資料載入空白資料表時，無法新增標籤、說明、資料表到期日或分區到期日。  
   
 資料表建立後，您可以更新資料表的到期時間、說明和標籤，但無法在使用 Google Cloud 控制台建立資料表後新增分區到期時間。詳情請參閱「[管理資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)」。
 
@@ -188,7 +189,7 @@ ORC 檔案中的資料上傳至 BigQuery 後，不會保持壓縮狀態。資料
 
 其他選用標記包括：
 
-* `--time_partitioning_type`：針對資料表啟用時間分區並設定分區類型。可能的值為 `HOUR`、`DAY`、`MONTH` 和 `YEAR`。建立依 `DATE`、`DATETIME` 或 `TIMESTAMP` 資料欄分區的資料表時，可以選擇是否使用這個旗標。時間分區的預設分區類型為 `DAY`。您無法變更現有資料表的分區規格。
+* `--time_partitioning_type`：針對資料表啟用時間分區並設定分區類型。可能的值為 `HOUR`、`DAY`、`MONTH` 和 `YEAR`。建立依 `DATE`、`DATETIME` 或 `TIMESTAMP` 資料欄分區的資料表時，這個旗標為選用。時間分區的預設分區類型為 `DAY`。您無法變更現有資料表的分區規格。
 * `--time_partitioning_expiration`：這是一個整數，用來指定系統應在何時刪除時間分區 (以秒為單位)。到期時間為分區的世界標準時間日期加上整數值。
 * `--time_partitioning_field`：用於建立分區資料表的 `DATE` 或 `TIMESTAMP` 欄。如果啟用時間分區，但未提供這個值，系統會建立擷取時間分區資料表。
 * `--require_partition_filter`：這個選項啟用後，系統會要求使用者加入 `WHERE` 子句，以指定要查詢的分區。使用分區篩選器可以降低成本並提升效能。詳情請參閱「[在查詢中要求分區篩選器](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw)」。
@@ -277,12 +278,12 @@ path_to_source
 
 1. 建立指向 Cloud Storage 中來源資料的 `load` 工作。
 2. (選用) 在[工作資源](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs?hl=zh-tw)的 `jobReference` 區段中，於 `location` 屬性指定[位置](https://docs.cloud.google.com/bigquery/docs/dataset-locations?hl=zh-tw)。
-3. `source URIs` 屬性必須是完整的，且必須符合下列格式：`gs://bucket/object`。每個 URI 都可以包含一個「\*」[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
+3. `source URIs` 屬性必須是完整的，且必須符合下列格式：`gs://bucket/object`。每個 URI 可包含一個「\*」[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
 4. 將 `sourceFormat` 屬性設為 `ORC`，以指定 ORC 資料格式。
 5. 如要檢查工作狀態，請呼叫 [`jobs.get(job_id*)`](https://docs.cloud.google.com/bigquery/docs/reference/v2/jobs/get?hl=zh-tw)，其中 job\_id 是初始要求傳回的工作 ID。
 
    * 如果是 `status.state = DONE`，代表工作已順利完成。
-   * 如果出現 `status.errorResult` 屬性，表示要求失敗，且該物件會包含說明錯誤原因的資訊。如果要求執行失敗，系統就不會建立任何資料表，也不會載入任何資料。
+   * 如果出現 `status.errorResult` 屬性，表示要求失敗，且該物件會包含錯誤資訊。如果要求執行失敗，系統就不會建立任何資料表，也不會載入任何資料。
    * 如果未出現 `status.errorResult`，代表工作順利完成，但可能有一些不嚴重的錯誤，例如少數資料列在匯入時發生問題。不嚴重的錯誤都會列在已傳回工作物件的 `status.errors` 屬性中。
 
 **API 附註：**
@@ -631,19 +632,19 @@ end
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「資料集資訊」部分，點選 add\_box「建立資料表」。
+3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
 5. 在「建立資料表」窗格中，指定下列詳細資料：
 
 1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Google Cloud Storage」。接著，按照下列步驟操作：
    1. 從 Cloud Storage bucket 選取檔案，或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且該資料集包含您要建立、附加或覆寫的資料表。
-   2. 在「File format」(檔案格式) 選取「ORC」。
+   2. 在「File format」(檔案格式) 部分，選取「ORC」。
 **注意：**附加或覆寫資料表時，可以修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。2. 在「Destination」(目的地) 部分，指定下列詳細資料：
-   1. 在「Dataset」(資料集) 部分，選取要在其中建立資料表的資料集。
+   1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
 3. 在「Schema」(結構定義) 區段中，無需採取任何行動。結構定義在 ORC 檔案中會自行描述。
-**注意：**附加或覆寫資料表時，可以修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。4. 選用：指定**分區和叢集設定**。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。您無法透過附加或覆寫資料表，將資料表轉換為分區或分群資料表。 Google Cloud 控制台不支援在載入工作中附加或覆寫分區或分群資料表。
+**注意：**附加或覆寫資料表時，可以修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。您無法透過附加或覆寫的方式，將資料表轉換為分區或分群資料表。 Google Cloud 控制台不支援在載入工作中附加或覆寫分區或分群資料表。
 5. 按一下「進階選項」，然後執行下列操作：
    * 在「Write preference」(寫入偏好設定) 部分，選擇「Append to table」(附加至資料表) 或「Overwrite table」(覆寫資料表)。
    * 如要忽略資料列中未出現在資料表結構定義的值，請選取「Unknown values」(不明的值)。
@@ -671,7 +672,7 @@ end
 
 ### bq
 
-如要覆寫資料表，請輸入 `bq load` 指令並加上 `--replace` 旗標。如要附加資料至資料表，使用 `--noreplace` 旗標。若未指定任何旗標，預設動作為附加資料。提供 `--source_format` 旗標，並將其設為 `ORC`。由於 ORC 結構定義會自動從自我描述來源資料中擷取，因此您不需要提供結構定義定義。
+如要覆寫資料表，請輸入 `bq load` 指令並加上 `--replace` 旗標。如要附加資料至資料表，使用 `--noreplace` 旗標。若未指定任何旗標，預設動作為附加資料。提供 `--source_format` 旗標，並將其設為 `ORC`。由於 ORC 結構定義會自動從自述式來源資料擷取，因此您不需要提供結構定義定義。
 
 **注意：**您可以在對資料表進行附加或覆寫作業時修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。
 
@@ -884,4 +885,4 @@ public class LoadOrcFromGcsTruncate {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱
+在試用這個範例之前，請先按照「

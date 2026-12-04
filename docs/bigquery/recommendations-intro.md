@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -96,6 +97,7 @@ LIMIT 3;
 * 了解如何[应用分区和聚簇建议](https://docs.cloud.google.com/bigquery/docs/apply-partition-cluster-recommendations?hl=zh-cn)。
 * 了解如何[管理物化视图建议](https://docs.cloud.google.com/bigquery/docs/manage-materialized-recommendations?hl=zh-cn)。
 * 了解如何[使用 IAM Recommender](https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview?hl=zh-cn)。
+
 
 
 

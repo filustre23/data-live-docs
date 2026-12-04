@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用 SQL 預存程序
 
@@ -48,7 +49,7 @@ BEGIN
 END
 ```
 
-在上述範例中，程序名稱為 `mydataset.create_customer`，程序主體則顯示在 [`BEGIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#begin) 和 `END` 陳述式之間。
+在上述範例中，程序名稱為 `mydataset.create_customer`，程序主體則位於 [`BEGIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#begin) 和 `END` 陳述式之間。
 
 如要呼叫程序，請使用 [`CALL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#call) 陳述式：
 
@@ -60,7 +61,7 @@ CALL mydataset.create_customer();
 
 使用 [`google_bigquery_routine` 資源](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_routine)。
 
-**注意：** 如要使用 Terraform 建立 BigQuery 物件，必須啟用 Cloud Resource Manager API。
+**注意：**如要使用 Terraform 建立 BigQuery 物件，必須啟用 Cloud Resource Manager API。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -91,7 +92,7 @@ resource "google_bigquery_routine" "my_stored_procedure" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -108,7 +109,7 @@ resource "google_bigquery_routine" "my_stored_procedure" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -121,7 +122,7 @@ resource "google_bigquery_routine" "my_stored_procedure" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -143,13 +144,13 @@ resource "google_bigquery_routine" "my_stored_procedure" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
-### 使用輸入參數傳入值
+### 使用輸入參數傳遞值
 
-程序可以有輸入參數。輸入參數允許程序輸入，但不允許輸出。
+程序可以有輸入參數。輸入參數允許輸入程序，但不允許輸出。
 
 ```
 CREATE OR REPLACE PROCEDURE mydataset.create_customer(name STRING)
@@ -162,7 +163,7 @@ BEGIN
 END
 ```
 
-### 使用輸出參數傳遞值
+### 使用輸出參數傳出值
 
 程序可以有輸出參數。輸出參數會從程序傳回值，但不允許輸入程序。如要建立輸出參數，請在參數名稱前使用 `OUT` 關鍵字。
 
@@ -196,7 +197,7 @@ WHERE customer_id = id;
 
 ## 授權給處理常式
 
-您可以將預存程序授權為*常式*。授權常式可讓您與特定使用者或群組分享查詢結果，而不必直接授予基礎資料表的存取權。舉例來說，常式可以計算匯總值或查詢資料表值，並在計算中使用該值。
+您可以將預存程序授權為*常式*。授權常式可讓您與特定使用者或群組分享查詢結果，而不必直接授予基礎資料表的存取權。舉例來說，常式可以計算匯總值或隨手查資料表值，並在計算中使用該值。
 
 授權常式可以[建立](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)、[捨棄](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#drop_table_statement)和[操控資料表](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw)，以及在基礎資料表上[叫用其他預存程序](https://docs.cloud.google.com/bigquery/docs/procedures?hl=zh-tw#call_a_stored_procedure)。
 
@@ -210,7 +211,7 @@ WHERE customer_id = id;
 CALL mydataset.create_customer();
 ```
 
-**注意：**呼叫預存程序，而非直接在查詢中加入程序的 SQL 陳述式，會產生少量的效能負擔。**注意：**BigQuery 會將程序主體中的每個陳述式，當做獨立的[子工作](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries?hl=zh-tw#enumerate_child_jobs_of_a_multi-statement_query)執行。資料存取稽核記錄項目會記錄在這些子工作中，而不是執行 `CALL` 陳述式的工作。詳情請參閱「[BigQuery 稽核記錄總覽](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw#data_access)」。
+**注意：**呼叫預存程序，而非直接在查詢中加入程序的 SQL 陳述式，會產生少量效能負擔。**注意：**BigQuery 會將程序主體中的每個陳述式，當做獨立的[子工作](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries?hl=zh-tw#enumerate_child_jobs_of_a_multi-statement_query)執行。資料存取稽核記錄項目會記錄在這些子工作中，而非執行 `CALL` 陳述式的工作。詳情請參閱「[BigQuery 稽核記錄總覽](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw#data_access)」。
 
 ## 呼叫系統程序
 
@@ -223,15 +224,16 @@ CALL BQ.REFRESH_MATERIALIZED_VIEW;
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

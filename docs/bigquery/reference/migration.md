@@ -69,7 +69,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-bigquerymigration" % "0.105.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-bigquerymigration" % "0.106.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your
@@ -205,5 +205,5 @@ func main() {
 }
 
 // executeTranslationWorkflow constructs a migration workflow that performs batch SQL translation.
-func executeTranslationWorkflow(ctx context.Context, client *migration.Client, projectID,
+func executeTranslationWorkflow(ctx context.Context, client *migration.Client, projectID,<
 ```

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用虛擬私有雲網路遷移 Amazon Redshift 資料
 
@@ -54,7 +55,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and BigQuery Data Transfer Service APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -85,7 +87,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and BigQuery Data Transfer Service APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -231,5 +234,4 @@ BigQuery 的載入配額為每個資料表的每個載入工作 15 TB。Amazon R
 ## 後續步驟
 
 * 瞭解標準 [Amazon Redshift 遷移作業](https://docs.cloud.google.com/bigquery/docs/migration/redshift?hl=zh-tw)。
-* 進一步瞭解 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)。
-* 使用
+* 進一步瞭解 [BigQuery 資料移轉服](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)

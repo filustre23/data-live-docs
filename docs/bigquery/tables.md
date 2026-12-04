@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,15 +10,16 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立及使用資料表
 
 標準資料表可讓您將資料儲存在 BigQuery 儲存空間，並在該處查詢資料、控管存取權限，以及稽核資料記錄。本文說明如何建立[標準 (內建) 資料表](https://docs.cloud.google.com/bigquery/docs/tables-intro?hl=zh-tw#standard-tables)、控管資料表存取權，以及取得資料表相關資訊，例如資料表中繼資料和資料集中的資料表。
 
-如要建立其他資料表類型，請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。如要更新表格屬性、複製表格或刪除表格，請參閱「[管理表格](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)」。
+如要建立其他資料表類型，請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。如要更新資料表屬性、複製資料表或刪除資料表，請參閱「[管理資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)」。
 
 ## 事前準備
 
@@ -28,8 +29,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要取得建立資料表所需的權限，請要求管理員授予您下列 IAM 角色：
 
-* 如要透過載入資料或將已儲存的查詢結果儲存至資料表的方式建立資料表，則須具備專案的 [BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser)  (`roles/bigquery.jobUser`) 角色。
-* 在您要建立資料表的資料集，具備 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor)  (`roles/bigquery.dataEditor`) 角色。
+* 如要透過載入資料或將已儲存的查詢結果儲存至資料表的方式建立資料表，則須具備專案的 [BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`) 角色。
+* 在您要建立資料表的資料集，具備 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) 角色。
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -42,7 +43,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * `bigquery.tables.create`
   ，用於建立資料表的資料集。
 * `bigquery.tables.getData`
-  (如果您將查詢結果儲存為資料表，則須具備查詢參照的所有資料表和檢視表的 權限)。
+  (如果您將查詢結果儲存為資料表，則須具備查詢參照的所有資料表和檢視表的權限)。
 * `bigquery.jobs.create`
   ：如要透過載入資料或將查詢結果儲存至資料表的方式建立資料表，則須具備這項權限。
 * `bigquery.tables.updateData`
@@ -50,13 +51,13 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
-**注意：** 如果您具備 `bigquery.datasets.create` 權限，則可在建立的資料集中建立資料表。
+**注意：**如果您具備 `bigquery.datasets.create` 權限，則可在建立的資料集中建立資料表。
 
 ## 資料表命名
 
 在 BigQuery 中建立資料表時，每個資料集裡的資料表名稱不得重複。資料表名稱可以：
 
-* 包含總計最多 1,024 個 UTF-8 位元組的字元。
+* 包含最多 1,024 個 UTF-8 位元組的字元。
 * 包含 L (字母)、M (標記)、N (數字)、Pc (連接符號，包括底線)、Pd (破折號)、Zs (空格) 類別的 Unicode 字元。詳情請參閱「[一般類別](https://wikipedia.org/wiki/Unicode_character_property#General_Category)」。
 
 以下皆為有效的資料表名稱範例：`table 01`、`ग्राहक`、`00_お客様`、`étudiant-01`。
@@ -65,20 +66,20 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 * 根據預設，資料表名稱會區分大小寫。`mytable` 和 `MyTable` 可以共存於同一個資料集，除非它們是[不區分大小寫的資料集](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#creating_a_case-insensitive_dataset)的一部分。
 * 部分資料表名稱和資料表名稱前置字元為保留字，如果收到錯誤訊息，指出資料表名稱或前置字串已保留，請選取其他名稱，然後再試一次。
-* 如果您在序列中加入多個點運算子 (`.`)，系統會隱含移除重複的運算子。
+* 如果您在序列中加入多個點運算子 (`.`)，系統會自動移除重複的運算子。
 
   例如：
   `project_name....dataset_name..table_name`
 
-  變成：
+  會變成：
   `project_name.dataset_name.table_name`
 
 ## 製作表格
 
-您可以在 BigQuery 中透過下列方式建立資料表：
+您可以使用下列方式在 BigQuery 建立資料表：
 
-* 使用 Google Cloud 控制台或 bq 指令列工具 [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk) 指令手動建立。
-* 透過程式輔助方式呼叫 [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert?hl=zh-tw) API 方法。
+* 使用 Google Cloud 控制台或 bq 指令列工具 [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk) 指令，手動建立資料集。
+* 呼叫 [`tables.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert?hl=zh-tw) API 方法，以程式輔助方式執行。
 * 使用用戶端程式庫。
 * 從查詢結果。
 * 定義參照外部資料來源的資料表。
@@ -106,27 +107,27 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「資料集資訊」部分，點選 add\_box「建立資料表」。
+3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
 5. 在「建立資料表」窗格中，指定下列詳細資料：
 
-1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Empty table」(空白資料表)。
+1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單選取「Empty table」(空白資料表)。
 2. 在「Destination」(目的地) 部分，指定下列詳細資料：
-   1. 在「Dataset」(資料集) 部分，選取要在其中建立資料表的資料集。
+   1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
-3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。您可以透過下列任一方法手動輸入結構定義資訊：
+3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。您可以使用下列任一方法，手動輸入結構定義資訊：
    * 方法 1：按一下「Edit as text」(以文字形式編輯)，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
 
      ```
          bq show --format=prettyjson dataset.table
      ```
-   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「Name」(名稱)、「Type」(類型) 和「Mode」(模式)。
-4. 選用：指定**分區和叢集設定**。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
+   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「Name」(名稱)、[「Type」(類型)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types) 和[「Mode」(模式)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)。
+4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
 5. 選用步驟：在「Advanced options」(進階選項) 部分，如要使用客戶自行管理的加密金鑰，請選取「Use a customer-managed encryption key (CMEK)」(使用客戶自行管理的加密金鑰 (CMEK)) 選項。根據預設，BigQuery 會使用 Google-owned and Google-managed encryption key[加密靜態儲存的客戶內容](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 6. 點選「建立資料表」。
 
-**注意：** 使用 Google Cloud 控制台建立空白資料表時，無法新增標籤、說明或到期時間。使用 bq 指令列工具或 API 建立資料表時，可以新增這些選用屬性。在 Google Cloud 控制台建立資料表後，您可以新增到期時間、說明和標籤。
+**注意：**使用 Google Cloud 控制台建立空白資料表時，無法新增標籤、說明或到期時間。使用 bq 指令列工具或 API 建立資料表時，可以新增這些選用屬性。在 Google Cloud 控制台建立資料表後，您可以新增到期時間、說明和標籤。
 
 ### SQL
 
@@ -160,7 +161,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    [啟用 Cloud Shell](https://console.cloud.google.com/?cloudshell=true&hl=zh-tw)
 
    Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw) 工作階段，並顯示指令列提示。Cloud Shell 是已安裝 Google Cloud CLI 的殼層環境，並已設定適用於您目前專案的值。工作階段可能要幾秒鐘的時間才能初始化。
-2. 使用 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk)，並加上 `--table` 或 `-t` 旗標。您可以內嵌提供資料表結構定義資訊，或使用 JSON 結構定義檔案。如需完整的參數清單，請參閱 [`bq mk --table` 參考資料](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-table)。部分選用參數包括：
+2. 使用 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk)，並加上 `--table` 或 `-t` 旗標。您可以內嵌或使用 JSON 結構定義檔案，提供資料表結構定義資訊。如需完整的參數清單，請參閱 [`bq mk --table` 參考資料](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-table)。部分選用參數包括：
 
    * `--expiration`
    * `--description`
@@ -171,7 +172,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    * `--destination_kms_key`
    * `--label`
 
-   `--time_partitioning_field`、`--time_partitioning_type`、`--range_partitioning`、`--clustering_fields` 和 `--destination_kms_key` 不在此示範。如要進一步瞭解這些選用參數，請參閱下列連結：
+   這裡不會示範 `--time_partitioning_field`、`--time_partitioning_type`、`--range_partitioning`、`--clustering_fields` 和 `--destination_kms_key`。如要進一步瞭解這些選用參數，請參閱下列連結：
 
    * 如要進一步瞭解 `--time_partitioning_field`、`--time_partitioning_type` 和 `--range_partitioning`，請參閱「[分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」。
    * 如要進一步瞭解 `--clustering_fields`，請參閱「[分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
@@ -202,7 +203,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    * `PROJECT_ID` 是您的專案 ID。
    * `DATASET` 是專案中的資料集。
    * `TABLE` 是您所建立的資料表名稱。
-   * `SCHEMA` 是內嵌結構定義定義，格式為 `FIELD:DATA_TYPE,FIELD:DATA_TYPE`，或本機電腦上的 JSON 結構定義檔案路徑。
+   * `SCHEMA` 是格式為 `FIELD:DATA_TYPE,FIELD:DATA_TYPE` 的內嵌結構定義定義，或本機電腦上的 JSON 結構定義檔案路徑。
 
    在指令列中指定結構定義時，您無法加入 `RECORD` ([`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type)) 類型、資料欄說明，也無法指定資料欄模式。所有模式均會使用預設設定 `NULLABLE`。如要加入說明、模式和 `RECORD` 類型，請改為提供 [JSON 結構定義檔](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)。
 
@@ -250,7 +251,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 使用 [`google_bigquery_table`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_table) 資源。
 
-**注意：** 如要使用 Terraform 建立 BigQuery 物件，必須啟用 Cloud Resource Manager API。
+**注意：**如要使用 Terraform 建立 BigQuery 物件，必須啟用 Cloud Resource Manager API。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -298,7 +299,7 @@ EOF
 
 **建立資料表並授予存取權**
 
-下列範例會建立名為 `mytable` 的資料表，然後使用 [`google_bigquery_table_iam_policy`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_table_iam#google_bigquery_table_iam_policy) 資源授予存取權。只有在您想將資料表的存取權授予無權存取資料表所在資料集的主體時，才需要執行這個步驟。
+下列範例會建立名為 `mytable` 的資料表，然後使用 [`google_bigquery_table_iam_policy`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_table_iam#google_bigquery_table_iam_policy) 資源授予存取權。只有在您想將資料表的存取權授予不具備資料表所在資料集存取權的主體時，才需要執行這個步驟。
 
 ```
 resource "google_bigquery_dataset" "default" {
@@ -441,14 +442,14 @@ resource "google_project_iam_member" "service_account_access" {
 
 ## 準備目錄
 
-每個 Terraform 設定檔都必須有自己的目錄 (也稱為*根模組*)。
+每個 Terraform 設定檔都必須有自己的目錄 (也稱為「根模組」)。
 
 1. 在 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw) 中建立目錄，並在該目錄中建立新檔案。檔案名稱必須有 `.tf` 副檔名，例如 `main.tf`。在本教學課程中，這個檔案稱為 `main.tf`。
 
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -461,7 +462,7 @@ resource "google_project_iam_member" "service_account_access" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -483,7 +484,7 @@ resource "google_project_iam_member" "service_account_access" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -736,7 +737,7 @@ def create_table dataset_id = "my_dataset"
 end
 ```
 
-### 建立沒有結構定義的空白資料表
+### 建立沒有結構定義定義的空白資料表
 
 ### Java
 
@@ -809,7 +810,10 @@ public class CreateTableWithoutSchema {
 10. 如要更新查詢設定，請按一下「儲存」。
 11. 按一下「執行」。這會建立查詢工作，將查詢結果寫入指定的資料表。
 
-或者，如果您在執行查詢前忘記指定目的地資料表，可以按一下編輯器上方的「[**Save Results**](#save-query-results)」(儲存結果) 按鈕，將快取結果資料表複製到永久資料表。
+或者，如果您在執行
+查詢前忘記指定目的地資料表，可以
+按一下編輯器上方的「[**Save Results**」(儲存結果)](#save-query-results)
+按鈕，將快取結果資料表複製到永久資料表。
 
 ### SQL
 
@@ -865,7 +869,7 @@ public class CreateTableWithoutSchema {
    * `table` 是要寫入查詢結果的資料表名稱。
    * `query` 是 GoogleSQL 語法的查詢。
 
-     如未指定寫入處置旗標，預設行為是僅在資料表空白時，才將結果寫入資料表。如果資料表存在且並非空白，系統會傳回下列錯誤：`BigQuery error in query operation: Error processing job
+     如未指定寫入處置旗標，預設行為是只有在資料表空白時，才會將結果寫入資料表。如果資料表存在且並非空白，系統會傳回下列錯誤：`BigQuery error in query operation: Error processing job
      project_id:bqjob_123abc456789_00000e1234f_1: Already
      Exists: Table project_id:dataset.table`。
 
@@ -1109,6 +1113,4 @@ async function queryDestinationTable() {
 
 在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
-
-如要將查詢結果儲存至永久資料表，請建立 [QueryJobConfig](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJob?hl=zh-tw#google_cloud_bigquery_job_QueryJob)，並將 [destination](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJob?hl=zh-tw#google_cloud_bigquery_job_QueryJob_destination) 設為所需的
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)

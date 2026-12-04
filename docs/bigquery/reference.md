@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -7,7 +7,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# API 與參考資料 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# API 與參考資料 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 ## 用戶端程式庫
 
@@ -146,6 +146,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * [### 稽核記錄總覽
 
   BigQuery 稽核記錄機制相關資訊。](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw)
+
 
 
 

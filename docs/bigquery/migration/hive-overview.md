@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 從 Apache Hive 遷移結構定義和資料
 
@@ -290,5 +291,5 @@ hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE times
 ```
 hive> SHOW PARTITIONS corp.employees
 partition_column=2018-10-01
-partition_column=
+partition_column
 ```

@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -137,6 +138,7 @@ BigQuery DataFrames 笔记本支持在本地 Python 内核中进行 Python 开�
 * 尝试学习 [BigQuery DataFrames 快速入门](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-cn)。
 * 详细了解 [BigQuery DataFrames Python API](https://docs.cloud.google.com/bigquery/docs/reference/bigquery-dataframes?hl=zh-cn)。
 * 使用 JupyterLab 进行 Dataproc 的[无服务器批处理和笔记本会话](https://docs.cloud.google.com/dataproc-serverless/docs/quickstarts/jupyterlab-sessions?hl=zh-cn)。
+
 
 
 

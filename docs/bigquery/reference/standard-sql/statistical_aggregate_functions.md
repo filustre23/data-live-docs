@@ -219,4 +219,4 @@ window_specification:
   [ window_frame_clause ]
 ```
 
-**Description**
+<

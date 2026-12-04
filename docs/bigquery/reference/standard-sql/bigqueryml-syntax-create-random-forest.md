@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -502,5 +503,5 @@ A `STRING` value.
 **Syntax**
 
 ```
-AUTO_CLASS_WEIGHTS
+AUTO_CLASS_W
 ```

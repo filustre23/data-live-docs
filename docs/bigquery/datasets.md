@@ -31,7 +31,7 @@ BigQuery 資料集有下列限制：
 
 * [資料集位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)只能在建立時設定。資料集建立後即無法變更位置。
 * 查詢中參照的所有資料表，都必須儲存在相同位置的資料集中。
-* 外部資料集不支援資料表到期、副本、時間旅行、預設定序、預設四捨五入模式，或啟用/停用不區分大小寫資料表名稱的選項。
+* 外部資料集不支援資料表到期、副本、時間旅行、預設定序、預設捨入模式，或啟用/停用不區分大小寫的資料表名稱選項。
 * [複製資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy-table)時，包含來源資料表和目的地資料表的資料集必須位於相同位置。
 * 每個專案的資料集名稱皆不得重複。
 * 變更資料集的[儲存空間計費模式](#dataset_storage_billing_models)後，必須等待 14 天才能再次變更。
@@ -61,7 +61,7 @@ BigQuery 資料集有下列限制：
 在 BigQuery 建立資料集時，每個專案的資料集名稱不得重複。資料集名稱可包含下列字元：
 
 * 最多 1,024 個字元。
-* 英文字母 (大小寫)、數字和底線。
+* 英文字母 (大寫或小寫)、數字和底線。
 
 根據預設，資料集名稱會區分大小寫。`mydataset` 和 `MyDataset` 可在同一個專案中並存，除非其中一個資料集關閉區分大小寫功能。如需範例，請參閱「[建立不區分大小寫的資料集](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#creating_a_case-insensitive_dataset)」和「[資源：資料集](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets?hl=zh-tw#resource:-dataset)」。
 
@@ -128,7 +128,7 @@ BigQuery 資料集有下列限制：
 
 使用 [`CREATE SCHEMA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_schema_statement)。
 
-如要在預設專案以外的專案中建立資料集，請按照下列格式將專案 ID 新增至資料集 ID：`PROJECT_ID.DATASET_ID`。
+如要在預設專案以外的專案中建立資料集，請將專案 ID 新增至資料集 ID，格式如下：`PROJECT_ID.DATASET_ID`。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -201,7 +201,7 @@ bq --location=LOCATION mk \
 * `DESCRIPTION`：資料集說明
 * `KEY_1:VALUE_1`：要設為這個資料集第一個標籤的鍵/值組合，`KEY_2:VALUE_2` 則是要設為第二個標籤的鍵/值組合。
 * `KEY_3:VALUE_3`：要設為資料集標記的鍵/值組合。在同一個旗標下新增多個標記，並在鍵/值組合之間加上半形逗號。
-* `HOURS`：新資料集時間旅行回溯期的時長 (以小時為單位)。`HOURS` 值必須是 24 的倍數 (48、72、96、120、144、168)，介於 48 (2 天) 和 168 (7 天) 之間。如未指定這個選項，預設值為 168 小時。
+* `HOURS`：新資料集時間旅行期間的時長 (以小時為單位)。`HOURS` 值必須是 24 的倍數 (48、72、96、120、144、168)，介於 48 (2 天) 和 168 (7 天) 之間。如未指定這個選項，預設值為 168 小時。
 * `BILLING_MODEL`：設定資料集的[儲存空間計費模式](https://docs.cloud.google.com/bigquery/docs/datasets-intro?hl=zh-tw#dataset_storage_billing_models)。將 `BILLING_MODEL` 值設為 `PHYSICAL`，即可在計算儲存空間費用時使用實體位元組，設為 `LOGICAL` 則會使用邏輯位元組。預設值為 `LOGICAL`。
 
   變更資料集的計費模式後，需要 24 小時才會生效。
@@ -219,7 +219,7 @@ bq --location=US mk -d \
     mydataset
 ```
 
-如要確認資料集已建立，請輸入 `bq ls` 指令。此外，您也可以使用下列格式建立新資料集，同時建立資料表：`bq mk -t dataset.table`。如要進一步瞭解如何建立資料表，請參閱「[建立資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create-table)」。
+輸入 `bq ls` 指令，確認資料集已建立。此外，您也可以使用下列格式建立新資料集，同時建立資料表：`bq mk -t dataset.table`。如要進一步瞭解如何建立資料表，請參閱「[建立資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create-table)」。
 
 ### Terraform
 
@@ -249,7 +249,7 @@ resource "google_bigquery_dataset" "default" {
 }
 ```
 
-使用 `google_bigquery_dataset` 資源建立資料集時，系統會自動將資料集的存取權授予專案層級[基本角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#basic)的所有成員帳戶。如果您在建立資料集後執行 [`terraform show` 指令](https://developer.hashicorp.com/terraform/cli/commands/show)，資料集的 [`access` 區塊](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset#nested_access)會與下列內容類似：
+使用 `google_bigquery_dataset` 資源建立資料集時，系統會自動將資料集的存取權授予專案層級[基本角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#basic)的所有成員帳戶。如果您在建立資料集後執行 [`terraform show` 指令](https://developer.hashicorp.com/terraform/cli/commands/show)，資料集的 [`access` 區塊](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset#nested_access)會類似下列內容：
 
 如要授予資料集存取權，建議您使用其中一個 [`google_bigquery_iam` 資源](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam)，如下列範例所示，除非您打算在資料集內建立授權物件，例如[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)。在這種情況下，請使用 [`google_bigquery_dataset_access` 資源](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_access)。如需範例，請參閱該說明文件。
 
@@ -366,7 +366,7 @@ resource "google_project_iam_member" "service_account_access" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -383,7 +383,7 @@ resource "google_project_iam_member" "service_account_access" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -396,7 +396,7 @@ resource "google_project_iam_member" "service_account_access" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -641,10 +641,10 @@ end
 
 隱藏資料集有下列限制：
 
-* Google Cloud 控制台的「Explorer」面板會隱藏這些資料集。
+* Google Cloud 控制台的**「Explorer」**面板不會顯示這些資料集。
 * 不會顯示在任何`INFORMATION_SCHEMA`檢視畫面中。
 * 無法與[連結的資料集](https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction?hl=zh-tw#linked_datasets)搭配使用。
-* 這類資料集無法與下列授權資源搭配，做為來源資料集使用：
+* 無法與下列授權資源搭配，做為來源資料集：
   + [已授權的資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)
   + [獲得授權的處理常式](https://docs.cloud.google.com/bigquery/docs/authorized-routines?hl=zh-tw)
   + [授權 view](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)
@@ -675,11 +675,11 @@ end
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

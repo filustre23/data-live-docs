@@ -16,7 +16,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 使用 BigQuery DataFrames 資料類型系統
 
-BigQuery DataFrames 資料類型系統可讓您使用與內建 BigQuery 儲存空間類型一致的資料結構。根據這些資料類型建立分析，可確保資料倉儲中的資料類型完美整合且可靠對應。
+BigQuery DataFrames 資料類型系統可讓您使用與內建 BigQuery 儲存空間類型一致的資料結構。根據這些資料類型建立分析，可確保資料倉儲中的資料類型能順暢整合及可靠對應。
 
 ## 類型對應
 
@@ -37,15 +37,15 @@ BigQuery DataFrames 資料類型系統可讓您使用與內建 BigQuery 儲存�
 | Big numeric | `BIGNUMERIC` | `pandas.ArrowDtype(pyarrow.decimal256(76, 38))` | `decimal.Decimal` | `decimal256(76, 38)` |
 | List<T> | `ARRAY``<T>` | `pandas.ArrowDtype(pyarrow.list_(T))` | `list[T]` | `list_(T)` |
 | 結構 | `STRUCT` | `pandas.ArrowDtype(pyarrow.struct())` | `dict` | `struct()` |
-| JSON | `JSON` | `pandas.ArrowDtype(pyarrow.json_(pa.string())`；否則 JSON 資料欄會公開為 `pandas.ArrowDtype(db_dtypes.JSONArrowType())`。這項功能為[預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)。 | 不支援 | `json_()` ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)) |
-| 地理位置 | `GEOGRAPHY` | `Geopandas.array.GeometryDtype()`  僅支援 `to_pandas()`。 | 不支援 | 不支援 |
+| JSON | `JSON` | `pandas.ArrowDtype(pyarrow.json_(pa.string())` (pandas 3.0 以上版本和 PyArrow 19.0 以上版本)；否則 JSON 資料欄會公開為 `pandas.ArrowDtype(db_dtypes.JSONArrowType())`。這項功能為[預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)。 | 不支援 | `json_()` ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)) |
+| 地理位置 | `GEOGRAPHY` | `Geopandas.array.GeometryDtype()`  僅由 `to_pandas()` 支援。 | 不支援 | 不支援 |
 | Timedelta | 不支援 | `pandas.ArrowDtype(pyarrow.duration("us"))` | `datetime.timedelta` | `duration("us")` |
 
-**注意：** BigQuery DataFrames 不支援下列 BigQuery 資料類型：`INTERVAL` 和 `RANGE`。所有其他 BigQuery 資料類型都會顯示為物件類型。
+**注意：**BigQuery DataFrames 不支援下列 BigQuery 資料類型：`INTERVAL` 和 `RANGE`。所有其他 BigQuery 資料類型都會顯示為物件類型。
 
 ### 類型轉換
 
-與店面資料搭配使用時，BigQuery DataFrames 會在[定義類型對應](#type-mappings)的位置，將資料類型轉換為對應的 BigQuery DataFrames 等效類型，如下例所示：
+與店面資料搭配使用時，BigQuery DataFrames 會在[定義類型對應](#type-mappings)時，將資料類型轉換為對應的 BigQuery DataFrames 等效類型，如下例所示：
 
 ```
 import pandas as pd
@@ -57,7 +57,7 @@ assert s.dtype == "datetime64[ns]"
 assert bpd.read_pandas(s).dtype == "timestamp[us][pyarrow]"
 ```
 
-如果等效資料類型之間有差異，PyArrow 會決定行為。在極少數情況下，Python 內建類型的運作方式與 PyArrow 對應類型不同，BigQuery DataFrames 通常會優先採用 PyArrow 行為，以確保一致性。
+如果資料類型等效值之間有差異，PyArrow 會決定行為。在極少數情況下，Python 內建類型的運作方式與 PyArrow 對應類型不同，BigQuery DataFrames 通常會優先採用 PyArrow 行為，以確保一致性。
 
 下列程式碼範例使用 `datetime.date + timedelta` 作業，顯示 BigQuery DataFrames 遵循 PyArrow 行為，傳回時間戳記例項，而非像 Python datetime 程式庫一樣傳回日期例項：
 
@@ -88,7 +88,7 @@ bpd.read_pandas(s) + pd.Timedelta(hours=12)
 
 ### `timedelta`
 
-BigQuery 內建類型系統中沒有與 `timedelta` 類型直接對應的類型。為管理時間長度資料，BigQuery DataFrames 會使用 `INT64` 類型，做為 BigQuery 資料表的基礎儲存格式。運算結果應與使用 pandas 程式庫執行等效運算時預期的行為一致。
+BigQuery 內建類型系統中沒有與 `timedelta` 類型直接對應的類型。為管理時間長度資料，BigQuery DataFrames 會使用 `INT64` 類型，做為 BigQuery 資料表的基礎儲存格式。運算結果應與使用 pandas 程式庫執行同等作業時預期的行為一致。
 
 您可以直接將 `timedelta` 值載入 BigQuery DataFrames 和 `Series` 物件，如以下範例所示：
 
@@ -115,7 +115,7 @@ bpd.read_pandas(s.dt.round("us"))
 # dtype: duration[us][pyarrow]
 ```
 
-您可以使用 `bigframes.pandas.to_timedelta` 函式，將 BigQuery DataFrames `Series` 物件轉換為 `timedelta` 類型，如下例所示：
+您可以使用 `bigframes.pandas.to_timedelta` 函式，將 BigQuery DataFrames `Series` 物件轉換為 `timedelta` 類型，如以下範例所示：
 
 ```
 import bigframes.pandas as bpd
@@ -127,9 +127,9 @@ bpd.to_timedelta([1, 2, 3], unit="s")
 # dtype: duration[us][pyarrow]
 ```
 
-將含有 `timedelta` 值的資料載入 BigQuery 資料表時，系統會將這些值轉換為微秒，並儲存在 `INT64` 資料欄中。為保留類型資訊，BigQuery DataFrames 會將 `#microseconds` 字串附加至這些資料欄的說明。部分作業 (例如執行 SQL 查詢和叫用 UDF) 不會保留資料欄說明，且在這些作業完成後，`timedelta` 類型資訊會遺失。
+將含有 `timedelta` 值的資料載入 BigQuery 資料表時，系統會將這些值轉換為微秒，並儲存在 `INT64` 資料欄中。為保留類型資訊，BigQuery DataFrames 會將 `#microseconds` 字串附加至這些資料欄的說明。部分作業 (例如 SQL 查詢執行和 UDF 叫用) 不會保留資料欄說明，且在這些作業完成後，`timedelta` 類型資訊會遺失。
 
-## 複合類型的工具
+## 複合類型工具
 
 針對特定複合類型，BigQuery DataFrames 提供工具，可讓您存取及處理這些類型中的元素值。
 
@@ -198,7 +198,7 @@ s.id
 # Name: id, dtype: Int64
 ```
 
-不過，最佳做法是使用 `struct` 存取欄位，因為這樣可以讓程式碼更容易理解，也比較不容易出錯。
+不過，最佳做法是使用 `struct` 存取欄位，因為這樣能讓程式碼更容易理解，也較不易出錯。
 
 ### 字串存取子
 
@@ -233,7 +233,7 @@ s.str.upper()
 
 ### 地理位置存取子
 
-BigQuery DataFrames 提供 `GeographyAccessor` 物件，其 API 與 GeoPandas 程式庫提供的 GeoSeries 結構類似。您可以使用 `Series` 物件上的 `geo` 屬性叫用 `GeographyAccessor` 物件，如以下範例所示：
+BigQuery DataFrames 提供 `GeographyAccessor` 物件，其 API 與 GeoPandas 程式庫提供的 GeoSeries 結構類似。您可以使用 `Series` 物件的 `geo` 屬性叫用 `GeographyAccessor` 物件，如以下範例所示：
 
 ```
 from shapely.geometry import Point
@@ -262,11 +262,11 @@ s.geo.y
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

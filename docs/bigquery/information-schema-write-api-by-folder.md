@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # WRITE\_API\_TIMELINE\_BY\_FOLDER 檢視畫面
 
@@ -212,5 +213,5 @@ LIMIT 10;
 | my-project2          | dataset1   | table2                        |   26319580 | 34199853725409 |     26319580 |
 | my-project1          | dataset2   | table1                        |   38355294 | 22879180658120 |     38355294 |
 | my-project3          | dataset1   | table3                        |  270126906 | 17594235226765 |    270126906 |
-| my-project2          | dataset2   | table2                        |   95511309 | 17376036299631 |     95
+| my-project2          |
 ```

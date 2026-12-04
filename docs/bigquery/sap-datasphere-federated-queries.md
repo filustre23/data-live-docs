@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -104,6 +105,7 @@ SELECT * FROM EXTERNAL_QUERY(
 
 * 了解[联合查询](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro?hl=zh-cn)。
 * 了解[不支持的数据类型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions?hl=zh-cn#unsupported_data_types)。
+
 
 
 

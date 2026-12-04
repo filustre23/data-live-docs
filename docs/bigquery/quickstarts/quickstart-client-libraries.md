@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用 BigQuery 用戶端程式庫查詢公開資料集
 
@@ -1192,6 +1193,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 掌握 [BigQuery 最新消息](https://docs.cloud.google.com/bigquery/docs/release-notes?hl=zh-tw)。
 * 瞭解 [BigQuery 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw)。
 * 瞭解 [BigQuery 配額與限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw)。
+
 
 
 

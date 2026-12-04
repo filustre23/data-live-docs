@@ -236,5 +236,5 @@ BYTES
 ```
 SELECT
   FORMAT("%T", x) as addr_bin, prefix_length,
-  FORMAT("%T", NET.IP_TRUNC(x, prefix_length)) AS ip_trunc
+  FORMAT("%T", NET.IP_TRUNC(x, prefix_length)) AS ip_tru
 ```

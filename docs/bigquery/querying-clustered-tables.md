@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,19 +10,20 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 查詢分群資料表
 
-在 BigQuery 查詢分群資料表時，篩選分群資料欄可提升效能並降低成本。當查詢篩選一或多個分群資料欄時，BigQuery 會使用分群資訊，只掃描相關區塊，這個程序稱為「區塊剪除」。
+在 BigQuery 中查詢分群資料表時，篩選分群資料欄可提升效能並降低成本。當查詢篩選一或多個分群資料欄時，BigQuery 會使用分群資訊，只掃描相關區塊，這個程序稱為「區塊剪除」。
 
 本文說明查詢分群資料表的權限和最佳做法，包括篩選器中分群資料欄順序的重要性。您只能使用 [GoogleSQL](https://docs.cloud.google.com/bigquery/docs/introduction-sql?hl=zh-tw) 查詢分群資料表。
 
 ## 所需權限
 
-如要執行查詢[工作](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw)，您必須具備執行查詢工作的專案 `bigquery.jobs.create` Identity and Access Management (IAM) 權限。
+如要執行查詢[工作](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw)，您必須具備執行查詢工作專案的 `bigquery.jobs.create` Identity and Access Management (IAM) 權限。
 
 下列各項預先定義的 IAM 角色，都包含執行查詢工作所需的權限：
 
@@ -30,9 +31,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * `roles/bigquery.jobUser`
 * `roles/bigquery.user`
 
-此外，您也必須具備查詢參照的所有資料表和檢視表的 `bigquery.tables.getData` 權限。此外，查詢檢視表時，您必須具備所有基礎資料表和檢視表的這項權限。不過，如果您使用[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)或[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)，則不需要基礎來源資料的存取權。
+此外，您也需要查詢參照的所有資料表和檢視表的 `bigquery.tables.getData` 權限。此外，查詢檢視表時，您必須具備所有基礎資料表和檢視表的這項權限。不過，如果您使用[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)或[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)，則不需要基礎來源資料的存取權。
 
-下列各項預先定義的 IAM 角色，都包含查詢參照的所有資料表和檢視表所需權限：
+下列各項預先定義的 IAM 角色，都包含查詢參照的所有資料表和檢視表所需的權限：
 
 * `roles/bigquery.admin`
 * `roles/bigquery.dataOwner`
@@ -215,7 +216,7 @@ if table.clustering_fields == cluster_fields:
 
 如要讓分群資料表的查詢發揮最佳效能，請採用下列最佳做法。
 
-為提供背景資訊，最佳做法範例中使用的範例資料表，是使用 DDL 陳述式建立的分群資料表。DDL 陳述式會建立名為 `ClusteredSalesData` 的資料表。資料表會依下列資料欄分群：`customer_id`、`product_id`、`order_id`，並依此順序排序。
+為方便理解，最佳做法範例中使用的範例資料表，是使用 DDL 陳述式建立的分群資料表。DDL 陳述式會建立名為 `ClusteredSalesData` 的資料表。資料表會依下列資料欄分群：`customer_id`、`product_id`、`order_id`，並依此排列順序排序。
 
 ```
 CREATE TABLE
@@ -232,11 +233,11 @@ FROM
   `mydataset.SalesData`
 ```
 
-### 依排列順序篩選分群欄
+### 依排列順序篩選群組柱狀圖
 
-指定篩選條件時，請使用依排列順序篩選分群資料欄的運算式。排序順序是 `CLUSTER BY` 子句中指定的資料欄順序。如要享有叢集的好處，請按照由左至右的排列順序，加入一或多個叢集資料欄，從第一個資料欄開始。在多數情況下，第一個叢集資料欄在區塊剪除中最有效，其次是第二個資料欄，第三個資料欄則最不有效。您仍可在查詢中單獨使用第二或第三欄，但區塊剪除的效果可能不佳。篩選運算式中的資料欄名稱順序不會影響效能。
+指定篩選器時，請使用依排列順序篩選分群資料欄的運算式。排列順序是 `CLUSTER BY` 子句中指定的資料欄順序。如要享有叢集的好處，請從第一欄開始，按照由左至右的排列順序，加入一或多個叢集欄。在多數情況下，第一個叢集資料欄在區塊剪除中最有效，其次是第二個資料欄，第三個資料欄則次之。您仍可在查詢中單獨使用第二或第三欄，但區塊剪除的效果可能不佳。篩選運算式中的資料欄名稱順序不會影響效能。
 
-下列範例會查詢在上述範例中建立的 `ClusteredSalesData` 分群資料表。查詢包含篩選運算式，會先篩選 `customer_id`，再篩選 `product_id`。這項查詢會按照*排序順序* (`CLUSTER BY` 子句中指定的資料欄順序) 篩選分群資料欄，藉此提升效能。
+下列範例會查詢在上述範例中建立的 `ClusteredSalesData` 分群資料表。查詢包含篩選運算式，會先篩選 `customer_id`，再篩選 `product_id`。這項查詢會按照*排序順序* (`CLUSTER BY` 子句中指定的資料欄順序) 篩選分群資料欄，藉此最佳化效能。
 
 ```
 SELECT
@@ -248,7 +249,7 @@ WHERE
   AND product_id LIKE 'gcp_analytics%'
 ```
 
-下列查詢不會依排列順序篩選分群資料欄。因此無法達到最佳查詢效能。這項查詢先依 `product_id` 進行篩選，再依 `order_id` 進行篩選 (略過 `customer_id`)。
+下列查詢不會按照排列順序篩選叢集資料欄。因此無法達到最佳查詢效能。這項查詢先依 `product_id` 進行篩選，再依 `order_id` 進行篩選 (略過 `customer_id`)。
 
 ```
 SELECT
@@ -260,7 +261,7 @@ WHERE
   AND order_id = 20000
 ```
 
-### 請勿在複雜的篩選運算式中使用叢集資料欄
+### 請勿在複雜的篩選運算式中使用分群欄
 
 如果在複合篩選運算式中使用叢集資料欄，就無法套用區塊修剪，從而無法達到最佳查詢效能。
 
@@ -275,7 +276,7 @@ WHERE
   CAST(customer_id AS STRING) = "10000"
 ```
 
-如要修剪區塊以達到最佳查詢效能，請使用如下所示的簡易篩選運算式。在這個範例中，我們對叢集資料欄 `customer_id` 套用簡單的篩選器。
+如要修剪區塊以達到最佳查詢效能，請使用如下所示的簡易篩選運算式。在這個範例中，系統會對叢集資料欄 `customer_id` 套用簡單的篩選器。
 
 ```
 SELECT
@@ -286,11 +287,11 @@ WHERE
   customer_id = 10000
 ```
 
-### 請勿將分群長條圖與其他資料欄進行比較
+### 請勿將分群長條圖與其他欄比較
 
 如果篩選運算式把叢集資料欄跟另一個資料欄 (叢集資料欄或非叢集資料欄) 進行比對，就無法套用區塊修剪，因此無法達到最佳查詢效能。
 
-下列查詢不會剪除區塊，因為篩選運算式會比較分群資料欄 `customer_id` 和另一個資料欄 `order_id`。
+下列查詢不會剪除區塊，因為篩選運算式會將叢集資料欄 `customer_id` 與另一個資料欄 `order_id` 進行比較。
 
 ```
 SELECT
@@ -315,15 +316,16 @@ WHERE
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

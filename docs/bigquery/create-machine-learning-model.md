@@ -69,7 +69,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Make sure that you have the following role or roles on the project:
   BigQuery Data Editor, BigQuery Job User, Service Usage Admin
 
@@ -117,7 +118,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Make sure that you have the following role or roles on the project:
   BigQuery Data Editor, BigQuery Job User, Service Usage Admin
 
@@ -170,7 +172,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」中展開專案，然後點選「資料集」。
-4. 在「Datasets」(資料集) 頁面，按一下「Create dataset」(建立資料集)。add
+4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
@@ -255,17 +257,17 @@ bqclient.create_dataset("bqml_tutorial", exists_ok=True)
 
 `CREATE MODEL` 陳述式會建立模型，然後使用查詢的 `SELECT` 陳述式擷取的資料訓練模型。
 
-`OPTIONS(model_type='logistic_reg')` 子句會建立[邏輯迴歸](https://en.wikipedia.org/wiki/Logistic_regression)模型。邏輯迴歸模型會將輸入資料分成兩個類別，然後估算資料屬於其中一個類別的機率。您要偵測的內容 (例如電子郵件是否為垃圾郵件) 會以 1 表示，其他值則以 0 表示。特定值屬於您要偵測的類別的可能性，會以 0 到 1 之間的值表示。舉例來說，如果電子郵件的機率預估值為 0.9，則該電子郵件有 90% 的機率是垃圾郵件。
+`OPTIONS(model_type='logistic_reg')` 子句會建立[邏輯迴歸](https://en.wikipedia.org/wiki/Logistic_regression)模型。邏輯迴歸模型會將輸入資料分成兩個類別，然後估算資料屬於其中一個類別的機率。您要偵測的內容 (例如電子郵件是否為垃圾郵件) 會以 1 表示，其他值則以 0 表示。特定值屬於您要偵測的類別的可能性，會以 0 到 1 之間的值表示。舉例來說，如果電子郵件的機率估計值為 0.9，則該電子郵件有 90% 的機率是垃圾郵件。
 
 這項查詢的 `SELECT` 陳述式會擷取下列資料欄，模型會使用這些資料欄預測顧客完成交易的可能性：
 
 * `totals.transactions`：工作階段中的電子商務交易總數。如果交易數量為 `NULL`，`label` 欄中的值會設為 `0`。否則，系統會將其設為 `1`。這些值皆可用來表示可能的結果。建立名為 `label` 的別名，可做為在 `CREATE MODEL` 陳述式中設定 `input_label_cols=` 選項的替代方案。
 * `device.operatingSystem`：訪客裝置的作業系統。
 * `device.isMobile`：指出訪客的裝置是否為行動裝置。
-* `geoNetwork.country`：工作階段來源國家/地區 (根據 IP 位址)。
+* `geoNetwork.country`：工作階段來源的國家/地區 (根據 IP 位址)。
 * `totals.pageviews`：工作階段內的網頁瀏覽總數。
 
-`FROM` 子句：讓查詢使用 `bigquery-public-data.google_analytics_sample.ga_sessions` 範例資料表訓練模型。這些資料表會依日期進行資料分割，因此您可以使用資料表名稱中的萬用字元 `google_analytics_sample.ga_sessions_*` 彙整資料。
+`FROM` 子句：讓查詢使用 `bigquery-public-data.google_analytics_sample.ga_sessions` 範例資料表訓練模型。這些資料表會依日期進行資料分割，因此您可以使用資料表名稱中的萬用字元 `google_analytics_sample.ga_sessions_*` 匯總資料。
 
 `WHERE` 子句 `_TABLE_SUFFIX BETWEEN '20160801' AND '20170630'` 會限制查詢掃描的資料表數量。而所掃描的日期區間則是從 2016 年 8 月 1 日到 2017 年 6 月 30 日。
 
@@ -383,7 +385,7 @@ ml.create_model(
 
 使用 [`ML.EVALUATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw)或 [`bigframes.bigquery.ml.evaluate` BigQuery DataFrames 函式](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.ml.evaluate.html#bigframes.bigquery.ml.evaluate)評估模型效能。`ML.EVALUATE` 和 `bigframes.bigquery.ml.evaluate` 函式會根據實際資料評估模型產生的預測值。如要計算邏輯迴歸專用指標，可以使用 [`ML.ROC_CURVE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-roc?hl=zh-tw)。
 
-在本教學課程中，您將使用二元分類模型偵測交易。`label` 欄中的值是模型產生的兩個類別：`0` (無交易) 和 `1` (已完成交易)。
+在本教學課程中，您將使用二元分類模型偵測交易。`label` 欄中的值是模型產生的兩個類別：`0` (無交易) 和 `1` (已交易)。
 
 ### SQL
 
@@ -666,7 +668,7 @@ total_predicted_purchases.sort_values(ascending=False).head(10)
 
 ### SQL
 
-這項查詢與上一節的查詢相同，但 `GROUP BY` 子句除外。這裡使用 `GROUP BY` 子句 `GROUP BY fullVisitorId`，依訪客 ID 將結果分組。
+這項查詢與上一節的查詢相同，但 `GROUP BY` 子句除外。這裡使用 `GROUP BY` 子句 (`GROUP BY fullVisitorId`) 依訪客 ID 將結果分組。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -842,11 +844,11 @@ total_predicted_purchases.sort_values(ascending=False).head(10)
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

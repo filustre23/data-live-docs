@@ -18,13 +18,13 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 本文說明如何實作資料遮蓋，選擇性遮蓋機密資料。只要實作資料遮蓋，就能為不同使用者群組提供不同層級的瀏覽權限。如需一般資訊，請參閱「[資料遮蓋簡介](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro?hl=zh-tw)」。
 
-如要實作資料遮蓋，請在資料欄中新增資料政策。如要為資料欄新增資料遮罩政策，請完成下列步驟：
+如要實作資料遮蓋，請在資料欄中新增資料政策。如要為資料欄新增資料遮蓋政策，請完成下列步驟：
 
 1. 建立至少含一個政策標記的分類。
 2. 選用：在您建立的一或多個政策標記上，將 Data Catalog 精細讀取者角色授予一或多個主體。
 3. 為政策標記建立最多八項資料政策，將遮蓋規則和主體 (代表使用者或群組) 對應至該標記。
 4. 在資料欄上設定政策標記。這會將與政策標記相關聯的資料政策對應至所選資料欄。
-5. 將應有遮蓋資料存取權的使用者指派給 BigQuery 遮蓋讀取者角色。最佳做法是在資料政策層級指派 BigQuery 遮蓋資料讀取者角色。在專案層級或更高層級指派角色，會授予使用者專案下所有資料政策的使用者授權，這可能會導致權限過多而引發問題。
+5. 將 BigQuery Masked Reader 角色指派給應有遮蓋資料存取權的使用者。最佳做法是在資料政策層級指派 BigQuery 遮蓋資料讀取者角色。在專案層級或更高層級指派角色，會授予使用者專案下所有資料政策的使用者授權，這可能會導致權限過多而引發問題。
 
 您可以使用 Google Cloud 控制台或 BigQuery Data Policy API 處理資料政策。
 
@@ -57,7 +57,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the Data Catalog and BigQuery Data Policy APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -88,7 +89,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the Data Catalog and BigQuery Data Policy APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -168,7 +170,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 3. 選取政策標記。
 4. 點選「Manage Data Policies」(管理資料政策)。
 5. 在「Data Policy Name」(資料政策名稱) 中，輸入資料政策的名稱。資料政策名稱在資料政策所在的專案中不得重複。
-6. 在「Masking Rule」(遮蓋規則) 部分，選擇預先定義的遮蓋規則或自訂遮蓋常式。如要選取自訂遮蓋常式，請確認您在專案層級具備 `bigquery.routines.get` 和 `bigquery.routines.list` 權限。
+6. 在「Masking Rule」(遮蓋規則) 部分，選擇預先定義的遮蓋規則或自訂遮蓋常式。如果選取自訂遮蓋常式，請確認您在專案層級具備 `bigquery.routines.get` 和 `bigquery.routines.list` 權限。
 7. 在「Principal」(主體) 部分，輸入一或多個使用者或群組的名稱，您要授予這些使用者或群組對資料欄的遮罩存取權。請注意，您在此輸入的所有使用者和群組都會獲得 BigQuery 遮蓋讀取者角色。
 8. 按一下「提交」。
 
@@ -179,7 +181,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    * `dataPolicyType` 欄位設為 `DATA_MASKING_POLICY`。
    * `dataMaskingPolicy` 欄位會識別要使用的資料遮蓋規則或常式。
    * `dataPolicyId` 欄位會提供資料政策的名稱，該名稱在資料政策所在的專案中不得重複。
-2. 呼叫 [`setIamPolicy`](https://docs.cloud.google.com/bigquery/docs/reference/bigquerydatapolicy/rest/v2/projects.locations.dataPolicies/setIamPolicy?hl=zh-tw) 方法，並傳入 [`Policy`](https://docs.cloud.google.com/iam/docs/reference/rest/v1/Policy?hl=zh-tw)。`Policy` 必須識別獲授予遮蓋資料存取權的主體，並為 `role` 欄位指定 `roles/bigquerydatapolicy.maskedReader`。
+2. 呼叫 [`setIamPolicy`](https://docs.cloud.google.com/bigquery/docs/reference/bigquerydatapolicy/rest/v2/projects.locations.dataPolicies/setIamPolicy?hl=zh-tw) 方法，並傳入 [`Policy`](https://docs.cloud.google.com/iam/docs/reference/rest/v1/Policy?hl=zh-tw)。`Policy` 必須識別有權存取遮蓋資料的主體，並為 `role` 欄位指定 `roles/bigquerydatapolicy.maskedReader`。
 
 ### Node.js
 
@@ -396,7 +398,7 @@ public class CreateDataPolicy {
 
 如要為資料欄設定資料政策，請將與資料政策相關聯的政策標記附加至資料欄。
 
-設定政策標記的使用者或服務帳戶，必須具備 `datacatalog.taxonomies.get` 和 `bigquery.tables.setCategory` 權限。Data Catalog 政策標記管理員和專案檢視者角色具備 `datacatalog.taxonomies.get`。BigQuery 管理員 (`roles/bigquery.admin`) 和 BigQuery 資料擁有者 (`roles/bigquery.dataOwner`) 角色包含 `bigquery.tables.setCategory`。
+設定政策標記的使用者或服務帳戶，必須具備 `datacatalog.taxonomies.get` 和 `bigquery.tables.setCategory` 權限。Data Catalog 政策標記管理員和專案檢視者角色包含 `datacatalog.taxonomies.get`。BigQuery 管理員 (`roles/bigquery.admin`) 和 BigQuery 資料擁有者 (`roles/bigquery.dataOwner`) 角色包含 `bigquery.tables.setCategory`。
 
 如要在Google Cloud 控制台中查看組織內所有專案的分類和政策標記，使用者必須具備`resourcemanager.organizations.get`權限，該權限包含在組織檢視者角色中。使用 API 或 `bq` 指令列工具時，則**不**需要這項權限。
 
@@ -461,7 +463,7 @@ public class CreateDataPolicy {
 
 ### 強制執行存取控管
 
-為政策標記建立資料政策時，系統會自動強制執行存取控管。如果使用者具備「遮蓋讀取者」角色，則套用該政策標記的所有資料欄都會在查詢結果中傳回遮蓋資料。
+為政策標記建立資料政策時，系統會自動強制執行存取控管。如果使用者具備「遮蓋讀取者」角色，則套用該政策標記的所有資料欄都會傳回遮蓋資料，以回應使用者的查詢。
 
 如要停止強制執行存取控管，您必須先刪除與分類中政策標記相關聯的所有資料政策。詳情請參閱「[強制執行存取控管](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw#enforce_access_control)」。
 
@@ -801,6 +803,4 @@ public class GetIamPolicy {
    */
   public static void getIamPolicy(String projectId, String location, String dataPolicyId) {
     DataPolicyName resourceName = DataPolicyName.of(projectId, location, dataPolicyId);
-
-    GetIamPolicyRequest request =
 ```

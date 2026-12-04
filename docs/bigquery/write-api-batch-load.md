@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,26 +10,27 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用 Storage Write API (gRPC) 批次載入資料
 
-[BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw) 可讓您將記錄批次載入 BigQuery，並以單一原子交易的形式提交。將資料寫入*待處理類型*的串流，即可在平行 worker 之間緩衝記錄，並在所有串流成功後，才讓查詢顯示批次。如要執行批次載入作業，而不編寫自訂 API 程式碼，可以搭配使用 [BigQuery 的 Apache Spark SQL 連接器](https://github.com/GoogleCloudDataproc/spark-bigquery-connector#writing-data-to-bigquery)和 Managed Service for Apache Spark。
+[BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw) 可讓您將記錄批次載入 BigQuery，並以單一原子交易的形式提交。將資料寫入*待處理類型*的串流，即可在平行 worker 之間緩衝記錄，並在所有串流成功後，才讓查詢看到批次。如要執行批次載入作業，而不編寫自訂 API 程式碼，可以搭配使用 [BigQuery 專用 Apache Spark SQL 連接器](https://github.com/GoogleCloudDataproc/spark-bigquery-connector#writing-data-to-bigquery)和 Managed Service for Apache Spark。
 
 ## 架構總覽
 
-Storage Write API (gRPC) 非常適合*資料管道*架構。主要程序會建立多個串流。針對每個串流，系統會指派背景工作執行緒或獨立程序，寫入部分批次資料。每個 worker 都會建立與其串流的連線、寫入資料，並在完成後完成其串流。所有 worker 向主要程序回報成功完成後，主要程序就會提交資料。如果 worker 失敗，其指派的資料部分不會顯示在最終結果中，且整個 worker 可以安全地重試。在更複雜的管道中，worker 會向主要程序回報最後寫入的偏移量，藉此檢查進度。這種做法可以建立強大的管道，能彈性因應故障。
+Storage Write API (gRPC) 非常適合*資料管道*架構。主要程序會建立多個串流。系統會為每個串流指派背景工作執行緒或獨立程序，寫入部分批次資料。每個 worker 都會建立與其串流的連線、寫入資料，並在完成後完成其串流。所有 worker 向主要程序回報成功完成後，主要程序就會提交資料。如果 worker 失敗，其指派的部分資料就不會顯示在最終結果中，且整個 worker 可以安全地重試。在更複雜的管道中，worker 會向主要程序回報最後寫入的偏移量，藉此檢查進度。這種做法可以建立強大的管道，能彈性因應故障。
 
 ## 使用待處理類型批次載入資料
 
 如要使用待處理類型，應用程式會執行下列操作：
 
 1. 呼叫 `CreateWriteStream`，建立一或多個待處理類型的串流。
-2. 針對每個串流，在迴圈中呼叫 `AppendRows`，以批次寫入記錄。
+2. 針對每個串流，在迴圈中呼叫 `AppendRows`，以寫入多批記錄。
 3. 針對每個串流呼叫 `FinalizeWriteStream`。呼叫這個方法後，您就無法再將任何資料列寫入串流。如果在呼叫 `FinalizeWriteStream` 後呼叫 `AppendRows`，系統會傳回 [`StorageError`](https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1?hl=zh-tw#google.cloud.bigquery.storage.v1.StorageError)，並在 `google.rpc.Status` 錯誤中顯示 `StorageErrorCode.STREAM_FINALIZED`。如要進一步瞭解 `google.rpc.Status` 錯誤模型，請參閱「[錯誤](https://docs.cloud.google.com/apis/design/errors?hl=zh-tw)」。
-4. 呼叫 `BatchCommitWriteStreams` 提交串流。呼叫這個方法後，系統就會開放讀取資料。如果提交任何串流時發生錯誤，系統會在 [`BatchCommitWriteStreamsResponse`](https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1?hl=zh-tw#batchcommitwritestreamsresponse) 的 `stream_errors` 欄位中傳回錯誤。
+4. 呼叫 `BatchCommitWriteStreams` 提交串流。呼叫這個方法後，即可讀取資料。如果提交任何串流時發生錯誤，系統會在 [`BatchCommitWriteStreamsResponse`](https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1?hl=zh-tw#batchcommitwritestreamsresponse) 的 `stream_errors` 欄位中傳回錯誤。
 
 提交是不可分割的作業，您可以一次提交多個串流。串流只能提交一次，因此如果提交作業失敗，可以放心重試。在您提交串流之前，資料會處於待處理狀態，且無法讀取。
 
@@ -599,6 +600,5 @@ public class WritePendingStream {
         this.parent = parent;
       }
 
-      public void onSuccess(AppendRowsResponse response) {
-        System.out.
+      public void onSuccess(AppendRowsResp
 ```

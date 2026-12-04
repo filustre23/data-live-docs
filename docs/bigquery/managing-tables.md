@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 管理資料表
 
@@ -22,7 +23,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限。執行工作所需的權限 (如有) 會列在工作的「必要權限」部分。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備必要權限，可執行本文件中的各項工作。執行工作所需的權限 (如有) 會列在工作的「必要權限」部分。
 
 ## 更新表格屬性
 
@@ -37,7 +38,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### 所需權限
 
-如要取得更新資料表屬性所需的權限，請要求管理員授予您資料表的[資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor)  (`roles/bigquery.dataEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得更新資料表屬性所需的權限，請要求管理員授予您資料表的[資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備更新資料表屬性所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -246,20 +247,20 @@ assert table.description == "Updated description."
 
 您可以使用 Gemini in BigQuery，透過資料洞察生成資料表說明。資料洞察功能可自動探索、瞭解及整理資料。
 
-如要進一步瞭解資料洞察，包括設定步驟、必要的 IAM 角色，以及提高生成的洞察資料準確率的最佳做法，請參閱「[在 BigQuery 生成資料洞察](https://docs.cloud.google.com/bigquery/docs/data-insights?hl=zh-tw)」。
+如要進一步瞭解資料洞察，包括設定步驟、必要的 IAM 角色，以及提高生成的洞察資料準確度的最佳做法，請參閱「[在 BigQuery 中生成資料洞察](https://docs.cloud.google.com/bigquery/docs/data-insights?hl=zh-tw)」。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中，展開專案和資料集，然後選取資料表。
+3. 在「Explorer」窗格中展開專案和資料集，然後選取資料表。
 4. 在詳細資料窗格中，按一下「Details」(詳細資料) 分頁標籤。
 5. 按一下「資料表資訊」旁的「描述資料」。
 
-   Gemini 會生成資料表說明和相關洞察資訊。系統需要幾分鐘才能填入資訊。您可以在資料表的「Insights」(洞察) 分頁查看生成的洞察資料。
+   Gemini 會生成資料表說明和相關洞察。資訊會在幾分鐘內填入。您可以在資料表的「Insights」(洞察) 分頁查看生成的洞察資料。
 6. 如要編輯並儲存生成的資料表說明，請按照下列步驟操作：
 
-   1. 按一下「資料表資訊」旁的「查看說明」。
+   1. 按一下「表格資訊」旁邊的「查看說明」。
 
       系統會顯示目前的資料表說明和生成的說明。
    2. 在「資料表說明」部分，按一下「儲存至詳細資料」。
@@ -273,7 +274,7 @@ assert table.description == "Updated description."
 
 您可以設定資料集層級的預設資料表到期時間，也可以在建立資料表時設定資料表的到期時間。資料表的到期時間通常稱為「存留時間」或 TTL。
 
-資料表到期後，系統會刪除資料表和其中包含的所有資料。如有需要，您可以在資料集指定的時光旅行時間範圍內取消刪除過期的資料表，詳情請參閱「[還原已刪除的資料表](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw)」。
+資料表到期後，系統會刪除資料表和其中的所有資料。如有需要，您可以在資料集指定的時光旅行時間範圍內，取消刪除過期的資料表，詳情請參閱「[還原已刪除的資料表](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw)」。
 
 如果您在建立資料表時設定了到期時間，系統將會忽略資料集的資料表預設到期時間。如果您未在資料集層級設定資料表的預設到期時間，也未在建立資料表時設定到期時間，則資料表將永遠不會過期，您必須以手動方式才能[刪除](#deleting_a_table)。
 
@@ -297,7 +298,7 @@ assert table.description == "Updated description."
 2. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
 3. 依序點選**「總覽」>「資料表」**，然後選取資料表。
 4. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
-5. 在「Expiration time」(到期時間) 中，選取「Specify date」(指定日期)。然後使用日曆小工具選取到期日。
+5. 在「到期時間」部分，選取「指定日期」。然後使用日曆小工具選取到期日。
 6. 按一下 [儲存]。已更新的到期時間會顯示在「Table info」(資料表資訊) 區段。
 
 ### SQL
@@ -338,18 +339,18 @@ assert table.description == "Updated description."
 
    * `integer`：資料表的預設生命週期 (以秒為單位)。最小值是 3600 秒 (1 小時)。到期時間為目前時間加整數值。如果指定 `0`，系統會移除資料表到期時間，資料表也永不失效。沒有到期日的資料表則必須手動刪除。
    * `project_id`：您的專案 ID。
-   * `dataset`：資料集名稱，其中包含要更新的資料表。
+   * `dataset`：資料集名稱，其中包含您要更新的資料表。
    * `table`：要更新的資料表名稱。
 
    範例：
 
-   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432000 秒)，請輸入下列指令。`mydataset` 資料集位於預設專案中。
+   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432,000 秒)，請輸入下列指令。`mydataset` 資料集位於預設專案中。
 
    ```
    bq update --expiration 432000 mydataset.mytable
    ```
 
-   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432000 秒)，請輸入下列指令。`mydataset` 資料集位於 `myotherproject` 專案，而非預設專案。
+   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432,000 秒)，請輸入下列指令。`mydataset` 資料集位於 `myotherproject` 專案，而非預設專案。
 
    ```
    bq update --expiration 432000 myotherproject:mydataset.mytable
@@ -634,13 +635,13 @@ SET OPTIONS (
   default_rounding_mode = "ROUND_HALF_EVEN");
 ```
 
-在資料表中新增 `NUMERIC` 或 `BIGNUMERIC` 欄位，但未指定[捨入模式](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#rounding_mode)時，系統會自動將捨入模式設為資料表的預設捨入模式。變更資料表的預設捨入模式，不會影響現有欄位的捨入模式。
+在資料表中新增 `NUMERIC` 或 `BIGNUMERIC` 欄位，但未指定[進位模式](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#rounding_mode)時，系統會自動將進位模式設為資料表的預設進位模式。變更資料表的預設捨入模式，不會影響現有欄位的捨入模式。
 
 ### 更新資料表的結構定義
 
 如要進一步瞭解如何更新資料表的結構定義，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。
 
-### 重新命名表格
+### 重新命名資料表
 
 資料表建立後，您可以使用 [`ALTER TABLE RENAME TO` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_rename_to_statement)重新命名。以下範例會將 `mytable` 重新命名為 `mynewtable`：
 
@@ -649,7 +650,7 @@ ALTER TABLE mydataset.mytable
 RENAME TO mynewtable;
 ```
 
-`ALTER TABLE RENAME TO` 陳述式會使用原始資料表的建立時間戳記，在目的地資料集中重新建立資料表。如果您已設定[資料集層級資料表到期時間](https://docs.cloud.google.com/bigquery/docs/updating-datasets?hl=zh-tw#table-expiration)，且重新命名的資料表原始建立時間戳記超出到期時間範圍，系統可能會立即刪除該資料表。
+`ALTER TABLE RENAME TO` 陳述式會使用原始資料表的建立時間戳記，在目的地資料集中重新建立資料表。如果您已設定[資料集層級資料表到期時間](https://docs.cloud.google.com/bigquery/docs/updating-datasets?hl=zh-tw#table-expiration)，且重新命名的資料表原始建立時間戳記超出到期時間範圍，則該資料表可能會立即刪除。
 
 #### 重新命名資料表的限制
 
@@ -657,7 +658,7 @@ RENAME TO mynewtable;
 * 雖然資料表通常可以在上次串流作業後 5 小時重新命名，但可能需要更長時間。在某些情況下，等待時間可能長達 8 天。
 * 現有的資料表 ACL 和資料列存取政策會保留，但在重新命名資料表期間，對資料表 ACL 和資料列存取政策所做的更新則不會保留。
 * 您無法同時重新命名資料表，並對該資料表執行 DML 陳述式。
-* 重新命名資料表會移除資料表的所有 [Knowledge Catalog 方面](https://docs.cloud.google.com/knowledge-catalog/docs/about-aspects?hl=zh-tw#aspects)。
+* 重新命名資料表會移除資料表的所有 [Knowledge Catalog 類型](https://docs.cloud.google.com/knowledge-catalog/docs/about-aspects?hl=zh-tw#aspects)。
 * 重新命名資料表時，系統會捨棄在資料表上建立的所有搜尋索引或向量索引。
 * 無法重新命名外部資料表。
 
@@ -686,9 +687,9 @@ RENAME TO mynewtable;
 
   某些資料表結構定義更新 (例如捨棄或重新命名資料欄)，可能會導致資料表具有明顯相同的結構定義，但內部表示法不同。這可能會導致資料表複製工作失敗，並顯示 `Maximum limit on diverging physical schemas reached` 錯誤。在這種情況下，您可以使用 [`CREATE TABLE LIKE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_like)，確保來源資料表的結構定義與目的地資料表的結構定義完全相符。
 * 由於基礎儲存空間是動態管理，BigQuery 複製資料表所需的時間可能會因執行作業而有顯著差異。
-* 如果目的地資料表的資料欄數量多於來源資料表，且額外資料欄有[預設值](https://docs.cloud.google.com/bigquery/docs/default-values?hl=zh-tw)，則無法將來源資料表複製並附加至目的地資料表。您可以改為執行 `INSERT destination_table SELECT * FROM source_table` 來複製資料。
-* 如果複製作業覆寫現有資料表，則會保留現有資料表的資料表層級存取權。來源資料表的[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)不會複製到覆寫的資料表，但現有資料表的標記會保留。不過，跨區域複製資料表時，現有資料表的標記會遭到移除。
-* 如果複製作業會建立新資料表，則新資料表的資料表層級存取權，取決於建立新資料表的資料集存取政策。此外，[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)也會從來源資料表複製到新資料表。
+* 如果目的地資料表的資料欄數量多於來源資料表，且額外資料欄有[預設值](https://docs.cloud.google.com/bigquery/docs/default-values?hl=zh-tw)，則無法複製來源資料表並附加至目的地資料表。您可以改為執行 `INSERT destination_table SELECT * FROM source_table` 來複製資料。
+* 如果複製作業會覆寫現有資料表，則會保留現有資料表的資料表層級存取權。來源資料表的[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)不會複製到覆寫的資料表，但現有資料表的標記會保留。不過，跨區域複製資料表時，現有資料表上的標記會遭到移除。
+* 如果複製作業會建立新資料表，則新資料表的資料表層級存取權，取決於建立新資料表的資料集存取權政策。此外，[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)也會從來源資料表複製到新資料表。
 * 將多個來源資料表複製到目的地資料表時，所有來源資料表都必須具有相同的標記。
 
 ### 必要的角色
@@ -697,28 +698,26 @@ RENAME TO mynewtable;
 
 #### 複製資料表和分區的角色
 
-如要取得複製資料表和分區所需的權限，請要求管理員授予您來源和目的地資料集的[資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor)  (`roles/bigquery.dataEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得複製資料表和分區所需的權限，請要求管理員授予您來源和目的地資料集的[資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備複製資料表和分區所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
 #### 所需權限
 
-您必須具備下列權限，才能複製資料表和分區：
+必須具備下列權限，才能複製資料表和分區：
 
 * `bigquery.tables.getData`
   來源和目的地資料集
 * `bigquery.tables.get`
   來源和目的地資料集
-* `bigquery.tables.create`
-  目的地資料集
-* `bigquery.tables.update`
-  目的地資料集
+* 目的地資料集的 `bigquery.tables.create`
+* 目的地資料集的 `bigquery.tables.update`
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
 #### 執行複製工作的權限
 
-如要取得執行複製工作所需的權限，請要求管理員授予您來源和目的地資料集的[工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser)  (`roles/bigquery.jobUser`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得執行複製工作所需的權限，請要求管理員授予您來源和目的地資料集的[工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備 `bigquery.jobs.create` 權限，可執行複製工作。
 
@@ -801,8 +800,7 @@ Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅�
    * `project_id`：您的專案 ID。
    * `dataset`：來源或目的地資料集的名稱。
    * `source_table`：要複製的資料表。
-   * `destination_table`：：
-     目的地資料集中的資料表名稱。
+   * `destination_table`：目的地資料集中的資料表名稱。
 
    範例：
 
@@ -828,7 +826,7 @@ Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅�
    myotherproject:myotherdataset.mytable
    ```
 
-   如要複製 `mydataset.mytable` 資料表，並將資料附加至同名的目的地資料表，請輸入下列指令。來源資料集位於預設專案中。目的地資料集位於 `myotherproject` 專案中。`- a` 快速鍵用於附加至目的地資料表。
+   如要複製 `mydataset.mytable` 資料表，並將資料附加至同名的目的地資料表，請輸入下列指令。來源資料集位於預設專案中。目的地資料集位於 `myotherproject` 專案中。`- a` 快速指令用於附加至目的地資料表。
 
    ```
    bq cp -a mydataset.mytable myotherproject:myotherdataset.mytable
@@ -1009,10 +1007,5 @@ public class CopyTable {
       }
       System.out.println("Table copied successfully.");
     } catch (BigQueryException | InterruptedException e) {
-      System.out.println("Table copying job was interrupted. \n" + e.toString());
-    }
-  }
-}
+      System.out.
 ```
-
-<

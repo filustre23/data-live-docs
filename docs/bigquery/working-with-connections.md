@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,29 +10,30 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 管理連結
 
-在 BigQuery 中管理[連線](https://docs.cloud.google.com/bigquery/docs/connections-api-intro?hl=zh-tw)，即可控管 BigQuery 連至外部資料來源和服務的方式，讓分析師不必將外部資料移至或複製到 BigQuery，就能查詢這些資料。您可以查看、列出、共用、更新、刪除及排解專案中的連線問題。
+在 BigQuery 中管理[連線](https://docs.cloud.google.com/bigquery/docs/connections-api-intro?hl=zh-tw)，即可控管 BigQuery 連線至外部資料來源和服務的方式，讓分析師不必將外部資料移至或複製到 BigQuery，就能查詢外部資料。您可以查看、列出、共用、更新、刪除及排解專案中的連線問題。
 
 ## 支援的連線類型
 
-您可以建立下列類型的連結：
+您可以建立下列類型的連線：
 
 * [Amazon S3 連線](https://docs.cloud.google.com/bigquery/docs/omni-aws-create-connection?hl=zh-tw)
 * [Apache Spark 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-spark?hl=zh-tw)
 * [Blob 儲存體連線](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-connection?hl=zh-tw)
-* [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)：用於連結 Cloud Storage 資料及實作[遠端函式](https://docs.cloud.google.com/bigquery/docs/remote-functions?hl=zh-tw)
+* [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)：用於連結 Cloud Storage 資料，以及實作[遠端函式](https://docs.cloud.google.com/bigquery/docs/remote-functions?hl=zh-tw)
 * [Spanner 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-spanner?hl=zh-tw)
 * [Cloud SQL 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw)
 * [AlloyDB 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-alloydb?hl=zh-tw)
 
 如要為專案建立預設連線，請參閱「[預設連線總覽](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)」。
 
-**提示：** 您也可以使用「Pipelines & Connections」(管道和連線) 頁面，透過[簡化的 BigQuery 專屬工作流程](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page?hl=zh-tw)建立及管理連線。這項功能為[預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
+**提示：**您也可以使用「Pipelines & Connections」(管道和連線) 頁面，透過[簡化的 BigQuery 專屬工作流程](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page?hl=zh-tw)建立及管理連線。這項功能為[預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
 
 ## 事前準備
 
@@ -40,17 +41,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 啟用 BigQuery Connection API。
 
   [啟用 API](https://console.cloud.google.com/apis/library/bigqueryconnection.googleapis.com?hl=zh-tw)
-* 確認您可以查看[專案中的服務帳戶清單](https://docs.cloud.google.com/iam/docs/service-accounts-list-edit?hl=zh-tw#listing)。BigQuery 會建立並使用[服務帳戶](https://docs.cloud.google.com/iam/docs/service-agents?hl=zh-tw)，連線至外部資料來源。建立連線時，系統會代您建立 [Google Cloud代管的 Identity and Access Management (IAM) 服務帳戶](https://docs.cloud.google.com/iam/docs/service-account-types?hl=zh-tw#google-managed)。如要查看附加至特定連線的服務帳戶，請[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)。
+* 確認您可以查看[專案中的服務帳戶清單](https://docs.cloud.google.com/iam/docs/service-accounts-list-edit?hl=zh-tw#listing)。BigQuery 會建立並使用[服務帳戶](https://docs.cloud.google.com/iam/docs/service-agents?hl=zh-tw)，連線至外部資料來源。建立連線時，系統會代您建立 [Google Cloud代管的身分與存取權管理 (IAM) 服務帳戶](https://docs.cloud.google.com/iam/docs/service-account-types?hl=zh-tw#google-managed)。如要查看附加至特定連線的服務帳戶，請[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)。
 
 ### 必要的角色
 
 如要取得管理連線所需的權限，請要求管理員授予您下列 IAM 角色：
 
-* [查看連線詳細資料](#view-connections)：資料集的 [BigQuery 連線使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionUser)  (`roles/bigquery.connectionUser`)
-* [列出所有連線](#list-connections)：資料集的 [BigQuery 連線使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionUser)  (`roles/bigquery.connectionUser`)
-* [共用連線](#share-connections)：連線的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin)  (`roles/bigquery.connectionAdmin`)
-* [編輯連線](#edit-connections)：連線的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin)  (`roles/bigquery.connectionAdmin`)
-* [刪除連線](#delete-connections)：連線的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin)  (`roles/bigquery.connectionAdmin`)
+* [查看連線詳細資料](#view-connections)：資料集的 [BigQuery 連線使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionUser) (`roles/bigquery.connectionUser`)
+* [列出所有連線](#list-connections)：資料集的 [BigQuery 連線使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionUser) (`roles/bigquery.connectionUser`)
+* [共用連線](#share-connections)：連線的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
+* [編輯連線](#edit-connections)：連線的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
+* [刪除連線](#delete-connections)：連線的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -77,7 +78,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 
-   連線會列在專案的「連線」群組中。
+   連線會列在專案中名為「連線」的群組。
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
@@ -85,7 +86,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### bq
 
-輸入 `bq ls` 指令，並指定 `--connection` 旗標。您可以視需要指定 `--project_id` 和 `--location` 旗標，找出要列出的連線專案和位置。
+輸入 `bq ls` 指令並指定 `--connection` 旗標。您可以視需要指定 `--project_id` 和 `--location` 旗標，找出要列出的連線專案和位置。
 
 ```
 bq ls --connection --project_id=PROJECT_ID --location=REGION
@@ -98,7 +99,7 @@ bq ls --connection --project_id=PROJECT_ID --location=REGION
 
 ### API
 
-[使用 REST API 參考資料部分中的 `projects.locations.connections.list` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)。
+[使用 REST API 參考資料部分的 `projects.locations.connections.list` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)。
 
 ### Python
 
@@ -263,14 +264,14 @@ public class ListConnections {
 1. 前往「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 連線會列在專案的「連線」群組中。
+2. 連線會列在專案中名為「連線」的群組。
 3. 點選左側窗格中的 explore「Explorer」。
 4. 在「Explorer」窗格中，依序點選專案名稱和「Connections」(連線)，即可查看所有連線的清單。
 5. 點選連線即可查看詳細資料。
 
 ### bq
 
-輸入 `bq show` 指令，並指定 `--connection` 旗標。您可以視需要使用專案 ID 和連線區域，限定連線 ID。
+輸入 `bq show` 指令並指定 `--connection` 旗標。您可以視需要使用專案 ID 和連線區域，限定連線 ID。
 
 ```
 bq show --connection PROJECT_ID.REGION.CONNECTION_ID
@@ -429,9 +430,9 @@ public class GetConnection {
   }
 ```
 
-## 取得連線的身分與存取權管理 (IAM) 政策
+## 取得連線的 Identity and Access Management (IAM) 政策
 
-請按照下列步驟，取得連線的 IAM 政策：
+如要取得連線的 IAM 政策，請按照下列步驟操作：
 
 ### Python
 
@@ -601,7 +602,7 @@ public class GetIamPolicy {
 
 您可以授予下列角色，讓使用者查詢資料及管理連結：
 
-* `roles/bigquery.connectionUser`：可讓使用者透過連線，連至外部資料來源並執行查詢。
+* `roles/bigquery.connectionUser`：可讓使用者透過連線與外部資料來源連結，並對這些來源執行查詢。
 * `roles/bigquery.connectionAdmin`：可讓使用者管理連線。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
@@ -614,7 +615,7 @@ public class GetIamPolicy {
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 
-   連線會列在專案的「連線」群組中。
+   連線會列在專案中名為「連線」的群組。
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
@@ -622,7 +623,7 @@ public class GetIamPolicy {
 4. 在「詳細資料」窗格中，按一下「共用」即可共用連線。接著，按照下列步驟操作：
 
    1. 在「Connection permissions」(連線權限) 對話方塊中，新增或編輯主體，與其他主體共用連線。
-   2. 按一下 [儲存]。
+   2. 按一下「儲存」。
 
 ### bq
 
@@ -630,7 +631,7 @@ public class GetIamPolicy {
 
 ### API
 
-使用 BigQuery Connections REST API 參考資料部分的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
+使用 BigQuery Connections REST API 參考資料區段中的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
 
 ### Java
 
@@ -682,7 +683,7 @@ public class ShareConnection {
 
 ## 編輯連線
 
-連線會使用建立者的憑證。如需變更與連線連結的使用者，可以更新使用者的憑證。如果建立連線的使用者已離開貴組織，這項功能就非常實用。
+連線會使用建立者的憑證。如需變更與連線連結的使用者，可以更新使用者的憑證。如果建立連線的使用者已離開貴機構，這項功能就非常實用。
 
 您無法編輯連結的下列元素：
 
@@ -698,14 +699,14 @@ public class ShareConnection {
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 
-   連線會列在專案中名為「Connections」(連線)  的群組。
+   連線會列在專案中名為「Connections」(連線) 的群組。
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中，依序點選專案名稱和「Connections」(連線)，即可查看所有連線的清單。
 4. 如要查看詳細資料，請按一下連線。
 5. 在「Connection info」(連線資訊) 部分，按一下 mode\_edit「Edit details」(編輯詳細資料)。接著，按照下列步驟操作：
 
    1. 在「Edit connection」(編輯連線) 對話方塊中，編輯連線詳細資料，包括使用者憑證。
-   2. 按一下「Update connection」(更新連線)。
+   2. 按一下「更新連線」。
 
 ### bq
 

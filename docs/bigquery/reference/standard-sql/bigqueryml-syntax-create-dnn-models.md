@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -447,6 +448,4 @@ A `BOOL` value. The default value is `TRUE`.
 
 **Syntax**
 
-`MIN_REL_PROGRESS = float64_value`
-
-**Description**</
+`MIN_REL_PROGRESS =`

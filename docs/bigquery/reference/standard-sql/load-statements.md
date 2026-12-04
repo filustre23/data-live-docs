@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -337,5 +338,5 @@ Specify a table option list in the following format:
 
 `NAME` and `VALUE` must be one of the following combinations:
 
-| `NAME` |  |
-| --- | --- |
+| `NAME` |
+| --- |

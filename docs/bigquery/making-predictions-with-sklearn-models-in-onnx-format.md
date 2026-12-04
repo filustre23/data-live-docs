@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,15 +8,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 ONNX 格式的 scikit-learn 模型進行預測 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 ONNX 格式的 scikit-learn 模型進行預測 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-本教學課程說明如何匯入以 [scikit-learn](https://scikit-learn.org/stable/index.html) 訓練的[開放類神經網路交換](https://onnx.ai/) (ONNX) 模型。您會將模型匯入 BigQuery 資料集，並使用 SQL 查詢進行預測。
-
-ONNX 提供統一格式，可表示任何機器學習 (ML) 架構。BigQuery ML 支援 ONNX，可讓您執行下列操作：
-
-* 使用您偏好的架構訓練模型。
-* 將模型轉換為 ONNX 模型格式。
-* 將 ONNX 模型匯入 BigQuery，並使用 BigQuery ML 進行預測。
+您可以將 [scikit-learn](https://scikit-learn.org/stable/index.html) 模型匯入為[開放式類神經網路交換](https://onnx.ai/) (ONNX) 格式，直接在 BigQuery 中執行預測。本教學課程說明如何建立及訓練 scikit-learn 模型、將模型轉換為 ONNX 格式、將模型匯入 BigQuery 資料集，以及使用 SQL 查詢進行預測。
 
 ## 目標
 
@@ -27,7 +21,7 @@ ONNX 提供統一格式，可表示任何機器學習 (ML) 架構。BigQuery ML 
 
 ## 費用
 
-在本文件中，您將使用下列 Google Cloud計費元件：
+在本文件中，您會使用下列 Google Cloud計費元件：
 
 * [BigQuery](https://cloud.google.com/bigquery/pricing?hl=zh-tw)
 * [BigQuery ML](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bqml)
@@ -80,12 +74,12 @@ ONNX 提供統一格式，可表示任何機器學習 (ML) 架構。BigQuery ML 
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
 
-1. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+1. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 2. 啟用 BigQuery 和 Cloud Storage API (如果尚未啟用)。
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com%2Cstorage-component.googleapis.com&hl=zh-tw)
 3. 請確認您具備[必要權限](#required_permissions)，可執行本文件中的工作。
@@ -94,7 +88,7 @@ ONNX 提供統一格式，可表示任何機器學習 (ML) 架構。BigQuery ML 
 
 如果您建立新專案，您就是專案擁有者，並會獲得完成本教學課程所需的所有必要 Identity and Access Management (IAM) 權限。
 
-如果使用現有專案，請按照下列步驟操作。
+如果您使用的是現有專案，請按照下列步驟操作。
 
 確認您具備下列專案角色：
 
@@ -120,7 +114,7 @@ ONNX 提供統一格式，可表示任何機器學習 (ML) 架構。BigQuery ML 
 3. 按一下person\_add「Grant access」(授予存取權)。
 4. 在「New principals」(新增主體) 欄位中，輸入您的使用者 ID。
    這通常是指 Google 帳戶的電子郵件地址。
-5. 按一下「Select a role」(選取角色)，然後搜尋角色。
+5. 按一下「請選擇角色」，然後搜尋角色。
 6. 如要授予其他角色，請按一下add「Add another role」(新增其他角色)，然後新增其他角色。
 7. 按一下「Save」(儲存)。
 
@@ -207,14 +201,14 @@ with open('pipeline_rf.onnx', 'wb') as f:
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -249,7 +243,7 @@ with open('pipeline_rf.onnx', 'wb') as f:
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -282,7 +276,7 @@ bqclient.create_dataset("bqml_tutorial", exists_ok=True)
 
    將 `BUCKET_PATH` 替換為您上傳至 Cloud Storage 的模型路徑。如果您使用範例模型，請將 `BUCKET_PATH` 替換為下列值：`gs://cloud-samples-data/bigquery/ml/onnx/pipeline_rf.onnx`。
 
-   作業完成後，您會看到類似以下的訊息：`Successfully created model named imported_onnx_model`。
+   作業完成後，您會看到類似下列的訊息：`Successfully created model named imported_onnx_model`。
 
    新模型會顯示在「Resources」(資源) 面板中。模型會以模型圖示表示：。如果您在「Resources」(資源) 面板中選取新模型，模型相關資訊會顯示在「Query editor」(查詢編輯器) 旁邊。
 
@@ -301,7 +295,7 @@ bqclient.create_dataset("bqml_tutorial", exists_ok=True)
 
    將 `BUCKET_PATH` 替換為您上傳至 Cloud Storage 的模型路徑。如果您使用範例模型，請將 `BUCKET_PATH` 替換為下列值：`gs://cloud-samples-data/bigquery/ml/onnx/pipeline_rf.onnx`。
 
-   作業完成後，您會看到類似以下的訊息：`Successfully created model named imported_onnx_model`。
+   作業完成後，您會看到類似下列的訊息：`Successfully created model named imported_onnx_model`。
 2. 匯入模型後，請確認模型顯示在資料集中。
 
    ```
@@ -318,7 +312,7 @@ bqclient.create_dataset("bqml_tutorial", exists_ok=True)
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -359,7 +353,7 @@ ml.create_model(
 
 匯入 ONNX 模型後，您可以使用 [`ML.PREDICT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw)，透過模型進行預測。
 
-下列步驟中的查詢會使用 `imported_onnx_model`，並根據 `ml_datasets` 公開資料集中 `iris` 資料表的輸入資料進行預測。ONNX 模型預期會收到四個 `FLOAT` 值做為輸入內容：
+下列步驟中的查詢會使用 `imported_onnx_model`，並根據 `ml_datasets` 公開資料集中 `iris` 資料表的輸入資料進行預測。ONNX 模型預期輸入四個 `FLOAT` 值：
 
 * `sepal_length`
 * `sepal_width`
@@ -404,7 +398,7 @@ MODEL `example_dataset.imported_onnx_model`,
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -442,7 +436,7 @@ predictions.peek(5)
 
 ### 控制台
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -457,7 +451,7 @@ predictions.peek(5)
 
 ### gcloud
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -487,15 +481,16 @@ gcloud projects delete PROJECT_ID
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

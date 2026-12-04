@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,19 +10,20 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 管理分區資料表
 
-在 BigQuery 建立分區資料表後，您可以管理分區，控管儲存空間費用、要求高效查詢，以及維護資料。本文說明如何取得分區中繼資料、設定分區到期時間、在查詢中加入分區篩選條件、複製分區資料表和個別分區，以及刪除分區。
+在 BigQuery 建立分區資料表後，您可以管理分區，控管儲存空間費用、要求高效查詢，以及維護資料。本文說明如何取得分區中繼資料、設定分區到期時間、在查詢中要求分區篩選器、複製分區資料表和個別分區，以及刪除分區。
 
 如需一般資料表管理工作 (也適用於分區資料表)，請參閱「[管理資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)」。
 
 ## 取得分區中繼資料
 
-您可以透過下列方式取得分區資料表的相關資訊：
+您可以透過下列方式取得分區資料表的資訊：
 
 * 使用 [`INFORMATION_SCHEMA.PARTITIONS`](https://docs.cloud.google.com/bigquery/docs/information-schema-partitions?hl=zh-tw) 檢視畫面 (「Preview」)。
 * 使用 `__PARTITIONS_SUMMARY__` 中繼資料表 (僅限舊版 SQL)。
@@ -42,7 +43,7 @@ WHERE
   AND partition_id IS NOT NULL --filter out non-partitioned tables
 ```
 
-詳情請參閱 [`INFORMATION_SCHEMA.PARTITIONS`](https://docs.cloud.google.com/bigquery/docs/information-schema-partitions?hl=zh-tw)。
+詳情請參閱「[`INFORMATION_SCHEMA.PARTITIONS`](https://docs.cloud.google.com/bigquery/docs/information-schema-partitions?hl=zh-tw)」。
 
 ### 使用中繼資料表取得分區中繼資料
 
@@ -58,7 +59,7 @@ FROM
   [DATASET_ID.TABLE_NAME$__PARTITIONS_SUMMARY__]
 ```
 
-**注意：** 如要遷移至 GoogleSQL，請參閱[舊版 SQL 遷移說明文件](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql?hl=zh-tw#migrating_partition_meta_table_decorator)。
+**注意：**如要遷移至 GoogleSQL，請參閱[舊版 SQL 遷移說明文件](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql?hl=zh-tw#migrating_partition_meta_table_decorator)。
 
 `__PARTITIONS_SUMMARY__` 中繼資料表包含下列資料欄：
 
@@ -77,23 +78,23 @@ FROM
 
 ## 設定分區到期時間
 
-建立依擷取時間或時間單位資料欄分區的資料表時，可以指定分區到期時間。這項設定會指定 BigQuery 在每個分區中保留資料的時間長度。這項設定會套用至資料表中的所有分區，但會根據分區時間，為每個分區獨立計算。
+建立依擷取時間或時間單位資料欄分區的資料表時，可以指定分區到期時間。這項設定會指定 BigQuery 保留各分區資料的時間長度。這項設定會套用至資料表中的所有分區，但會根據分區時間，為每個分區獨立計算。
 
-分區的到期時間是根據 UTC 的分區邊界計算。舉例來說，如果採用每日分區，分區邊界會設在午夜 (世界標準時間 00:00:00)。如果資料表的分區到期時間為 6 小時，則每個分區會在隔天 06:00:00 UTC 到期。分區到期後，BigQuery 就會開始刪除該分區中的資料。
+分區的到期時間是根據 UTC 分區邊界計算。舉例來說，如果採用每日分區，分區邊界會設在午夜 (世界標準時間 00:00:00)。如果資料表的分區到期時間為 6 小時，則每個分區會在隔天 06:00:00 UTC 到期。分區到期後，BigQuery 會開始刪除該分區中的資料。
 
 您也可以在資料集層級指定[預設分區到期時間](https://docs.cloud.google.com/bigquery/docs/updating-datasets?hl=zh-tw#partition-expiration)。如果您在資料表上設定分區到期時間，該值會覆寫預設分區到期時間。如未指定任何分區到期時間 (在資料表或資料集上)，分區就永遠不會過期。
 
-**注意：** 整數範圍分區資料表不支援分區到期時間。
+**注意：**整數範圍分區資料表不支援分區到期時間。
 
 如果您設定資料表到期時間，該值會優先於分區到期時間。舉例來說，如果資料表到期時間設為 5 天，分區到期時間設為 7 天，則資料表和其中的所有分區會在 5 天後刪除。
 
-資料表建立後，您隨時可以更新資料表的分區到期時間。新設定會套用至該資料表中的所有分區，無論建立時間為何。如果現有分區早於新的到期時間，則會立即到期。同樣地，如果資料複製或插入至依時間單位資料欄分區的資料表，則任何早於資料表設定的分區到期時間的分區都會立即到期。
+資料表建立後，您隨時可以更新資料表的分區到期時間。新設定會套用至該資料表中的所有分區，無論建立時間為何。如果現有分區早於新的到期時間，則會立即到期。同樣地，如果資料複製或插入至依時間單位資料欄分區的資料表，則任何早於資料表設定的分區到期時間的分區，都會立即到期。
 
 分區到期時，BigQuery 會將分區標示為待刪除，但不會立即刪除。背景程序會以非同步方式處理實際刪除作業，可能需要幾天才能完成。在背景程序刪除分區之前，分區仍會計入[資料表配額](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#partitioned_tables)。如要立即刪除分區，可以[手動刪除分區](#delete_a_partition)。
 
 分區刪除後，分區資料會依據[時間旅行](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw)和[防故障](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw#fail-safe)政策保留，並可能產生費用，具體取決於您的計費模式。
 
-**注意：** BigQuery 稽核記錄不會記錄自動刪除過期分區的動作。
+**注意：**BigQuery 稽核記錄不會記錄自動刪除過期分區的動作。
 
 ### 更新分區到期時間
 
@@ -136,7 +137,7 @@ project_id:dataset.table
 其中：
 
 * integer 是資料表分區的預設生命週期 (以秒為單位)，這個值沒有下限。到期時間為分區日期加整數值。如果您指定 `0`，就會移除分區到期時間，分區將永遠不會過期。沒有到期時間的分區必須手動刪除。
-* unit\_time 是 `DAY`、`HOUR`、`MONTH` 或 `YEAR`，具體取決於資料表的分區精細程度。這個值必須與您建立資料表時設定的精細程度相符。
+* unit\_time 會根據資料表的分割精細程度，設為 `DAY`、`HOUR`、`MONTH` 或 `YEAR`。這個值必須與您建立資料表時設定的精細程度相符。
 * project\_id 是您的專案 ID。
 * dataset 是資料集的名稱，其中包含您要更新的資料表。
 * table 是您要更新之資料表的名稱。
@@ -161,20 +162,20 @@ myotherproject:mydataset.mytable
 
 呼叫 [`tables.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch?hl=zh-tw) 方法，並使用 `timePartitioning.expirationMs` 屬性來更新分區到期時間 (以毫秒為單位)。由於 `tables.update` 方法會取代整個資料表資源，因此建議使用 `tables.patch` 方法。
 
-## 設定分區篩選器需求條件
+## 設定分區篩選器需求
 
-建立分區資料表時，您可以要求對資料表的所有查詢都必須包含述詞篩選器 (`WHERE` 子句)，用於篩選分區資料欄。這項設定可提升效能並降低成本，因為 BigQuery 可以使用篩選器，排除不符合述詞的分區。這項規定也適用於參照分區資料表的 view 和 materialized view 查詢。
+建立分區資料表時，您可以要求資料表的所有查詢都必須包含述詞篩選器 (`WHERE` 子句)，用於篩選分區資料欄。這項設定可提升效能並降低成本，因為 BigQuery 可以使用篩選器，剪除不符合述詞的分區。這項規定也適用於參照分區資料表的檢視表和 materialized view 查詢。
 
 如要瞭解如何在建立分區資料表時新增「必須使用分區篩選器」選項，請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」。
 
-如果分區資料表設有「Require partition filter」(需要分區篩選器)，則該資料表的每項查詢都必須至少包含一個僅參照分區資料欄的述詞。如果查詢不含這類述詞，則會傳回下列錯誤：
+如果分區資料表設有「Require partition filter」(需要分區篩選器)，則該資料表的每項查詢都必須至少包含一個僅參照分區資料欄的述詞。如果查詢不含這類述詞，會傳回下列錯誤：
 
 `Cannot query over table 'project_id.dataset.table' without a
 filter that can be used for partition elimination`。
 
 詳情請參閱[查詢分區資料表](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw)一文。
 
-### 更新分區篩選器規定
+### 更新分區篩選器需求條件
 
 如果在建立分區資料表時未啟用「Require partition filter」(必須使用分區篩選器) 選項，可以更新資料表來新增該選項。
 
@@ -272,7 +273,7 @@ public class UpdateTableRequirePartitionFilter {
 * 將分區資料表複製到新的目的地資料表
   :   所有分區資訊都會與資料表一併複製。新資料表和舊資料表會有相同的分區。
 * 將非分區資料表複製到現有分區資料表
-  :   這項作業僅適用於擷取時間分區。
+  :   這項作業僅支援擷取時間分區。
       BigQuery 會將來源資料複製到代表目前日期的分區。這項作業不支援時間單位資料欄分區資料表或整數範圍分區資料表。
 * 將分區資料表複製到另一個分區資料表
   :   來源和目的地資料表的分區規格必須相符。
@@ -281,7 +282,7 @@ public class UpdateTableRequirePartitionFilter {
 * 複製多個分區資料表
   :   如果您在同一項工作中將多個來源資料表複製到分區資料表，來源資料表不得同時包含分區和非分區資料表。
 
-      如果所有來源資料表都是分區資料表，則所有來源資料表的分區規格必須與目的地資料表的分區規格相符。
+      如果所有來源資料表都是分區資料表，則所有來源資料表的分區規格都必須與目的地資料表的分區規格相符。
 * 複製具有[分群規格](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)的分區資料表
   :   如果複製到新資料表，所有分群資訊都會與資料表一併複製。新資料表和舊資料表會採用相同的分群。
 
@@ -293,7 +294,7 @@ public class UpdateTableRequirePartitionFilter {
 
 您可以將一或多個分區的資料複製到其他資料表。
 
-**注意：** 所需權限與[複製資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy-table)相同。
+**注意：**所需權限與[複製資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy-table)相同。
 
 ### 控制台
 
@@ -307,8 +308,8 @@ Google Cloud 控制台不支援複製分區。
 
 * `-a` 或 `--append_table`：把來源分區的資料附加到目的地資料集中的現有資料表或分區。
 * `-f` 或 `--force`：覆寫目的地資料集中的現有資料表或分區，此作業不會有確認提示。
-* 如果目的地資料集中已有資料表或分區，`-n` 或 `--no_clobber` 會傳回下列錯誤訊息：`Table '<var>project_id:dataset.table</var> or <var>table$date</var>'
-  already exists, skipping.`。如未指定 `-n`，預設行為是提示您選擇是否要取代目的地資料表或分區。
+* 如果目的地資料集內已有資料表或分區，`-n` 或 `--no_clobber` 會傳回下列錯誤訊息：`Table '<var>project_id:dataset.table</var> or <var>table$date</var>'
+  already exists, skipping.`。如果未指定 `-n`，預設行為是提示您選擇是否要取代目的地資料表或分區。
 * `--destination_kms_key` 是客戶自行管理的 Cloud KMS 金鑰，用於加密目的地資料表或分區。
 
 `cp` 指令不支援 `--time_partitioning_field` 或 `--time_partitioning_type` 旗標。您無法使用複製工作將擷取時間分區資料表轉換為分區資料表。
@@ -356,7 +357,7 @@ bq cp -a 'mydataset.mytable$20180130' mydataset.mytable2
 bq cp -a 'mydataset.mytable$20180130' mydataset2.mytable2
 ```
 
-輸入下列指令，將 2018 年 1 月 30 日的分區從 `mydataset.mytable` 複製到非分區資料表：`mydataset2.mytable2`。`-f` 捷徑用於覆寫非分區目的地資料表，不會顯示提示。
+輸入下列指令，將 2018 年 1 月 30 日的分區從 `mydataset.mytable` 複製到非分區資料表：`mydataset2.mytable2`。`-f` 捷徑可用來在無提示的情況下，覆寫非分區目的地資料表。
 
 ```
 bq --location=US cp -f 'mydataset.mytable$20180130' mydataset2.mytable2
@@ -373,7 +374,7 @@ bq --location=US cp \
 myotherproject:mydataset2.mytable2
 ```
 
-輸入下列指令，將 2018 年 1 月 30 日的分區從 `mydataset.mytable` 複製到另一個分區資料表 `mydataset2.mytable2` 的 2018 年 1 月 30 日分區。`-f` 捷徑用於覆寫目的地資料表中 2018 年 1 月 30 日的分區，不會顯示提示。如未使用分區修飾符，則會覆寫目的地資料表中的所有資料。`mydataset` 在您的預設專案中。`mydataset2` 在 `myotherproject` 中，而不是您的預設專案中。
+輸入下列指令，將 2018 年 1 月 30 日的分區從 `mydataset.mytable` 複製到另一個分區資料表 `mydataset2.mytable2` 的 2018 年 1 月 30 日分區。`-f` 捷徑可用來在無提示的情況下，覆寫目的地資料表中 2018 年 1 月 30 日的分區。如未使用分區修飾符，則會覆寫目的地資料表中的所有資料。`mydataset` 在您的預設專案中。`mydataset2` 在 `myotherproject` 中，而不是您的預設專案中。
 
 ```
 bq cp \
@@ -390,7 +391,7 @@ bq cp \
 myotherproject:mydataset2.mytable2
 ```
 
-**注意：** `bq cp` 指令搭配分區裝飾器，適用於來源分區和目的地分區相同的資料欄分區。`bq cp` 指令也適用於以擷取時間為依據的分區，其中分區代表相同的時間單位，或包含來源分區的粗略時間單位。舉例來說，如果 `$20180130` 是來源分區裝飾器，則有效的目的地分區裝飾器包括 `$20180130`、`$201801` 和 `$2018`。如要將依資料欄分區的資料表複製到完全不同的分區修飾符，或複製到精細程度更高的時間單位分區，請使用 [`INSERT SELECT` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#insert_statement)。
+**注意：**`bq cp` 指令搭配分區裝飾器，適用於來源分區和目的地分區相同的資料欄分區。`bq cp` 指令也適用於以擷取時間為基礎的分區，其中分區代表相同時間單位或包含來源分區的粗略時間單位。舉例來說，如果 `$20180130` 是來源分區修飾符，則有效目的地分區修飾符包括 `$20180130`、`$201801` 和 `$2018`。如要將依資料欄分區的資料表複製到完全不同的分區修飾符，或複製到精細程度更高的時間單位分區，請使用 [`INSERT SELECT` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#insert_statement)。
 
 如要複製多個分區，請以逗號分隔的清單指定：
 
@@ -418,7 +419,7 @@ myotherproject:mydataset.mytable2
 
 一次只能刪除一個分區。
 
-**注意：** 所需權限與[刪除資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#deleting_tables)相同。
+**注意：**所需權限與[刪除資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#deleting_tables)相同。
 
 您可以指定分區的裝飾器來刪除分區，除非該分區是兩個[特殊分區](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw#date_timestamp_partitioned_tables)之一。
 
@@ -430,7 +431,7 @@ Google Cloud 控制台不支援刪除分區。
 
 ### SQL
 
-如果[符合條件的 `DELETE` 陳述式](https://docs.cloud.google.com/bigquery/docs/using-dml-with-partitioned-tables?hl=zh-tw#using_dml_delete_to_delete_partitions)涵蓋分區中的所有資料列，BigQuery 會移除整個分區。這項移除作業不會掃描位元組或耗用運算單元。以下 `DELETE` 陳述式範例涵蓋 `_PARTITIONDATE` 虛擬資料欄篩選條件的整個分區：
+如果[符合條件的 `DELETE` 陳述式](https://docs.cloud.google.com/bigquery/docs/using-dml-with-partitioned-tables?hl=zh-tw#using_dml_delete_to_delete_partitions)涵蓋分區中的所有資料列，BigQuery 會移除整個分區。這項移除作業不會掃描位元組或耗用運算單元。以下 `DELETE` 陳述式範例涵蓋 `_PARTITIONDATE` 虛擬資料欄篩選器的整個分區：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -480,7 +481,7 @@ bq 指令列工具會提示您確認動作。如要略過確認，請使用 `--f
 bq rm --table 'mydataset.mytable$20160301'
 ```
 
-刪除每月分區資料表中 2016 年 3 月的分區：
+刪除按月分區資料表中 2016 年 3 月的分區：
 
 ```
 bq rm --table 'mydataset.mytable$201603'
@@ -503,15 +504,16 @@ bq rm --table 'mydataset.mytable$20'
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

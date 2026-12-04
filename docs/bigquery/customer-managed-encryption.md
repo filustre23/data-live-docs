@@ -18,7 +18,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 **注意：**如果預留項目是以特定 BigQuery 版本建立，可能無法使用這項功能。如要進一步瞭解各版本啟用的功能，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
 
-[Cloud Key Management Service (Cloud KMS)](https://docs.cloud.google.com/kms/docs?hl=zh-tw) 中的客戶自行管理的加密金鑰 (CMEK)，可讓您控管及管理金鑰加密金鑰，保護 BigQuery 靜態資料。您可以在 Cloud KMS 中建立及管理金鑰加密金鑰，協助保護資料，而不必由 Google 擁有及管理。
+[Cloud Key Management Service (Cloud KMS)](https://docs.cloud.google.com/kms/docs?hl=zh-tw) 中的客戶自行管理的加密金鑰 (CMEK)，可讓您控管及管理金鑰加密金鑰，協助保護 BigQuery 靜態資料。您可以在 Cloud KMS 中建立及管理金鑰加密金鑰，協助保護資料，而不必由 Google 擁有及管理。
 
 根據預設，BigQuery 會[加密靜態儲存的內容](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)，您不需採取任何其他動作。BigQuery 採用[信封式加密](https://docs.cloud.google.com/kms/docs/envelope-encryption?hl=zh-tw)，使用*資料加密金鑰*加密資料表資料，再以*金鑰加密金鑰*加密資料加密金鑰。
 
@@ -29,7 +29,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 所有位於 BigQuery 代管儲存空間的資料資產都支援 CMEK。不過，如果您也查詢儲存在[外部資料來源](https://docs.cloud.google.com/bigquery/docs/external-data-sources?hl=zh-tw) (例如 Cloud Storage) 的資料，且該資料已使用 CMEK 加密，則資料加密會由 [Cloud Storage](https://docs.cloud.google.com/storage/docs/encryption/customer-managed-keys?hl=zh-tw) 管理。舉例來說，BigLake 資料表支援 Cloud Storage 中以 CMEK 加密的資料。
 
   BigQuery 和 [BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw)不支援客戶提供的加密金鑰 (CSEK)。
-* 決定要在同一個 Google Cloud 專案中執行 BigQuery 和 Cloud KMS，還是要在不同專案中執行。為了方便說明，本文的範例將採用下列慣例：
+* 決定要在同一個 Google Cloud 專案中，還是不同專案中執行 BigQuery 和 Cloud KMS。為了方便說明，本文的範例將採用下列慣例：
 
   + `PROJECT_ID`：執行 BigQuery 的專案 ID
   + `PROJECT_NUMBER`：執行 BigQuery 的專案編號
@@ -37,7 +37,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 新專案會自動啟用 BigQuery。如果您是使用現有專案來執行 BigQuery，請[啟用 BigQuery API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery&hl=zh-tw)。
 * 針對執行 Cloud KMS 的 Google Cloud 專案，[啟用 Cloud Key Management Service API](https://console.cloud.google.com/apis/enableflow?apiid=cloudkms.googleapis.com&hl=zh-tw)。
 
-每次查詢 CMEK 加密資料表時，系統都會使用 Cloud KMS 執行一次解密呼叫。詳情請參閱 [Cloud KMS 定價](https://cloud.google.com/kms/pricing?hl=zh-tw)。
+每次查詢 CMEK 加密資料表時，系統都會使用 Cloud KMS 執行一次解密呼叫。詳情請參閱「[Cloud KMS 定價](https://cloud.google.com/kms/pricing?hl=zh-tw)」。
 
 ## 加密規格
 
@@ -51,7 +51,7 @@ BigQuery 中用來保護您資料的 Cloud KMS 金鑰是 AES-256 金鑰。這類
 
 針對執行 Cloud KMS 的 Google Cloud 專案，請按照「[建立金鑰環和金鑰](https://docs.cloud.google.com/kms/docs/creating-keys?hl=zh-tw)」一文所述，建立金鑰環和金鑰。在與 BigQuery 資料集相同的位置建立金鑰環：
 
-* 任何多區域資料集都應使用相符位置的多區域金鑰環。舉例來說，`US` 區域中的資料集應使用 `us` 區域的金鑰環保護，而 `EU` 區域中的資料集應使用 `europe` 區域的金鑰環保護。
+* 任何多區域資料集都應使用相符位置的多區域金鑰環。舉例來說，區域 `US` 中的資料集應使用區域 `us` 的金鑰環保護，而區域 `EU` 中的資料集應使用區域 `europe` 的金鑰環保護。
 * 區域資料集應使用相符的區域索引鍵。舉例來說，`asia-northeast1` 區域中的資料集應使用 `asia-northeast1` 區域中的金鑰環保護。
 * 在 Google Cloud 控制台為 BigQuery 設定 CMEK 時，無法使用`global`區域。不過，使用 bq 指令列工具或 GoogleSQL 為 BigQuery 設定 CMEK 時，可以使用 `global` 區域。
 
@@ -186,18 +186,18 @@ projects/KMS_PROJECT_ID/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」窗格中展開專案，依序點選「資料集」和所需資料集。資料集會在分頁中開啟。
+3. 在「Explorer」窗格中展開專案，依序點選「資料集」和資料集。資料集會在分頁中開啟。
 4. 在詳細資料窗格中，按一下「add\_box 建立資料表」。
 5. 在「Create table」(建立資料表) 頁面中填寫[建立包含結構定義的空白資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create_an_empty_table_with_a_schema_definition)的必要資訊。按一下「Create Table」(建立資料表) 之前，請先設定加密類型，並指定要與資料表搭配使用的 Cloud KMS 金鑰：
 
    1. 點選「進階選項」。
    2. 按一下「客戶自行管理的金鑰」。
-   3. 選取車鑰。如果清單中未列出您要使用的金鑰，請輸入金鑰的[資源 ID](#key_resource_id)。
+   3. 選取金鑰。如果清單中未列出您要使用的金鑰，請輸入金鑰的[資源 ID](#key_resource_id)。
 6. 點選「建立資料表」。
 
 ### SQL
 
-搭配使用 [`CREATE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)和 `kms_key_name` 選項：
+搭配 `kms_key_name` 選項使用 [`CREATE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -321,7 +321,7 @@ resource "google_project_iam_member" "service_account_access" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -351,7 +351,7 @@ resource "google_project_iam_member" "service_account_access" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -510,13 +510,13 @@ print(f"Key: {table.encryption_configuration.kms_key_name}.")
 
 ### 查詢受 Cloud KMS 金鑰保護的資料表
 
-查詢受 Cloud KMS 保護的資料表時，不需要特別設定。BigQuery 會儲存用於加密資料表內容的金鑰名稱，並在查詢受 Cloud KMS 保護的資料表時使用該金鑰。
+查詢受 Cloud KMS 保護的資料表時，不需要進行特殊設定。BigQuery 會儲存用於加密資料表內容的金鑰名稱，並在查詢受 Cloud KMS 保護的資料表時使用該金鑰。
 
 只要 BigQuery 有權存取用於加密資料表內容的 Cloud KMS 金鑰，所有現有工具、BigQuery 控制台和 bq 指令列工具的運作方式，都與預設加密資料表相同。
 
 ### 使用 Cloud KMS 金鑰保護查詢結果
 
-根據預設，查詢結果會儲存在以Google-owned and Google-managed encryption key加密的臨時資料表中。如果專案已有[預設金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#project_default_key)，系統會將該金鑰套用至臨時 (預設) 查詢結果資料表。如要改用 Cloud KMS 金鑰加密查詢結果，請選取下列其中一個選項：
+根據預設，查詢結果會儲存在以Google-owned and Google-managed encryption key加密的臨時資料表中。如果專案已有[預設金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#project_default_key)，系統會將該金鑰套用至暫時 (預設) 查詢結果資料表。如要改用 Cloud KMS 金鑰加密查詢結果，請選取下列其中一個選項：
 
 ### 控制台
 
@@ -527,7 +527,7 @@ print(f"Key: {table.encryption_configuration.kms_key_name}.")
 3. 在查詢文字區域輸入有效的 GoogleSQL 查詢。
 4. 依序點選「Edit」(編輯) >「Query settings」(查詢設定)，然後按一下「Advanced options」(進階選項)。
 5. 選取「客戶自行管理的加密金鑰」。
-6. 選取車鑰。如果清單中未列出您要使用的金鑰，請輸入金鑰的[資源 ID](#key_resource_id)。
+6. 選取金鑰。如果清單中未列出您要使用的金鑰，請輸入金鑰的[資源 ID](#key_resource_id)。
 7. 按一下「儲存」。
 8. 按一下「執行」。
 
@@ -717,13 +717,13 @@ if table.encryption_configuration.kms_key_name == kms_key_name:
 
 ### 主控台
 
-載入資料表時指定金鑰，即可使用客戶自行管理的加密金鑰，保護載入工作的目的地資料表。
+載入資料表時，指定客戶自行管理的加密金鑰，即可保護載入工作的目的地資料表。
 
 1. 在 Google Cloud 控制台開啟「BigQuery」**BigQuery**頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，依序點選「資料集」和所需資料集。資料集會在分頁中開啟。
+3. 在「Explorer」窗格中展開專案，依序點選「資料集」和資料集。資料集會在分頁中開啟。
 4. 在詳細資料窗格，點選「建立資料表」。
 5. 輸入載入資料表時要使用的選項，但請先按一下 [Advanced options] (進階選項)，再點選 [Create table] (建立資料表)。
 6. 在「Encryption」(加密) 底下，選取 [Customer-managed key] (客戶管理的金鑰)。
@@ -962,12 +962,3 @@ DATASET_ID.TABLE_ID DATASET_ID.TABLE_ID
 在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
-
-```
-import (
-	"context"
-	"fmt"
-
-	"cloud.google.com/go/bigquery"
-)
-```

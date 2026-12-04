@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,19 +10,20 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 排解查詢相關問題
 
 在 BigQuery 執行查詢時，可能會遇到執行速度緩慢、資源配額錯誤或查詢工作失敗等問題。您可以檢查查詢執行詳細資料、使用自動診斷工具，以及套用指定修正，診斷並解決這些常見的查詢問題。
 
-## 排解查詢執行速度緩慢的問題
+## 疑難排解查詢執行速度緩慢的問題
 
 如要排解查詢效能緩慢的問題，請按照下列步驟操作：
 
-* 查看 [Google Cloud Service Health](https://status.cloud.google.com/?hl=zh-tw) 頁面，瞭解是否有已知的 BigQuery 服務中斷情形，可能會影響查詢效能。
+* 查看 [Google Cloud Service Health](https://status.cloud.google.com/?hl=zh-tw) 頁面，瞭解是否有已知的 BigQuery 服務中斷情形，可能影響查詢效能。
 * 在[工作探索工具](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer?hl=zh-tw)中查看查詢的工作時間軸，瞭解查詢的每個階段執行所需的時間。
 
   + 如果大部分時間都花在建立作業上，請[聯絡 Cloud Customer Care](https://docs.cloud.google.com/support?hl=zh-tw) 尋求協助。
@@ -46,17 +47,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 #### 配額延遲
 
-如要判斷速度變慢是否由配額延遲造成，請檢查兩項工作的 [`quotaDeferments` 欄位](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics)。比較這些值，判斷較慢查詢的開始時間是否因配額延遲而延遲，而較快的作業則不受影響。
+如要判斷速度變慢是否由配額延遲造成，請檢查兩項工作的 [`quotaDeferments` 欄位](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics)。比較這些值，判斷較慢查詢的開始時間是否因配額延遲而延後，而較快的作業則不受影響。
 
 #### 執行作業時間長度
 
 如要瞭解兩項工作最後一次嘗試的執行時間長度差異，請比較 [`finalExecutionDurationMs` 欄位](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics2)的值。
 
-如果 `finalExecutionDurationMs` 的值非常相似，但兩項查詢的實際執行時間差異 (計算方式為 [`startTime - endTime`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics)) 較大，這表示可能因暫時性問題，導致慢速工作重試內部查詢執行作業。如果反覆看到這種差異模式，請[聯絡 Cloud Customer Care](https://docs.cloud.google.com/support?hl=zh-tw) 尋求協助
+如果 `finalExecutionDurationMs` 的值非常相似，但兩項查詢之間的實際執行時間差異 (計算方式為 [`startTime - endTime`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics)) 較大，這表示可能因暫時性問題，導致慢速工作的內部查詢執行重試。如果反覆看到這種差異模式，請[聯絡 Cloud Customer Care](https://docs.cloud.google.com/support?hl=zh-tw) 尋求協助
 
 #### 處理的位元組數
 
-請在[查詢工作詳細資料頁面](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#view-job)中查看處理的位元組數，或查看 [JobStatistics](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics) 的 `totalBytesProcessed`，確認是否高於預期。如果兩項查詢處理的位元組數有很大差異，則查詢速度可能會因處理的資料量變化而變慢。如要瞭解如何最佳化查詢，以便處理大量資料，請參閱「[最佳化查詢運算](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw)」。下列原因可能會導致查詢處理的位元組數增加：
+請在[查詢工作詳細資料頁面](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#view-job)中查看處理的位元組，或查看 [JobStatistics](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics) 的 `totalBytesProcessed`，確認是否高於預期。如果兩項查詢處理的位元組數有很大差異，則查詢速度可能會因處理的資料量變化而變慢。如要瞭解如何最佳化查詢，以便處理大量資料，請參閱「[最佳化查詢運算](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw)」。下列原因可能會導致查詢處理的位元組數增加：
 
 * 查詢參照的資料表大小增加。
 * 查詢現在會讀取資料表中較大的分區。
@@ -69,7 +70,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * SQL 查詢已修改為讀取不同資料表。請比較查詢文字來確認。
 * 檢視表定義在查詢執行期間有所變更。請檢查這項查詢參照的檢視表定義，並視需要[更新](https://docs.cloud.google.com/bigquery/docs/managing-views?hl=zh-tw)。
 
-[`totalBytesProcessed`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics) 的變化可能是因為參照的資料表不同。
+[`totalBytesProcessed`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics) 的變化可能是因為參照資料表不同。
 
 #### materialized view 用量
 
@@ -85,7 +86,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 #### 查看查詢成效洞察的差異
 
-在 Google Cloud 控制台中查看[**執行圖**](https://docs.cloud.google.com/bigquery/docs/query-insights?hl=zh-tw#view_query_performance_insights)，或查看[`StagePerformanceStandaloneInsight`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#stageperformancestandaloneinsight)物件，比較各項查詢的[查詢效能深入分析](https://docs.cloud.google.com/bigquery/docs/query-insights?hl=zh-tw)，瞭解下列可能問題：
+在 Google Cloud 控制台查看[**執行作業圖表**](https://docs.cloud.google.com/bigquery/docs/query-insights?hl=zh-tw#view_query_performance_insights)，或查看 [`StagePerformanceStandaloneInsight`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#stageperformancestandaloneinsight) 物件，比較各項查詢的[查詢效能洞察](https://docs.cloud.google.com/bigquery/docs/query-insights?hl=zh-tw)，瞭解下列可能問題：
 
 * 運算單元爭用情況 ([`slotContention`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#stageperformancestandaloneinsight))
 * 高基數彙整 ([`highCardinalityJoins`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#highcardinalityjoin))
@@ -94,7 +95,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 請留意系統為慢速工作提供的洞察資料，以及為快速工作產生的洞察資料之間的差異，找出影響效能的階段變化。
 
-#### 指派的預留項目
+#### 預留項目指派
 
 請檢查指派給這兩項工作的預留項目是否有差異。變更預留項目或從隨選模式改為預留項目，可能會影響效能。詳情請參閱「[Workload Manager 模型和預留項目大小](#workload-management-models-and-reservation-size)」。
 
@@ -110,7 +111,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 可用的運算單元資源和運算單元爭用情況，可能會影響查詢執行時間。以下各節可協助您瞭解特定查詢執行的運算單元用量和可用性。
 
-#### 每秒平均運算單元數
+#### 每秒平均運算單元
 
 如要計算查詢每毫秒使用的平均運算單元數，請將工作的運算單元毫秒值 `totalSlotMs` (來自 [`JobStatistics2`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics2)) 除以這項工作最後一次嘗試執行的時間長度 (以毫秒為單位)，即 `finalExecutionDurationMs` (來自 [`JobStatistics`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobstatistics))。
 
@@ -141,19 +142,19 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 與快速工作相比，慢速工作執行期間的平均並行程度較高，是導致整體速度緩慢的原因之一。
 
-建議您降低專案或預留項目中的並行數量，方法是在預留項目或專案中，將耗用大量資源的查詢分散到不同時間執行，或分散到不同預留項目或專案。
+請考慮降低專案或預留項目中的並行數量，方法是將資源密集型查詢分散到預留項目或專案中的不同時間，或分散到不同的預留項目或專案。
 
 另一個解決方案是購買預留項目，或增加現有預留項目的大小。建議允許預留項目[使用閒置的運算單元](https://docs.cloud.google.com/bigquery/docs/reservations-tasks?hl=zh-tw#configure_whether_queries_use_idle_slots)。
 
 如要瞭解應新增多少運算單元，請參閱「[預估運算單元容量需求](https://docs.cloud.google.com/bigquery/docs/slot-estimator?hl=zh-tw)」一文。
 
-如果預留項目指派了多項專案，在預留項目中執行的工作，可能會因執行專案的不同，而有不同的運算單元指派結果，但平均工作並行數相同。如要瞭解詳情，請參閱[公平排程](https://docs.cloud.google.com/bigquery/docs/slots?hl=zh-tw#fair_scheduling_in_bigquery)。
+如果預留項目指派了多項專案，在預留項目中執行的工作可能會因執行專案的不同，而產生不同的運算單元指派結果，但平均工作並行數相同。詳情請參閱[公平排程](https://docs.cloud.google.com/bigquery/docs/slots?hl=zh-tw#fair_scheduling_in_bigquery)。
 
 #### 預留項目使用率
 
 [管理員資源圖表](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts?hl=zh-tw)和 [BigQuery Cloud Monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard?hl=zh-tw) 可用於監控預留項目使用率。詳情請參閱「[監控 BigQuery 預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring?hl=zh-tw)」。
 
-如要瞭解工作是否要求任何額外運算單元，請查看預估可執行單位指標，也就是 Job API 回應中的 [`estimatedRunnableUnits`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#querytimelinesample)，或 [`INFORMATION_SCHEMA.JOBS_TIMELINE` 檢視畫面](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline?hl=zh-tw)中的 `period_estimated_runnable_units`。如果這項指標的值大於 0，代表工作在當時可能需要更多運算單元。如要估算工作執行時間中，工作可受益於額外運算單元的百分比，請對 [`INFORMATION_SCHEMA.JOBS_TIMELINE` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline?hl=zh-tw)執行下列查詢：
+如要瞭解工作是否要求任何額外運算單元，請查看預估可執行單位指標，也就是 Job API 回應中的 [`estimatedRunnableUnits`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#querytimelinesample)，或 [`INFORMATION_SCHEMA.JOBS_TIMELINE` 檢視畫面](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline?hl=zh-tw)中的 `period_estimated_runnable_units`。如果這項指標的值大於 0，代表工作在該時間點可能需要更多運算單元。如要預估工作執行時間中，工作可受益於額外運算單元的百分比，請對 [`INFORMATION_SCHEMA.JOBS_TIMELINE` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline?hl=zh-tw)執行下列查詢：
 
 ```
 SELECT
@@ -177,7 +178,7 @@ GROUP BY job_id;
 
 如果百分比偏高，且預留項目在這段期間未充分利用，請[與 Cloud Customer Care 聯絡](https://docs.cloud.google.com/support?hl=zh-tw)，以便調查。
 
-如果預留項目在工作執行速度緩慢期間已用盡，且百分比偏高，表示工作受到資源限制。請考慮降低並行、增加預留項目大小、允許預留項目使用閒置的運算單元，或在工作依隨選執行時購買預留項目。
+如果預留項目在工作執行速度緩慢期間已完全用盡，且百分比偏高，表示工作受到資源限制。請考慮降低並行、增加預留項目大小、允許預留項目使用閒置的運算單元，或在工作依隨選執行時購買預留項目。
 
 ### 工作中繼資料和工作負載分析結果不確定
 
@@ -190,7 +191,7 @@ GROUP BY job_id;
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在 Google Cloud 工具列，點選spark「Open or close Gemini Cloud Assist chat」。
+2. 在 Google Cloud 工具列，點選spark「Open or close Gemini Cloud Assist chat」(開啟或關閉 Gemini Cloud Assist 對話)。
 3. 在「Cloud Assist」面板中輸入提示，並附上工作 ID，即可調查執行情況、成效指標或失敗原因。例如：
 
    * `為什麼 JOB_ID 失敗？`
@@ -199,7 +200,7 @@ GROUP BY job_id;
 
 ## 使用 `gcpdiag` 排解查詢失敗問題
 
-[`gcpdiag`](https://gcpdiag.dev) 是開放原始碼工具。並非官方支援的 Google Cloud 產品。您可以使用 `gcpdiag` 工具，找出並修正 Google Cloud專案問題。詳情請參閱 [GitHub 上的 gcpdiag 專案](https://github.com/GoogleCloudPlatform/gcpdiag/#gcpdiag---diagnostics-for-google-cloud-platform)。
+[`gcpdiag`](https://gcpdiag.dev) 是開放原始碼工具。並非官方支援的 Google Cloud 產品。您可以使用 `gcpdiag` 工具找出並修正 Google Cloud專案問題。詳情請參閱 [GitHub 上的 gcpdiag 專案](https://github.com/GoogleCloudPlatform/gcpdiag/#gcpdiag---diagnostics-for-google-cloud-platform)。
 
 [`gcpdiag`](https://gcpdiag.dev/) 工具可協助您分析失敗的 BigQuery 查詢，瞭解是否有已知的根本原因，以及特定失敗的緩解措施。
 
@@ -266,6 +267,25 @@ gcpdiag runbook bigquery/failed-query \
 
 如要解決這項錯誤，請確保載入工作中最後一個字母順序的檔案，包含不同結構定義的超集 (聯集)。這項規定是根據 [Avro 處理結構定義解析的方式](https://avro.apache.org/docs/1.8.1/spec.html#Schema+Resolution)而定。
 
+## 並行 `WRITE_TRUNCATE` 中繼資料爭用
+
+錯誤字串：
+`Too many concurrent WRITE_TRUNCATE jobs causing contention along the
+resource path (e.g., project, dataset, or table). Please lower the rate of
+concurrent jobs and retry. Table reference: TABLE_REFERENCE`
+
+如果並行 `WRITE_TRUNCATE` 工作過多，導致專案、資料集或資料表資源路徑上的中繼資料發生爭用，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: invalidQuery`)。這項錯誤可能會影響 `writeDisposition` 屬性設為 `WRITE_TRUNCATE` 的查詢、載入和複製工作，以及取代資料表的資料定義語言 (DDL) 陳述式。即使每個並行工作都指定相同資料集中的不同資料表，仍可能發生爭用情形。
+
+雖然 BigQuery 會以 `reason: invalidQuery` 回報這項失敗，但該錯誤表示中繼資料爭用，而非 SQL 語法錯誤。`jobs.query` 和 `jobs.getQueryResults` 方法會顯示這項錯誤，並附上 HTTP `400 Bad Request` 狀態碼。使用 `jobs.get` 方法輪詢工作時，BigQuery 會傳回 HTTP `200 OK` 狀態碼，並在 `status.errorResult` 欄位中顯示 `reason: invalidQuery`。
+
+視語言和工作類型而定，BigQuery 用戶端程式庫會顯示這項失敗，並附上或不附上 HTTP `400` 狀態碼。例如，查詢呼叫和 Python 用戶端程式庫會顯示 HTTP `400` 狀態碼。對於載入和複製工作，Go、Java 和 Node.js 用戶端程式庫會顯示 `status.errorResult` 欄位的錯誤，不含 HTTP `400` 狀態碼。如果重試邏輯只檢查 `5xx` 狀態碼，或不重試 HTTP `400` `invalidQuery` 回應或 `status.errorResult` 錯誤，就會略過這些失敗。
+
+如要解決這項錯誤，請執行下列操作：
+
+* **降低並行處理量，然後使用新的 `jobId` 重試。**請更新重試邏輯，在 HTTP `400` (`invalidQuery`) 回應中擷取這項 `WRITE_TRUNCATE` 爭用錯誤。使用 `jobs.get` 方法或用戶端程式庫輪詢工作時，也請檢查 `status.errorResult` 欄位或工作錯誤，確認是否有這項 `invalidQuery` 失敗。降低並行 `WRITE_TRUNCATE` 工作的頻率，並使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#exponential-retry)，以新的 `jobId` 重試失敗的工作。如果是查詢工作，再次對失敗的 `jobId` 呼叫 `jobs.getQueryResults` 方法會傳回相同的錯誤。如果工作負載持續超出資料集或資料表的中繼資料更新處理量，在未降低並行性的情況下重試，可能會導致持續爭用。
+* **錯開或限制並行 `WRITE_TRUNCATE` 工作。**在工作流程自動化調度管理工具中，設定並行限制、頻率限制或錯開排程。限制並行寫入作業，可減少同時將中繼資料更新提交至相同資料集或資料表的 `WRITE_TRUNCATE` 工作數量。
+* **使用分區資料表，而非資料分割資料表。**將同一資料集中的獨立 shard 資料表，合併為分區資料表，例如時間分區資料表。分區資料表可減少每個資料表的中繼資料負擔，並有助於防止在並行 `WRITE_TRUNCATE` 作業期間發生資料集層級的中繼資料爭用。詳情請參閱「[分區與資料分割](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw#dt_partition_shard)」和「[將日期分割資料表轉換為擷取時間分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw#convert-date-sharded-tables)」。
+
 ## 並行查詢衝突
 
 錯誤字串：
@@ -293,10 +313,10 @@ BigQuery 允許在同一個資料表上執行並行變動 DML 陳述式，只要
 
 如要解決這項錯誤，請嘗試下列做法：
 
-* **重試失敗的工作**：如果衝突是因為與其他工作暫時重疊，請在衝突的工作完成後重試查詢。
+* **重試失敗的工作**：如果衝突是由於與其他工作暫時重疊所致，請在衝突工作完成後重試查詢。
 * **找出並協調衝突的工作**：執行下一節的診斷查詢，找出競爭的工作，然後協調排程，確保不會同時對同一個分區執行變動 DML 作業。
 * **分區資料表**：如果並行 DML 工作更新不同的資料區隔，請依日期或整數範圍分區資料表。如果並行變動 DML 陳述式修改不同的分區，則會成功執行，不會發生衝突。
-* **批次 DML 作業**：將多個獨立的 `UPDATE` 或 `DELETE` 作業合併為單一 `MERGE` 陳述式或批次工作，以減少並行和修訂負擔。詳情請參閱「[最佳做法](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#best_practices)」。
+* **批次 DML 作業**：將多個獨立的 `UPDATE` 或 `DELETE` 作業合併為單一 `MERGE` 陳述式或批次工作，減少並行和修訂負擔。詳情請參閱「[最佳做法](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#best_practices)」。
 
 ### 找出衝突的工作
 
@@ -347,7 +367,7 @@ ORDER BY
 錯誤字串：`Correlated subqueries that reference other tables are not
 supported unless they can be de-correlated`
 
-如果查詢包含的子查詢參照了子查詢外部的資料欄 (稱為「關聯」資料欄)，就可能發生這項錯誤。系統會使用效率不佳的巢狀執行策略評估關聯子查詢，其中子查詢會針對產生關聯資料欄的外部查詢中的每個資料列進行評估。有時，BigQuery 可以在內部重寫具有關聯子查詢的查詢，以便更有效率地執行。如果 BigQuery 無法充分最佳化查詢，就會發生關聯子查詢錯誤。
+如果查詢包含的子查詢參照了子查詢外部的資料欄 (稱為「關聯」資料欄)，就可能發生這項錯誤。系統會使用效率不佳的巢狀執行策略來評估關聯子查詢，其中子查詢會針對產生關聯資料欄的外層查詢中的每個資料列進行評估。有時，BigQuery 可以在內部重寫具有關聯子查詢的查詢，以便更有效率地執行。如果 BigQuery 無法充分最佳化查詢，就會發生關聯子查詢錯誤。
 
 如要解決這項錯誤，請嘗試下列做法：
 
@@ -375,7 +395,7 @@ supported unless they can be de-correlated`
 
 ### 排定的查詢觸發重複執行作業
 
-排定的查詢可能會在排定時間觸發多次。如果查詢排定在整點 (例如 09:00)，就更有可能發生這種情況。這可能會導致非預期的結果，例如查詢執行 `INSERT` 作業時，可能會產生重複資料。
+排定的查詢可能會在排定時間觸發多次。如果查詢排定在整點 (例如 09:00) 執行，就比較可能發生這種情況。這可能會導致非預期的結果，例如查詢執行 `INSERT` 作業時，可能會產生重複資料。
 
 為盡可能降低重複執行的風險，請將查詢排定在非整點時間，例如整點前後幾分鐘 (例如 08:58 或 09:03)。詳情請參閱「[排定查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)」。
 
@@ -398,20 +418,20 @@ supported unless they can be de-correlated`
 
 錯誤字串：`HttpError 403 when requesting returned: The caller does not have permission`
 
-嘗試使用服務帳戶設定排定的查詢時，可能會出現這項錯誤。如要解決這項錯誤，請參閱「[授權和權限問題](https://docs.cloud.google.com/bigquery/docs/transfer-troubleshooting?hl=zh-tw#authorization_and_permission_issues)」中的疑難排解步驟。
+嘗試使用服務帳戶設定排定查詢時，可能會出現這項錯誤。如要解決這項錯誤，請參閱「[授權和權限問題](https://docs.cloud.google.com/bigquery/docs/transfer-troubleshooting?hl=zh-tw#authorization_and_permission_issues)」中的疑難排解步驟。
 
 ## 目的地資料表已刪除或過期
 
 錯誤字串：`Destination deleted/expired during operation: DETAILS`
 
-如果查詢、載入或複製工作嘗試寫入的目的地資料表，在工作執行完畢前遭到移除，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: invalid`)。
+如果查詢、載入或複製工作嘗試寫入目的地資料表，但資料表在工作完成執行前遭到移除，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: invalid`)。
 
 ### 診斷
 
 這項錯誤通常是以下兩個原因之一所致：
 
-1. **資料表或資料集已達存留時間 (TTL)。**目的地資料表 (或資料集的預設資料表到期時間) 已設定到期時間戳記。如果長時間執行的工作在資料表到期時間戳記過後仍繼續執行，BigQuery 會在工作仍在執行時刪除到期資料表。
-2. **並行明確刪除。**其他使用者、服務帳戶或自動化工作流程 (例如自動化調度管理 DAG 或清除指令碼)，在工作執行期間對目的地資料表執行 `DROP TABLE` 陳述式或 `tables.delete` API 呼叫。
+1. **資料表或資料集已達到期時間 (存留時間)。**目的地資料表 (或資料集的預設資料表到期時間) 已設定到期時間戳記。如果長時間執行的工作在資料表到期時間戳記過後仍繼續執行，BigQuery 會在工作仍在執行時刪除到期資料表。
+2. **並行明確刪除。**在工作執行期間，其他使用者、服務帳戶或自動化工作流程 (例如自動化調度管理 DAG 或清除指令碼) 對目的地資料表執行 `DROP TABLE` 陳述式或 `tables.delete` API 呼叫。
 
 如要判斷目的地資料表遭到刪除的原因，請查詢 [`INFORMATION_SCHEMA.TABLE_STORAGE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage?hl=zh-tw) 檢視表：
 
@@ -456,7 +476,7 @@ protoPayload.resourceName:"YOUR_TABLE_NAME"
 如要解決這項錯誤，請執行下列操作：
 
 * **延長資料表和資料集的到期時間。**檢查目的地資料表的到期時間，以及資料集的預設資料表到期時間設定。請確保設定的存留時間夠長，足以超過寫入該資料表的工作預期執行時間上限 (包括佇列時間和重試次數)。如需操作說明，請參閱「[更新資料表的到期時間](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#updating_a_tables_expiration_time)」。
-* **序列化管道工作。**如果自動化 ETL 管道 (例如 Managed Service for Apache Airflow、Apache Airflow 或 Dataform) 會重新建立或清理暫存資料表，請設定嚴格的工作依附元件，確保 `DROP TABLE` 或清理工作不會與針對相同資料表的有效寫入工作同時執行。
+* **序列化管道工作。**如果自動化 ETL 管道 (例如 Managed Service for Apache Airflow、Apache Airflow 或 Dataform) 會重新建立或清理暫存資料表，請設定嚴格的工作依附元件，確保 `DROP TABLE` 或清理工作不會與指定相同資料表的有效寫入工作同時執行。
 * **使用不重複的中繼資料表名稱。**執行平行管道執行個體時，請將中繼結果寫入名稱不重複的臨時或暫存資料表 (例如在多陳述式查詢中使用 `CREATE TEMP TABLE`，或附加不重複的執行 ID)，而非在並行執行作業中共用單一可變動的暫存資料表。
 
 ## 對含有串流緩衝區的資料表執行 DML 陳述式
@@ -466,16 +486,16 @@ protoPayload.resourceName:"YOUR_TABLE_NAME"
 PROJECT_ID.DATASET_ID.TABLE_NAME would affect
 rows in the streaming buffer, which is not supported`
 
-如果變動 DML 陳述式 (`UPDATE`、`DELETE` 或 `MERGE`) 嘗試修改或刪除最近使用舊版 [`tabledata.insertAll`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll?hl=zh-tw) 串流 API 擷取且仍在串流緩衝區中的資料列，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: invalidQuery`)。資料列可能會在串流緩衝區中保留幾分鐘，在極少數情況下最多可達 90 分鐘。詳情請參閱「[串流資料可用性](https://docs.cloud.google.com/bigquery/docs/write-api-rest?hl=zh-tw#dataavailability)」和「[DML 限制](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#dml-limitations)」。
+如果變動 DML 陳述式 (`UPDATE`、`DELETE` 或 `MERGE`) 嘗試修改或刪除最近使用舊版 [`tabledata.insertAll`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll?hl=zh-tw) 串流 API 擷取，且仍在串流緩衝區中的資料列，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: invalidQuery`)。資料列可能會在串流緩衝區中保留幾分鐘，在極少數情況下最多可保留 90 分鐘。詳情請參閱「[串流資料可用性](https://docs.cloud.google.com/bigquery/docs/write-api-rest?hl=zh-tw#dataavailability)」和「[DML 限制](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#dml-limitations)」。
 
-如要解決這個錯誤，請採取下列任一做法：
+如要解決這個錯誤，請執行下列任一操作：
 
-* **遷移至 BigQuery Storage Write API (gRPC)。**使用 [BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api-grpc?hl=zh-tw#use_data_manipulation_language_dml_with_recently_streamed_data) 串流資料，讓最近寫入的資料列立即可用於變更 DML 陳述式 (`UPDATE`、`DELETE` 和 `MERGE`)，不受串流緩衝區限制。
+* **遷移至 BigQuery Storage Write API (gRPC)。**[BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api-grpc?hl=zh-tw#use_data_manipulation_language_dml_with_recently_streamed_data)：使用這個 API 串流資料，最近寫入的資料列可立即用於變更 DML 陳述式 (`UPDATE`、`DELETE` 和 `MERGE`)，不受串流緩衝區限制。
 * **請等待串流緩衝區清除，或篩除最近的資料列。**查看 [`streamingBuffer`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables?hl=zh-tw#Streamingbuffer) 區段的 [`tables.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get?hl=zh-tw) 回應。如果沒有 `streamingBuffer`，所有資料列都可用於 DML。您也可以檢查 `streamingBuffer.oldestEntryTime`，並在 DML 陳述式中新增 `WHERE` 篩選器，只指定早於串流緩衝區時間範圍的資料列。
 
 ## 查詢無效錯誤
 
-如果 BigQuery 傳回 HTTP `400 Bad Request` 錯誤，且錯誤原因為 `invalidQuery`，表示 SQL 查詢未通過驗證或執行檢查。請根據 BigQuery 傳回的特定錯誤訊息，診斷下列四個類別的問題：
+如果 BigQuery 傳回 HTTP `400 Bad Request` 錯誤，且錯誤原因為 `invalidQuery`，表示查詢或工作未通過驗證、執行或並行檢查。請根據 BigQuery 傳回的特定錯誤訊息，診斷下列四個類別的問題：
 
 ### 語法和文法錯誤
 
@@ -488,9 +508,9 @@ rows in the streaming buffer, which is not supported`
 如要解決語法和 ID 錯誤，請執行下列操作：
 
 * **檢查 `[LINE:COLUMN]` 位置。**
-  檢查錯誤訊息中的行和欄 (以及緊接在前的符記)，看看是否有未封閉的括號、缺少逗號、結尾逗號、未逸出的引號，或 `CASE` 運算式中缺少 `END` 關鍵字。
+  請檢查錯誤訊息中的行和欄 (以及緊接在前的符記)，看看是否有未封閉的括號、缺少逗號、結尾逗號、非逸出的引號，或 `CASE` 運算式中缺少 `END` 關鍵字。
 * **請確認 SQL 子句順序和方言。**確認 SQL 子句遵循必要的 [GoogleSQL 查詢語法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw)順序 (`SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `QUALIFY` → `ORDER BY` → `LIMIT`)，並確認要求使用 GoogleSQL (`useLegacySql=false`)。如需瞭解舊版 SQL 錯誤，請參閱「[舊版 SQL 錯誤](#legacy-sql-errors)」。
-* **確認資料欄、別名和函式範圍。**如果錯誤回報 `Unrecognized name` 或 `Function not found`，請檢查下列情況：
+* **請確認資料欄、別名和函式範圍。**如果錯誤回報 `Unrecognized name` 或 `Function not found`，請檢查下列情況：
   + **ID 拼寫錯誤或大小寫不符。**請根據資料表結構定義，驗證資料欄或資料表的拼寫和大小寫。
   + **`WHERE` 中參照的 `SELECT` 別名。**請勿在同一個 `WHERE` 子句中參照 `SELECT` 清單中定義的別名。請重複運算式、使用子查詢或 CTE，或在 `QUALIFY` 中篩選 (適用於視窗函式)。
   + **未限定的 persistent user-defined function (UDF)。**使用 `PROJECT_ID.DATASET_ID.FUNCTION_NAME` 限定 persistent UDF。
@@ -507,7 +527,7 @@ rows in the streaming buffer, which is not supported`
 
 如要解決資料類型不符的問題，請按照下列步驟操作：
 
-* **在比較、彙整和函式中調整類型。**查詢`INFORMATION_SCHEMA.COLUMNS`或在Google Cloud 控制台中檢查資料表結構定義，確認所有輸入內容在下列位置使用相容的 [GoogleSQL 資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw)：
+* **在比較、join 和函式中，對齊類型。**查詢`INFORMATION_SCHEMA.COLUMNS`或在Google Cloud 控制台中檢查資料表結構定義，確認所有輸入內容在下列位置使用相容的 [GoogleSQL 資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw)：
   + `WHERE` 個篩選器和 `JOIN ... ON` 個鍵
   + `COALESCE` 和 `IFNULL` 引數
   + `UNION` 和 `INSERT ... SELECT` 欄位置
@@ -543,7 +563,7 @@ rows in the streaming buffer, which is not supported`
   partitions` 錯誤，請將查詢分割成較小的批次，每項工作修改的分區不超過 4,000 個。您也可以使用較粗略的分區，例如按月而非按日分區，並搭配[分群](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)，讓每項工作修改較少的分區，並將資料表保持在 [10,000 個分區限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#partitioned_tables)內。如果 `CREATE MODEL` 陳述式失敗並顯示 `Resource exhausted. The model
   might be too large` 錯誤，請減少輸入特徵、分組或篩除高基數類別值，或在[建立 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model?hl=zh-tw)時簡化模型架構。例如減少樹狀結構深度、樹狀結構數量或隱藏單元。
 * **查看時間旅行、檢視巢狀結構和子查詢限制。**請根據錯誤訊息，參閱下列其中一節：
-  + **`FOR SYSTEM_TIME AS OF` 在保留期外。**請參閱「[快照時間無效](#invalid_snapshot_time)」。
+  + **`FOR SYSTEM_TIME AS OF` 超出保留期。**請參閱「[快照時間無效](#invalid_snapshot_time)」。
   + **檢視表或常式超過 16 層巢狀深度限制。**請參閱「[巢狀檢視或 persistent user-defined function 數量過多](#ts-nested-views-udfs)」。
   + **不支援關聯子查詢。**請參閱「[關聯子查詢](#correlated-subqueries)」。
 
@@ -553,11 +573,16 @@ rows in the streaming buffer, which is not supported`
 
 * `Concurrent conflicting update to DML transaction conflict`或`Could not serialize access to table TABLE_NAME due to concurrent update`
 * `Transaction is aborted due to concurrent update against table TABLE_NAME`
+* `Too many concurrent WRITE_TRUNCATE jobs causing contention along the
+  resource path (e.g., project, dataset, or table). Please lower the rate of
+  concurrent jobs and retry. Table reference:
+  TABLE_REFERENCE`
 * `UPDATE or DELETE statement over table TABLE_NAME would affect rows in the streaming buffer, which is not supported`
 
 如要解決執行狀態和並行錯誤，請參閱錯誤訊息的專屬章節：
 
 * **並行 DML 或交易衝突。**請參閱「[衝突的 DML 陳述式](#could_not_serialize)」和「[因並行更新而中止交易](#transaction_aborted_due_to_concurrent_update)」。
+* **並行 `WRITE_TRUNCATE` 工作過多。**請參閱「[並行 `WRITE_TRUNCATE` 中繼資料爭用](#ts-concurrent-write-truncate)」。
 * **對含有有效串流緩衝區的資料表執行 DML。**請參閱「[對含有串流緩衝區的資料表執行 DML 陳述式](#streaming-dml)」。
 
 ## 快照時間無效
@@ -566,7 +591,7 @@ rows in the streaming buffer, which is not supported`
 
 嘗試查詢資料集[時光旅行時間範圍](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw)以外的歷來資料時，可能會發生這項錯誤。如要解決這個錯誤，請變更查詢，在資料集的時間旅行期間內存取歷來資料。
 
-如果查詢中使用的其中一個資料表在查詢開始後遭到捨棄並重新建立，也可能出現這項錯誤。請檢查是否有排定的查詢或應用程式執行這項作業，且與失敗的查詢同時執行。如果有的話，請嘗試將執行捨棄和重新建立作業的程序，移至與讀取該資料表的查詢不衝突的時間執行。
+如果查詢中使用的其中一個資料表在查詢開始後遭到捨棄並重新建立，也可能出現這項錯誤。請檢查是否有排定的查詢或應用程式執行這項作業，且與失敗的查詢同時執行。如果有的話，請嘗試將執行捨棄和重新建立作業的程序，移至不會與讀取該資料表的查詢衝突的時間執行。
 
 ## 工作已存在
 
@@ -579,7 +604,7 @@ rows in the streaming buffer, which is not supported`
 * 允許 BigQuery 產生隨機 [`jobId` 值](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/JobReference?hl=zh-tw)，而非指定值。
 * 使用[參數化查詢](https://docs.cloud.google.com/bigquery/docs/parameterized-queries?hl=zh-tw#use_arrays_in_parameterized_queries)載入陣列。
 
-如果您手動設定工作 ID，但工作未在逾時期間內成功傳回，也可能發生這項錯誤。在這種情況下，您可以新增例外狀況處理常式，檢查工作是否存在。如果已完成，您就可以從工作中提取查詢結果。
+如果您手動設定工作 ID，但工作未在逾時期間內成功傳回，也可能發生這項錯誤。在這種情況下，您可以新增例外狀況處理常式，檢查工作是否存在。如果有的話，您就可以從工作中提取查詢結果。
 
 ## 找不到所需工作
 
@@ -612,7 +637,7 @@ rows in the streaming buffer, which is not supported`
 請根據錯誤訊息找出子類型和解決方法：
 
 * **查詢或模擬測試執行時間限制 (`Operation timed out after 6.0 hours` 或 `Dry run query timed out.`)：**
-  減少作業執行的工作量，以便在 [6 小時的查詢執行時間限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_jobs)內完成，例如篩選分區或叢集資料欄、簡化複雜的 join，或將大型查詢拆分為較小的階段。您也可以查詢 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)，比較先前執行的執行時間：
+  減少作業執行的工作量，以便在 [6 小時的查詢執行時間限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_jobs)內完成，例如篩選分區或分群資料欄、簡化複雜的 join，或將大型查詢拆分為較小的階段。您也可以查詢 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)，比較先前執行的執行時間：
 
   ```
   SELECT TIMESTAMP_DIFF(end_time, start_time, SECOND) AS runtime_in_seconds
@@ -621,8 +646,8 @@ rows in the streaming buffer, which is not supported`
   AND query = "my query string";
   ```
 
-  如果先前的執行時間明顯較短，請使用[查詢效能深入分析](https://docs.cloud.google.com/bigquery/docs/query-insights?hl=zh-tw)診斷迴歸。
-* **多重陳述式查詢子項工作逾時 (`Request timed out. Please try again. at [LINE:COLUMN]`)：**多重陳述式查詢中的陳述式達到 6 小時的執行時間限制或逾時。請檢查回報的行和欄，或[列舉子工作](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries?hl=zh-tw#enumerate_child_jobs_of_a_multi-statement_query)，找出並最佳化逾時的陳述式。
+  如果先前的執行時間明顯較短，請使用[查詢效能深入分析](https://docs.cloud.google.com/bigquery/docs/query-insights?hl=zh-tw)診斷迴歸問題。
+* **多重陳述式查詢子項工作逾時 (`Request timed out. Please try again. at [LINE:COLUMN]`)：**多重陳述式查詢中的陳述式達到 6 小時的執行時間限制或逾時。請檢查回報的行和欄，或[列舉子工作](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries?hl=zh-tw#enumerate_child_jobs_of_a_multi-statement_query)，找出逾時的陳述式並加以最佳化。
 * **外部資料表結構定義自動偵測逾時 (`BigQuery external table schema detection timed out.`)：**
   建立或更新外部資料表時，結構定義自動偵測逾時。請指定明確的結構定義，不要依賴自動偵測功能、縮小來源 URI 範圍，使其比對較少檔案，或使用 `CREATE EXTERNAL TABLE` DDL 陳述式建立資料表。
 
@@ -632,12 +657,12 @@ rows in the streaming buffer, which is not supported`
 
 如果查詢預估會產生費用的位元組數 (`REQUIRED_BYTES`) 超過 [`maximumBytesBilled`](https://docs.cloud.google.com/bigquery/docs/best-practices-costs?hl=zh-tw#restrict-bytes-billed) (`LIMIT_BYTES`) 中設定的位元組限制，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: bytesBilledLimitExceeded`)。BigQuery 會在執行前失敗，且不會收取查詢費用。
 
-由於[隨選定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)會對每個參照資料表強制執行 10 MB (`10,485,760` 位元組) 的下限，且分群資料表的預先執行估算會在分群剪除發生前，計算所有相符分區的上限，因此 `REQUIRED_BYTES` 可能會高於查詢執行時掃描的實際位元組數。
+由於[隨選定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)會對每個參照資料表強制執行 10 MB (`10,485,760` 位元組) 的下限，且分群資料表的預先執行估算會在分群修剪發生前，計算所有相符分區的上限，因此 `REQUIRED_BYTES` 可能會高於查詢執行時掃描的實際位元組數。
 
 如要解決這個問題，請按照下列其中一種做法進行：
 
 * **透過模擬測試預覽預估位元組數。**執行[模擬測試](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#dry-run) (bq CLI 中的 `bq query --dry_run` 或 API 中的 `configuration.dryRun = true`)，或在 Google Cloud 控制台中查看查詢驗證工具，在執行查詢前檢查 `totalBytesProcessed`。
-* **最佳化查詢，減少掃描的位元組數。**請只選取查詢所需的資料欄，而非執行 `SELECT *`，並篩選分區資料欄，讓 BigQuery 在預先執行估算期間能剪除分區。篩選分群欄可減少查詢執行時實際計費的位元組數，但不會減少執行前根據 `maximumBytesBilled` 檢查的預估上限。詳情請參閱「[減少處理的資料](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw#reduce-data-processed)」。
+* **最佳化查詢，減少掃描的位元組數。**請只選取查詢所需的資料欄，不要執行 `SELECT *`，並篩選分區資料欄，讓 BigQuery 在預先執行估算期間剪除分區。篩選分群欄可減少查詢執行時實際計費的位元組數，但不會減少執行前檢查 `maximumBytesBilled` 的預估上限。詳情請參閱「[減少處理的資料](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw#reduce-data-processed)」。
 * **提高 `maximumBytesBilled` 限制。**請使用 Google Cloud 控制台中的「Maximum bytes billed」(計費位元組上限) (位於「Query settings」(查詢設定) >「Advanced options」(進階選項) 下方)、bq CLI 中的 `--maximum_bytes_billed` 旗標，或 API 中的 `configuration.query.maximumBytesBilled` 工作設定屬性，將 [`maximumBytesBilled`](https://docs.cloud.google.com/bigquery/docs/best-practices-costs?hl=zh-tw#restrict-bytes-billed) 位元組限制設為等於或高於錯誤訊息中回報的 `REQUIRED_BYTES` 值。
 
 ## 查詢回應過大
@@ -655,35 +680,25 @@ rows in the streaming buffer, which is not supported`
 * `Response too large to return. Message before conversion exceeds max row limit, limit: LIMIT actual: ACTUAL`
 * `Response too large to return. single row too big to return due to byte limit, actual: ACTUAL limit: LIMIT`
 
-使用
-[`jobs.getQueryResults`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults?hl=zh-tw)
-或 [`tabledata.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list?hl=zh-tw) REST API
-方法讀取查詢結果或資料表列 (包括在 Google Cloud 控制台或
-bq 指令列工具中顯示結果) 時，
-如果單一未巢狀序列化資料列超過 REST 分頁端點
-支援的大小上限
-([`jobs.getQueryResults` 為 20 MB](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#jobs.getQueryResults_max_row_size)，
-[`tabledata.list` 為 100 MB](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#tabledata.list_max_row_size))，就會發生這個 HTTP `403 Forbidden` 錯誤 (`reason: responseTooLarge`)。
-如果資料表含有寬結構定義、深度巢狀重複
-`ARRAY` 或 `STRUCT` 欄位，或大型 `STRING` 或 `BYTES` 值，通常會發生這種情況。
+使用 [`jobs.getQueryResults`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults?hl=zh-tw) 或 [`tabledata.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list?hl=zh-tw) REST API 方法讀取查詢結果或資料表列時 (包括在 Google Cloud 控制台或 bq 指令列工具中顯示結果)，如果單一未巢狀序列化資料列超過 REST 分頁端點支援的大小上限 ([`jobs.getQueryResults` 為 20 MB](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#jobs.getQueryResults_max_row_size)，[`tabledata.list` 為 100 MB](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#tabledata.list_max_row_size))，就會發生這個 HTTP `403 Forbidden` 錯誤 (`reason: responseTooLarge`)。如果資料表含有寬結構定義、深度巢狀重複 `ARRAY` 或 `STRUCT` 欄位，或大型 `STRING` 或 `BYTES` 值，通常會發生這種情況。
 
 如要讀取超過 REST API 資料列大小限制的資料列，請採取下列任一做法：
 
-* **使用 BigQuery Storage Read API。**使用 [Storage Read API](https://docs.cloud.google.com/bigquery/docs/reference/storage?hl=zh-tw) 讀取資料表或臨時查詢目的地資料表，該 API 會以二進位 Apache Arrow 或 Avro 格式串流資料，並支援大型和複雜資料列結構的高處理量讀取作業。
-* **將資料表匯出至 Cloud Storage。**使用 [`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement)或[擷取工作](https://docs.cloud.google.com/bigquery/docs/exporting-data?hl=zh-tw)，將資料表或查詢結果匯出至 Cloud Storage (例如 Avro、Parquet 或 JSON 格式)，然後從 Cloud Storage 讀取匯出的檔案。
-* **投影或匯總較少的資料欄。**請勿執行 `SELECT *`，而是只選取應用程式所需的特定資料欄或子欄位，或在查詢中取消巢狀重複陣列，讓個別輸出資料列保持在大小限制內。
+* **使用 BigQuery Storage Read API。**使用 [Storage Read API](https://docs.cloud.google.com/bigquery/docs/reference/storage?hl=zh-tw) 讀取資料表或臨時查詢目的地資料表，該 API 會以二進位 Apache Arrow 或 Avro 格式串流資料，並支援大型和複雜資料列結構的高處理量讀取。
+* **將資料表匯出至 Cloud Storage。**使用 [`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement)或[擷取工作](https://docs.cloud.google.com/bigquery/docs/exporting-data?hl=zh-tw) (例如 Avro、Parquet 或 JSON 格式)，將資料表或查詢結果匯出至 Cloud Storage，然後從 Cloud Storage 讀取匯出的檔案。
+* **投影或匯總較少的資料欄。**請勿執行 `SELECT *`，而是只選取應用程式所需的特定資料欄或子欄位，或在查詢中取消巢狀重複陣列，讓個別輸出資料列不超過大小限制。
 
 ## 缺少必要參數
 
 錯誤字串：`Required parameter is missing: PARAMETER_NAME`
 
-這項 HTTP `400 Bad Request` 錯誤 (`reason: required`) 是預先執行的 API 驗證錯誤，會在 API 要求酬載或網址中缺少必要欄位，或用戶端程式庫設定物件的必要屬性為 `null` 或 `None` 時發生。
+這項 HTTP `400 Bad Request` 錯誤 (`reason: required`) 是預先執行的 API 驗證錯誤，會在 API 要求酬載或網址中缺少必填欄位，或用戶端程式庫設定物件的必要屬性為 `null` 或 `None` 時發生。
 
 如要解決這項錯誤，請執行下列操作：
 
 * **查看 REST API 參考資料。**檢查錯誤訊息中的 `PARAMETER_NAME`，並在 [BigQuery REST API 參考資料](https://docs.cloud.google.com/bigquery/docs/reference/rest?hl=zh-tw)中，查看該方法所需的要求主體和查詢參數，確保程式碼填入所有必填欄位。
 * **驗證用戶端程式庫參數。**如果您使用 BigQuery 用戶端程式庫 (例如 Java 或 Python 用戶端程式庫)，請參閱[用戶端程式庫說明文件](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)，瞭解所呼叫方法的必要參數。
-* **呼叫 API 前，請先檢查設定物件。**在 API 呼叫執行前，使用偵錯工具或記錄陳述式檢查工作或要求設定物件，並檢查指派給必要屬性 (例如 `destinationTable`) 的 `None` 或 `null` 值。
+* **呼叫 API 前，請先檢查設定物件。**在 API 呼叫執行前，使用偵錯工具或記錄陳述式檢查工作或要求設定物件，並確認指派給必要屬性 (例如 `destinationTable`) 的值是否為 `None` 或 `null`。
 
 ## 找不到預留項目或缺少運算單元
 
@@ -695,9 +710,9 @@ bq 指令列工具中顯示結果) 時，
 
 錯誤字串：`Not found: Table [project_id]:[dataset].[table_name] was not found in location [region]`
 
-如果查詢中的資料表不在您指定的資料集或區域，就會發生這項錯誤。如要解決這項錯誤，請執行下列任一操作：
+如果查詢中的資料表不在您指定的資料集或區域中，就會發生這項錯誤。如要解決這項錯誤，請執行下列任一操作：
 
-* 確認查詢包含正確的專案、資料集和資料表名稱，並確認 ID 的大小寫完全正確 (請參閱「[區分大小寫](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#case_sensitivity)」)。如果查詢省略專案 ID，BigQuery 預設會使用執行工作的計費專案。查詢其他專案中的資料表時，請指定完整 `PROJECT_ID.DATASET_ID.TABLE_NAME`。
+* 請檢查查詢是否包含正確的專案、資料集和資料表名稱，並確認 ID 的大小寫完全正確 (請參閱「[區分大小寫](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#case_sensitivity)」)。如果查詢省略專案 ID，BigQuery 預設會使用執行工作的計費專案。查詢其他專案中的資料表時，請指定完整 `PROJECT_ID.DATASET_ID.TABLE_NAME`。
 * 請確認資料表位於查詢執行位置。根據預設，查詢讀取或寫入的每個資料集，都必須與查詢工作位於相同位置。如果您自行設定工作位置 (例如使用 `--location` 旗標或工作參照中的 `location` 屬性)，請確保該位置與資料集的位置相符。單一區域 (例如 `us-central1`) 與多區域 (例如 `US`) 不相符。詳情請參閱「[指定位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#specify_locations)」。
 * 如要在單一查詢中查詢不同位置的資料表，請使用[全域查詢](https://docs.cloud.google.com/bigquery/docs/global-queries?hl=zh-tw)[(預先發布版)](https://docs.cloud.google.com/products?hl=zh-tw#product-launch-stages)。執行查詢的專案和包含資料的專案都必須啟用全域查詢，且沙箱模式不支援全域查詢。
 * 請查詢 [`INFORMATION_SCHEMA.TABLE_STORAGE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage?hl=zh-tw)，或檢查 Cloud 稽核記錄中的 `DeleteTable` 或 `InternalTableExpired` 事件，確認資料表或資料集是否已過期或刪除。如果資料表是在[時間旅行期間](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw) (最多 7 天) 內刪除，您可以[還原刪除的資料表](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw)。如果父項資料集也已刪除，請先重新建立名稱和位置完全相同的空白資料集，再複製歷來快照。
@@ -711,7 +726,7 @@ bq 指令列工具中顯示結果) 時，
 
 如果單一資料表的佇列中，處於 `PENDING` 狀態的[變動 DML 陳述式超過 20 個](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#data-manipulation-language-statements)，就會發生這項錯誤。如果提交 DML 工作的速度超過 BigQuery 處理單一資料表的速度，通常就會發生這項錯誤。
 
-如要查看佇列中處於 `PENDING` 狀態的工作，以及可能導致這些工作無法移出佇列的 `RUNNING` 工作，請查詢 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)：
+如要查看佇列中處於 `PENDING` 狀態的工作，以及可能阻礙這些工作離開佇列的 `RUNNING` 工作，請查詢 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)：
 
 ```
 SELECT
@@ -745,24 +760,17 @@ DML jobs writing to a table, pending + running.`
 如果寫入單一資料表的 DML 工作 (`INSERT`、`UPDATE`、`DELETE` 和 `MERGE`) 總數 (包括 `PENDING` 和 `RUNNING` 狀態) 超過資料表的並行配額，就會發生這項錯誤。
 
 `limit is 20` 錯誤會特別限制 `PENDING` 佇列，不允許變更 DML 陳述式 (`UPDATE`、`DELETE` 和 `MERGE`)，而 `403 Quota
-exceeded` 錯誤則適用於同時寫入資料表的所有 DML 工作 (`INSERT` 加上變更 DML) 總和。由於 DML 異動作業已受限於 20 項工作的佇列限制，因此當您對單一資料表提交過多並行 `INSERT` 查詢時，最常發生這項 403 配額錯誤。如要解決這項錯誤，請按照下列步驟操作：
+exceeded` 錯誤則適用於同時寫入資料表的所有 DML 工作 (`INSERT` 加上變更 DML) 總和。由於變更 DML 已受限於 20 個工作佇列限制，因此當您對單一資料表提交過多並行 `INSERT` 查詢時，最常發生這項 403 配額錯誤。如要解決這項錯誤，請按照下列步驟操作：
 
 * *增加預留項目運算單元*：增加預留項目中的運算單元數量，加快工作完成速度並減少工作並行。這可減少佇列中待處理工作的數量，並有助於避免達到限制。
 * *最佳化工作流程自動化調度管理*：限制自動化調度管理工具中的並行 DML 工作數量，避免超出資料表層級的並行限制 (包括針對相同資料表的高頻率 `INSERT` 查詢)。
-* *批次 DML 作業*：將多個較小的 DML 陳述式合併為較少、較大的陳述式，減少資料表排入佇列的工作總數。
+* *批次 DML 作業*：將多個較小的 DML 陳述式合併成較少、較大的陳述式，減少資料表排入佇列的工作總數。
 
 ## 巢狀檢視表或 persistent user-defined function 過多
 
 錯誤字串：`Too many nested views/persistent user-defined functions or possible circular reference of views/persistent user-defined functions referenced in query. Only 16 levels of nested views/persistent user-defined functions are allowed.`
 
-如果查詢
-或檢視表建立作業參照的檢視表鏈結或永久使用者定義
-函式 (UDF) 超過支援的巢狀深度上限 (16 層)，
-或查詢參照的檢視表或 UDF 在循環
-相依迴圈中相互參照 (例如 `view_a` 查詢 `view_b`，而 查詢
-`view_a`)，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: invalidQuery`)。如要進一步瞭解檢視表和常式限制，請參閱
-「[檢視表限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#view_limits)」和
-「[UDF 限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#udf_limits)」。如果錯誤是因為 `STRUCT` (`RECORD`) 欄、載入檔案或巢狀常式引數和傳回類型超過 15 層巢狀結構限制所造成，請參閱「[排解結構定義、檔案和常式巢狀結構限制錯誤](https://docs.cloud.google.com/bigquery/docs/troubleshoot-schemas?hl=zh-tw#ts-schema-nested-too-deeply)」。
+如果查詢或檢視表建立作業參照的檢視表鏈結或永久使用者定義函式 (UDF) 超過支援的巢狀深度上限 (16 層)，或查詢參照的檢視表或 UDF 彼此參照，形成循環相依迴圈 (例如 `view_a` 查詢 `view_b`，而 查詢 `view_a`)，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: invalidQuery`)。如要進一步瞭解檢視表和常式限制，請參閱「[檢視表限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#view_limits)」和「[UDF 限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#udf_limits)」。如果錯誤是因為 `STRUCT` (`RECORD`) 欄、載入檔案或巢狀常式引數和傳回類型超過 15 層巢狀結構限制所造成，請參閱「[排解結構定義、檔案和常式巢狀結構限制錯誤](https://docs.cloud.google.com/bigquery/docs/troubleshoot-schemas?hl=zh-tw#ts-schema-nested-too-deeply)」。
 
 您最多可以建立 16 層巢狀結構的檢視表，但查詢最多只能參照 15 層巢狀結構的檢視表。
 
@@ -804,7 +812,7 @@ do not belong to a permitted customer.`
 
 發生這項錯誤的原因有兩種：
 
-* 查詢是以標準 SQL 編寫，但已提供明確使用舊版 SQL 的選項。請務必按照[公開文件](https://docs.cloud.google.com/bigquery/docs/introduction-sql?hl=zh-tw#bigquery-sql-dialects)，使用標準 SQL 執行查詢，例如使用 bq 指令列工具提供 `--use_legacy_sql=false`。
+* 查詢是以標準 SQL 編寫，但已提供明確使用舊版 SQL 的選項。請務必按照[公開說明文件](https://docs.cloud.google.com/bigquery/docs/introduction-sql?hl=zh-tw#bigquery-sql-dialects)，使用標準 SQL 執行查詢，例如透過 bq 指令列工具提供 `--use_legacy_sql=false`。
 * 您嘗試使用舊版 SQL 查詢含有定序的資料表，但系統[不支援](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/collation-concepts?hl=zh-tw)這項操作。
 
 ### 無法使用舊版 SQL 查詢資料欄已重新命名的資料表
@@ -829,7 +837,7 @@ do not belong to a permitted customer.`
 
 如果資料表不存在於查詢的區域 (例如 `asia-south1`)，也可能發生這些錯誤。您可以查看[資料集位置](https://docs.cloud.google.com/bigquery/docs/datasets-intro?hl=zh-tw#dataset_location)來驗證區域。
 
-解決這些錯誤時，請考量下列事項：
+修正這些錯誤時，請考量下列事項：
 
 * *服務帳戶*：服務帳戶必須具備執行專案的 `bigquery.jobs.create` 權限，以及查詢參照的所有資料表和檢視表的 `bigquery.tables.getData` 權限。
 * *自訂角色*：自訂 IAM 角色必須在相關角色中明確包含 `bigquery.jobs.create` 權限，且必須對查詢參照的所有資料表和檢視表具備 `bigquery.tables.getData` 權限。
@@ -845,7 +853,7 @@ do not belong to a permitted customer.`
 
 * `Access Denied: Reservation projects/project/locations/region/reservations/reservation_name: Permission bigquery.reservations.use denied on reservation projects/project/locations/region/reservations/reservation_name (or it may not exist)`
 
-如果使用 `SET @@reservation` 陳述式指派查詢在特定預留項目中執行，但使用者或服務帳戶缺少 `bigquery.reservations.use` 權限，就會發生這個錯誤。您可以在 Cloud Logging 或 BigQuery 工作頁面中檢查失敗，找出嘗試執行這項作業的主體。
+如果使用 `SET @@reservation` 陳述式指派查詢在特定預留項目中執行，但使用者或服務帳戶缺少 `bigquery.reservations.use` 權限，就會發生這項錯誤。您可以在 Cloud Logging 或 BigQuery 工作頁面中檢查失敗情形，找出嘗試執行這項作業的主體。
 
 ### 其他 `Access Denied` 錯誤
 
@@ -865,7 +873,7 @@ do not belong to a permitted customer.`
 
 嘗試為 BigQuery 指令碼工作設定目的地加密設定時，就會發生這項錯誤，因為系統[不支援](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#script-limitations)這項操作。
 
-## 組織政策禁止存取
+## 組織政策拒絕存取
 
 錯誤字串：
 `IAM setPolicy failed for Dataset DATASET: Operation
@@ -892,11 +900,11 @@ than CPU_SECONDS_LIMIT CPU seconds.`
 如果使用隨選計價模式的查詢超出[每 MiB 掃描資料的 CPU 用量上限](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#max_cpu_usage_on-demand) (約 256 CPU 秒)，就會發生這項錯誤 (`billingTierLimitExceeded`)。如果隨選查詢對相對少量的掃描資料執行 CPU 密集作業，例如不受限制的 `CROSS
 JOIN` 作業、不精確的彙整條件、複雜的規則運算式、未分區的分析視窗函式，或運算量大的 JavaScript UDF，就會發生這種情況。
 
-如要解決這個錯誤，請採取下列任一做法：
+如要解決這個錯誤，請執行下列任一操作：
 
-* **最佳化查詢。**重構 SQL，減少掃描資料的運算負擔，例如移除非預期的笛卡爾乘積 (不含篩選條件的 `CROSS
-  JOIN` 作業)、取代不精確的 join 述詞、簡化複雜的規則運算式、在大型未分區視窗的 window 函式中加入 `PARTITION BY` 子句，或最佳化 JavaScript UDF。詳情請參閱「[避免反 SQL 模式](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw#avoid-anti-sql-patterns)」、「[最佳化查詢效能簡介](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview?hl=zh-tw)」和「[排解資源超出問題](#ts-resources-exceeded)」。
-* **改用依運算資源計價模式。**使用[以運算資源 (運算單元) 為基礎的計價模式](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw)執行工作負載。在運算資源定價模式中，查詢不受隨選 CPU 與位元組比率限制。
+* **最佳化查詢。**重構 SQL，減少掃描資料的運算負擔，例如移除非預期的笛卡兒積 (不含篩選條件的 `CROSS
+  JOIN` 作業)、取代不精確的 join 述詞、簡化複雜的正則運算式、在大型未分區視窗的視窗函式中加入 `PARTITION BY` 子句，或最佳化 JavaScript UDF。詳情請參閱「[避免反 SQL 模式](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw#avoid-anti-sql-patterns)」、「[最佳化查詢效能簡介](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview?hl=zh-tw)」和「[排解資源超出問題](#ts-resources-exceeded)」。
+* **改用按處理能力計費模式。**使用[以運算資源 (運算單元) 為基礎的計價模式](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw)執行工作負載。在按處理能力計費模式中，查詢不受隨選 CPU 與位元組比率限制。
 
 ### 查詢超過記憶體資源
 
@@ -916,7 +924,7 @@ JOIN` 作業、不精確的彙整條件、複雜的規則運算式、未分區�
 
 錯誤字串：`Resources exceeded during query execution: The query could not be executed in the allotted memory. Peak usage: [percentage]% of limit. Top memory consumer(s): ORDER BY operations.`
 
-`ORDER BY ... LIMIT ... OFFSET ...` 查詢可能會發生這種情況。由於實作細節，排序可能會在單一運算單元上進行，如果需要在套用 `LIMIT` 和 `OFFSET` 之前處理過多資料列，可能會記憶體不足，尤其是 `OFFSET` 較大時。
+`ORDER BY ... LIMIT ... OFFSET ...` 查詢可能會發生這種情況。由於實作細節，排序可能會在單一運算單元上進行，如果需要在套用 `LIMIT` 和 `OFFSET` 之前處理過多資料列，可能會發生記憶體不足，尤其是 `OFFSET` 較大時。
 
 如要解決這項錯誤，請避免在 `ORDER BY` ... `LIMIT` 查詢中使用過大的 `OFFSET` 值。或者，您也可以使用可擴充的 `ROW_NUMBER()` 視窗函式，根據所選順序指派排名，然後在 `WHERE` 子句中篩選這些排名。例如：
 
@@ -940,7 +948,7 @@ of memory`。
 
 1. *使用 Gemini Enterprise Agent Platform 遠端模型*：如果模型超出記憶體限制，請使用 Vertex AI SDK for Python [部署模型](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api?hl=zh-tw)，將模型部署至 Agent Platform，然後使用[遠端模型](https://docs.cloud.google.com/bigquery/docs/bigquery-ml-remote-model-tutorial?hl=zh-tw)存取模型。這會將記憶體需求卸載至專屬的 Agent Platform 基礎架構。
 2. *最佳化模型*：透過簡化架構、量化或剪枝，減少模型占用的 RAM 空間。
-3. *使用較不耗費資源的函式*：如果錯誤發生在 `ML.EXPLAIN_PREDICT` 呼叫期間，請嘗試使用 `ML.PREDICT` 執行工作，判斷模型是否能在不耗費額外資源的情況下執行可解釋性功能。
+3. *使用較不耗費資源的函式*：如果錯誤發生在 `ML.EXPLAIN_PREDICT` 呼叫期間，請嘗試使用 `ML.PREDICT` 執行工作，判斷模型是否能在不耗費額外資源的情況下，執行可解釋性功能。
 4. *分析輸入資料大小*：個別資料列過大可能會導致記憶體耗盡。使用下列指令，查看最大資料列的大小：
 
    ```
@@ -958,7 +966,7 @@ of memory`。
 
 如要解決這個錯誤，請佈建更多運算單元，或減少查詢處理的資料量。如要進一步瞭解如何執行這項操作，請參閱「[重組配額不足](https://docs.cloud.google.com/bigquery/docs/query-insights?hl=zh-tw#insufficient_shuffle_quota)」。
 
-如果使用[隨選](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)定價模式，則[最多只能使用 2,000 個運算單元](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_jobs)。如要增加運算單元數量，必須改用[依運算資源計費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)的定價模式。
+如果使用[隨選](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)定價模式，則[最多只能使用 2,000 個運算單元](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_jobs)。如要增加運算單元數量，必須改用[按處理能力計費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)的模式。
 
 如要進一步瞭解如何解決這些問題，請參閱「[排解資源超出限制的問題](#ts-resources-exceeded)」。
 
@@ -984,7 +992,7 @@ of memory`。
 * 使用臨時資料表，而非 `WITH` 子句或深度巢狀檢視表。請參閱「[避免多次評估相同的 CTE](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw#avoid_multiple_evaluations_of_the_same_ctes)」。
 * 改寫查詢，減少參照的物件、資料欄和比較項目數量。
 
-您可以使用 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)中的 `query_info.resource_warning` 欄位，主動監控接近複雜度限制的查詢。下列範例會傳回過去三天內資源用量偏高的查詢：
+您可以使用 [`INFORMATION_SCHEMA.JOBS` 檢視畫面](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)中的 `query_info.resource_warning` 欄位，主動監控接近複雜度限制的查詢。下列範例會傳回過去三天內資源用量偏高的查詢：
 
 ```
 SELECT
@@ -1017,43 +1025,43 @@ LIMIT
 * 如果查詢使用 `JOIN` (或因 `Top memory consumer(s): JOIN
   operations` 而失敗)，請確認較大的資料表位於子句左側，且資料不含重複的彙整索引鍵。如果 `CROSS JOIN` 後面接著 `GROUP BY` 超出記憶體，請先將 `CROSS JOIN` 的中繼結果儲存至暫存資料表，再執行 `GROUP BY`。
 * 如果變動 DML 陳述式失敗並顯示 `Top memory consumer(s): sort operation
-  used for table update (UPDATE/DELETE/MERGE)`，請分割 `UPDATE` 或 `MERGE` 陳述式，一次更新較少資料列或資料欄 (或將使用 `ON FALSE` 的 `MERGE` 替換為[多陳述式交易](https://docs.cloud.google.com/bigquery/docs/transactions?hl=zh-tw)中的 `INSERT` 和 `DELETE`)。
+  used for table update (UPDATE/DELETE/MERGE)`，請分割 `UPDATE` 或 `MERGE` 陳述式，一次更新較少的資料列或資料欄 (或將使用 `ON FALSE` 的 `MERGE` 替換為[多陳述式交易](https://docs.cloud.google.com/bigquery/docs/transactions?hl=zh-tw)中的 `INSERT` 和 `DELETE`)。
 * 如果查詢失敗並顯示 `Top memory consumer(s): query parsing and
-  optimization`，請將大型硬式編碼文字清單儲存在臨時資料表，而非內嵌在查詢文字中，或將查詢拆分為較小的查詢。
+  optimization`，請將大型硬式編碼文字清單儲存在暫存資料表中，而非內嵌在查詢文字中，或將查詢拆分為較小的查詢。
 * 如果查詢失敗並顯示 `UDF out of memory` 或 `Top memory consumer(s):
   non-SQL user-defined functions`，請避免在 JavaScript UDF 中累積過多本機狀態、以較小的區塊處理輸入資料，或使用 [SQL UDF](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw#sql-udf-structure) 或內建 GoogleSQL 函式重寫 UDF。請參閱「[JavaScript UDF 最佳做法](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw#best-practices-for-javascript-udfs)」。
 * 如果查詢使用 `FLATTEN`，請判斷是否需要用於您的用途。詳情請參閱[巢狀與重複的資料](https://docs.cloud.google.com/bigquery/docs/data?hl=zh-tw#nested)。
 * 如果查詢使用 `EXACT_COUNT_DISTINCT`，建議改用 [`COUNT(DISTINCT)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#count)。
-* 如果查詢使用 `COUNT(DISTINCT <value>, <n>)` 且 `<n>` 值很大，建議改用 `GROUP BY`。詳情請參閱 [`COUNT(DISTINCT)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#count)。
-* 如果查詢使用 `UNIQUE`，建議改用 `GROUP BY`，或在子選取項目中使用[視窗函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls?hl=zh-tw)。
+* 如果查詢使用 `COUNT(DISTINCT <value>, <n>)` 且 `<n>` 值很大，建議改用 `GROUP BY`。詳情請參閱「[`COUNT(DISTINCT)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#count)」。
+* 如果查詢使用 `UNIQUE`，請考慮改用 `GROUP BY`，或在子選取項目中使用[視窗函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls?hl=zh-tw)。
 * 如果查詢使用 `LIMIT` 子句具體化許多資料列，請考慮篩選其他資料欄 (例如 `ROW_NUMBER()`)，或完全移除 `LIMIT` 子句，以允許寫入平行處理。
 * 如果查詢使用深度巢狀檢視和 `WITH` 子句，複雜度可能會呈指數級成長，進而達到上限。
-* 使用暫存資料表，而非 `WITH` 子句。`WITH` 子句可能需要重新計算多次，這會使查詢變得複雜，因此速度變慢。將中繼結果保存在臨時資料表中，可降低複雜度。
+* 使用暫存資料表，而非 `WITH` 子句。`WITH` 子句可能需要重新計算多次，導致查詢變得複雜，進而降低速度。將中繼結果保留在臨時資料表中，可降低複雜度。
 * 避免使用 `UNION ALL` 查詢。
 * 如果查詢使用 `MATCH_RECOGNIZE`，請修改 [`PARTITION BY` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#match_recognize_partition_by)，縮減分區大小，或新增 `PARTITION BY` 子句 (如果沒有的話)。
 * 如果工作失敗並顯示 `Table TABLE_NAME will have
   N partitions when the job finishes, exceeding limit 10000` 錯誤，表示完成工作會超過目的地資料表的 [10,000 個分區限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#partitioned_tables)。如果具有多個來源資料表的複製工作失敗，並顯示 `COUNT partitions
   will be copied to the table TABLE_NAME, which exceeds the limit
-  10000 for number of partitions in the table` 錯誤，則表示來源資料表包含超過 10,000 個不同的分區。請在 [`INFORMATION_SCHEMA.PARTITIONS`](https://docs.cloud.google.com/bigquery/docs/information-schema-partitions?hl=zh-tw) 中檢查資料表的分區數量、設定[分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)、明確刪除不必要的分區，或使用較粗略的分區，例如按月而非按日分區，並搭配[叢集](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)。除非您明確刪除，否則最近過期的分區可能需要一段時間才會反映在分區數量中。如果查詢失敗並顯示 `Too many partitions produced
+  10000 for number of partitions in the table` 錯誤，則表示來源資料表包含超過 10,000 個不同的分區。請在 [`INFORMATION_SCHEMA.PARTITIONS`](https://docs.cloud.google.com/bigquery/docs/information-schema-partitions?hl=zh-tw) 中檢查資料表的分區數量、設定[分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)、明確刪除不必要的分區，或使用[叢集](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)功能，以較粗略的方式分區 (例如按月而非按日)。除非您明確刪除，否則最近過期的分區可能需要一段時間才會反映在分區數量中。如果查詢失敗並顯示 `Too many partitions produced
   by query, allowed LIMIT, query produces at least COUNT
   partitions` 錯誤，請參閱「[功能和架構限制](#ts-invalid-query-restrictions)」。
 * 如果工作失敗並顯示 `Too many output columns` 錯誤，請只選取必要資料欄，不要使用 `SELECT *`，或減少結果中的輸出資料欄和巢狀欄位數量。即使在 [10,000 欄限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#max_columns_per_table)內，寬度或深度巢狀結果也可能超出寫入輸出的記憶體預算。
 * 如果工作在存取受[客戶自行管理的加密金鑰 (CMEK)](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw) 保護的資料表時，因 `Cloud KMS Error: Project
   'PROJECT_NUMBER' exceeded limit for metric
-  METRIC_NAME` 錯誤 (例如 `cloudkms.googleapis.com/hsm_symmetric_requests`) 而失敗，代表工作超出 Cloud Key Management Service (Cloud KMS) 頻率限制。請錯開或減少對 CMEK 加密資料表執行的並行查詢，或針對錯誤訊息中指出的指標，[要求提高 Cloud KMS 配額](https://docs.cloud.google.com/kms/quotas?hl=zh-tw#error)。
+  METRIC_NAME` 錯誤 (例如 `cloudkms.googleapis.com/hsm_symmetric_requests`) 而失敗，表示工作超出 Cloud Key Management Service (Cloud KMS) 頻率限制。請錯開或減少對 CMEK 加密資料表執行的並行查詢，或針對錯誤訊息中指出的指標，[要求提高 Cloud KMS 配額](https://docs.cloud.google.com/kms/quotas?hl=zh-tw#error)。
 * 如果工作失敗並顯示 `Streaming read system resources exceeded,
   table: TABLE_NAME` 錯誤，請使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#exponential-retry)重試查詢。
 * 如果[全域查詢](https://docs.cloud.google.com/bigquery/docs/global-queries?hl=zh-tw)失敗並顯示 `Global query response is too large. Query returned more than
   BYTES bytes. Consider editing your query to return smaller
-  results.` 錯誤，表示遠端跨區域子查詢超過跨區域資料移轉限制。新增 `WHERE` 篩選器，並僅選取遠端資料表中的必要資料欄，減少跨區域移轉的子查詢結果大小。您也可以在遠端區域建立檢視表，封裝複雜的運算式，或將所需 `STRUCT` 欄位傳回為不含 `STRUCT` 類型的個別資料欄，以便下推篩選器。或者，您也可以將查詢拆分為較小的查詢，並縮小篩選範圍。
+  results.` 錯誤，表示遠端跨區域子查詢超過跨區域資料移轉限制。新增 `WHERE` 篩選器，並僅選取遠端資料表中的必要資料欄，以減少跨區域移轉的子查詢結果大小。您也可以在遠端區域建立檢視表，封裝複雜的運算式，或將所需的 `STRUCT` 欄位傳回為不含 `STRUCT` 類型的個別資料欄，以便下推篩選器。或者，您也可以將查詢拆分為較小的查詢，並縮小篩選範圍。
 * 如果工作失敗並顯示 `Too many DML statements outstanding against table
   TABLE_NAME, limit is 20`，請將多個較小的 `UPDATE`、`DELETE` 或 `MERGE` 陳述式分組為較少、較大的工作，或對目標資料表進行分區和分群。請參閱「[DML 陳述式過多](#too_many_DML)」和「[資料表有過多待處理的 DML 陳述式](https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas?hl=zh-tw#ts-too-many-dml-statements-against-table-quota)」。
 * 如果工作失敗並顯示 `All our servers are busy processing data transferred
   between regions. Please try again shortly.`，請重試查詢，或降低跨雲端 (`BigQuery Omni`) join、`CREATE TABLE AS SELECT`、`INSERT INTO SELECT` 或 `LOAD DATA` 查詢的並行率 (或[與支援團隊聯絡](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)，要求提高跨區域移轉查詢頻率限制)。請參閱「[BigQuery Omni 彙整限制](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw#cross-cloud_join_limitations)」和「[使用跨雲端移轉功能載入資料](https://docs.cloud.google.com/bigquery/docs/load-data-using-cross-cloud-transfer?hl=zh-tw)」。
 * 如果工作失敗並顯示 `Google Sheets service overloaded for spreadsheet
   id: SPREADSHEET_ID`，請重試暫時性的 Google 試算表超載，或將試算表資料複製到永久 [BigQuery 資料表](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw#permanent-table) (並重構檢視表或錯開[排定的查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)，減少對同一試算表的並行讀取)。
-* 如果 BigQuery Omni 查詢失敗，並顯示 `Response too large. Query returned ACTUAL_MBMB, and limit is
-  LIMIT_MBMB.`，表示查詢輸出內容超出 [BigQuery Omni 查詢結果大小上限](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#max_result_size_query_omni)或[跨雲端移轉限制](https://docs.cloud.google.com/bigquery/docs/load-data-using-cross-cloud-transfer?hl=zh-tw#filter-data)。篩選或匯總查詢，傳回較小的結果，或使用 [`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw)，將大型結果直接匯出至外部儲存空間，而非目的地資料表。
+* 如果 BigQuery Omni 查詢失敗並顯示 `Response too large. Query returned ACTUAL_MBMB, and limit is
+  LIMIT_MBMB.`，表示查詢輸出內容超過 [BigQuery Omni 查詢結果大小上限](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#max_result_size_query_omni)或[跨雲端移轉限制](https://docs.cloud.google.com/bigquery/docs/load-data-using-cross-cloud-transfer?hl=zh-tw#filter-data)。篩選或匯總查詢，傳回較小的結果，或使用 [`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw)，將大型結果直接匯出至外部儲存空間，而非目的地資料表。
 
 詳情請參閱下列資源：
 
@@ -1063,7 +1071,7 @@ LIMIT
 
 **載入工作**：
 
-如果您載入的是 Avro 或 Parquet 檔案，請縮減檔案中的資料列大小。請查看您載入的檔案格式是否有特定大小限制：
+如果您載入的是 Avro 或 Parquet 檔案，請縮減檔案中的資料列大小。請查看載入檔案格式的特定大小限制：
 
 * [Avro 輸入檔案規定](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-avro?hl=zh-tw#input_file_requirements)
 * [Parquet 輸入檔案規定](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet?hl=zh-tw#input_file_requirements)
@@ -1094,7 +1102,7 @@ LIMIT
 * `*.appspot.com`
 * `*.gvt1.com`
 
-### 找出捨棄封包的 Proxy 或防火牆
+### 找出丟棄封包的 Proxy 或防火牆
 
 如要找出用戶端與 Google Front End (GFE) 之間的所有封包躍點，請在用戶端機器上執行 [`traceroute`](https://en.wikipedia.org/wiki/Traceroute) 指令，找出丟棄傳送至 GFE 封包的伺服器。以下是 `traceroute` 指令範例：
 
@@ -1122,7 +1130,7 @@ traceroute -T -p 443 142.250.178.138
 tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 ```
 
-### 設定間歇性連線問題的重試機制
+### 設定重試機制，因應間歇性連線問題
 
 在某些情況下，GFE 負載平衡器可能會捨棄來自用戶端 IP 的連線，例如偵測到 DDoS 流量模式，或負載平衡器執行個體縮減，導致端點 IP 遭到回收。如果 GFE 負載平衡器中斷連線，用戶端必須擷取逾時要求，並重新向 DNS 端點傳送要求。在要求成功前，請勿使用相同的 IP 位址，因為 IP 位址可能已變更。
 
@@ -1134,14 +1142,14 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 ### 排解 `backendError` 錯誤
 
-`backendError` 錯誤 (HTTP `500`、`502`、`503` 或 `504`) 表示服務暫時無法使用，原因可能是服務需求激增 (負載削減)、網路連線間歇性中斷、內部資源耗盡，或後端元件發生暫時性問題。
+`backendError` 錯誤 (HTTP `500`、`502`、`503` 或 `504`) 表示服務暫時無法使用，原因可能是服務需求激增 (負載削減)、網路連線間歇性中斷、內部資源耗盡，或後端元件暫時發生問題。
 
 如何解決這項錯誤：
 
 * **重試 `jobs.get` 和 `jobs.insert` 呼叫：**使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試要求：
   + **`jobs.get` 呼叫：**如果在輪詢 `jobs.get` 時收到 `503` 錯誤，請稍候幾秒再重新輪詢。如果 `jobs.get` 傳回已完成的工作資源，且其錯誤物件包含 `backendError`，則表示工作失敗，您可以使用**新的 `jobId`** 重試工作，而不會影響資料一致性 (在失敗的 `jobId` 上再次呼叫 `jobs.getQueryResults` 會傳回相同的錯誤)。
   + **`jobs.insert` 呼叫：**如果在呼叫 `jobs.insert` 時收到這項錯誤，表示無法確定工作是否成功。請先檢查現有工作，再重新提交，或使用不重複的 `jobId` 重試工作。
-* **計算錯誤率並提報給 Cloud Customer Care：**如果要求持續發生間歇性錯誤，請使用 [Cloud Logging](https://docs.cloud.google.com/logging/docs/view/logging-query-language?hl=zh-tw) 或 [Cloud Monitoring](https://docs.cloud.google.com/apis/docs/monitoring?hl=zh-tw) 計算失敗要求的整體比率，以及過去 30 天的正常運作時間百分比，並與 [BigQuery 服務水準協議](https://cloud.google.com/bigquery/sla?hl=zh-tw)進行比較。如果 30 天運作時間低於服務水準協議，請[聯絡 Cloud Customer Care](https://cloud.google.com/support?hl=zh-tw)，並提供觀察到的錯誤率和運作時間計算結果。如果特定要求或工作在多次嘗試重新啟動工作流程，並透過指數輪詢重試後，仍持續失敗並傳回 `5xx` 錯誤，無論整體錯誤率為何，請[與 Cloud Customer Care 聯絡](https://cloud.google.com/support?hl=zh-tw)，提供受影響的工作 ID，並說明[業務影響](https://docs.cloud.google.com/support/docs/customer-care-procedures?hl=zh-tw#support_case_priority)。
+* **計算錯誤率並提報給 Cloud Customer Care：**如果要求持續發生間歇性錯誤，請使用 [Cloud Logging](https://docs.cloud.google.com/logging/docs/view/logging-query-language?hl=zh-tw) 或 [Cloud Monitoring](https://docs.cloud.google.com/apis/docs/monitoring?hl=zh-tw) 計算失敗要求的整體比率，以及過去 30 天的正常運作時間百分比，並與 [BigQuery 服務水準協議](https://cloud.google.com/bigquery/sla?hl=zh-tw)進行比較。如果 30 天運作時間低於服務水準協議，請[聯絡 Cloud Customer Care](https://cloud.google.com/support?hl=zh-tw)，並提供您觀察到的錯誤率和運作時間計算結果。如果特定要求或工作在多次嘗試重新啟動工作流程，並透過指數輪詢重試後，仍持續失敗並傳回 `5xx` 錯誤，無論整體錯誤率為何，請[與 Cloud Customer Care 聯絡](https://cloud.google.com/support?hl=zh-tw)，提供受影響的工作 ID，並說明[業務影響](https://docs.cloud.google.com/support/docs/customer-care-procedures?hl=zh-tw#support_case_priority)。
 
 ### 排解 `internalError` 錯誤
 
@@ -1164,13 +1172,13 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 如要解決這些錯誤，請按照下列步驟操作：
 
-* 使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)，以**新的 `jobId`** 重試工作。對失敗的 `jobId` 再次呼叫 `jobs.getQueryResults` 會傳回相同的錯誤。
+* 使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)，以**新的 `jobId`** 重試工作。再次對失敗的 `jobId` 呼叫 `jobs.getQueryResults` 會傳回相同的錯誤。
 * 請確保用戶端重試政策會處理含有 `jobBackendError` 或 `jobInternalError` 的 HTTP `400` 回應，因為僅檢查 `5xx` 狀態碼的重試邏輯不會重試這些回應。
 * 如果重試後仍發生錯誤，請[與 Cloud Customer Care 團隊聯絡](https://cloud.google.com/support?hl=zh-tw)，並提供受影響的工作 ID。
 
 ### 排解輸入內容無效和結構定義錯誤
 
-如果輸入內容無效 (不包括查詢無效)，例如缺少必填欄位、資料表結構定義不相容，或目的地資料表已刪除，系統會傳回 `invalid` 錯誤 (HTTP `400`) (查詢無效會傳回 `invalidQuery` 錯誤)。請根據錯誤訊息，查看對應的疑難排解章節：
+如果輸入內容無效 (不包括查詢無效)，例如缺少必填欄位、資料表結構定義不相容，或目的地資料表已刪除，系統會傳回 `invalid` 錯誤 (HTTP `400`)。查詢無效則會傳回 `invalidQuery` 錯誤。請根據錯誤訊息，查看對應的疑難排解章節：
 
 * **缺少必要參數 (`Required parameter is missing`)**：請參閱「[缺少必要參數](#ts-required-parameter-missing)」。
 * **結構定義不符 (`Provided Schema does not match Table`)**：請參閱「[排解結構定義不符錯誤](https://docs.cloud.google.com/bigquery/docs/troubleshoot-schemas?hl=zh-tw#ts-schema-mismatch)」。
@@ -1181,7 +1189,7 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 錯誤字串：`Job execution was cancelled: DETAILS`
 
-如果工作遭到取消，無論是呼叫端明確取消工作，還是工作超過設定的執行或佇列逾時時間，都會發生 `stopped` 錯誤。使用 `jobs.get` 輪詢已取消的工作時，BigQuery 會傳回 HTTP `200 OK`，並在 `status.errorResult` 中傳回 `reason: stopped`。同步要求取消時，BigQuery 會傳回 HTTP `499` (`CANCELLED`)。
+如果工作遭到取消，無論是呼叫端明確取消工作，還是工作超過設定的執行或佇列逾時時間，都會發生 `stopped` 錯誤。使用 `jobs.get` 輪詢已取消的工作時，BigQuery 會傳回 HTTP `200 OK`，並在 `status.errorResult` 中傳回 `reason: stopped`。取消同步要求時，BigQuery 會傳回 HTTP `499` (`CANCELLED`)。
 
 請根據錯誤訊息找出子類型：
 
@@ -1194,15 +1202,14 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 如果未滿足要求的前提條件，就會發生 `preconditionFailed` 錯誤 (HTTP `400` 或 `412`)。請根據錯誤訊息找出子類型：
 
-* **更新中繼資料時 ETag 不符 (`Resource RESOURCE did not meet condition CONDITION`)：**
+* **更新中繼資料時 ETag 不相符 (`Resource RESOURCE did not meet condition CONDITION`)：**
   請先擷取目前資源中繼資料 (例如使用 `tables.get` 或 `datasets.get`)，取得目前的 `etag` 值，再使用 `If-Match` 標頭重試。
-* **組織政策要求使用 CMEK (`Your administrator requires that you specify an encryption key for queries in project PROJECT_ID`)：**請為查詢工作指定 Cloud Key Management Service 金鑰 (`configuration.query.destinationEncryptionConfiguration.kmsKeyName` 或 `bq query --destination_kms_key`)，或在資料集或專案設定預設 Cloud KMS 金鑰，並確認 BigQuery 服務帳戶具備 `roles/cloudkms.cryptoKeyEncrypterDecrypter` 角色。請參閱「[要求所有資源使用 CMEK](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#services_constraint)」。
+* **組織政策要求使用 CMEK (`Your administrator requires that you specify an encryption key for queries in project PROJECT_ID`)：**請為查詢工作 (`configuration.query.destinationEncryptionConfiguration.kmsKeyName` 或 `bq query --destination_kms_key`) 指定 Cloud Key Management Service 金鑰，或在資料集或專案設定預設 Cloud KMS 金鑰，並確認 BigQuery 服務帳戶具備 `roles/cloudkms.cryptoKeyEncrypterDecrypter` 角色。請參閱「[所有資源都必須使用 CMEK](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#services_constraint)」。
 * **版本限制 (`disallowed in STANDARD edition` 或 `cannot be used with STANDARD Edition`)：**
   在指派給企業版或 Enterprise Plus 預留項目的專案中執行工作，或使用隨選計價模式。請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
 * **容錯移轉資料集寫入 (`The job references a table that belongs to a failover dataset`)：**
   在資料集主要位置的 Enterprise Plus 預留項目上，執行寫入容錯移轉資料集的工作。載入和擷取工作需要 `PIPELINE` 預留項目指派作業。請參閱「[錯誤 412：工作參照的資料表屬於容錯移轉資料集](#failover_dataset_write_error)」。
-* **CDC 基礎資料表上的 materialized view 有待處理的 upsert (`MV has a base table TABLE with upsert data that wait to be applied. Please wait a few minutes and try again.`)：**
-  請稍候幾分鐘，讓背景變更資料擷取 (CDC) upsert 更新套用至基礎資料表，然後重試查詢。
+* **CDC 基礎資料表上的 materialized view 有待處理的 upsert (`MV has a base table TABLE with upsert data that wait to be applied. Please wait a few minutes and try again.`)：**請等待幾分鐘，讓背景變更資料擷取 (CDC) upsert 更新套用至基礎資料表，然後重試查詢。
 
 ### 資源仍在使用中
 
@@ -1236,14 +1243,14 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 如何解決這項錯誤：
 
 * 請在衝突作業完成後重試，或使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試。
-* 如果多陳述式交易因並行更新而停止，請先執行 `ROLLBACK TRANSACTION` (或使用 `CALL BQ.ABORT_SESSION(SESSION_ID)` 結束工作階段)，然後再重試。請參閱「[因並行更新而取消交易](#transaction_aborted_due_to_concurrent_update)」和「[衝突的 DML 陳述式](#could_not_serialize)」。
+* 如果多陳述式交易因並行更新而停止，請先執行 `ROLLBACK TRANSACTION` (或使用 `CALL BQ.ABORT_SESSION(SESSION_ID)` 結束工作階段)，然後再重試。請參閱「[因並行更新而中止交易](#transaction_aborted_due_to_concurrent_update)」和「[衝突的 DML 陳述式](#could_not_serialize)」。
 
 ### 無法使用表格儲存空間
 
 錯誤字串：
 `Storage of RESOURCE_ID is unusable because REASON.`
 
-如果保存資料表資料的內部 BigQuery 儲存空間無法使用，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: storageUnusable`)。這個錯誤代表服務端儲存空間發生問題，而非設定問題。
+如果保存資料表資料的內部 BigQuery 儲存空間無法使用，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: storageUnusable`)。這項錯誤表示服務端儲存空間發生問題，而非設定問題。
 
 使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試工作。如果重試後仍發生錯誤，請[與 Cloud Customer Care 團隊聯絡](https://cloud.google.com/support?hl=zh-tw)。
 
@@ -1258,19 +1265,17 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 如要解決這些錯誤，請按照下列步驟操作：
 
-* 使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)，以**新的 `jobId`** 重試查詢工作。對失敗的 `jobId` 再次呼叫 `jobs.getQueryResults` 會傳回相同的錯誤。
+* 使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)，以**新的 `jobId`** 重試查詢工作。再次對失敗的 `jobId` 呼叫 `jobs.getQueryResults` 會傳回相同的錯誤。
 * 請更新用戶端重試政策，使用 `streamingDataUnavailable` 或 `vortexDataUnavailable` 重試 HTTP `400` 回應，因為僅檢查 `5xx` 狀態碼的重試邏輯會略過這些回應。
 * 詳情請參閱「[排解串流資料即時插入問題](https://docs.cloud.google.com/bigquery/docs/write-api-rest?hl=zh-tw#troubleshooting)」、「[BigQuery Storage Write API (gRPC) 總覽](https://docs.cloud.google.com/bigquery/docs/write-api-grpc?hl=zh-tw)」和「[BigQuery Storage Write API (gRPC) 最佳做法](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw)」。
 
 ### 無法使用外部或備份資料表
 
-如果 BigQuery 無法讀取資料並非由其管理的資料表，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: tableUnavailable`)。請根據錯誤訊息找出子類型：
+如果 BigQuery 無法讀取資料非由其管理的資料表，就會發生這個 HTTP `400 Bad Request` 錯誤 (`reason: tableUnavailable`)。請根據錯誤訊息找出子類型：
 
 * **Apache Iceberg 或 Delta Lake 資料表的結構定義擷取逾時 (`Timed out while fetching schema of the requested resource. Contact the table owner for assistance.`)：**請使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試查詢。如果錯誤持續發生，請[與 Cloud Customer Care 團隊聯絡](https://cloud.google.com/support?hl=zh-tw)。
 * **缺少 Hive 分區鍵 (`No partition key detected on this table. Hive partitioned table must have at least one partition key`)：**
-  請確認 Cloud Storage URI 路徑遵循 `key=value`
-  [Hive 分區版面配置](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-queries?hl=zh-tw#supported_data_layouts)，
-  然後使用至少一個分區鍵重新建立外部資料表。
+  確認 Cloud Storage URI 路徑符合 `key=value` [Hive 分區版面配置](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-queries?hl=zh-tw#supported_data_layouts)，然後使用至少一個分區鍵重新建立外部資料表。
 * **由其他 Google 產品團隊管理的資料支援的資料表 (`Something went wrong with the table you queried. Contact the table owner for assistance.`)：**
   請使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試要求，如果錯誤持續發生，請[與 Cloud Customer Care 聯絡](https://cloud.google.com/support?hl=zh-tw)。
 
@@ -1289,7 +1294,7 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 當您嘗試使用未針對目標資源實作的功能或作業時，就會發生這個 HTTP `501 Not Implemented` 錯誤 (`reason: notImplemented`)：
 
-* **不支援的資料表複製 (`Not Implemented: Tables with this storage type cannot be copied`)：**
+* **不支援的資料表複製作業 (`Not Implemented: Tables with this storage type cannot be copied`)：**
   來源資料表的儲存空間類型 (例如 `INFORMATION_SCHEMA` 檢視表或不支援的非代管儲存空間) 不支援資料表複製工作 (具有複製設定的 `jobs.insert`)。請改為執行 `CREATE TABLE DESTINATION_TABLE AS SELECT * FROM SOURCE_TABLE`，將可查詢的結果具體化為標準 BigQuery 資料表。請參閱「[複製資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy-table)」。
 * **不支援的搜尋索引修改 (`Not Implemented: ALTER SEARCH INDEX does not support`)：**
   請使用 `DROP SEARCH INDEX` 捨棄現有的搜尋索引，並使用 `CREATE SEARCH INDEX` 搭配更新後的選項重新建立。請參閱「[管理搜尋索引](https://docs.cloud.google.com/bigquery/docs/search-index?hl=zh-tw)」。
@@ -1307,15 +1312,16 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-20 (世界標準時間)。
+上次更新時間：2026-12-03 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-20 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-03 (世界標準時間)。"],[],[]]

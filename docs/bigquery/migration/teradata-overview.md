@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -232,5 +233,5 @@ BigQuery Data Transfer Service 支持两种提取方法，使用这两种方法�
               "originalColumnLength": 8
             },
             {
-              "name": "O_ORDERDATE",
+              "name": "O_ORDERDATE"
 ```

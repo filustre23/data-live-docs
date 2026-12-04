@@ -16,9 +16,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 限制 ARIMA\_PLUS 時間序列模型的預測值
 
-本教學課程說明如何使用限制，縮小 `ARIMA_PLUS` 時間序列模型傳回的預測結果範圍。在本教學課程中，您將使用相同資料建立兩個時間序列模型，一個模型會使用限制，另一個則不會。這樣一來，您就能比較模型傳回的結果，並瞭解指定限制所造成的差異。
+本教學課程說明如何使用限制，縮小 `ARIMA_PLUS` 時間序列模型傳回的預測結果範圍。在本教學課程中，您將使用相同資料建立兩個時間序列模型，一個模型使用限制，另一個模型不使用限制。這樣一來，您就能比較模型傳回的結果，並瞭解指定限制所造成的差異。
 
-在本教學課程中，您將使用 [`new_york.citibike_trips`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=new_york&%3Bt=citibike_trips&%3Bpage=table&hl=zh-tw) 資料訓練模型。這個資料集包含紐約市 Citi Bike 行程的相關資訊。
+您將使用 [`new_york.citibike_trips`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=new_york&%3Bt=citibike_trips&%3Bpage=table&hl=zh-tw) 資料訓練本教學課程中的模型。這個資料集包含紐約市 Citi Bike 行程的相關資訊。
 
 開始本教學課程之前，請先熟悉單一時間序列預測。完成[根據 Google Analytics 資料進行單一時間序列預測](https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial?hl=zh-tw)教學課程，瞭解這個主題。
 
@@ -77,7 +77,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery API, if it is not already enabled.
 
   **Roles required to enable APIs**
@@ -108,7 +109,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery API, if it is not already enabled.
 
   **Roles required to enable APIs**
@@ -133,14 +135,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -175,7 +177,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -222,11 +224,11 @@ GROUP BY date
    GROUP BY date
    ```
 3. 按一下「執行」。查詢結果大致如下。
-4. 使用 Google Cloud 控制台繪製時間序列資料圖表。在「查詢結果」窗格中，點選「圖表」分頁標籤。在「圖表設定」窗格中，「圖表類型」選擇「長條圖」：
+4. 使用 Google Cloud 控制台繪製時間序列資料圖表。在「查詢結果」窗格中，點選「圖表」分頁標籤。在「圖表設定」窗格中，「圖表類型」請選擇「長條圖」：
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -305,7 +307,7 @@ GROUP BY date, start_station_id;
 
    查詢作業約需 80 秒才能完成，完成後即可存取 (`nyc_citibike_arima_model`) 模型。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會產生查詢結果。
 
-**注意：**您可能會想知道美國節日是否會影響時間序列。您可以嘗試在查詢的 `OPTIONS` 清單中加入 [holiday\_region='US'](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#holiday_region)。如果時間序列中確實有美國節日模式，這項功能可更準確地模擬這些美國節日時間點。
+**注意：**您可能會想知道美國節日是否會影響時間序列。您可以嘗試在查詢的 `OPTIONS` 清單中加入 [holiday\_region='US'](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#holiday_region)。如果時間序列中確實有美國節日模式，這項功能可讓您更準確地模擬這些美國節日時間點。
 
 ## 預測時間序列並以圖表呈現結果
 
@@ -366,9 +368,9 @@ GROUP BY date, start_station_id;
    forecast_timestamp, start_station_id
    ```
 3. 按一下「執行」。查詢結果大致如下：
-4. 使用 Google Cloud 控制台繪製時間序列資料圖表。在「查詢結果」窗格中，點選「圖表」分頁標籤：
+4. 使用 Google Cloud 控制台繪製時間序列資料圖表。在「查詢結果」窗格中，按一下「圖表」分頁標籤：
 
-圖表顯示，`start_station_id=79` 的 Citi Bike 每日行程總數預測值為負數，這不具實用價值。改用有上限的模型，則可改善預測資料。
+圖表顯示，`start_station_id=79` 的 Citi Bike 每日行程總數預測值為負數，這並不實用。改用有上限的模型，可改善預測資料。
 
 ## 建立有上限的時間序列模型
 
@@ -422,9 +424,9 @@ CREATE OR REPLACE MODEL bqml_tutorial.nyc_citibike_arima_model
    ```
 3. 按一下「執行」。
 
-   查詢作業約需 100 秒才能完成，完成後即可存取 (`nyc_citibike_arima_model_with_limits`) 模型。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會產生查詢結果。
+   查詢作業約需 100 秒才能完成，完成後即可存取 (`nyc_citibike_arima_model_with_limits`) 模型。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此沒有查詢結果。
 
-**注意：**您可能會想知道美國節日是否會影響時間序列。您可以嘗試在查詢的 `OPTIONS` 清單中加入 [holiday\_region='US'](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#holiday_region)。如果時間序列中確實有美國節日模式，這項功能可更準確地模擬這些美國節日時間點。
+**注意：**您可能會想知道美國節日是否會影響時間序列。您可以嘗試在查詢的 `OPTIONS` 清單中加入 [holiday\_region='US'](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#holiday_region)。如果時間序列中確實有美國節日模式，這項功能可讓您更準確地模擬這些美國節日時間點。
 
 ## 使用模型預測時間序列 (有上限)
 
@@ -480,11 +482,11 @@ CREATE OR REPLACE MODEL bqml_tutorial.nyc_citibike_arima_model
    ORDER BY forecast_timestamp, start_station_id
    ```
 3. 按一下「執行」。
-4. 使用 Google Cloud 控制台繪製時間序列資料圖表。在「查詢結果」窗格中，點選「圖表」分頁標籤：
+4. 使用 Google Cloud 控制台繪製時間序列資料圖表。在「查詢結果」窗格中，按一下「圖表」分頁標籤：
 
-ARIMA PLUS 模型偵測到 `start_station_id=79` 的 Citi Bike 每日行程總數正在減少。未來的預測值會遵循這個趨勢，且預測時間越久，預測值就越小。圖表顯示，`start_station_id=79` 的 Citi Bike 每日行程總數預測值為正數，這更有用。設有限制的模型會偵測到 `start_station_id=79` 的 Citi Bike 每日行程總數減少，但仍會提供有意義的預測值。
+ARIMA PLUS 模型偵測到 `start_station_id=79` 的 Citi Bike 每日行程總數正在減少。未來的預測值會遵循這個趨勢，且預測時間越久，預測值就越小。圖表顯示，`start_station_id=79` 的 Citi Bike 每日行程總數預測值為正數，因此更實用。設有限制的模型會偵測到 `start_station_id=79` 的 Citi Bike 每日行程總數正在減少，但仍會提供有意義的預測值。
 
-如本教學課程所示，在類似此處所示的情境中 (例如預測股價或未來銷售量)，`forecast_limit_lower_bound` 和 `forecast_limit_upper_bound` 選項可協助您取得更有意義的預測值。
+如本教學課程所示，在類似情境中 (例如預測股價或未來銷售量)，`forecast_limit_lower_bound` 和 `forecast_limit_upper_bound` 選項可協助您取得更有意義的預測值。
 
 ### 刪除資料集
 
@@ -501,7 +503,7 @@ ARIMA PLUS 模型偵測到 `start_station_id=79` 的 Citi Bike 每日行程總�
 
 如要刪除專案，請進行以下操作：
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -529,11 +531,11 @@ ARIMA PLUS 模型偵測到 `start_station_id=79` 的 Citi Bike 每日行程總�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

@@ -77,7 +77,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-bigquerydatatransfer" % "2.102.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-bigquerydatatransfer" % "2.103.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your
@@ -200,5 +200,5 @@ namespace GoogleCloudSamples
             ProjectName project = ProjectName.FromProject(projectId);
             var sources = client.ListDataSources(project);
             Console.WriteLine("Supported Data Sources:");
-            foreach (DataSource source in sources
+            foreach (DataSource source in
 ```

@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -65,6 +66,7 @@
 | `RANGE<T>` | `Struct` Arrow 结构体必须具有两个名为 `start` 和 `end` 的子字段。  对于 `RANGE<DATE>` 列，字段必须是 Arrow 类型 `Date`，且 `unit=Day`。  对于 `RANGE<DATETIME>` 列，字段必须是 Arrow 类型 `Timestamp`，且 `unit=MICROSECONDS`，但不含时区。  对于 `RANGE<TIMESTAMP>`，字段必须是 Arrow 类型 `Timestamp`，且 `unit=MICROSECONDS`、`timezone=UTC`。  任何 `start` 和 `end` 字段中的 `NULL` 值都将被视为 `UNBOUNDED`。 |  |
 | `REPEATED FIELD` | `List` | `NULL` 值必须以空列表来表示。 |
 | `RECORD` | `Struct` |  |
+
 
 
 

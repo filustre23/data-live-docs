@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -101,6 +102,7 @@ BigQuery 流水线由 Dataform 提供支持，可让您在提取、加载、转�
 
 * 如需详细了解 DML，请参阅[使用数据操纵语言 (DML) 转换数据](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-cn)。
 * 如需详细了解 Dataform，请参阅 [Dataform 概览](https://docs.cloud.google.com/dataform/docs/overview?hl=zh-cn)。
+
 
 
 

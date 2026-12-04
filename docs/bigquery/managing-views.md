@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 管理邏輯檢視表
 
@@ -40,45 +41,38 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要更新檢視表，您必須具備下列 IAM 權限：
 
-* `bigquery.tables.update`
-* `bigquery.tables.get`
+* 檢視畫面上的`bigquery.tables.update`。
+* 使用 Google Cloud 控制台、`tables.patch` API 方法或 `bq update` 指令時，檢視表上的 `bigquery.tables.get`。
+* 使用 `CREATE OR REPLACE VIEW` 陳述式時，對包含檢視表的資料集執行 `bigquery.tables.create`。
+* `bigquery.tables.delete`。
 
 下列每個預先定義的 IAM 角色都包含更新檢視表所需的權限：
 
-* `roles/bigquery.dataEditor`
-* `roles/bigquery.dataOwner`
-* `roles/bigquery.admin`
+* [BigQuery 資料編輯者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
+* [BigQuery 資料擁有者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`)
+* [BigQuery 管理員](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.admin) (`roles/bigquery.admin`)
 
-此外，如果您具備 `bigquery.datasets.create` 權限，則可更新所建立資料集中的資料表和檢視表。
+此外，如果您具備 `bigquery.datasets.create` 權限，則可更新所建立資料集內的資料表和檢視表。
 
-如要更新檢視表的 SQL 查詢，您也必須具備查詢檢視表 SQL 查詢所參照任何資料表的權限。
+如要更新檢視表的 SQL 查詢，您也必須具備 SQL 查詢參照的所有資源讀取的權限。例如，您需要參照資料表或檢視表的 `bigquery.tables.getData` 權限，以及參照常式的 `bigquery.routines.get` 權限。
 
-**注意：** 如要更新[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)的 SQL，或[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)中的檢視表，您必須具備檢視表所在資料集的 `bigquery.datasets.update` 權限。您不需要對檢視表讀取的資料集，或包含參照 UDF 的資料集，具備這項權限。標準和授權檢視表更新檢視表的方法相同，例如 `CREATE OR REPLACE VIEW`。更新檢視表會保留其授權狀態。也就是說，如果檢視表已獲得授權，更新後仍會保持授權狀態；如果檢視表未獲得授權，更新後會產生標準檢視表。詳情請參閱[授權檢視表的必要權限](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#required_permissions)，以及[授權資料集內檢視表的必要權限](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw#permissions_datasets)。
+更新檢視表會保留其授權狀態。您可以使用相同的方法 (例如 `tables.update` 和 `tables.patch` API 方法或 `CREATE OR REPLACE VIEW` 陳述式)，更新標準檢視表、授權檢視表和授權資料集中的檢視表。如要更新[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#required_permissions)的 SQL 查詢，您必須具備個別授權檢視表的每個來源資料集額外權限。如要更新[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw#create_or_update_view)中的檢視表，所需權限與更新標準檢視表相同，除非該檢視表也已在來源資料集上個別授權。
 
-如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
-
-#### 範例：參照跨專案 UDF 和資料集的檢視表
-
-假設您要更新*專案 A* (`authorized_dataset`) 中的檢視表。這項檢視表查詢會彙整*專案 B* (`shared_dataset`) 中的資料表，並呼叫*專案 C* (`udf_dataset`) 中的 UDF。
-
-必須具備下列權限：
-
-* *專案 A*：您更新的特定檢視表資源`bigquery.tables.update`。
-* *專案 B*：參照共用資源的 `bigquery.datasets.get` 和 `bigquery.tables.getData`。
-* *專案 C*：`bigquery.routines.get`，用於您呼叫的特定 UDF。
-
-重要的是，您的身分不需要具備*專案 B* 或*專案 C* 的 `bigquery.datasets.update` 權限，即可執行這項更新。
+詳情請參閱「[BigQuery IAM 角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
 ### 更新檢視表的 SQL 查詢
 
 您可以透過以下方式更新用來定義檢視表的 SQL 查詢：
 
 * 使用 Google Cloud 控制台
+* 執行 [`CREATE OR REPLACE VIEW` 資料定義語言 (DDL) 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_view_statement)
 * 使用 bq 指令列工具的 `bq update` 指令
 * 呼叫 [`tables.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch?hl=zh-tw) API 方法
 * 使用用戶端程式庫
 
 您可以在 API 或 bq 指令列工具中，將 SQL 方言從舊版 SQL 變更為 GoogleSQL。您無法在Google Cloud 控制台中，將舊版 SQL 檢視表更新為 GoogleSQL。
+
+這些方法適用於標準檢視表、[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#update-authorized-view)和[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw#create_or_update_view)中的檢視表，並會保留檢視表的現有授權。如要更新個別授權檢視表的 SQL 查詢，您必須對個別授權檢視表的每個來源資料集具備額外[權限](#required_permissions)。如果更新後的查詢參照新的來源資料集，您也必須[授權該資料集的檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#create_an_authorized_view)。
 
 如何更新檢視表的 SQL 查詢：
 
@@ -87,14 +81,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 1. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和所需資料集。
+2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集。
 3. 依序點選**「總覽」>「表格」**，然後選取檢視畫面。
 4. 在詳細資料窗格中，依序點選**「編輯」>「編輯查詢」**。查詢會在查詢編輯器中開啟。
-5. 編輯 SQL 查詢，然後依序點選**「儲存 view」 > 「儲存 view」**：
+5. 編輯 SQL 查詢，然後依序點選**「儲存 view」>「儲存 view」**：
 
 ### bq
 
-發出含有 `--view` 旗標的 `bq update` 指令。如要使用 GoogleSQL，或將查詢方言從舊版 SQL 更新為 GoogleSQL，請加入 `--use_legacy_sql` 旗標並設為 `false`。
+發出含有 `--view` 旗標的 `bq update` 指令。如要使用 GoogleSQL，或將查詢語言方言從舊版 SQL 更新為 GoogleSQL，請加入 `--use_legacy_sql` 旗標並設為 `false`。
 
 如果查詢參照儲存在 Cloud Storage 或本機檔案中的外部 user-defined function 資源，請使用 `--view_udf_resource` 旗標指定這些資源。本文不示範 `--view_udf_resource` 旗標。如要進一步瞭解如何使用 UDF，請參閱「[GoogleSQL user-defined function](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw)」。
 
@@ -136,7 +130,7 @@ bq update \
     mydataset.myview
 ```
 
-輸入下列指令，更新 `mydataset` 中名為 `myview` 之檢視表的 SQL 查詢。`mydataset` 在 `myotherproject` 中，而不是您的預設專案中。用於更新檢視表的範例查詢會從美國姓名資料[公開資料集](https://docs.cloud.google.com/bigquery/public-data?hl=zh-tw)查詢資料。
+輸入下列指令，更新 `mydataset` 中名為 `myview` 之檢視表的 SQL 查詢。`mydataset` 在 `myotherproject` 中，而不是您的預設專案中。用於更新檢視表的查詢範例會從美國姓名資料[公開資料集](https://docs.cloud.google.com/bigquery/public-data?hl=zh-tw)查詢資料。
 
 ```
 bq update \
@@ -322,11 +316,9 @@ view = client.update_table(view, ["view_query"])
 print(f"Updated {view.table_type}: {str(view.reference)}")
 ```
 
-**注意：** 如果您更新[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)查詢所參照的資料集，則必須[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#manage_users_or_groups_for_authorized_views)存取任何新的基礎資料集。
-
 ### 更新視圖的到期時間
 
-您可以設定資料集層級 (會同時影響資料表和視圖) 的資料表預設到期時間，也可以在建立視圖時設定視圖的到期時間。如果您在建立檢視表時設定到期時間，系統將會忽略資料集的資料表預設到期時間。如果您未在資料集層級設定預設資料表到期時間，也未在建立檢視表時設定到期時間，則檢視表永遠不會到期，您必須手動刪除檢視表。
+您可以設定資料集層級 (會同時影響資料表和視圖) 的資料表預設到期時間，也可以在建立視圖時設定視圖的到期時間。如果您在建立檢視表時設定到期時間，系統將會忽略資料集的資料表預設到期時間。如果您未在資料集層級設定預設資料表到期時間，也未在建立檢視表時設定到期時間，檢視表就不會到期，您必須手動刪除檢視表。
 
 建立檢視表後，您隨時可以透過下列方式更新檢視表的到期時間：
 
@@ -343,12 +335,12 @@ print(f"Updated {view.table_type}: {str(view.reference)}")
 ### 控制台
 
 1. 點選左側窗格中的 explore「Explorer」。
-2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和所需資料集。
-3. 依序點選**「總覽」 > 「資料表」**，然後選取檢視表。
+2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集。
+3. 依序點選**「總覽」>「資料表」**，然後選取檢視表。
 4. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
 5. 在「Edit details」(編輯詳細資料) 窗格的「Expiration time」(到期時間) 選單中，選取「Specify date」(指定日期)。
 6. 在「Expiration time」(到期時間) 欄位中，使用日期挑選器工具選取日期和時間。
-7. 按一下 [儲存]。更新後的到期時間會顯示在「View info」(查看資訊) 專區的「View expiration」(查看到期時間) 列中。
+7. 按一下 [儲存]。更新後的到期時間會顯示在「View info」(檢視資訊) 專區的「View expiration」(檢視到期時間) 列中。
 
 ### SQL
 
@@ -551,8 +543,8 @@ print(f"Updated {table_id}, expires {table.expires}.")
 使用 Google Cloud 控制台建立檢視表時，無法新增說明。建立檢視表後，您可以在「Details」(詳細資料) 頁面新增說明。
 
 1. 點選左側窗格中的 explore「Explorer」。
-2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和所需資料集。
-3. 依序點選**「總覽」 > 「資料表」**，然後選取檢視表。
+2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集。
+3. 依序點選**「總覽」>「資料表」**，然後選取檢視表。
 4. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
 5. 在「Edit details」(編輯詳細資料) 窗格的「Description」(說明) 欄位中，輸入新說明或編輯現有說明。
 6. 如要儲存新的說明，請按一下「儲存」。
@@ -593,7 +585,7 @@ bq update \
 
 更改下列內容：
 
-* description：描述檢視畫面的文字，以引號括住
+* description：用引號括住的檢視畫面說明文字
 * project\_id：您的專案 ID。
 * dataset：資料集名稱，內含要更新的檢視表
 * view：要更新的檢視表名稱
@@ -747,15 +739,15 @@ assert table.description == "Updated description."
 
   + `bigquery.tables.get`
   + `bigquery.tables.getData` (必須具備這項權限，才能存取檢視表 SQL 查詢參照的資料表)
-* 您必須具備下列目的地資料集權限：
+* 在目的地資料集，您需要：
 
-  + `bigquery.tables.create` (可在目的地資料集中建立檢視表副本)
+  + `bigquery.tables.create` (可讓您在目的地資料集中建立檢視表副本)
 
-下列各項預先定義的 IAM 角色，都包含複製檢視表所需的權限：
+下列預先定義的 IAM 角色，都包含複製檢視表所需的權限：
 
-* `roles/bigquery.dataEditor`
-* `roles/bigquery.dataOwner`
-* `roles/bigquery.admin`
+* BigQuery 資料編輯者 (`roles/bigquery.dataEditor`)
+* BigQuery 資料擁有者 (`roles/bigquery.dataOwner`)
+* BigQuery 管理員 (`roles/bigquery.admin`)
 
 此外，如果您具備 `bigquery.datasets.create` 權限，則可複製您建立的資料集中的檢視表。除非您是目的地資料集的建立者，否則也需要該資料集的存取權。
 
@@ -768,8 +760,8 @@ assert table.description == "Updated description."
 如要複製檢視畫面，請按照下列步驟操作：
 
 1. 點選左側窗格中的 explore「Explorer」。
-2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和所需資料集。
-3. 依序點選**「總覽」 > 「資料表」**，然後選取檢視表。
+2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集。
+3. 依序點選**「總覽」>「資料表」**，然後選取檢視表。
 4. 在詳細資料窗格中，依序按一下**「更多」>「建立檢視畫面副本」**。
 5. 在「Copy view」(複製檢視表) 對話方塊中，執行下列操作：
 
@@ -785,7 +777,7 @@ assert table.description == "Updated description."
 
 ## 重新命名檢視表
 
-只有在使用 Google Cloud 控制台複製檢視表時，才能重新命名檢視表。如要瞭解如何在複製檢視表時重新命名，請參閱「[複製檢視表](#copy)」。
+只有在使用 Google Cloud 控制台複製檢視表時，才能重新命名檢視表。如需在複製檢視表時重新命名的操作說明，請參閱「[複製檢視表](#copy)」。
 
 您無法使用 bq 指令列工具、API 或用戶端程式庫變更現有檢視表的名稱。因此，您必須以新名稱[重新建立檢視表](https://docs.cloud.google.com/bigquery/docs/views?hl=zh-tw)。
 
@@ -803,7 +795,7 @@ assert table.description == "Updated description."
 
 刪除[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)後，可能需要 24 小時，才會從來源資料集的*授權檢視表*清單中移除。
 
-**注意：** 檢視畫面刪除後即無法復原。如果重新建立的授權檢視表與刪除的檢視表同名，您必須將新的檢視表新增至來源資料集的*授權檢視表*清單。
+**注意：**檢視畫面一經刪除即無法復原。如果您重新建立授權檢視表，並使用與已刪除檢視表相同的名稱，則必須將新的檢視表新增至來源資料集的*授權檢視表*清單。
 
 刪除檢視表也會一併刪除與該檢視表相關聯的所有權限。重新建立已刪除的檢視表時，您也必須手動[重新設定先前與其相關聯的所有存取權限](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw)。
 
@@ -818,11 +810,11 @@ assert table.description == "Updated description."
 
 * `bigquery.tables.delete`
 
-下列預先定義的 IAM 角色，都具備刪除檢視表所需的權限：
+下列各項預先定義的 IAM 角色，都包含刪除檢視表所需的權限：
 
-* `roles/bigquery.dataOwner`
-* `roles/bigquery.dataEditor`
-* `roles/bigquery.admin`
+* BigQuery 資料編輯者 (`roles/bigquery.dataEditor`)
+* BigQuery 資料擁有者 (`roles/bigquery.dataOwner`)
+* BigQuery 管理員 (`roles/bigquery.admin`)
 
 此外，如果您具備 `bigquery.datasets.create` 權限，則可刪除您建立的資料集中的檢視表。
 
@@ -838,8 +830,8 @@ assert table.description == "Updated description."
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和所需資料集。
-4. 依序點選**「總覽」 > 「資料表」**，然後點選檢視表。
+3. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集。
+4. 依序點選**「總覽」>「資料表」**，然後點選檢視表。
 5. 在詳細資料窗格中，依序按一下**「更多」>「刪除」**。
 6. 在對話方塊中輸入 `"delete"`，然後點選「刪除」確認。
 
@@ -910,7 +902,7 @@ bq rm -t myotherproject:mydataset.myview
 bq rm -f -t mydataset.myview
 ```
 
-**注意：** 您可以輸入 [`bq ls dataset`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_ls) 指令，確認檢視表已從資料集移除。
+**注意：**您可以輸入 [`bq ls dataset`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_ls) 指令，確認檢視表已從資料集移除。
 
 ### API
 
@@ -1087,10 +1079,10 @@ end
 
 ## 還原檢視畫面
 
-您無法直接還原已刪除的檢視表，但某些情況下有替代方案：
+您無法直接還原已刪除的檢視表，但某些情況下有解決方法：
 
-* 如果檢視表因父項資料集遭刪除而刪除，您可以[取消刪除資料集](https://docs.cloud.google.com/bigquery/docs/restore-deleted-datasets?hl=zh-tw)，以擷取檢視表。
-* 如果檢視表已明確刪除，您可以使用上次建立或更新檢視表時所用的查詢，[重新建立檢視表](https://docs.cloud.google.com/bigquery/docs/views?hl=zh-tw)。您可以在[記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata?hl=zh-tw#BigQueryAuditMetadata.TableViewDefinition)中找到檢視表建立或更新作業的查詢定義。
+* 如果檢視表因父項資料集遭刪除而刪除，您可以[取消刪除資料集](https://docs.cloud.google.com/bigquery/docs/restore-deleted-datasets?hl=zh-tw)，藉此擷取檢視表。
+* 如果檢視表已明確刪除，您可以使用上次建立或更新檢視表時使用的查詢，[重新建立檢視表](https://docs.cloud.google.com/bigquery/docs/views?hl=zh-tw)。您可以在[記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata?hl=zh-tw#BigQueryAuditMetadata.TableViewDefinition)中找到檢視表建立或更新作業的查詢定義。
 
 ## 查看安全性
 
@@ -1105,15 +1097,16 @@ end
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

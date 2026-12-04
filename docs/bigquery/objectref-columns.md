@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -177,6 +178,7 @@
 * [分析多模态数据](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data?hl=zh-cn)。
 * [使用 SQL 分析多模态数据](https://docs.cloud.google.com/bigquery/docs/multimodal-data-sql-tutorial?hl=zh-cn)。
 * [使用 BigQuery DataFrames 在 Python 中分析多模态数据](https://docs.cloud.google.com/bigquery/docs/multimodal-data-dataframes-tutorial?hl=zh-cn)
+
 
 
 

@@ -364,5 +364,5 @@ an array can't directly contain another array.
 
 **Examples**
 
-| Type Declaration | Meaning |
+| Type Declaration |  |
 | --- | --- |

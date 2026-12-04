@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 針對圖片物件資料表執行推論 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 針對圖片物件資料表執行推論 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)執行 SQL 查詢，分類或擷取 Cloud Storage 圖片中的特徵。您可以直接在 BigQuery 中套用自訂或預先訓練的影像模型，用於目錄標記、內容審核和瑕疵偵測，不必移動檔案或建構管道。
 
@@ -824,6 +824,7 @@ gcloud projects delete PROJECT_ID
 * 瞭解如何[使用 Gemini 模型分析圖片](https://docs.cloud.google.com/bigquery/docs/image-analysis?hl=zh-tw)，或[使用 `ML.ANNOTATE_IMAGE` 函式為圖片加上註解](https://docs.cloud.google.com/bigquery/docs/annotate-image?hl=zh-tw)。
 * 瞭解如何[使用遠端函式分析物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-remote-function?hl=zh-tw)。
 * 如需更多圖片預先處理範例，請參閱 [`ML.DECODE_IMAGE` 參考文件](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image?hl=zh-tw#examples)。
+
 
 
 

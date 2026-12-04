@@ -1016,5 +1016,5 @@ public sealed partial class GeneratedDataScanServiceClientSnippets
     public void GetDataScanRequestObject()
     {
         // Create client
-        DataScanServiceClient dataScanServiceClient = DataScanServiceClient.
+        DataScanServiceClient dataScanServiceClient =
 ```

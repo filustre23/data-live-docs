@@ -112,9 +112,7 @@ Selecting `Latest` will ensure that projects automatically default to the latest
 
 tip
 
-Hex currently provides Python versions 3.10, 3.11, and 3.12. If your organization has Custom Images enabled, these will also be available to select as default.
-
-Only Python 3.11 and 3.12 will be fully patched with the latest fixes for security vulnerabilities in third-party packages.
+Hex currently provides Python versions 3.11 and 3.12, which are fully patched with the latest fixes for security vulnerabilities in third-party packages. If your organization has Custom Images enabled, these will also be available to select as default.
 
 #### On this page
 

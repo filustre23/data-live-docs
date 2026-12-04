@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用 ML.TRANSCRIBE 函式轉錄音訊檔案
 
@@ -40,7 +41,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * `us-east4`
 * `us-west1`
 
-您必須在遠端模型所在的區域中執行 `ML.TRANSCRIBE` 函式。
+您必須在遠端模型所在的區域執行 `ML.TRANSCRIBE` 函式。
 
 ## 必要的角色
 
@@ -50,7 +51,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 建立及使用 BigQuery 資料集、資料表和模型：BigQuery 資料編輯者 (`roles/bigquery.dataEditor`)
 * 建立、委派及使用 BigQuery 連線：BigQuery 連線管理員 (`roles/bigquery.connectionsAdmin`)
 
-  如果您未設定[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，可以在執行 `CREATE MODEL` 陳述式時建立並設定。如要執行這項操作，您必須具備專案的 BigQuery 管理員 (`roles/bigquery.admin`) 角色。詳情請參閱「[設定預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw#configure_the_default_connection)」。
+  如果您尚未設定[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，可以在執行 `CREATE MODEL` 陳述式時建立並設定。如要執行這項操作，您必須具備專案的 BigQuery 管理員 (`roles/bigquery.admin`) 角色。詳情請參閱「[設定預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw#configure_the_default_connection)」。
 * 將權限授予連線的服務帳戶：專案 IAM 管理員 (`roles/resourcemanager.projectIamAdmin`)
 * 建立 BigQuery 工作：BigQuery 工作使用者 (`roles/bigquery.jobUser`)
 
@@ -61,7 +62,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 建立資料集：`bigquery.datasets.create`
 * 建立、委派及使用連線：
   `bigquery.connections.*`
-* 設定服務帳戶權限：`resourcemanager.projects.getIamPolicy`和`resourcemanager.projects.setIamPolicy`
+* 設定服務帳戶權限：`resourcemanager.projects.getIamPolicy` 和 `resourcemanager.projects.setIamPolicy`
 * 建立模型並執行推論：
   + `bigquery.jobs.create`
   + `bigquery.models.create`
@@ -98,7 +99,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Connection API, and Speech-to-Text APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -129,7 +131,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Connection API, and Speech-to-Text APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -155,12 +158,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 建立辨識器
 
-Speech-to-Text 支援稱為辨識器的資源。辨識器代表已儲存且可重複使用的辨識設定。您可以[建立辨識器](https://docs.cloud.google.com/speech-to-text/v2/docs/recognizers?hl=zh-tw)，以邏輯方式將應用程式的語音轉錄或流量分組。
+Speech-to-Text 支援名為「辨識器」的資源。辨識器代表儲存且可重複使用的辨識設定。您可以[建立辨識器](https://docs.cloud.google.com/speech-to-text/v2/docs/recognizers?hl=zh-tw)，以邏輯方式將應用程式的語音轉錄或流量分組。
 
-您可以選擇是否要建立語音辨識器。如果選擇建立語音辨識器，請記下辨識器的專案 ID、位置和辨識器 ID，以便在 `CREATE MODEL` 陳述式中使用，詳情請參閱「[`SPEECH_RECOGNIZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw#speech_recognizer)」。如果選擇不建立語音辨識器，則必須為 `ML.TRANSCRIBE` 函式的 [`recognition_config` 引數](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-transcribe?hl=zh-tw#arguments)指定值。
+您可以選擇是否要建立語音辨識器。如果選擇建立語音辨識器，請記下辨識器的專案 ID、位置和辨識器 ID，以便在 `CREATE MODEL` 陳述式中使用，詳情請參閱「[`SPEECH_RECOGNIZER`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw#speech_recognizer)」。如果選擇不建立語音辨識工具，則必須為 `ML.TRANSCRIBE` 函式的 [`recognition_config` 引數](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-transcribe?hl=zh-tw#arguments)指定值。
 
-您只能在語音辨識工具或提供的 `recognition_config` 值中，使用 `chirp`
-[語音轉錄模型](https://docs.cloud.google.com/speech-to-text/v2/docs/transcription-model?hl=zh-tw#transcription_models)。
+您只能在語音辨識工具或提供的 `recognition_config` 值中，使用 `chirp` [語音轉錄模型](https://docs.cloud.google.com/speech-to-text/v2/docs/transcription-model?hl=zh-tw#transcription_models)。
 
 ## 建立資料集
 
@@ -175,14 +177,14 @@ Speech-to-Text 支援稱為辨識器的資源。辨識器代表已儲存且可�
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中，點選專案名稱。
-4. 依序點選 more\_vert「View actions」(查看動作)**>「Create dataset」(建立資料集)**。
+4. 依序點選 more\_vert「View actions」(查看動作) **>「Create dataset」(建立資料集)**。
 5. 在「Create dataset」(建立資料集) 頁面執行下列操作：
 
    1. 在「資料集 ID」部分，輸入資料集名稱。
    2. 在「位置類型」部分，選取「區域」或「多區域」。
 
       * 如果選取「Region」(區域)，請從「Region」(區域) 清單中選取位置。
-      * 如果選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
+      * 如果您選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
    3. 點選「建立資料集」。
 
 ### bq
@@ -222,8 +224,8 @@ Speech-to-Text 支援稱為辨識器的資源。辨識器代表已儲存且可�
 3. 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連線)。
 4. 在「Connections」(連線) 頁面，按一下「Create connection」(建立連線)。
 5. 在「連線類型」部分，選擇「Vertex AI 遠端模型、遠端函式、BigLake 和 Spanner (Cloud 資源)」。
-6. 在「連線 ID」欄位輸入連線名稱。
-7. 在「位置類型」部分，選取連線位置。連線應與資料集等其他資源位於相同位置。
+6. 在「連線 ID」欄位中，輸入連線名稱。
+7. 在「位置類型」部分，選取連線位置。連線應與其他資源 (例如資料集) 位於相同位置。
 8. 點選「建立連線」。
 9. 點選「前往連線」。
 10. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
@@ -248,7 +250,7 @@ Speech-to-Text 支援稱為辨識器的資源。辨識器代表已儲存且可�
 
    替換下列內容：
 
-   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推論。
+   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推斷。
    * `FRIENDLY_NAME` (選用)：連線的描述性名稱。
    * `DESCRIPTION` (選用)：連線說明。
 3. 按一下「play\_circle 執行」。
@@ -274,7 +276,7 @@ Speech-to-Text 支援稱為辨識器的資源。辨識器代表已儲存且可�
 
    建立連線資源時，BigQuery 會建立專屬的系統服務帳戶，並與連線建立關聯。
 
-   **疑難排解**：如果收到下列連線錯誤，請[更新 Google Cloud SDK](https://docs.cloud.google.com/sdk/docs/quickstart?hl=zh-tw)：
+   **疑難排解**：如果收到下列連線錯誤訊息，請[更新 Google Cloud SDK](https://docs.cloud.google.com/sdk/docs/quickstart?hl=zh-tw)：
 
    ```
    Flags parsing error: flag --connection_type=CLOUD_RESOURCE: value should be one of...
@@ -472,11 +474,11 @@ public class CreateConnection {
 
 使用 [`google_bigquery_connection`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_connection) 資源。
 
-**注意：** 如要使用 Terraform 建立 BigQuery 物件，必須啟用 [Cloud Resource Manager API](https://docs.cloud.google.com/resource-manager/reference/rest?hl=zh-tw)。
+**注意：**如要使用 Terraform 建立 BigQuery 物件，必須啟用 [Cloud Resource Manager API](https://docs.cloud.google.com/resource-manager/reference/rest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-下列範例會在 `US` 區域建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
+下列範例會在 `US` 區域中建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
 
 ```
 # This queries the provider for project information.
@@ -509,14 +511,14 @@ resource "google_bigquery_connection" "default" {
 
 ## 準備目錄
 
-每個 Terraform 設定檔都必須有自己的目錄 (也稱為*根模組*)。
+每個 Terraform 設定檔都必須有自己的目錄 (也稱為「根模組」)。
 
 1. 在 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw) 中建立目錄，並在該目錄中建立新檔案。檔案名稱必須有 `.tf` 副檔名，例如 `main.tf`。在本教學課程中，這個檔案稱為 `main.tf`。
 
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -529,7 +531,7 @@ resource "google_bigquery_connection" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -551,7 +553,7 @@ resource "google_bigquery_connection" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -564,14 +566,14 @@ resource "google_bigquery_connection" "default" {
 1. 前往「IAM & Admin」(IAM 與管理) 頁面。
 
    [前往「IAM & Admin」(IAM 與管理) 頁面](https://console.cloud.google.com/project/_/iam-admin?hl=zh-tw)
-2. 按一下 person\_add「Grant Access」(授予存取權)。
+2. 按一下person\_add「Grant Access」(授予存取權)。
 
    「Add principals」(新增主體) 對話方塊隨即開啟。
 3. 在「新增主體」欄位，輸入先前複製的服務帳戶 ID。
-4. 按一下「Select a role」(請選擇角色) 欄位，然後在「Filter」(篩選器) 中輸入 `Cloud Speech Client`。
+4. 按一下「Select a role」(選取角色) 欄位，然後在「Filter」(篩選器) 中輸入 `Cloud Speech Client`。
 5. 按一下 [Add another role] (新增其他角色)。
 6. 在「Select a role」(請選擇角色) 欄位中，依序選取「Cloud Storage」和「Storage Object Viewer」(Storage 物件檢視者)。
-7. 按一下 [儲存]。
+7. 按一下「儲存」。
 
 ### gcloud
 
@@ -587,7 +589,7 @@ gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount
 * `PROJECT_NUMBER`：您的專案編號。
 * `MEMBER`：您先前複製的服務帳戶 ID。
 
-如未授予權限，會導致 `Permission denied` 錯誤。
+如果未授予權限，會導致 `Permission denied` 錯誤。
 
 **注意：**如果建立辨識器的專案，與物件資料表使用的 Cloud Storage bucket 所在專案不同，請按照下列方式授予服務帳戶 Identity and Access Management (IAM) 角色：
 
@@ -599,7 +601,7 @@ gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount
 
 在 Cloud Storage 中，針對一組音訊檔案[建立物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)。物件資料表中的音訊檔案必須是[支援的類型](https://docs.cloud.google.com/speech-to-text/docs/encoding?hl=zh-tw#audio-encodings)。
 
-物件資料表使用的 Cloud Storage bucket，應位於您要建立模型及呼叫 `ML.TRANSCRIBE` 函式的專案中。如要呼叫 `ML.TRANSCRIBE` 函式，且該函式所在的專案與物件資料表使用的 Cloud Storage bucket 所在專案不同，您必須[在 bucket 層級將 Storage 管理員角色授予](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add) `service-A@gcp-sa-aiplatform.iam.gserviceaccount.com` 服務帳戶。
+物件資料表使用的 Cloud Storage bucket，應位於您要建立模型並呼叫 `ML.TRANSCRIBE` 函式的專案中。如果 `ML.TRANSCRIBE` 函式和物件資料表使用的 Cloud Storage bucket 位於不同專案，您必須[在 bucket 層級將 Storage 管理員角色授予](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add) `service-A@gcp-sa-aiplatform.iam.gserviceaccount.com` 服務帳戶。
 
 ## 建立模型
 
@@ -627,17 +629,16 @@ OPTIONS (
 * `PROJECT_NUMBER`：語音辨識器所在專案的專案編號。您可以在 Google Cloud 控制台「資訊主頁」頁面的「專案資訊」資訊卡中找到這個值。
 * `LOCATION`：語音辨識器使用的位置。您可以在
   Google Cloud 控制台的「
-  [**List recognizers**」(辨識器清單) 頁面](https://console.cloud.google.com/speech/recognizers/list?hl=zh-tw)，找到「**Location**」(位置) 欄位中的這個值。
-* `RECOGNIZER_ID`：語音辨識器 ID。您可以在 Google Cloud 控制台的「[**List recognizers**」(列出辨識工具) 頁面的「**ID**」欄位中找到這個值。](https://console.cloud.google.com/speech/recognizers/list?hl=zh-tw)
+  [**List recognizers**」(列出辨識工具) 頁面](https://console.cloud.google.com/speech/recognizers/list?hl=zh-tw)，找到「**Location**」(位置) 欄位中的這個值。
+* `RECOGNIZER_ID`：語音辨識器 ID。您可以在
+  Google Cloud 控制台的
+  「[**List recognizers**」(辨識器清單) 頁面](https://console.cloud.google.com/speech/recognizers/list?hl=zh-tw)，找到「**ID**」欄位中的這個值。
 
-  這個選項並非必要。如未指定值，系統會使用預設辨識器。在這種情況下，您必須為
-  `ML.TRANSCRIBE` 函式的 `recognition_config` 參數
-  指定值，才能為預設辨識器提供設定。
+  這個選項並非必要。如未指定值，系統會使用預設辨識器。在這種情況下，您必須為 `ML.TRANSCRIBE` 函式的 `recognition_config` 參數指定值，才能為預設辨識器提供設定。
 
-  您只能在提供的 `recognition_config` 值中使用 `chirp`
-  [語音轉錄模型](https://docs.cloud.google.com/speech-to-text/v2/docs/transcription-model?hl=zh-tw#transcription_models)。
+  您只能在提供的 `recognition_config` 值中使用 `chirp` [語音轉錄模型](https://docs.cloud.google.com/speech-to-text/v2/docs/transcription-model?hl=zh-tw#transcription_models)。
 
-**重要事項：** 即使連線位於預設專案中，您也必須指定連線的專案 ID。
+**重要事項：**即使連線位於預設專案中，您也必須指定連線的專案 ID。
 
 ## 轉錄音訊檔案
 
@@ -662,16 +663,15 @@ FROM ML.TRANSCRIBE(
 
   如果已使用 [`SPEECH_RECOGNIZER` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw#speech_recognizer)為遠端模型指定辨識器，則無法指定 `recognition_config` 值。
 
-  如果未使用 `SPEECH_RECOGNIZER` 選項為遠端模型指定辨識器，則必須指定 `recognition_config` 值。這個值用於提供預設辨識器的設定。
+  如果未透過 `SPEECH_RECOGNIZER` 選項為遠端模型指定辨識器，則必須指定 `recognition_config` 值。這個值用於提供預設辨識器的設定。
 
-  您只能在提供的 `recognition_config` 值中使用 `chirp`
-  [語音轉錄模型](https://docs.cloud.google.com/speech-to-text/v2/docs/transcription-model?hl=zh-tw#transcription_models)。
+  您只能在提供的 `recognition_config` 值中使用 `chirp` [語音轉錄模型](https://docs.cloud.google.com/speech-to-text/v2/docs/transcription-model?hl=zh-tw#transcription_models)。
 
 ## 範例
 
 **範例 1**
 
-下列範例會轉錄 `audio` 資料表代表的音訊檔案，但不會覆寫辨識器的預設設定：
+下列範例會轉錄 `audio` 資料表代表的音訊檔案，而不覆寫辨識器的預設設定：
 
 ```
 SELECT *
@@ -741,7 +741,7 @@ gcloud projects delete PROJECT_ID
 2. **刪除連結：**
 
    * 在「Explorer」窗格中展開專案名稱，然後點選「連線」。
-   * 按一下所建連結旁的 more\_vert「查看動作」圖示，然後選取「刪除」。
+   * 按一下所建連結旁的「查看動作」圖示 more\_vert，然後選取「刪除」。
    * 在對話方塊中，按一下「Delete」(刪除) 進行確認。
 3. **刪除 Speech-to-Text 辨識器 (如有建立)：**
 
@@ -757,15 +757,16 @@ gcloud projects delete PROJECT_ID
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

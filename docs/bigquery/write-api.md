@@ -9,6 +9,7 @@ Google 会使用 AI 技术将内容翻译成您偏好的语言。AI 翻译可能
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -299,6 +300,7 @@ Storage Write API 支持将数据流式插入到[分区表](https://docs.cloud.g
 * [使用 Storage Write API 批量加载数据](https://docs.cloud.google.com/bigquery/docs/write-api-batch?hl=zh-cn)
 * [支持的协议缓冲区和 Arrow 数据类型](https://docs.cloud.google.com/bigquery/docs/supported-data-types?hl=zh-cn)
 * [Storage Write API 最佳做法](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-cn)
+
 
 
 

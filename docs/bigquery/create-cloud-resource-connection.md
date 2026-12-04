@@ -16,7 +16,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 建立及設定 Cloud 資源連結
 
-BigQuery 的 Cloud 資源連結可讓您使用具備委派存取權的專屬服務帳戶，將 BigQuery 連結至其他 Google Cloud 服務和外部儲存空間。您可以建立及共用 Cloud 資源連結，讓資料分析師查詢外部資料、執行遠端函式及使用遠端模型，不必直接管理憑證。
+在 BigQuery 中，Cloud 資源連結可讓您使用具備委派存取權的專屬服務帳戶，將 BigQuery 連結至其他 Google Cloud 服務和外部儲存空間。您可以建立及共用 Cloud 資源連結，讓資料分析師查詢外部資料、執行遠端函式及使用遠端模型，不必直接管理憑證。
 
 ## 支援的工作
 
@@ -25,7 +25,7 @@ BigQuery 的 Cloud 資源連結可讓您使用具備委派存取權的專屬服�
 * 使用 BigLake 資料表[查詢結構化 Cloud Storage 資料](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-using-biglake?hl=zh-tw)。[BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw)可讓您透過存取權委派功能查詢外部資料。
 * 使用[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)[查詢 Cloud Storage 中的非結構化資料](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)。
 * 在 Cloud Run functions 或 Cloud Run 中，使用任何支援的語言[實作遠端函式](https://docs.cloud.google.com/bigquery/docs/remote-functions?hl=zh-tw)。
-* [使用 Spanner 外部資料集查詢 Spanner 資料](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets?hl=zh-tw)。Spanner 外部資料集可透過 Cloud 資源連結，使用委派存取權查詢外部資料來源。
+* [使用 Spanner 外部資料集查詢 Spanner 資料](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets?hl=zh-tw)。Spanner 外部資料集與 Cloud 資源連結，可讓您透過存取權委派功能查詢外部資料來源。
 * 使用 [BigQuery ML 遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)執行生成式 AI 任務。
 
 如要進一步瞭解連線，請參閱「[連線簡介](https://docs.cloud.google.com/bigquery/docs/connections-api-intro?hl=zh-tw)」。
@@ -37,14 +37,14 @@ BigQuery 的 Cloud 資源連結可讓您使用具備委派存取權的專屬服�
   [啟用 API](https://console.cloud.google.com/apis/library/bigqueryconnection.googleapis.com?hl=zh-tw)
 * 如要取得建立 Cloud 資源連結所需的權限，請要求管理員授予您下列 IAM 角色：
 
-  + 專案的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin)  (`roles/bigquery.connectionAdmin`)
-  + 值區的 [Storage 物件檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.objectViewer)  (`roles/storage.objectViewer`)
+  + 專案的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
+  + 值區的 [Storage 物件檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.objectViewer) (`roles/storage.objectViewer`)
 
   如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
   您或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，取得必要權限。
 
-  如要使用[以 Cloud Storage 為基礎的 BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-using-biglake?hl=zh-tw)查詢結構化資料，或使用[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)查詢非結構化資料，則與連線相關聯的服務帳戶也必須具備 Storage 檢視者 (`roles/storage.viewer`)、Storage 物件使用者 (`roles/storage.objectUser`) 和 Storage 舊版 bucket 讀取者 (`roles/storage.legacyBucketReader`) 角色，才能存取含有外部資料的 bucket。
+  如要使用[以 Cloud Storage 為基礎的 BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-using-biglake?hl=zh-tw)查詢結構化資料，或使用[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)查詢非結構化資料，則與連線相關聯的服務帳戶也必須具備 Storage 檢視者 (`roles/storage.viewer`)、Storage 物件使用者 (`roles/storage.objectUser`) 和 Storage 舊版值區讀取者 (`roles/storage.legacyBucketReader`) 角色，才能存取含有外部資料的值區。
 * 確認 Google Cloud SDK 版本為 366.0.0 以上：
 
   ```
@@ -55,7 +55,7 @@ BigQuery 的 Cloud 資源連結可讓您使用具備委派存取權的專屬服�
 
 ### 位置考量
 
-使用 Cloud Storage 儲存資料檔案時，建議使用 Cloud Storage [單區域](https://docs.cloud.google.com/storage/docs/locations?hl=zh-tw#available-locations)或[雙區域](https://docs.cloud.google.com/storage/docs/locations?hl=zh-tw#location-dr) bucket，不要使用多區域 bucket，以達到最佳效能。
+使用 Cloud Storage 儲存資料檔案時，建議使用 Cloud Storage [單區域](https://docs.cloud.google.com/storage/docs/locations?hl=zh-tw#available-locations)或[雙區域](https://docs.cloud.google.com/storage/docs/locations?hl=zh-tw#location-dr) bucket，而非多區域 bucket，以達到最佳效能。
 
 ## 建立 Cloud 資源連結
 
@@ -63,7 +63,7 @@ BigLake 會透過連線存取 Cloud Storage。這項連線可與單一資料表�
 
 如果您已設定預設連線，或具備 BigQuery 管理員角色，則可略過這個步驟。
 
-建立遠端模型要使用的 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，並取得連結的服務帳戶。建立連線時，請選擇與上一步建立的資料集相同的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
+建立遠端模型要使用的 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，並取得連結的服務帳戶。在與上一步建立的資料集相同的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)建立連線。
 
 選取下列選項之一：
 
@@ -78,8 +78,8 @@ BigLake 會透過連線存取 Cloud Storage。這項連線可與單一資料表�
 3. 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連線)。
 4. 在「Connections」(連線) 頁面，按一下「Create connection」(建立連線)。
 5. 在「連線類型」部分，選擇「Vertex AI 遠端模型、遠端函式、BigLake 和 Spanner (Cloud 資源)」。
-6. 在「連線 ID」欄位輸入連線名稱。
-7. 在「位置類型」部分，選取連線位置。連線應與資料集等其他資源位於相同位置。
+6. 在「連線 ID」欄位中，輸入連線名稱。
+7. 在「位置類型」部分，選取連線位置。連線應與其他資源 (例如資料集) 位於相同位置。
 8. 點選「建立連線」。
 9. 點選「前往連線」。
 10. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
@@ -104,7 +104,7 @@ BigLake 會透過連線存取 Cloud Storage。這項連線可與單一資料表�
 
    替換下列內容：
 
-   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推論。
+   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推斷。
    * `FRIENDLY_NAME` (選用)：連線的描述性名稱。
    * `DESCRIPTION` (選用)：連線說明。
 3. 按一下「play\_circle 執行」。
@@ -130,7 +130,7 @@ BigLake 會透過連線存取 Cloud Storage。這項連線可與單一資料表�
 
    建立連線資源時，BigQuery 會建立專屬的系統服務帳戶，並與連線建立關聯。
 
-   **疑難排解**：如果收到下列連線錯誤，請[更新 Google Cloud SDK](https://docs.cloud.google.com/sdk/docs/quickstart?hl=zh-tw)：
+   **疑難排解**：如果收到下列連線錯誤訊息，請[更新 Google Cloud SDK](https://docs.cloud.google.com/sdk/docs/quickstart?hl=zh-tw)：
 
    ```
    Flags parsing error: flag --connection_type=CLOUD_RESOURCE: value should be one of...
@@ -328,11 +328,11 @@ public class CreateConnection {
 
 使用 [`google_bigquery_connection`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_connection) 資源。
 
-**注意：** 如要使用 Terraform 建立 BigQuery 物件，必須啟用 [Cloud Resource Manager API](https://docs.cloud.google.com/resource-manager/reference/rest?hl=zh-tw)。
+**注意：**如要使用 Terraform 建立 BigQuery 物件，必須啟用 [Cloud Resource Manager API](https://docs.cloud.google.com/resource-manager/reference/rest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-下列範例會在 `US` 區域建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
+下列範例會在 `US` 區域中建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
 
 ```
 # This queries the provider for project information.
@@ -365,14 +365,14 @@ resource "google_bigquery_connection" "default" {
 
 ## 準備目錄
 
-每個 Terraform 設定檔都必須有自己的目錄 (也稱為*根模組*)。
+每個 Terraform 設定檔都必須有自己的目錄 (也稱為「根模組」)。
 
 1. 在 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw) 中建立目錄，並在該目錄中建立新檔案。檔案名稱必須有 `.tf` 副檔名，例如 `main.tf`。在本教學課程中，這個檔案稱為 `main.tf`。
 
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -385,7 +385,7 @@ resource "google_bigquery_connection" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -407,7 +407,7 @@ resource "google_bigquery_connection" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -415,7 +415,7 @@ resource "google_bigquery_connection" "default" {
 
 如要建立遠端函式，您必須將[必要角色](https://docs.cloud.google.com/bigquery/docs/remote-functions?hl=zh-tw#grant_permission_on_function)授予 Cloud Run functions 或 Cloud Run。
 
-如要連線至 Cloud Storage，您必須為新連線授予 Cloud Storage 唯讀存取權，讓 BigQuery 能夠代使用者存取檔案。
+如要連線至 Cloud Storage，您必須為新連線授予 Cloud Storage 的唯讀存取權，讓 BigQuery 能代使用者存取檔案。
 
 選取下列選項之一：
 
@@ -431,7 +431,7 @@ resource "google_bigquery_connection" "default" {
    「Add principals」(新增主體) 對話方塊隨即開啟。
 3. 在「新增主體」欄位，輸入先前複製的服務帳戶 ID。
 4. 在「Select a role」(請選擇角色) 欄位中，依序選取「Cloud Storage」和「Storage Object User」(Storage 物件使用者)。
-5. 按一下 [儲存]。
+5. 按一下「儲存」。
 
 ### SQL
 
@@ -477,7 +477,7 @@ gcloud storage buckets add-iam-policy-binding gs://BUCKET \
 
 使用 [`google_bigquery_connection`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_connection) 資源。
 
-**注意：** 如要使用 Terraform 建立 BigQuery 物件，必須啟用 [Cloud Resource Manager API](https://docs.cloud.google.com/resource-manager/reference/rest?hl=zh-tw)。
+**注意：**如要使用 Terraform 建立 BigQuery 物件，必須啟用 [Cloud Resource Manager API](https://docs.cloud.google.com/resource-manager/reference/rest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -509,14 +509,14 @@ resource "google_project_iam_member" "storagepermission" {
 
 ## 準備目錄
 
-每個 Terraform 設定檔都必須有自己的目錄 (也稱為*根模組*)。
+每個 Terraform 設定檔都必須有自己的目錄 (也稱為「根模組」)。
 
 1. 在 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw) 中建立目錄，並在該目錄中建立新檔案。檔案名稱必須有 `.tf` 副檔名，例如 `main.tf`。在本教學課程中，這個檔案稱為 `main.tf`。
 
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -529,7 +529,7 @@ resource "google_project_iam_member" "storagepermission" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -551,17 +551,17 @@ resource "google_project_iam_member" "storagepermission" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
-**注意：** [將使用者遷移至 BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage?hl=zh-tw#upgrade-external-tables-to-biglake-tables)後，請移除他們直接存取 Cloud Storage 的權限，因為這類權限能讓使用者略過 BigLake 資料表目前設定的管理政策，像是資料欄/列層級安全防護機制。
+**注意：**[將使用者遷移至 BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage?hl=zh-tw#upgrade-external-tables-to-biglake-tables)後，請移除他們直接存取 Cloud Storage 的權限，因為這類權限能讓使用者略過 BigLake 資料表目前設定的管理政策，像是資料欄/列層級安全防護機制。
 
-## 與使用者共用連線
+## 與使用者共用連結
 
 您可以授予下列角色，讓使用者查詢資料及管理連結：
 
-* `roles/bigquery.connectionUser`：可讓使用者透過連線，連至外部資料來源並執行查詢。
+* `roles/bigquery.connectionUser`：可讓使用者透過連線與外部資料來源連結，並對這些來源執行查詢。
 * `roles/bigquery.connectionAdmin`：可讓使用者管理連線。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
@@ -574,7 +574,7 @@ resource "google_project_iam_member" "storagepermission" {
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 
-   連線會列在專案的「連線」群組中。
+   連線會列在專案中名為「連線」的群組。
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
@@ -582,7 +582,7 @@ resource "google_project_iam_member" "storagepermission" {
 4. 在「詳細資料」窗格中，按一下「共用」即可共用連線。接著，按照下列步驟操作：
 
    1. 在「Connection permissions」(連線權限) 對話方塊中，新增或編輯主體，與其他主體共用連線。
-   2. 按一下 [儲存]。
+   2. 按一下「儲存」。
 
 ### bq
 
@@ -590,7 +590,7 @@ resource "google_project_iam_member" "storagepermission" {
 
 ### API
 
-使用 BigQuery Connections REST API 參考資料部分的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
+使用 BigQuery Connections REST API 參考資料區段中的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
 
 ### Java
 
@@ -658,11 +658,11 @@ public class ShareConnection {
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

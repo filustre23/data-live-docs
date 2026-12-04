@@ -40,7 +40,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### 必要的角色
 
-如要取得修改資源 IAM 政策所需的權限，請要求管理員授予您專案的 [BigQuery 資料擁有者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner)  (`roles/bigquery.dataOwner`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得修改資源 IAM 政策所需的權限，請要求管理員授予您專案的 [BigQuery 資料擁有者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備修改資源 IAM 政策所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -48,13 +48,13 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 必須具備下列權限，才能修改資源的 IAM 政策：
 
-* 如要取得資料集的存取權政策，請執行下列操作：
+* 如要取得資料集的存取權政策，請執行下列指令：
   `bigquery.datasets.get`
 * 如要設定資料集的存取權政策，請按照下列步驟操作：
   `bigquery.datasets.update`
-* 如要取得資料集的存取權政策 (Google Cloud 僅限控制台)：
+* 如要取得資料集的存取權政策 (僅限Google Cloud 控制台)：
   `bigquery.datasets.getIamPolicy`
-* 如要設定資料集的存取權政策 (僅限控制台)，請按照下列步驟操作：
+* 如要設定資料集的存取權政策 (僅限控制台)：
   `bigquery.datasets.setIamPolicy`
 * 如要取得資料表或檢視表的政策，請執行下列操作：
   `bigquery.tables.getIamPolicy`
@@ -62,7 +62,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   `bigquery.tables.setIamPolicy`
 * 如要取得常式的存取權政策，請執行下列操作：
   `bigquery.routines.getIamPolicy`
-* 如要設定常式的存取權政策，請執行下列操作：
+* 如要設定常式的存取權政策，請按照下列指示操作：
   `bigquery.routines.setIamPolicy`
 * 如要建立 bq 工具或 [SQL BigQuery 工作](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw) (選用)：
   `bigquery.jobs.create`
@@ -71,15 +71,15 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 使用資料集存取控管
 
-您可以將預先定義或自訂角色授予 [IAM 主體](https://docs.cloud.google.com/iam/docs/principal-identifiers?hl=zh-tw#allow)，藉此提供資料集的存取權，決定主體可以對資料集執行的操作。這也稱為將[允許政策](https://docs.cloud.google.com/iam/docs/allow-policies?hl=zh-tw)附加至資源。授予存取權後，您可以查看資料集的存取控管機制，也可以撤銷資料集的存取權。
+您可以將預先定義或自訂角色授予 [IAM 主體](https://docs.cloud.google.com/iam/docs/principal-identifiers?hl=zh-tw#allow)，決定主體可以對資料集執行的操作，藉此提供資料集的存取權。這也稱為將[允許政策](https://docs.cloud.google.com/iam/docs/allow-policies?hl=zh-tw)附加至資源。授予存取權後，您可以查看資料集的存取控管機制，也可以撤銷資料集的存取權。
 
 ### 授予資料集存取權
 
-使用 BigQuery 網頁版 UI 或 bq 指令列工具建立資料集時，無法授予資料集存取權。您必須先建立資料集，再授予存取權。這個 API 可讓您在建立資料集時，透過呼叫 [`datasets.insert` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert?hl=zh-tw)並定義[資料集資源](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets?hl=zh-tw)來授予存取權。
+使用 BigQuery 網頁版 UI 或 bq 指令列工具建立資料集時，無法授予資料集存取權。您必須先建立資料集，再授予存取權。您可以使用 API，在建立資料集時授予存取權，方法是呼叫 [`datasets.insert` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert?hl=zh-tw)，並定義[資料集資源](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets?hl=zh-tw)。
 
-專案是資料集的父項資源，資料集則是資料表和檢視表、常式和模型的父項資源。在專案層級授予角色時，資料集和資料集的資源會繼承該角色及其權限。同樣地，如果您在資料集層級授予角色，資料集內的資源也會繼承該角色及其權限。
+專案是資料集的父項資源，資料集則是資料表和檢視表、常式和模型的父項資源。在專案層級授予角色時，資料集和資料集的資源會繼承該角色及其權限。同樣地，在資料集層級授予角色時，資料集內的資源會繼承該角色及其權限。
 
-您可以授予 IAM 角色權限，或使用 IAM 條件，有條件地授予資料集存取權。如要進一步瞭解如何授予條件式存取權，請參閱「[使用 IAM 條件控管存取權](https://docs.cloud.google.com/bigquery/docs/conditions?hl=zh-tw#add-conditions-to-datasets)」。
+您可以授予 IAM 角色存取資料集的權限，或使用 IAM 條件有條件地授予存取權，藉此提供資料集的存取權。如要進一步瞭解如何授予條件式存取權，請參閱「[使用 IAM 條件控管存取權](https://docs.cloud.google.com/bigquery/docs/conditions?hl=zh-tw#add-conditions-to-datasets)」。
 
 **注意：**授予資料集存取權後，系統不會自動將資料集列在「Explorer」(探索工具) 窗格中。
 
@@ -94,7 +94,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
-4. 依序點選「person\_add 共用」>「權限」。
+4. 依序點選「person\_add 共用」「權限」。
 5. 按一下「person\_add 新增主體」。
 6. 在「New principals」(新增主體) 欄位中輸入主體。
 7. 在「Select a role」(選取角色) 清單中，選取預先定義的角色或自訂角色。
@@ -127,7 +127,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
-下列範例會將 BigQuery 資料檢視者角色授予 `myDataset`：
+以下範例會將 BigQuery 資料檢視者角色授予 `myDataset`：
 
 ```
 GRANT `roles/bigquery.dataViewer`
@@ -157,7 +157,7 @@ TO "user:user@example.com", "user:user2@example.com"
    * PATH\_TO\_FILE：本機電腦上的 JSON 檔案路徑
 3. 變更 JSON 檔案的 `access` 部分。您可以新增至任何 `specialGroup` 項目：`projectOwners`、`projectWriters`、`projectReaders` 和 `allAuthenticatedUsers`。您也可以新增下列任一項目：`userByEmail`、`groupByEmail` 和 `domain`。
 
-   舉例來說，資料集 JSON 檔案的 `access` 區段會像這樣：
+   舉例來說，資料集 JSON 檔案的 `access` 區段會如下所示：
 
    ```
    {
@@ -215,11 +215,11 @@ TO "user:user@example.com", "user:user2@example.com"
 
 使用 [`google_bigquery_dataset_iam`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam) 資源更新資料集的存取權。
 
-**重要事項：** `google_bigquery_dataset_iam` 提供的不同資源可能會彼此衝突，也可能與 [google\_bigquery\_dataset\_access](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_access) 資源衝突。使用 Terraform 變更存取控管設定前，請詳閱 [`google_bigquery_dataset_iam`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam) 說明文件。
+**重要事項：**`google_bigquery_dataset_iam` 提供的不同資源可能會彼此衝突，也可能與 [google\_bigquery\_dataset\_access](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_access) 資源衝突。使用 Terraform 變更存取控管設定前，請詳閱 [`google_bigquery_dataset_iam`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam) 說明文件。
 
 **設定資料集的存取權政策**
 
-以下範例說明如何使用 [`google_bigquery_dataset_iam_policy` 資源](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam#google_bigquery_dataset_iam_policy)，設定 `mydataset` 資料集的 IAM 政策。這會取代資料集現有的政策：
+以下範例說明如何使用 [`google_bigquery_dataset_iam_policy` 資源](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam#google_bigquery_dataset_iam_policy)，為 `mydataset` 資料集設定 IAM 政策。這會取代資料集現有的政策：
 
 ```
 # This file sets the IAM policy for the dataset created by
@@ -279,7 +279,7 @@ resource "google_bigquery_dataset_iam_binding" "dataset_iam_binding" {
 
 **為單一主體設定角色成員資格**
 
-以下範例說明如何使用 [`google_bigquery_dataset_iam_member` 資源](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam#google_bigquery_dataset_iam_member)更新 `mydataset` 資料集的 IAM 政策，將角色授予一個主體。更新這項 IAM 政策，不會影響已獲派該資料集角色的其他主體存取權。
+以下範例說明如何使用 [`google_bigquery_dataset_iam_member` 資源](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset_iam#google_bigquery_dataset_iam_member)更新 `mydataset` 資料集的 IAM 政策，為一個主體授予角色。更新這項 IAM 政策，不會影響已獲派該資料集角色的其他主體存取權。
 
 ```
 # This file adds a member to an IAM role for the dataset created by
@@ -302,7 +302,7 @@ resource "google_bigquery_dataset_iam_member" "dataset_iam_member" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -332,7 +332,7 @@ resource "google_bigquery_dataset_iam_member" "dataset_iam_member" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -354,7 +354,7 @@ resource "google_bigquery_dataset_iam_member" "dataset_iam_member" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -667,20 +667,20 @@ except PreconditionFailed:  # A read-modify-write error
 
 ### 可授予資料集存取權的預先定義角色
 
-您可以授予下列 IAM 預先定義的角色資料集的存取權。
+您可以將資料集的存取權授予下列 IAM 預先定義角色。
 
-**注意：** 雖然可以對資料集授予 BigQuery 管理員或 BigQuery Studio 管理員權限，但不建議在資料集層級授予這些角色。BigQuery 資料擁有者也會授予資料集的所有權限，但權限較少。BigQuery 管理員和 BigQuery Studio 管理員通常是在專案層級授予。
+**注意：**雖然可以對資料集授予 BigQuery 管理員或 BigQuery Studio 管理員權限，但請勿在資料集層級授予這些角色。BigQuery 資料擁有者也會授予資料集的所有權限，但權限較少。BigQuery 管理員和 BigQuery Studio 管理員通常是在專案層級授予。
 
 | 角色 | 說明 |
 | --- | --- |
-| [BigQuery 資料擁有者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`) | 在資料集授予這個角色，即可取得下列權限：   * 資料集和資料集內所有資源 (資料表和檢視表、模型和常式) 的所有權限。  **注意：**在專案層級獲派資料擁有者角色的主體，也可以建立新的資料集，並列出有權存取的專案資料集。 |
-| [BigQuery 資料編輯者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) | 在資料集授予這個角色，即可取得下列權限：   * 取得資料集的中繼資料和權限。 * 資料表和檢視表：  + 建立、更新、取得、列出及刪除資料集的資料表和檢視表。 + 讀取 (查詢)、匯出、複製及更新資料表資料。 + 建立、更新及刪除索引。 + 建立及還原快照。  * 具備資料集常式和模型的所有權限。  **注意：**在專案層級獲派資料編輯者角色的主體，也可以建立新的資料集，並列出有權存取的專案中的資料集。 |
-| [BigQuery 資料檢視者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataViewer) (`roles/bigquery.dataViewer`) | 在資料集授予這個角色，即可取得下列權限：   * 取得資料集的中繼資料和權限。 * 列出資料集的資料表、檢視表和模型。 * 取得資料集中資料表和檢視表的中繼資料和存取控管機制。 * 讀取 (查詢)、複製及匯出資料表資料，以及建立快照。 * 列出及叫用資料集的常式。 |
+| [BigQuery 資料擁有者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`) | 在資料集授予這個角色，即可取得下列權限：   * 資料集和資料集內所有資源 (資料表和檢視表、模型和常式) 的所有權限。  **注意：**在專案層級獲派資料擁有者角色的主體，也可以建立新的資料集，並列出有權存取的專案中的資料集。 |
+| [BigQuery 資料編輯者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) | 在資料集授予這個角色，即可取得下列權限：   * 取得資料集的中繼資料和權限。 * 資料表和檢視表：  + 建立、更新、取得、列出及刪除資料集的資料表和檢視表。 + 讀取 (查詢)、匯出、複製及更新資料表資料。 + 建立、更新及刪除索引。 + 建立及還原快照。  * 具備資料集常式和模型的所有權限。  **注意：**在專案層級獲派資料編輯者角色的主體，也可以在有權存取的專案中建立新資料集及列出資料集。 |
+| [BigQuery 資料檢視者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataViewer) (`roles/bigquery.dataViewer`) | 在資料集授予這個角色，即可取得下列權限：   * 取得資料集的中繼資料和權限。 * 列出資料集的資料表、檢視表和模型。 * 取得資料集中資料表和檢視表的中繼資料和存取控管機制。 * 讀取 (查詢)、複製及匯出資料表資料，以及建立快照。 * 列出並叫用資料集的常式。 |
 | [BigQuery 中繼資料檢視者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.metadataViewer) (`roles/bigquery.metadataViewer`) | 在資料集授予這個角色，即可取得下列權限：   * 取得資料集的中繼資料和存取控管機制。 * 取得資料表和檢視表的中繼資料和存取控管機制。 * 從資料集的模型和常式取得中繼資料。 * 列出資料集內的資料表、檢視表、模型和常式。 |
 
 ### 資料集權限
 
-大多數以 `bigquery.datasets` 開頭的權限都適用於資料集層級。`bigquery.datasets.create` 則不會。如要建立資料集，必須將 `bigquery.datasets.create` 權限授予上層容器 (即專案) 的角色。
+大多數以 `bigquery.datasets` 開頭的權限都適用於資料集層級。`bigquery.datasets.create` 則不支援。如要建立資料集，必須將 `bigquery.datasets.create` 權限授予上層容器 (即專案) 的角色。
 
 下表列出資料集的所有權限，以及可套用權限的最低層級資源。
 
@@ -688,20 +688,20 @@ except PreconditionFailed:  # A read-modify-write error
 | --- | --- | --- |
 | `bigquery.datasets.create` | 專案 | 在專案中建立新的資料集。 |
 | `bigquery.datasets.get` | 資料集 | 取得資料集的中繼資料和存取控管機制。如要在控制台中查看權限，也必須具備 `bigquery.datasets.getIamPolicy` 權限。 |
-| `bigquery.datasets.getIamPolicy` | 資料集 | 控制台必須具備這項權限，才能授予使用者權限，以便取得資料集的存取控管機制。失敗時維持開放狀態。控制台也需要 `bigquery.datasets.get` 權限，才能查看資料集。 |
+| `bigquery.datasets.getIamPolicy` | 資料集 | 控制台必須具備這項權限，才能授予使用者權限，以便取得資料集的存取控管機制。失敗時仍開放。控制台也需要 `bigquery.datasets.get` 權限，才能查看資料集。 |
 | `bigquery.datasets.update` | 資料集 | 更新資料集的中繼資料和存取控管機制。如要在控制台中更新存取控管機制，也必須具備 `bigquery.datasets.setIamPolicy` 權限。 |
-| `bigquery.datasets.setIamPolicy` | 資料集 | 控制台必須具備這項權限，才能授予使用者設定資料集存取控管機制的權限。失敗時維持開放狀態。控制台也需要 `bigquery.datasets.update` 權限，才能更新資料集。 |
+| `bigquery.datasets.setIamPolicy` | 資料集 | 控制台需要這項權限，才能授予使用者設定資料集存取控管機制的權限。失敗時仍開放。控制台也需要 `bigquery.datasets.update` 權限才能更新資料集。 |
 | `bigquery.datasets.delete` | 資料集 | 刪除資料集。 |
 | `bigquery.datasets.createTagBinding` | 資料集 | 將標記附加至資料集。 |
 | `bigquery.datasets.deleteTagBinding` | 資料集 | 從資料集卸離標記。 |
 | `bigquery.datasets.listTagBindings` | 資料集 | 列出資料集的標記。 |
 | `bigquery.datasets.listEffectiveTags` | 資料集 | 列出資料集的有效標記 (已套用和沿用)。 |
-| `bigquery.datasets.link` | 資料集 | 建立 [連結資料集](https://docs.cloud.google.com/logging/docs/analyze/query-linked-dataset?hl=zh-tw)。 |
-| `bigquery.datasets.listSharedDatasetUsage` | 專案 | 列出您在專案中可存取的資料集，以及共用資料集的使用統計資料。必須具備這項權限，才能查詢 `INFORMATION_SCHEMA.SHARED_DATASET_USAGE` 檢視表。 |
+| `bigquery.datasets.link` | 資料集 | 建立[連結資料集](https://docs.cloud.google.com/logging/docs/analyze/query-linked-dataset?hl=zh-tw)。 |
+| `bigquery.datasets.listSharedDatasetUsage` | 專案 | 列出您在專案中可存取的資料集共用資料集使用統計資料。必須具備這項權限，才能查詢 `INFORMATION_SCHEMA.SHARED_DATASET_USAGE` 檢視表。 |
 
 ### 查看資料集的存取控管
 
-您可以選擇下列任一選項，查看資料集明確設定的存取控管機制。如要[查看資料集的繼承角色](#inherited-roles)，請使用 BigQuery 網頁 UI。
+如要查看資料集明確設定的存取控管，請選擇下列其中一個選項。如要[查看資料集的繼承角色](#inherited-roles)，請使用 BigQuery 網頁 UI。
 
 ### 控制台
 
@@ -710,7 +710,7 @@ except PreconditionFailed:  # A read-modify-write error
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
-4. 依序點選「person\_add **共用」>「權限」**。
+4. 依序點選 person\_add**「共用」>「權限」**。
 
    資料集的存取控管設定會顯示在「Dataset Permissions」(資料集權限) 窗格中。
 
@@ -742,7 +742,7 @@ except PreconditionFailed:  # A read-modify-write error
 這項產品或功能適用《[服務專屬條款](https://docs.cloud.google.com/terms/service-terms?hl=zh-tw#1)》中「一般服務條款」一節的《正式發布前產品條款》。正式發布前的產品和功能是按照「原樣」提供，支援範圍可能有限。
 詳情請參閱[推出階段說明](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
 
-查詢 [`INFORMATION_SCHEMA.OBJECT_PRIVILEGES` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-object-privileges?hl=zh-tw)。如要查詢資料集的存取控管機制，必須指定 `object_name`。
+查詢 [`INFORMATION_SCHEMA.OBJECT_PRIVILEGES` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-object-privileges?hl=zh-tw)。如要查詢資料集的存取控管設定，必須指定 `object_name`。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -912,7 +912,7 @@ public class GetDatasetAccessPolicy {
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 使用 [`Dataset#getMetadata()` 函式](https://googleapis.dev/nodejs/bigquery/latest/Dataset.html#getMetadata)擷取資料集中繼資料。
-您可以在產生的中繼資料物件的存取權屬性中，找到存取權政策。
+您可以在產生的中繼資料物件存取權屬性中，找到存取權政策。
 
 ```
 /**
@@ -994,13 +994,13 @@ for access_entry in dataset.access_entries:
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
-4. 在詳細資料面板中，依序點選「共用」>「權限」。
+4. 在詳細資料面板中，依序點選**「共用」>「權限」**。
 5. 在「Dataset Permissions」(資料集權限) 對話方塊中，展開要撤銷存取權的主體。
 6. 按一下 delete「Remove principal」(移除主體)。
 7. 在「Remove role from principal?」(要移除主體的角色嗎？) 對話方塊中，按一下「Remove」(移除)。
-8. 如要返回資料集詳細資料，請按一下「Close」(關閉)。
+8. 如要返回資料集詳細資料，請按一下「關閉」。
 
-**注意：** 如果您無法撤銷資料集的存取權，主體可能已從[資源階層](https://docs.cloud.google.com/iam/docs/overview?hl=zh-tw#resource-hierarchy)中較高的層級[繼承存取權](#inherited-roles)。
+**注意：**如果無法撤銷資料集的存取權，主體可能已從[資源階層](https://docs.cloud.google.com/iam/docs/overview?hl=zh-tw#resource-hierarchy)中較高的層級[繼承存取權](#inherited-roles)。
 
 ### SQL
 
@@ -1058,7 +1058,7 @@ FROM "group:group@example.com", "serviceAccount:user@test-project.iam.gserviceac
    * PATH\_TO\_FILE：本機電腦上的 JSON 檔案路徑
 3. 變更 JSON 檔案的 `access` 部分。您可以移除任何 `specialGroup` 項目：`projectOwners`、`projectWriters`、`projectReaders` 和 `allAuthenticatedUsers`。您也可以移除下列任一項目：`userByEmail`、`groupByEmail` 和 `domain`。
 
-   舉例來說，資料集 JSON 檔案的 `access` 區段會像這樣：
+   舉例來說，資料集 JSON 檔案的 `access` 區段會如下所示：
 
    ```
    {
@@ -1164,5 +1164,5 @@ func revokeAccessToDataset(w io.Writer, projectID, datasetID, entity string) err
 
 	// Create new access entry list by copying the existing and omiting the access entry entity value
 	var newAccessList []*bigquery.AccessEntry
-	for _, entry := range meta.Access
+	for _, entry
 ```

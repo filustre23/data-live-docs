@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 建立 k-means 模型，將倫敦自行車租用資料集分群 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 建立 k-means 模型，將倫敦自行車租用資料集分群 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 您可以使用 BigQuery ML 中的 [k-means 模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-kmeans?hl=zh-tw)，將資料分群為描述性區隔，並據此做出業務決策。本教學課程說明如何準備[倫敦單車租賃公開資料集](https://console.cloud.google.com/marketplace/details/greater-london-authority/london-bicycles?filter=solution-type%3Adataset&%3Bid=95374cac-2834-4fa2-a71f-fc033ccb5ce4&hl=zh-tw)中的資料、訓練 k-means 模型，以及使用 `ML.PREDICT` 函式執行預測。
 
@@ -55,7 +55,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
@@ -75,7 +76,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 1. 新專案會自動啟用 BigQuery。如要在現有專案中啟用 BigQuery，請前往
 
@@ -121,7 +123,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    * 「Location type」(位置類型) 請選取「Multi-region」(多區域)，然後選取「EU (multiple regions in European Union)」(EU (歐盟境內多個區域))。
 
      倫敦單車租借公開資料集儲存在`EU`[多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#multi-regions)。資料集必須位於相同位置。
-   * 其餘設定請保留預設狀態，然後按一下「Create dataset」(建立資料集)。
+   * 其餘設定請保留預設狀態，然後按一下**「Create dataset」(建立資料集)**。
 
 ## 檢查訓練資料
 
@@ -402,7 +404,7 @@ ml.create_model(
 3. 在「Explorer」窗格中展開專案，然後點選「資料集」。
 4. 按一下「`bqml_tutorial`」資料集，然後前往「模型」分頁。
 5. 選取 `london_station_clusters` 模型。
-6. 選取「評估」分頁標籤。這個分頁會顯示 k-means 模型識別出的叢集圖表。在「Numeric features」(數值特徵) 部分，長條圖會顯示每個群集中心最重要的數值特徵值。每個群集中心代表一個資料群集。您可以從下拉式選單中選取要以圖表呈現的特徵。
+6. 選取「評估」分頁標籤。這個分頁會顯示 k-means 模型識別出的叢集圖表。在「Numeric features」(數值特徵) 區段中，長條圖會顯示每個群集中心最重要的數值特徵值。每個群集中心代表一組資料。您可以從下拉式選單中選取要以圖表呈現的特徵。
 
    這個模型會建立下列群集中心：
 
@@ -559,15 +561,16 @@ ml.predict(
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-24 (世界標準時間)。
+上次更新時間：2026-12-03 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-24 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-03 (世界標準時間)。"],[],[]]

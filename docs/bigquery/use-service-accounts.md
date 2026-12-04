@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,11 +10,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
-# 搭配使用服務帳戶和 BigQuery 資料移轉服務
+# 搭配使用服務帳戶與 BigQuery 資料移轉服務
 
 BigQuery 資料移轉服務可讓您使用[服務帳戶](https://docs.cloud.google.com/iam/docs/service-account-overview?hl=zh-tw) (而非個別使用者憑證)，驗證支援資料來源的資料移轉作業。服務帳戶是與 Google Cloud 專案相關聯的 Google 帳戶，可執行排定的查詢或批次處理管道等工作。您可以透過 Google Cloud 控制台、API 或 `bq` 指令列設定服務帳戶驗證，並在憑證變更時[更新現有移轉作業](#update_data_transfer_credentials)。
 
@@ -31,7 +32,7 @@ BigQuery 資料移轉服務可讓您使用[服務帳戶](https://docs.cloud.goog
 
 ## 支援服務帳戶的資料來源
 
-BigQuery 資料移轉服務可使用服務帳戶憑證，透過下列方式進行移轉：
+BigQuery 資料移轉服務可使用服務帳戶憑證，移轉下列項目：
 
 * [Cloud Storage](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer?hl=zh-tw)
 * [Amazon Redshift](https://docs.cloud.google.com/bigquery/docs/migration/redshift-overview?hl=zh-tw)
@@ -51,8 +52,8 @@ BigQuery 資料移轉服務可使用服務帳戶憑證，透過下列方式進�
 
 ## 事前準備
 
-* 確認您已完成「[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)」中的所有必要動作。
-* 授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件各項工作所需的權限。
 
 ### 所需權限
 
@@ -68,7 +69,7 @@ BigQuery 資料移轉服務可使用服務帳戶憑證，透過下列方式進�
 * 目標資料集的 `bigquery.datasets.get` 和 `bigquery.datasets.update` 權限。如果資料表使用[資料欄層級存取控管](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw)，服務帳戶也必須具備 `bigquery.tables.setCategory` 權限。
 
   `bigquery.admin` 預先定義的 IAM 角色包含所有這些權限。如要進一步瞭解 BigQuery 資料移轉服務中的 IAM 角色，請參閱「[IAM 簡介](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
-* 已設定的移轉資料來源存取權。如要進一步瞭解不同資料來源所需的權限，請參閱「[支援服務帳戶的資料來源](#data_sources_with_service_account_support)」。
+* 可存取設定的移轉資料來源。如要進一步瞭解不同資料來源所需的權限，請參閱「[支援服務帳戶的資料來源](#data_sources_with_service_account_support)」。
 * 如果是 Google Ads 移轉作業，服務帳戶必須具備全網域授權。詳情請參閱 [Google Ads API 服務帳戶指南](https://developers.google.com/google-ads/api/docs/oauth/service-accounts?hl=zh-tw#service_account_access_setup)。
 
 ## 更新資料移轉憑證
@@ -89,10 +90,10 @@ BigQuery 資料移轉服務可使用服務帳戶憑證，透過下列方式進�
 1. 在 Google Cloud 控制台中，前往「Data transfers」(資料移轉) 頁面。
 
    [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
-2. 在資料移轉作業清單中，按一下要查看的移轉作業。
+2. 在資料移轉作業清單中，按一下轉入作業。
 3. 按一下「EDIT」(編輯)，更新移轉設定。
 4. 在「Service Account」(服務帳戶) 欄位中，輸入服務帳戶名稱。
-5. 按一下 [儲存]。
+5. 按一下「儲存」。
 
 ### bq
 
@@ -100,7 +101,7 @@ BigQuery 資料移轉服務可使用服務帳戶憑證，透過下列方式進�
 
 使用 `bq update` 指令，並加上 `--transfer_config`、`--update_credentials` 和 `--service_account_name` 旗標。
 
-舉例來說，下列指令會更新資料移轉設定，以服務帳戶 (而非個別使用者帳戶) 的身分進行驗證：
+舉例來說，下列指令會更新資料移轉設定，以服務帳戶 (而非個人使用者帳戶) 的身分進行驗證：
 
 ```
 bq update \
@@ -109,7 +110,7 @@ bq update \
 --service_account_name=abcdef-test-sa@abcdef-test.iam.gserviceaccount.com projects/862514376110/locations/us/transferConfigs/5dd12f26-0000-262f-bc38-089e0820fe38
 ```
 
-**注意：** 如果您使用的是 bq 指令列工具，請使用 `--service_account_name` 旗標，不要以服務帳戶身分驗證。
+**注意：**如果您使用的是 bq 指令列工具，請使用 `--service_account_name` 旗標，不要以服務帳戶身分進行驗證。
 
 ### Java
 
@@ -188,15 +189,16 @@ print("Updated config: '{}'".format(transfer_config.name))
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

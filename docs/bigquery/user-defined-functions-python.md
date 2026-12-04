@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -536,6 +537,7 @@ Python UDF 使用 [Cloud 资源连接](https://docs.cloud.google.com/bigquery/do
 * 费用与调用 Python UDF 时消耗的计算量和内存量成正比。
 * Python UDF 客户还需要支付构建或重新构建 UDF 容器映像的费用。此费用与使用客户代码和依赖项构建映像所用的资源成正比。
 * 如果 Python UDF 导致外部或互联网网络出站流量，您还会看到 Cloud Networking 收取的[高级层级](https://cloud.google.com/network-tiers/pricing?hl=zh-cn)互联网出站流量费用。
+
 
 
 

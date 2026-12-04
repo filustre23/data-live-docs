@@ -16,7 +16,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 將 Cloud Storage 資料載入 BigQuery
 
-您可以使用 Cloud Storage 專用的 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)連接器，將資料從 Cloud Storage 載入 BigQuery。您可以使用 BigQuery 資料移轉服務，安排週期性移轉工作，將 Cloud Storage 中的最新資料新增至 BigQuery。
+您可以使用 Cloud Storage 連接器的 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)，將資料從 Cloud Storage 載入 BigQuery。您可以使用 BigQuery 資料移轉服務，安排週期性移轉工作，將 Cloud Storage 中的最新資料新增至 BigQuery。
 
 如要瞭解 Cloud Storage 移轉作業的運作方式，請參閱「[Cloud Storage 資料移轉簡介](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw)」。
 
@@ -24,10 +24,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 從 Cloud Storage 到 BigQuery 的週期性資料移轉作業有下列限制：
 
-* 所有符合萬用字元或資料移轉執行階段參數定義模式的檔案，*都必須*與您為目的地資料表定義的結構定義相同，否則移轉作業會失敗。如果資料表結構定義在執行期間有所變更，也會導致移轉作業失敗。
+* 所有符合萬用字元或資料移轉執行階段參數定義模式的檔案，*都必須*與您為目的地資料表定義的結構定義相同，否則移轉作業會失敗。如果資料表結構定義在執行期間發生變更，也會導致移轉作業失敗。
 * 由於 [Cloud Storage 物件可以建立版本](https://docs.cloud.google.com/storage/docs/object-versioning?hl=zh-tw)，因此請務必注意，BigQuery 資料移轉不支援封存的 Cloud Storage 物件。物件必須處於使用中狀態才能轉移。
 * 與[從 Cloud Storage 到 BigQuery 的個別資料載入](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage?hl=zh-tw)不同，對於持續進行的資料移轉，您必須先建立目的地資料表，再設定移轉作業。如果是 CSV 和 JSON 檔案，您也必須預先定義[資料表結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。BigQuery 無法在週期性資料移轉程序中建立資料表。
-* 根據預設，Cloud Storage 的資料移轉作業會將「Write preference」(寫入偏好設定) 參數設為 `APPEND`。在這種模式下，未經修改的檔案只能載入 BigQuery 一次。如果檔案的 `last modification time` 屬性更新，系統會重新載入檔案。
+* 根據預設，從 Cloud Storage 移轉資料時，**寫入偏好設定**參數會設為 `APPEND`。在這種模式下，未經修改的檔案只能載入 BigQuery 一次。如果檔案的 `last modification time` 屬性更新，系統會重新載入檔案。
 * 如果在資料移轉期間修改 Cloud Storage 檔案，BigQuery 資料移轉服務不保證所有檔案都會移轉，或只移轉一次。
 * 從 Cloud Storage bucket 將資料載入 BigQuery 時，須遵守下列限制：
 
@@ -42,17 +42,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   + [Avro 限制](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-avro?hl=zh-tw#limitations)
   + [巢狀與重複資料的限制](https://docs.cloud.google.com/bigquery/docs/nested-repeated?hl=zh-tw#limitations)
 
-## 間隔下限
+## 最短間隔
 
 * 系統會立即擷取來源檔案進行資料移轉，沒有最短檔案存在時間限制。
 * 週期性資料移轉作業之間的最短間隔時間為 15 分鐘。週期性資料移轉作業的預設間隔為每 24 小時一次。
-* 您可以設定[事件導向移轉](https://docs.cloud.google.com/bigquery/docs/event-driven-transfer?hl=zh-tw)，自動排定較短時間間隔的資料移轉作業。
+* 您可以設定[事件導向移轉](https://docs.cloud.google.com/bigquery/docs/event-driven-transfer?hl=zh-tw)，自動排定較短間隔的資料移轉作業。
 
 ## 事前準備
 
 建立 Cloud Storage 資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成「[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)」中的所有必要操作。
+* 確認您已完成「[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)」中的所有必要動作。
 * 請擷取您的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw#google-cloud-storage-uri)。
 * 請[建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存您的資料。
 * [建立資料移轉的目的地資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create_an_empty_table_with_a_schema_definition)，並指定結構定義。您可以建立 BigQuery 資料表或[建立 Iceberg 代管資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-tables?hl=zh-tw#create-iceberg-tables)。
@@ -88,7 +88,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### 必要的 Cloud Storage 角色
 
-您必須具備個別 bucket 或更高層級的 `storage.objects.get` 權限。如果使用 URI [萬用字元](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw#wildcard-support)，則必須具備 `storage.objects.list` 權限。如要在每次成功移轉後刪除來源檔案，您也需要 `storage.objects.delete` 權限。預先定義的 `storage.objectAdmin` [IAM 角色](https://docs.cloud.google.com/storage/docs/access-control/iam-roles?hl=zh-tw)包含所有這些權限。
+您必須具備個別 bucket 或更高層級的 `storage.objects.get` 權限。如果使用 URI [萬用字元](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw#wildcard-support)，則必須具備 `storage.objects.list` 權限。如要在每次成功移轉後刪除來源檔案，您也需要 `storage.objects.delete` 權限。`storage.objectAdmin` 預先定義的 [IAM 角色](https://docs.cloud.google.com/storage/docs/access-control/iam-roles?hl=zh-tw)包含所有這些權限。
 
 ## 設定 Cloud Storage 轉移作業
 
@@ -122,7 +122,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    3. 「Write preference」(寫入偏好設定) 提供下列選項：
 
       * 「APPEND」(附加)：逐步將新的資料附加至現有目的地資料表。「Write preference」(寫入偏好設定) 的預設值為「APPEND」(附加)。
-      * **MIRROR**：每次資料移轉時，覆寫目的地資料表資料。
+      * **MIRROR**：每次執行資料移轉作業時，覆寫目的地資料表中的資料。
 
       如要進一步瞭解 BigQuery 資料移轉服務如何使用「APPEND」(附加) 或「MIRROR」(建立鏡像) 來擷取資料，請參閱 [Cloud Storage 移轉作業資料擷取](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw#data-ingestion)的相關說明。
       如要進一步瞭解 `writeDisposition` 欄位，請參閱 [`JobConfigurationLoad`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobconfigurationload)。
@@ -138,7 +138,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
             * 如果將這個欄位留空，ORC 的預設資料類型為 `NUMERIC,STRING`，其他檔案格式則為 `NUMERIC`。
             * 這個欄位不得含有重複的資料類型。
             * 您在這個欄位提供資料類型時採用的順序不會有影響。
-      2. 如要在移轉資料時，捨棄不符合目的地資料表結構定義的資料，請勾選「JSON, CSV」(JSON、CSV) 底下的「Ignore unknown values」(略過不明的值) 方塊。
+      2. 如要在資料移轉時，捨棄不符合目的地資料表結構定義的資料，請勾選「JSON, CSV」(JSON、CSV) 底下的「Ignore unknown values」(略過不明的值) 方塊。
       3. 如果您希望資料移轉作業將 Avro 邏輯類型轉換為對應的 BigQuery 資料類型，請在「AVRO」底下勾選「Use avro logical types」方塊。預設會忽略多數類型的 `logicalType` 屬性，並改用基礎 Avro 類型。
       4. 在「CSV」**CSV** 下方：
 
@@ -157,7 +157,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    1. 按一下啟用電子郵件通知的切換開關。啟用這個選項之後，若移轉失敗，資料移轉設定的擁有者會收到電子郵件通知。
    2. 在「Select a Pub/Sub topic」(選取 Pub/Sub 主題) 選取[主題](https://docs.cloud.google.com/pubsub/docs/overview?hl=zh-tw#types)名稱，或是點選「Create a topic」(建立主題)。這個選項會針對移轉作業設定 Pub/Sub 執行[通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)。
-10. 選用步驟：如果您使用 [CMEK](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)，請在「Advanced options」(進階選項) 部分選取「Customer-managed key」(客戶管理的金鑰)，畫面隨即會列出可用的 CMEK 供您選擇。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定移轉作業加密金鑰](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer?hl=zh-tw#CMEK)」一文。
+10. 選用步驟：如果您使用 [CMEK](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)，請在「Advanced options」(進階選項) 部分選取「Customer-managed key」(客戶管理的金鑰)，畫面隨即會列出可用的 CMEK 供您選擇。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱[指定移轉作業加密金鑰](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer?hl=zh-tw#CMEK)的相關說明。
 11. 按一下「儲存」。
 
 ### bq
@@ -171,7 +171,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 選用標記：
 
-* `--destination_kms_key`：如果您使用客戶自行管理的加密金鑰 (CMEK) 進行這項資料移轉作業，請指定 Cloud KMS 金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定移轉作業加密金鑰](#CMEK)」。
+* `--destination_kms_key`：如果您在這項資料移轉作業中使用客戶自行管理的加密金鑰 (CMEK)，請指定 Cloud KMS 金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定移轉作業加密金鑰](#CMEK)」一文。
 * `--service_account_name`：指定要用於 Cloud Storage 移轉驗證的服務帳戶，而非使用者帳戶。
 
 使用 bq 指令列工具設定 Cloud Storage 資料移轉作業時，須遵守下列限制：
@@ -199,4 +199,4 @@ bq mk \
 * DATA\_SOURCE 是資料來源，例如 `google_cloud_storage`。
 * NAME 是資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 * DATASET 是移轉設定的目標資料集。
-* DESTINATION\_KEY：[Cloud KMS 金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)，例如 `projects/`
+* DESTINATION\_KEY：[Cloud KMS 金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)，例如 `projects/project_name/locations/us/keyRings/key_ring_name/cryptoKeys/k`

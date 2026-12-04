@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -781,6 +782,7 @@ limit 30;
 * 了解如何使用 [`AI.SEARCH` 函数](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search?hl=zh-cn)执行语义搜索。
 * 详细了解 [`CREATE VECTOR INDEX` 语句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-cn#create_vector_index_statement)。
 * 试用[使用向量搜索来搜索嵌入](https://docs.cloud.google.com/bigquery/docs/vector-search?hl=zh-cn)教程。
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,13 +10,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 管理移轉作業
 
-BigQuery 資料移轉服務可讓您檢查執行記錄、更新配置設定和憑證，或停用及刪除移轉作業，確保資料管道保持最新狀態。如要載入排程以外的過往檔案，您也可以[手動觸發現有移轉作業](#manually_trigger_a_transfer)，也就是啟動*補充執行作業*。
+BigQuery 資料移轉服務可讓您檢查執行記錄、更新設定和憑證，或停用及刪除移轉作業，確保資料管道保持最新狀態。如要載入排程以外的過往檔案，您也可以[手動觸發現有移轉作業](#manually_trigger_a_transfer)，也就是啟動*補充執行作業*。
 
 ## 查看轉移作業
 
@@ -24,11 +25,11 @@ BigQuery 資料移轉服務可讓您檢查執行記錄、更新配置設定和�
 
 ### 必要的角色
 
-如要取得查看移轉作業詳細資料所需的權限，請要求管理員授予您專案的 [BigQuery 使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.user)  (`roles/bigquery.user`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得查看移轉作業詳細資料所需的權限，請要求管理員授予您專案的 [BigQuery 使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.user) (`roles/bigquery.user`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 您或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，取得必要權限。
 
-此外，如要透過 Google Cloud 控制台查看記錄訊息，您必須具備查看 Cloud Logging 資料的權限。記錄檢視器角色 (`roles/logging.viewer`) 可讓您以唯讀方式存取 Logging 的所有功能。如要進一步瞭解適用於雲端記錄資料的 Identity and Access Management (IAM) 權限和角色，請參閱 Cloud Logging [存取控管指南](https://docs.cloud.google.com/logging/docs/access-control?hl=zh-tw)。
+此外，如要透過 Google Cloud 控制台查看記錄訊息，您必須具備查看 Cloud Logging 資料的權限。「記錄檢視器」角色 (`roles/logging.viewer`) 可讓您以唯讀方式存取 Logging 的所有功能。如要進一步瞭解適用於雲端記錄資料的 Identity and Access Management (IAM) 權限和角色，請參閱 Cloud Logging [存取控管指南](https://docs.cloud.google.com/logging/docs/access-control?hl=zh-tw)。
 
 如要進一步瞭解 BigQuery 資料移轉服務中的 IAM 角色，請參閱「[存取控管](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
@@ -42,7 +43,7 @@ BigQuery 資料移轉服務可讓您檢查執行記錄、更新配置設定和�
 
 1. 前往「資料移轉」頁面。
 
-   [前往「資料移轉」頁面](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
+   [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
 2. 選取要查看詳細資料的轉移作業。
 3. 如要查看移轉設定和資料來源詳細資料，請按一下「Transfer details」(移轉作業詳細資料) 頁面上的「Configuration」(設定)。以下範例顯示 Google Ads 移轉作業的設定屬性：
 
@@ -56,7 +57,7 @@ bq show \
 --transfer_config resource_name
 ```
 
-將 `resource_name` 替換為移轉作業的資源名稱 (也稱為移轉設定)。如果您不知道移轉作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#list_transfer_configurations) 尋找資源名稱。
+將 `resource_name` 替換為移轉作業的資源名稱 (也稱為移轉設定)。如果您不知道移轉作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#list_transfer_configurations) 找出資源名稱。
 
 例如，輸入下列指令，即可顯示 `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7` 的移轉設定。
 
@@ -115,7 +116,7 @@ public class GetTransferConfigInfo {
 
 1. 在 Google Cloud 控制台中，前往「Data transfers」(資料移轉) 頁面。
 
-   [前往「資料移轉」頁面](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
+   [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
 2. 如果專案中有任何移轉設定，資料移轉清單會顯示移轉設定清單。
 
 ### bq
@@ -124,7 +125,7 @@ public class GetTransferConfigInfo {
 
 如要列出特定資料來源的移轉設定，請提供 `--filter` 旗標。
 
-如要以分頁格式查看特定數量的移轉設定，請提供 `--max_results` 旗標來指定移轉數量。指令會傳回您使用 `--page_token` 旗標提供的頁面權杖，以查看後續 n 項設定。如果省略 `--max_results`，系統最多會傳回 1000 項設定，且 `--max_results` 不接受大於 1000 的值。如果專案有超過 1000 項設定，請使用 `--max_results` 和 `--page_token` 逐一查看。
+如要以分頁格式查看特定數量的移轉設定，請提供 `--max_results` 旗標來指定移轉數量。指令會傳回您使用 `--page_token` 旗標提供的頁面權杖，以查看接下來的 n 項設定。如果省略 `--max_results`，系統最多會傳回 1000 項設定，且 `--max_results` 不接受大於 1000 的值。如果專案有超過 1000 項設定，請使用 `--max_results` 和 `--page_token` 逐一查看所有設定。
 
 ```
 bq ls \
@@ -140,16 +141,16 @@ bq ls \
 * `location` 是移轉設定的位置。[位置](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw#supported_regions)是在建立移轉作業時指定。
 * `project_id` 是您的專案 ID。
 * `integer` 是每頁顯示的結果數。
-* `data_sources` 是下列一或多個值：
+* `data_sources` 是下列一或多個項目：
   + `amazon_s3` - [Amazon S3 資料移轉](https://docs.cloud.google.com/bigquery/docs/s3-transfer?hl=zh-tw#bq)
   + `azure_blob_storage` - [Azure Blob 儲存體資料移轉](https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer?hl=zh-tw#bq)
   + `dcm_dt` - [Campaign Manager 資料移轉](https://docs.cloud.google.com/bigquery/docs/doubleclick-campaign-transfer?hl=zh-tw#set_up_a_campaign_manager_transfer)
   + `google_cloud_storage` - [Cloud Storage 資料移轉](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer?hl=zh-tw#set_up_a_cloud_storage_transfer)
-  + `cross_region_copy` - [資料集複製](https://docs.cloud.google.com/bigquery/docs/copying-datasets?hl=zh-tw)
+  + `cross_region_copy` - [複製資料集](https://docs.cloud.google.com/bigquery/docs/copying-datasets?hl=zh-tw)
   + `dfp_dt`- [Google Ad Manager 資料移轉](https://docs.cloud.google.com/bigquery/docs/doubleclick-publisher-transfer?hl=zh-tw#set_up_a_google_ad_manager_transfer)
   + `displayvideo`- [Display & Video 360 資料移轉](https://docs.cloud.google.com/bigquery/docs/display-video-transfer?hl=zh-tw)
   + `google_ads` - [Google Ads 廣告資料移轉](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw)
-  + `merchant_center` - [Google Merchant Center 資料移轉作業](https://docs.cloud.google.com/bigquery/docs/merchant-center-transfer-schedule-transfers?hl=zh-tw)
+  + `merchant_center` - [Google Merchant Center 資料移轉](https://docs.cloud.google.com/bigquery/docs/merchant-center-transfer-schedule-transfers?hl=zh-tw)
   + `mysql` - [MySQL 資料移轉](https://docs.cloud.google.com/bigquery/docs/mysql-transfer?hl=zh-tw#set-up-a-mysql-data-transfer)
   + `play` - [Google Play 資料移轉](https://docs.cloud.google.com/bigquery/docs/play-transfer?hl=zh-tw#setup-transfer)
   + `scheduled_query` - [排定查詢資料移轉作業](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)
@@ -162,7 +163,7 @@ bq ls \
 
 範例：
 
-輸入下列指令，顯示您預設專案中所有位於美國的移轉設定。輸出內容由 `--format` 旗標控制。
+輸入下列指令，顯示您預設專案中所有位於美國的移轉設定。輸出內容是由 `--format` 旗標控制。
 
 ```
 bq ls \
@@ -213,7 +214,7 @@ bq ls \
 
 ### API
 
-請使用 [`projects.locations.transferConfigs.list`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/list?hl=zh-tw) 方法，並透過 `parent` 參數提供專案 ID。
+使用 [`projects.locations.transferConfigs.list`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/list?hl=zh-tw) 方法，並透過 `parent` 參數提供專案 ID。
 
 ### Java
 
@@ -311,8 +312,8 @@ def list_transfer_configs(project_id: str, location: str) -> None:
 
 1. 在 Google Cloud 控制台中，前往「Data transfers」(資料移轉) 頁面。
 
-   [前往「資料移轉」頁面](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
-2. 在資料移轉作業清單中，按一下移轉作業。
+   [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
+2. 在資料移轉清單中，按一下轉入。
 3. 您會看到所選移轉作業的「RUN HISTORY」(執行記錄) 頁面。
 
 ### bq
@@ -320,9 +321,9 @@ def list_transfer_configs(project_id: str, location: str) -> None:
 如要列出特定移轉設定的移轉作業，請輸入 `bq
 ls` 指令並提供 `--transfer_run` 旗標。您也可以提供 `--project_id` 旗標來指定特定專案。如果 resource\_name 不含專案資訊，則會使用 `--project_id` 值。如未指定 `--project_id`，系統會使用預設專案。`--format` 旗標可用來控制輸出格式。
 
-如要查看特定數量的移轉作業，請提供 `--max_results` 旗標。指令會傳回您使用 `--page_token` 旗標提供的頁面權杖，以查看接下來的 n 個設定。
+如要查看特定數量的移轉作業，請提供 `--max_results` 旗標。指令會傳回您使用 `--page_token` 旗標提供的頁面權杖，以查看後續 n 項設定。
 
-如要根據執行狀態列出移轉作業，請提供 `--filter` 旗標。
+如要根據執行狀態列出移轉作業執行作業，請提供 `--filter` 旗標。
 
 ```
 bq ls \
@@ -345,11 +346,11 @@ resource_name
   + `PENDING`
   + `RUNNING`
   + `CANCELLED`
-* `resource_name` 是移轉作業的資源名稱 (也稱為移轉設定)。如果不知道移轉作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#list_transfer_configurations) 尋找資源名稱。
+* `resource_name` 是移轉作業的資源名稱 (也稱為移轉設定)。如果您不知道轉移作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#list_transfer_configurations) 尋找資源名稱。
 
 範例：
 
-輸入下列指令，顯示移轉設定 `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7` 最近 3 次的執行作業。輸出內容由 `--format` 旗標控制。
+輸入下列指令，顯示移轉設定 `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7` 的最近 3 次執行作業。輸出內容是由 `--format` 旗標控制。
 
 ```
 bq ls \
@@ -372,7 +373,7 @@ bq ls \
 projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7
 ```
 
-輸入下列指令，顯示移轉設定 `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7` 所有失敗的執行作業。
+輸入下列指令，顯示移轉設定 `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7` 的所有失敗執行作業。
 
 ```
 bq ls \
@@ -435,11 +436,11 @@ public class RunHistory {
 
 1. 在 Google Cloud 控制台中，前往「Data transfers」(資料移轉) 頁面。
 
-   [前往「資料移轉」頁面](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
-2. 在資料移轉作業清單中，按一下移轉作業。
+   [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
+2. 在資料移轉清單中，按一下轉入。
 3. 您會看到所選移轉作業的「RUN HISTORY」(執行記錄) 頁面。
 4. 按一下個別移轉作業執行，系統會開啟該移轉作業執行的「Run details」(執行詳細資料) 面板。
-5. 在「Run details」(執行作業詳細資料) 中，記下所有錯誤訊息。與 Cloud Customer Care 團隊聯絡時，您必須提供這項資訊。執行作業詳細資料也包含記錄訊息和警告。
+5. 在「Run details」(執行作業詳細資料) 中，記下所有錯誤訊息。與 Cloud Customer Care 團隊聯絡時，您需要提供這項資訊。執行作業詳細資料也包含記錄訊息和警告。
 
 ### bq
 
@@ -464,9 +465,9 @@ bq show \
 projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7/runs/1a2b345c-0000-1234-5a67-89de1f12345g
 ```
 
-如要查看轉移作業執行的轉移記錄訊息，請輸入 `bq ls` 指令並加上 `--transfer_log` 旗標。您可以使用 `--message_type` 標記，依類型篩選記錄訊息。
+如要查看移轉作業執行的移轉記錄訊息，請輸入 `bq ls` 指令並加上 `--transfer_log` 旗標。您可以使用 `--message_type` 標記，依類型篩選記錄訊息。
 
-如要查看特定數量的記錄訊息，請提供 `--max_results` 旗標。指令會傳回您使用 `--page_token` 旗標提供的頁面權杖，以查看後續 n 則訊息。
+如要查看特定數量的記錄訊息，請提供 `--max_results` 旗標。指令會傳回您使用 `--page_token` 旗標提供的頁面權杖，以便查看後續 n 則訊息。
 
 ```
 bq ls \
@@ -506,7 +507,7 @@ bq ls \
 projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7/runs/1a2b345c-0000-1234-5a67-89de1f12345g
 ```
 
-輸入下列指令，僅查看移轉作業 `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7/runs/1a2b345c-0000-1234-5a67-89de1f12345g` 的錯誤訊息。
+輸入下列指令，僅查看移轉作業執行的錯誤訊息 `projects/myproject/locations/us/transferConfigs/1234a123-1234-1a23-1be9-12ab3c456de7/runs/1a2b345c-0000-1234-5a67-89de1f12345g`。
 
 ```
 bq ls \
@@ -558,11 +559,11 @@ public class RunDetails {
 
 ## 修改轉移作業
 
-您可以修改現有移轉作業，方法包括編輯移轉設定中的資訊、更新附加至移轉設定的使用者憑證，以及停用或刪除移轉作業。
+您可以修改現有的移轉作業，方法包括編輯移轉設定中的資訊、更新附加至移轉設定的使用者憑證，以及停用或刪除移轉作業。
 
 ### 必要的角色
 
-如要取得修改移轉作業所需的權限，請要求管理員授予您專案的 [BigQuery 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.admin)  (`roles/bigquery.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得修改移轉作業所需的權限，請要求管理員授予您專案的 [BigQuery 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.admin) (`roles/bigquery.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 您或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，取得必要權限。
 
@@ -584,13 +585,13 @@ public class RunDetails {
 
 1. 在 Google Cloud 控制台中，前往「Data transfers」(資料移轉) 頁面。
 
-   [前往「資料移轉」頁面](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
-2. 在資料移轉作業清單中，按一下移轉作業。
+   [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
+2. 在資料移轉清單中，按一下轉入。
 3. 按一下「EDIT」(編輯)，更新移轉設定。
 
 ### bq
 
-輸入 [`bq update` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_update)，使用 `--transfer_config` 旗標提供移轉設定的資源名稱，並提供 `--display_name`、`--params`、`--refresh_window_days`、`--schedule` 或 `--target_dataset` 旗標。您可以視需要為[排定的查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)或 [Cloud Storage](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw) 移轉作業提供 `--destination_kms_key` 旗標。
+輸入 [`bq update` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_update)，使用 `--transfer_config` 旗標提供移轉設定的資源名稱，並提供 `--display_name`、`--params`、`--refresh_window_days`、`--schedule` 或 `--target_dataset` 旗標。您可以視需要為[排定查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)或 [Cloud Storage](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw) 移轉作業提供 `--destination_kms_key` 旗標。
 
 ```
 bq update \
@@ -614,9 +615,9 @@ RESOURCE_NAME
 * DATASET\_ID：移轉設定的目標資料集。
 * DESTINATION\_KEY：[Cloud KMS 金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)，例如 `projects/project_name/locations/us/keyRings/key_ring_name/cryptoKeys/key_name`。CMEK 僅適用於[排定的查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)或 [Cloud Storage](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer-overview?hl=zh-tw) 移轉作業。
 * SERVICE\_ACCOUNT：指定要與這項移轉作業搭配使用的服務帳戶。
-* RESOURCE\_NAME：移轉作業的資源名稱 (也稱為移轉設定)。如果不知道轉移作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#list_transfer_configurations) 找出資源名稱。
+* RESOURCE\_NAME：移轉作業的資源名稱 (也稱為移轉設定)。如果您不知道轉移作業的資源名稱，請使用 [`bq ls --transfer_config --transfer_location=location`](#list_transfer_configurations) 找出資源名稱。
 
-**注意：** 您無法使用 bq 工具更新通知設定。
+**注意：**您無法使用 bq 工具更新通知設定。
 
 範例：
 
@@ -757,10 +758,10 @@ def update_transfer_config(
 1. 在 Google Cloud 控制台中，以要轉移擁有權的使用者身分登入。
 2. 前往「資料移轉」頁面。
 
-   [前往「資料移轉」頁面](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
-3. 在資料移轉作業清單中，按一下要查看的移轉作業。
+   [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
+3. 在資料移轉作業清單中，按一下轉入作業。
 4. 按一下「更多」選單，然後選取「更新憑證」。
-5. 按一下「Allow」(允許)，授予 BigQuery 資料移轉服務權限，以便查看報表資料，以及存取和管理 BigQuery 中的資料。
+5. 按一下「Allow」(允許)，授予 BigQuery 資料移轉服務權限，允許查看報表資料，以及存取和管理 BigQuery 中的資料。
 
 ### bq
 
@@ -882,7 +883,7 @@ print("Updated config: '{}'".format(transfer_config.name))
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 按一下 [Transfers] (傳輸作業)。
 3. 在「Transfers」(移轉作業) 頁面中，按一下清單中要停用的移轉作業。
-4. 按一下「停用」。如要重新啟用移轉作業，請按一下「啟用」。
+4. 按一下「停用」。如要重新啟用轉移作業，請按一下「啟用」。
 
 ### bq
 
@@ -919,5 +920,5 @@ public class DisableTransferConfig {
     disableTransferConfig(transferConfig, updateMask);
   }
 
-  public static void disableTransferConfig(TransferConfig transferConfig,
+  public static void disableTransferConfig(TransferConfig transferConfig<
 ```

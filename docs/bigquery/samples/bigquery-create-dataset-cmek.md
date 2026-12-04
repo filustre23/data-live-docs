@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -6,9 +6,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * [BigQuery](https://docs.cloud.google.com/bigquery/docs?hl=zh-tw)
 * [範例](https://docs.cloud.google.com/bigquery/docs/samples?hl=zh-tw)
 
-# 使用客戶管理的加密金鑰建立資料集 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用客戶管理的加密金鑰建立資料集 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-下列範例會建立名為 `mydataset` 的資料集，並使用 `google\_kms\_crypto\_key` 和 `google\_kms\_key\_ring` 資源，為資料集指定 Cloud Key Management Service 金鑰。執行這個範例前，請務必啟用 Cloud Key Management Service API。
+下列範例會建立名為 `mydataset` 的資料集，並使用 `google\_kms\_crypto\_key` 和 `google\_kms\_key\_ring` 資源，為資料集指定 Cloud Key Management Service 金鑰。必須先啟用 Cloud Key Management Service API，才能執行這個範例。
 
 ## 深入探索
 

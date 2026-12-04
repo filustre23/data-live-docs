@@ -553,4 +553,82 @@ BigQuery views:
     Video\_customer\_id  
     VideoNonClickStats\_customer\_id
 
-AdWords
+AdWords report (deprecated):
+:   [Video Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/video-performance-report)
+
+BigQuery AdWords tables (deprecated):
+:   p\_VideoBasicStats\_customer\_id  
+    p\_VideoConversionStats\_customer\_id  
+    p\_VideoStats\_customer\_id  
+    p\_Video\_customer\_id  
+    p\_VideoNonClickStats\_customer\_id
+
+### Geography and click reports
+
+The following reports present detailed metrics on user geography and
+click-level data.
+
+#### Click performance report
+
+Google Ads API resource (v26.0.0):
+:   [Click View](https://developers.google.com/google-ads/api/fields/v26/click_view)
+
+Google Ads table:
+:   p\_ads\_ClickStats\_customer\_id
+
+BigQuery view:
+:   ClickStats\_customer\_id
+
+AdWords report (deprecated):
+:   [Click Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/click-performance-report)
+
+BigQuery AdWords table (deprecated):
+:   p\_ClickStats\_customer\_id
+
+#### Geo performance report
+
+Google Ads API resource (v26.0.0):
+:   [Geographic View](https://developers.google.com/google-ads/api/fields/v26/geographic_view)
+
+Google Ads tables:
+:   p\_ads\_GeoConversionStats\_customer\_id  
+    p\_ads\_GeoStats\_customer\_id
+
+BigQuery views:
+:   GeoConversionStats\_customer\_id  
+    GeoStats\_customer\_id
+
+AdWords report (deprecated):
+:   [Geo Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/geo-performance-report)
+
+BigQuery AdWords tables (deprecated):
+:   p\_GeoConversionStats\_customer\_id  
+    p\_GeoStats\_customer\_id
+
+### Attribute and label tables
+
+The following tables provide mapping information for attribute settings and
+label assignments, such as CampaignLabel, AdGroupLabel, and AdGroupBidModifier.
+
+#### Ad group bid modifier
+
+Google Ads API resource (v26.0.0):
+:   [Ad Group Bid Modifier](https://developers.google.com/google-ads/api/fields/v26/ad_group_bid_modifier)
+
+Google Ads table:
+:   AdGroupBidModifier
+
+#### Ad group ad label
+
+Google Ads API resource (v26.0.0):
+:   [Ad Group Ad Label](https://developers.google.com/google-ads/api/fields/v26/ad_group_ad_label)
+
+Google Ads table:
+:   AdGroupAdLabel
+
+#### Campaign label
+
+Google Ads API resource (v26.0.0):
+:   [Campaign Label](https://developers.google.com/google-ads/api/fields/v26/campaign_label)
+
+Google Ads t

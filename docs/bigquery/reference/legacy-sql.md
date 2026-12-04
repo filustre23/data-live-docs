@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 舊版 SQL 語法、函式和運算子
 
@@ -239,5 +240,3 @@ BigQuery 支援在每個 `FROM` 子句中使用多個 `JOIN` 運算子。後續�
 BigQuery 支援 `INNER`、`[FULL|RIGHT|LEFT] OUTER` 和 `CROSS JOIN` 作業。如未指定，預設值為 `INNER`。
 
 `CROSS JOIN` 作業不允許 `ON` 子句。`CROSS JOIN` 可能會傳回大量資料，導致查詢速度緩慢、效率不彰，或超出每項查詢允許的資源上限。這類查詢會發生錯誤。建議盡可能使用不含 `CROSS JOIN` 的查詢。舉例來說，`CROSS JOIN` 通常用於[視窗函式](#windowfunctions)更有效率的地方。
-
-##### EACH 修飾符

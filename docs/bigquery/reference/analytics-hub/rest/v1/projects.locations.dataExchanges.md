@@ -65,12 +65,13 @@ Data Clean Room (DCR), used for privacy-safe and secured data sharing.
 
 | JSON representation |
 | --- |
-| ``` {   "singleSelectedResourceSharingRestriction": boolean,   "singleLinkedDatasetPerCleanroom": boolean } ``` |
+| ``` {   "singleSelectedResourceSharingRestriction": boolean,   "singleLinkedDatasetPerCleanroom": boolean,   "secureDcrEnabled": boolean } ``` |
 
 | Fields | |
 | --- | --- |
 | `singleSelectedResourceSharingRestriction` | `boolean`  Output only. If True, this DCR restricts the contributors to sharing only a single resource in a Listing. And no two resources should have the same IDs. So if a contributor adds a view with a conflicting name, the CreateListing API will reject the request. if False, the data contributor can publish an entire dataset (as before). This is not configurable, and by default, all new DCRs will have the restriction set to True. |
 | `singleLinkedDatasetPerCleanroom` | `boolean`  Output only. If True, when subscribing to this DCR, it will create only one linked dataset containing all resources shared within the cleanroom. If False, when subscribing to this DCR, it will create 1 linked dataset per listing. This is not configurable, and by default, all new DCRs will have the restriction set to True. |
+| `secureDcrEnabled` | `boolean`  Optional. If true, this DCR is a secure DCR: every listing in this DCR is hidden in the subscriber's linked dataset (`Listing.allow_only_metadata_sharing` is set to true and cannot be changed), so the shared tables and views can only be queried through approved query templates. If false, listings follow the regular DCR behavior. If not specified when the DCR is created, defaults to true. This field cannot be updated. |
 
 | Methods | |
 | --- | --- |
@@ -88,15 +89,16 @@ Data Clean Room (DCR), used for privacy-safe and secured data sharing.
 
 
 
+
 Send feedback
 
 Except as otherwise noted, the content of this page is licensed under the [Creative Commons Attribution 4.0 License](https://creativecommons.org/licenses/by/4.0/), and code samples are licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). For details, see the [Google Developers Site Policies](https://developers.google.com/site-policies). Java is a registered trademark of Oracle and/or its affiliates.
 
-Last updated 2026-08-28 UTC.
+Last updated 2026-12-02 UTC.
 
 
 
 
 Need to tell us more?
 
-[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-08-28 UTC."],[],[]]
+[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-02 UTC."],[],[]]

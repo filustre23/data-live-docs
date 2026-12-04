@@ -9,6 +9,7 @@ Google 会使用 AI 技术将内容翻译成您偏好的语言。AI 翻译可能
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -392,6 +393,7 @@ ON top_brands.brand = products.brand AND
 ## 后续步骤
 
 * 如需详细了解新版畅销商品报告，请参阅 [Google Merchant Center 畅销商品表](https://docs.cloud.google.com/bigquery/docs/merchant-center-best-sellers-schema?hl=zh-cn)。
+
 
 
 

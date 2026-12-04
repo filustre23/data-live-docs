@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立邏輯檢視表
 
@@ -36,13 +37,13 @@ BigQuery 資料檢視有下列幾項限制：
   + [update](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/update?hl=zh-tw) 或 [patch](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch?hl=zh-tw) API 方法。
 * 在定義檢視表的 SQL 查詢中，不得包含 temporary user-defined function 或臨時資料表。
 * 您無法在 [Wildcard 資料表](https://docs.cloud.google.com/bigquery/docs/querying-wildcard-tables?hl=zh-tw)查詢中參照檢視表。
-* 邏輯檢視表無法繼承或明確定義[參數化資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#parameterized_data_types) (例如 `STRING(n)`)，因為只有基礎資料表資料欄和指令碼變數支援參數化資料類型。
+* 邏輯檢視表無法繼承或明確定義[參數化資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#parameterized_data_types) (例如 `STRING(n)`)，因為參數化資料類型僅支援基礎資料表資料欄和指令碼變數。
 
 如要瞭解檢視表適用的配額和限制，請參閱「[檢視表限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#view_limits)」。
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件各項工作所需的權限。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備必要權限，可執行本文件中的各項工作。
 
 ### 所需權限
 
@@ -88,12 +89,12 @@ BigQuery 資料檢視有下列幾項限制：
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 按一下 add\_box「SQL query」(SQL 查詢)。
+2. 點選「add\_box SQL 查詢」。
 3. 在查詢編輯器中，輸入有效的 SQL 查詢。
 
    或者，您也可以[開啟已儲存的查詢](https://docs.cloud.google.com/bigquery/docs/work-with-saved-queries?hl=zh-tw#open_a_saved_query_version_as_a_new_query)。
-4. 依序點選
-   **「儲存」>「儲存 view」**。
+4. 依序點選「
+   **儲存」>「儲存檢視畫面」**。
 5. 在「Save view」(儲存檢視表) 對話方塊中：
 
    * 在「Project」(專案) 選單中，選取要儲存檢視表的專案。
@@ -131,7 +132,7 @@ BigQuery 資料檢視有下列幾項限制：
 
 ### bq
 
-使用 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk)，並加上 `--view` 旗標。如果是 GoogleSQL 查詢，請新增 `--use_legacy_sql` 旗標並設為 `false`。部分選用參數包括 `--add_tags`、`--expiration`、`--description` 和 `--label`。如需完整的參數清單，請參閱 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk)參考資料。
+使用 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk)，並加上 `--view` 旗標。如果是 GoogleSQL 查詢，請新增 `--use_legacy_sql` 旗標，並將其設為 `false`。部分選用參數包括 `--add_tags`、`--expiration`、`--description` 和 `--label`。如需完整的參數清單，請參閱 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_mk)參考資料。
 
 如果查詢參照儲存在 Cloud Storage 或本機檔案中的外部 user-defined function (UDF) 資源，請使用 `--view_udf_resource` 旗標指定這些資源。本文不示範 `--view_udf_resource` 旗標。如要進一步瞭解如何使用 UDF，請參閱「[UDF](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw)」。
 
@@ -158,7 +159,7 @@ DATASET.VIEW
 * `INTEGER` 會設定檢視畫面的生命週期 (以秒為單位)。如果 `INTEGER` 為 `0`，檢視表就不會過期。如果不加入 `--expiration` 旗標，BigQuery 會使用資料集的預設資料表生命週期建立檢視表。
 * `DESCRIPTION` 是資料檢視的說明，會用引號括住。
 * `KEY_1:VALUE_1` 是代表[標籤](https://docs.cloud.google.com/bigquery/docs/adding-labels?hl=zh-tw)的鍵/值組合。重複使用 `--label` 旗標，即可指定多個標籤。
-* `KEY_2:VALUE_2` 是代表[標記](https://docs.cloud.google.com/bigquery/docs/labels?hl=zh-tw)的鍵/值組合。在同一個旗標下新增多個標記，並以半形逗號分隔鍵/值組合。
+* `KEY_2:VALUE_2` 是代表[標記](https://docs.cloud.google.com/bigquery/docs/labels?hl=zh-tw)的鍵/值組合。在同一個旗標下新增多個標記，並在鍵/值組合之間加上半形逗號。
 * `QUERY` 是有效查詢。
 * `PROJECT_ID` 是您的專案 ID (如果未設定預設專案)。
 * `DATASET` 是專案中的資料集。
@@ -254,7 +255,7 @@ resource "google_bigquery_table" "default" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -271,7 +272,7 @@ resource "google_bigquery_table" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -482,15 +483,16 @@ print(f"Created {view.table_type}: {str(view.reference)}")
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-20 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-20 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

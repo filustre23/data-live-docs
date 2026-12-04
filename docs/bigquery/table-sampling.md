@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -94,6 +95,7 @@ WHERE rand() < 0.1
 ## 表采样价格
 
 如果使用[按需结算](https://cloud.google.com/bigquery/pricing?hl=zh-cn#on_demand_pricing)，则需要为读取的采样数据付费。BigQuery 不会缓存包含 `TABLESAMPLE` 子句的查询的结果，因此每次执行都会从存储空间中读取数据。
+
 
 
 

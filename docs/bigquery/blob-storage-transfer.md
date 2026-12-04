@@ -35,10 +35,10 @@ Blob 儲存體資料移轉作業有下列限制：
 
 建立 Blob 儲存體資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)所需的所有動作。
 * 選擇現有的 BigQuery 資料集，或[建立新的資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存資料。
-* 選擇現有的 BigQuery 資料表，或[建立新的目的地資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create_an_empty_table_with_a_schema_definition)，用於資料移轉，並指定結構定義。目的地資料表的名稱必須符合[資料表命名規則](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#table_naming)，目的地資料表名稱也支援[參數](https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer-parameters?hl=zh-tw)。您可以建立 BigQuery 資料表或[建立 Iceberg 代管資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-tables?hl=zh-tw#create-iceberg-tables)。
-* 擷取 Blob 儲存體帳戶名稱、容器名稱、資料路徑 (選用) 和 SAS 權杖。如要瞭解如何使用共用存取簽章 (SAS) 授予 Blob Storage 存取權，請參閱「[共用存取簽章 (SAS)](https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer-intro?hl=zh-tw#shared-access-signature)」。
+* 選擇現有的 BigQuery 資料表，或[建立新的目的地資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create_an_empty_table_with_a_schema_definition)，用於資料移轉，並指定結構定義定義。目的地資料表的名稱必須符合[資料表命名規則](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#table_naming)，目的地資料表名稱也支援[參數](https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer-parameters?hl=zh-tw)。您可以建立 BigQuery 資料表或[建立 Iceberg 代管資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-tables?hl=zh-tw#create-iceberg-tables)。
+* 擷取 Blob 儲存體帳戶名稱、容器名稱、資料路徑 (選用) 和 SAS 權杖。如要瞭解如何使用共用存取簽章 (SAS) 授予 Blob 儲存體的存取權，請參閱「[共用存取簽章 (SAS)](https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer-intro?hl=zh-tw#shared-access-signature)」。
 * 如果您使用 Azure 儲存體防火牆限制 Azure 資源的存取權，請[將 BigQuery 資料移轉服務 worker 新增至允許的 IP 清單](https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer-intro?hl=zh-tw#ip_restrictions)。
 * 如要指定客戶自行管理的加密金鑰 (CMEK)，請確認[服務帳戶具備加密和解密權限](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#grant_permission)，且您有使用 CMEK 所需的 [Cloud KMS 金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定移轉作業加密金鑰](#CMEK)」一文。
 
@@ -145,7 +145,7 @@ bq mk \
 
 更改下列內容：
 
-* `PROJECT_ID`：(選用) 包含
+* `PROJECT_ID`：：(選用) 包含
   目標資料集的專案 ID。如未指定，系統會使用預設專案。
 * `DATA_SOURCE`: `azure_blob_storage`.
 * `DISPLAY_NAME`：資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
@@ -159,12 +159,12 @@ bq mk \
   + `sas_token`：必填，Azure SAS 權杖。
   + `file_format`：選用。要轉移的檔案類型：`CSV`、`JSON`、`AVRO`、`PARQUET` 或 `ORC`。預設值為 `CSV`。
   + `write_disposition`：選用。選取「`WRITE_APPEND`」可將資料附加至目的地資料表，選取「`WRITE_TRUNCATE`」則可覆寫目的地資料表中的資料。預設值為 `WRITE_APPEND`。
-  + `max_bad_records`：選用。允許的損壞記錄數量。預設值為 0。
+  + `max_bad_records`：選用。允許的錯誤記錄數量。預設值為 0。
   + `decimal_target_types`：選用。以半形逗號分隔的清單，內含來源資料內小數值可能轉換成的 SQL 資料類型。如果未提供這個欄位，ORC 的資料類型預設為 `NUMERIC,STRING`，其他檔案格式則為 `NUMERIC`。
   + `ignore_unknown_values`：選用。如果 `file_format` 不是 `JSON` 或 `CSV`，系統會忽略這個屬性。設為 `true` 即可接受含有與結構定義不符的值的資料列。
   + `field_delimiter`：選用，僅在 `file_format` 為 `CSV` 時適用。分隔欄位的字元。預設值為 `,`。
   + `skip_leading_rows`：選用，僅在 `file_format` 為 `CSV` 時適用。指出您不想匯入的標題列數。預設值為 0。
-  + `allow_quoted_newlines`：選用，且僅在 `file_format` 為 `CSV` 時適用。指出是否允許在引用的欄位中使用換行符號。
+  + `allow_quoted_newlines`：選用，僅在 `file_format` 為 `CSV` 時適用。指出是否允許在引用的欄位中使用換行符號。
   + `allow_jagged_rows`：選用，僅在 `file_format` 為 `CSV` 時適用。指出是否接受缺少結尾選用欄的資料列。系統會以 `NULL` 填入遺漏值。
 
 舉例來說，下列指令會建立名為 `mytransfer` 的 Blob 儲存體資料移轉作業：

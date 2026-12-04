@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,27 +10,28 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 取得檢視表的相關資訊
 
-本文說明如何在 BigQuery 中列出檢視區塊、取得相關資訊，以及查看中繼資料。
+本文說明如何在 BigQuery 中列出、取得及查看檢視表的中繼資料。
 
 ## 事前準備
 
-授予身分與存取權管理 (IAM) 角色，讓使用者擁有執行本文各項工作所需的權限。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備必要權限，可執行本文件中的各項工作。
 
 ## 清單檢視表
 
-列出檢視表的方法和列出資料表相同。
+列出檢視表的程序與列出資料表的程序相同。
 
 ### 所需權限
 
-如要列出資料集中的檢視表，您需要 `bigquery.tables.list` IAM 權限。
+如要列出資料集中的檢視表，您必須具備 `bigquery.tables.list` IAM 權限。
 
-下列每個預先定義的 IAM 角色都包含在資料集中列出檢視區塊所需的權限：
+下列每個預先定義的 IAM 角色都包含列出資料集中檢視表所需的權限：
 
 * `roles/bigquery.user`
 * `roles/bigquery.metadataViewer`
@@ -39,9 +40,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * `roles/bigquery.dataEditor`
 * `roles/bigquery.admin`
 
-如要進一步瞭解 BigQuery 中的 IAM 角色和權限，請參閱[預先定義的角色與權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)一文。
+如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
-### 列出資料集中的檢視表
+### 列出資料集內的檢視表
 
 如何列出資料集中的檢視表：
 
@@ -50,13 +51,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 1. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-2. 在「Explorer」窗格中展開專案，按一下「Datasets」(資料集)，然後選取資料集。
-3. 依序點選「總覽」**>「表格」**。捲動清單來檢視該資料集中的檢視區塊，資料表和檢視表會分別以**類型**資料欄中的值呈現。
+2. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+3. 依序點選**「總覽」>「表格」**。捲動清單，查看資料集中的檢視表。資料表和檢視表可透過「Type」(類型) 欄中的值來識別。
 
 ### SQL
 
-使用
-[`INFORMATION_SCHEMA.VIEWS` 檢視畫面](https://docs.cloud.google.com/bigquery/docs/information-schema-views?hl=zh-tw)：
+使用 [`INFORMATION_SCHEMA.VIEWS` 檢視畫面](https://docs.cloud.google.com/bigquery/docs/information-schema-views?hl=zh-tw)：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -69,13 +69,13 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    ```
 
    將 `DATASET_ID` 替換為資料集名稱。
-3. 按一下「執行」play\_circle。
+3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
 ### bq
 
-請發出 `bq ls` 指令。`--format` 旗標可用來控制輸出內容。如果您要列出非預設專案中的檢視表，請採用下列格式將專案 ID 新增至資料集：`project_id:dataset`。
+請發出 `bq ls` 指令。`--format` 旗標可用來控制輸出內容。如要列出預設專案以外的專案清單檢視，請按照下列格式將專案 ID 新增至資料集：`project_id:dataset`。
 
 ```
 bq ls --format=pretty project_id:dataset
@@ -99,13 +99,13 @@ bq ls --format=pretty project_id:dataset
 
 範例：
 
-只要輸入下列指令，即可列出預設專案中 `mydataset` 資料集的檢視表。
+輸入下列指令，列出預設專案中資料集 `mydataset` 的檢視表。
 
 ```
 bq ls --format=pretty mydataset
 ```
 
-只要輸入下列指令，即可列出 `myotherproject` 中 `mydataset` 資料集的檢視表。
+輸入下列指令，列出 `myotherproject` 中資料集 `mydataset` 的檢視表。
 
 ```
 bq ls --format=pretty myotherproject:mydataset
@@ -117,9 +117,9 @@ bq ls --format=pretty myotherproject:mydataset
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考說明文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 import (
@@ -160,9 +160,9 @@ func listTables(w io.Writer, projectID, datasetID string) error {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考說明文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 from google.cloud import bigquery
@@ -187,9 +187,9 @@ for table in tables:
 
 ### 所需權限
 
-如要取得檢視區塊的相關資訊，您需要 `bigquery.tables.get` IAM 權限。
+如要取得檢視表的相關資訊，您必須具備 `bigquery.tables.get` IAM 權限。
 
-下列每個預先定義的 IAM 角色都包含您取得檢視區塊資訊所需的權限：
+下列各項預先定義的 IAM 角色，都包含取得檢視表資訊所需的權限：
 
 * `roles/bigquery.metadataViewer`
 * `roles/bigquery.dataViewer`
@@ -197,24 +197,22 @@ for table in tables:
 * `roles/bigquery.dataEditor`
 * `roles/bigquery.admin`
 
-此外，如果您具備 `bigquery.datasets.create` 權限，就能取得您所建立資料集中的檢視表資訊。
+此外，如果您具備 `bigquery.datasets.create` 權限，則可取得您建立的資料集檢視表相關資訊。
 
-如要進一步瞭解 BigQuery 中的 IAM 角色和權限，請參閱[預先定義的角色與權限](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)一文。
+如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
 
 如何取得資料檢視的相關資訊：
 
 ### 控制台
 
 1. 點選左側窗格中的 explore「Explorer」。
-2. 在「Explorer」窗格中展開專案，按一下「Datasets」(資料集)，然後選取資料集。
-3. 依序點選「總覽」**>「表格」**。捲動清單來檢視該資料集中的檢視區塊，資料表和檢視表會分別以**類型**資料欄中的值呈現。
-4. 按一下「Details」(詳細資料) 分頁標籤，查看檢視表的說明、相關資訊，以及定義該檢視表的 SQL 查詢。
+2. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+3. 依序點選**「總覽」>「表格」**。捲動清單，查看資料集中的檢視表。資料表和檢視表可透過「Type」(類型) 欄中的值來識別。
+4. 按一下「Details」(詳細資料) 分頁標籤，查看檢視表的說明、檢視表資訊，以及定義檢視表的 SQL 查詢。
 
 ### SQL
 
-查詢
-[`INFORMATION_SCHEMA.VIEWS`檢視區塊](https://docs.cloud.google.com/bigquery/docs/information-schema-views?hl=zh-tw)。
-下列範例擷取了所有資料欄，但保留 `check_option` 以供未來使用。系統傳回的是預設專案中 DATASET\_ID 內所有檢視表的中繼資料：
+查詢 [`INFORMATION_SCHEMA.VIEWS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-views?hl=zh-tw)。以下範例會擷取 `check_option` 以外的所有資料欄，該資料欄保留供日後使用。傳回的中繼資料適用於預設專案中 DATASET\_ID 的所有檢視表：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -229,7 +227,7 @@ for table in tables:
    ```
 
    將 `DATASET_ID` 替換為資料集名稱。
-3. 按一下「執行」play\_circle。
+3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
@@ -269,9 +267,9 @@ bq show --format=prettyjson myotherproject:mydataset.myview
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考說明文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 import (
@@ -306,9 +304,9 @@ func getView(w io.Writer, projectID, datasetID, viewID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考說明文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 import com.google.cloud.bigquery.BigQuery;
@@ -345,9 +343,9 @@ public class GetView {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考說明文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 // Import the Google Cloud client library
@@ -379,9 +377,9 @@ getView();
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考說明文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 from google.cloud import bigquery
@@ -399,7 +397,7 @@ print(f"View Query:\n{view.view_query}")
 
 ## 查看安全性
 
-如要控管 BigQuery 中檢視區塊的存取權，請參閱「[授權檢視區塊](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)」。
+如要控管 BigQuery 檢視表的存取權，請參閱「[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)」。
 
 ## 後續步驟
 
@@ -411,15 +409,16 @@ print(f"View Query:\n{view.view_query}")
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

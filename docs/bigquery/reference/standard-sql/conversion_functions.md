@@ -252,7 +252,3 @@ the cast. You can use the format clause in this section if `expression` is a
 | `TIMESTAMP` | `DATETIME` | Casting from a timestamp to datetime effectively truncates the timestamp as of the default time zone. |
 
 ### CAST AS FLOAT64
-
-```
-CAST
-```

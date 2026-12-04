@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,15 +10,16 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 從 Amazon Redshift 遷移結構定義和資料
 
 本文說明如何使用公開 IP 位址，將資料從 Amazon Redshift 遷移至 BigQuery。
 
-您可以使用 BigQuery 資料移轉服務，將資料從 Amazon Redshift 資料倉儲複製到 BigQuery。這項服務會與 GKE 中的遷移代理程式互動，並觸發卸載作業，將資料從 Amazon Redshift 移至 Amazon S3 bucket 中的暫存區。接著，BigQuery 資料移轉服務會將資料從 Amazon S3 bucket 移轉至 BigQuery。
+您可以使用 BigQuery 資料移轉服務，將資料從 Amazon Redshift 資料倉儲複製到 BigQuery。這項服務會啟用 GKE 中的遷移代理程式，並觸發卸載作業，將資料從 Amazon Redshift 移至 Amazon S3 bucket 中的暫存區。接著，BigQuery 資料移轉服務會將資料從 Amazon S3 bucket 移轉至 BigQuery。
 
 下圖顯示遷移期間 Amazon Redshift 資料倉儲與 BigQuery 之間的整體資料流動情況。
 
@@ -45,7 +46,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and BigQuery Data Transfer Service APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -76,7 +78,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and BigQuery Data Transfer Service APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -179,4 +182,4 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 您必須擁有 Amazon S3 bucket，才能做為暫存區，將 Amazon Redshift 資料移轉至 BigQuery。如需詳細操作說明，請參閱 [Amazon 說明文件](https://aws.amazon.com/premiumsupport/knowledge-center/create-access-key/)。
 
-1. 建議您建立專屬的 AWS IAM 使用者，並僅授予該使用者 Amazon Redshift 的讀取權限，以及 Amazon S3 的讀取和寫入權限。如要完成這個步驟，您可以套用下列政策
+1. 建議您建立專屬的 AWS IAM 使用者，並僅授予該使用者 Amazon Redshift 的讀取權限，以及 Amazon S3 的讀取和寫入權限。如要完成

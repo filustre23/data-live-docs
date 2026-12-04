@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # BigQuery 資料移轉服務執行通知
 
@@ -42,7 +43,7 @@ Pub/Sub 通知會將移轉作業執行的相關資訊傳送至 [Pub/Sub](https:/
    * 無論您打算使用新的或現有的主題，都應具備 [`pubsub.topics.getIamPolicy`](https://docs.cloud.google.com/pubsub/docs/access_control?hl=zh-tw#tbl_roles) 和 [`pubsub.topics.setIamPolicy`](https://docs.cloud.google.com/pubsub/docs/access_control?hl=zh-tw#tbl_roles) 權限。如果您建立主題，通常已具備該主題的權限。下列預先定義的 IAM 角色同時具備 `pubsub.topics.getIamPolicy` 和 `pubsub.topics.setIamPolicy` 權限：`pubsub.admin`。詳情請參閱「[Pub/Sub 存取控管](https://docs.cloud.google.com/pubsub/docs/access_control?hl=zh-tw#console)」。
 3. [具備現有的 Pub/Sub 主題](https://docs.cloud.google.com/pubsub/docs/create-topic?hl=zh-tw)，可接收通知。
 
-**注意：** 請勿從 `pubsub.publisher` 預先定義的 IAM 角色中移除 [BigQuery 資料移轉服務代理程式](https://docs.cloud.google.com/iam/docs/service-agents?hl=zh-tw#bigquerydatatransfer.serviceAgent)。移除後，系統可能無法將通知發布至 Pub/Sub 主題。**注意：** 建立 Pub/Sub 主題時，請勿指定任何自訂結構定義。指定自訂結構定義可能會導致通知發布失敗。
+**注意：**請勿從 `pubsub.publisher` 預先定義的 IAM 角色中移除 [BigQuery 資料移轉服務代理程式](https://docs.cloud.google.com/iam/docs/service-agents?hl=zh-tw#bigquerydatatransfer.serviceAgent)。移除後，系統可能無法將通知發布至 Pub/Sub 主題。**注意：**建立 Pub/Sub 主題時，請勿指定任何自訂結構定義。指定自訂結構定義可能會導致通知發布失敗。
 
 ### 通知格式
 
@@ -70,13 +71,13 @@ Pub/Sub 通知會將移轉作業執行的相關資訊傳送至 [Pub/Sub](https:/
 
 ## 電子郵件通知
 
-如果移轉作業失敗，系統會傳送人類可讀的電子郵件通知。這些訊息會傳送至*轉移管理員* (即設定轉移作業的帳戶) 的電子郵件地址。您無法設定訊息內容，也無法設定訊息收件者。
+移轉作業執行失敗時，系統會傳送人類可讀的電子郵件訊息通知。這些訊息會傳送至*轉移作業管理員* (設定轉移作業的帳戶) 的電子郵件地址。您無法設定訊息內容，也無法設定訊息收件者。
 
 如果您使用服務帳戶驗證移轉設定，可能無法存取電子郵件，接收移轉作業通知電子郵件。在這種情況下，建議您設定 [Pub/Sub 通知](#notifications)，以便接收移轉作業執行通知。
 
 如要將移轉作業執行電子郵件通知傳送給更多使用者，請設定電子郵件轉送規則來發布訊息。如果您使用 Gmail，則可[自動將 Gmail 郵件轉寄到其他帳戶](https://support.google.com/mail/answer/10957?hl=zh-tw)。
 
-電子郵件通知是由 BigQuery 資料移轉服務傳送，內含移轉設定和移轉作業的詳細資料，以及失敗作業的執行記錄連結。例如：
+電子郵件通知是由 BigQuery 資料移轉服務傳送，內含移轉設定、移轉作業的詳細資料，以及失敗作業的執行記錄連結。例如：
 
 ```
 From: bigquery-data-transfer-service-noreply@google.com
@@ -113,7 +114,7 @@ un-check the "Send E-mail Notifications" option.
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 點選導覽選單中的「資料移轉」。
+2. 點按導覽選單中的「Data transfers」(資料移轉)。
 3. 如要為新的移轉作業啟用通知，請按一下 add「Create transfer」(建立移轉作業)。如要調整現有移轉作業的通知，請按一下移轉作業名稱，然後按一下「Edit」(編輯)。
 4. 在「Notification options」(通知選項) 部分，按一下要啟用的通知類型旁的切換鈕。
 
@@ -226,15 +227,16 @@ print(f"Notification Pub/Sub topic: '{transfer_config.notification_pubsub_topic}
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

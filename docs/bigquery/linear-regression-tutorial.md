@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,15 +8,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 BigQuery ML 預測企鵝重量 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 BigQuery ML 預測企鵝重量 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-在本教學課程中，您將使用 BigQuery ML 中的[線性迴歸模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)，根據企鵝的人口統計資訊預測企鵝的體重。線性迴歸是一種迴歸模型，可從輸入特徵的線性組合產生連續值。
-
-本教學課程使用 [`bigquery-public-data.ml_datasets.penguins`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=penguins&%3Bpage=table&hl=zh-tw) 資料集。
+您可以在 BigQuery ML 中使用[線性迴歸模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)，從輸入特徵的線性組合生成連續值。本教學課程說明如何使用 [`bigquery-public-data.ml_datasets.penguins`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=penguins&%3Bpage=table&hl=zh-tw) 資料集建立及評估線性迴歸模型。您將使用這個資料集訓練模型，並根據人口統計資訊預測企鵝的體重。
 
 ## 目標
-
-在本教學課程中，您會執行下列工作：
 
 * 建立線性迴歸模型。
 * 評估模型。
@@ -39,17 +35,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派某個專案的角色，即可選取該專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
-   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，而不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
+   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
    [前往專案選取器](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-2. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+2. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 3. 啟用 BigQuery API (如果尚未啟用)。
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com&hl=zh-tw)
 
@@ -80,14 +76,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -122,7 +118,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -144,17 +140,17 @@ bqclient.create_dataset("bqml_tutorial", exists_ok=True)
 
 以下是 `CREATE MODEL` 陳述式的實用資訊：
 
-* [`input_label_cols`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw#input_label_cols) 選項會指定 `SELECT` 陳述式中的哪個資料欄要做為標籤欄。這裡的標籤欄是 `body_mass_g`。如果是線性迴歸模型，標籤欄必須是實數值，也就是說，資料欄值必須是實數。
+* [`input_label_cols`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw#input_label_cols) 選項會指定 `SELECT` 陳述式中的哪個資料欄要做為標籤欄。這裡的標籤欄是 `body_mass_g`。如果是線性迴歸模型，標籤欄必須是實數值，也就是說，欄值必須是實數。
 * 這項查詢的 `SELECT` 陳述式會使用 `bigquery-public-data.ml_datasets.penguins` 資料表中的下列資料欄，預測企鵝的體重：
 
   + `species`：企鵝的物種。
-  + `island`：：企鵝居住的島嶼。
+  + `island`：企鵝居住的島嶼。
   + `culmen_length_mm`：企鵝嘴峰長度，以公釐為單位。
   + `culmen_depth_mm`：企鵝嘴峰深度，以公釐為單位。
-  + `flipper_length_mm`：企鵝腳蹼長度，以公釐為單位。
+  + `flipper_length_mm`：企鵝鰭肢的長度，以公釐為單位。
   + `sex`：企鵝的性別。
-* 這項查詢的 `SELECT` 陳述式中，`WHERE body_mass_g IS
-  NOT NULL` 的 `WHERE` 子句會排除 `body_mass_g` 欄為 `NULL` 的資料列。
+* 這項查詢的 `SELECT` 陳述式 `WHERE body_mass_g IS
+  NOT NULL` 中有 `WHERE` 子句，會排除 `body_mass_g` 欄為 `NULL` 的資料列。
 
 執行查詢，建立線性迴歸模型：
 
@@ -184,11 +180,11 @@ bqclient.create_dataset("bqml_tutorial", exists_ok=True)
       如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
    2. 在「Explorer」窗格中展開專案，然後點選「資料集」。
    3. 按一下「`bqml_tutorial`」資料集。
-   4. 點按「模型」分頁標籤。
+   4. 按一下「Models」分頁標籤。
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -230,7 +226,7 @@ ml.create_model(
 1. 點選左側窗格中的 explore「Explorer」。
 2. 在「Explorer」窗格中展開專案，然後點選「資料集」。
 3. 按一下「`bqml_tutorial`」資料集。
-4. 點按「模型」分頁標籤。
+4. 按一下「Models」分頁標籤。
 
 ## 取得訓練統計資料
 
@@ -245,7 +241,7 @@ ml.create_model(
 1. 點選左側窗格中的 explore「Explorer」。
 2. 在「Explorer」窗格中展開專案，然後點選「資料集」。
 3. 按一下「`bqml_tutorial`」資料集。
-4. 點按「模型」分頁標籤。
+4. 按一下「Models」分頁標籤。
 5. 如要開啟模型資訊窗格，請按一下「penguins\_model」**penguins\_model**。
 6. 依序點選「Training」(訓練) 分頁標籤和「Table」(資料表)。結果應大致如下：
 
@@ -257,7 +253,7 @@ ml.create_model(
 
 ### SQL
 
-`ML.EVALUATE` 函式會採用訓練好的模型和資料集做為輸入內容，該資料集的結構定義必須與您用來訓練模型的資料相同。在正式環境中，您應使用與訓練模型不同的資料來評估模型。如果您執行 `ML.EVALUATE` 時未提供輸入資料，函式會擷取訓練期間計算的評估指標。這些指標是使用自動保留的評估資料集計算得出：
+`ML.EVALUATE` 函式會採用訓練好的模型和資料集做為輸入內容，資料集的結構定義必須與您用來訓練模型的資料相同。在正式環境中，您應使用與訓練模型時不同的資料來評估模型。如果您執行 `ML.EVALUATE` 時未提供輸入資料，函式會擷取訓練期間計算的評估指標。這些指標是使用自動保留的評估資料集計算得出：
 
 ```
     SELECT
@@ -289,7 +285,7 @@ ml.create_model(
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -319,7 +315,7 @@ ml.evaluate(
 * `r2_score`
 * `explained_variance`
 
-評估結果中的重要指標是 [R2 分數](https://en.wikipedia.org/wiki/Coefficient_of_determination)。R2 分數是統計測量數，可判斷線性迴歸預測是否接近實際資料。如果值為 `0`，表示模型無法解釋回應資料在平均值附近的變異。如果值為 `1`，表示模型可解釋平均值附近回應資料的所有變異。
+評估結果中的重要指標是 [R2 分數](https://en.wikipedia.org/wiki/Coefficient_of_determination)。R2 分數是統計測量數，可判斷線性迴歸預測是否接近實際資料。`0` 值表示模型無法解釋回應資料在平均值附近的變異性。如果值為 `1`，表示模型可解釋平均值附近回應資料的所有變異。
 
 您也可以在 Google Cloud 控制台的模型資訊窗格中查看評估指標：
 
@@ -329,7 +325,7 @@ ml.evaluate(
 
 ### SQL
 
-`ML.PREDICT` 函式會採用訓練好的模型和資料集做為輸入內容，該資料集的結構定義與您用來訓練模型的資料相同，但不包含標籤欄。
+`ML.PREDICT` 函式會採用訓練模型和資料集做為輸入內容，該資料集與您用來訓練模型的資料結構定義相符，但不包含標籤欄。
 
 執行 `ML.PREDICT` 查詢：
 
@@ -353,7 +349,7 @@ ml.evaluate(
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -415,11 +411,11 @@ FROM
 
 1. 結果應大致如下：
 
-**注意：**`ML.EXPLAIN_PREDICT` 查詢會輸出所有輸入特徵欄，與 `ML.PREDICT` 類似。為方便閱讀，上圖僅顯示一個特徵欄 `species`。
+**注意：**`ML.EXPLAIN_PREDICT` 查詢會輸出所有輸入特徵欄，與 `ML.PREDICT` 類似。為了方便閱讀，上圖只顯示一個特徵欄 `species`。
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -447,9 +443,9 @@ ml.explain_predict(
 # 4	 4637.165037	        [{'feature': 'island', 'attribution': 7348.877...	-5320.222128	          4637.165037	            0.0	         Gentoo penguin (Pygoscelis papua)	Biscoe	    46.1	              13.2	        211.0	           4500.0	   FEMALE
 ```
 
-對於線性迴歸模型，Shapley 值會用於為模型中的每個特徵產生特徵歸因值。輸出內容包含 `penguins` 資料表每列的前三大特徵歸因，因為 `top_k_features` 已設為 `3`。這些歸因會依歸因的絕對值遞減排序。在所有範例中，特徵 `sex` 對整體預測的貢獻最大。
+如果是線性迴歸模型，Shapley 值會用於為模型中的每項特徵產生特徵歸因值。輸出內容包含 `penguins` 資料表每列的前三大特徵歸因，因為 `top_k_features` 已設為 `3`。這些歸因會依歸因的絕對值遞減排序。在所有範例中，特徵 `sex` 對整體預測的貢獻最大。
 
-## 全域解釋模型
+## 全面解釋模型
 
 ### SQL
 
@@ -461,7 +457,7 @@ ml.explain_predict(
 
 [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 
-1. 在查詢編輯器中執行下列查詢，重新訓練模型：
+1. 在查詢編輯器執行下列查詢，重新訓練模型：
 
    ```
    #standardSQL
@@ -490,7 +486,7 @@ ml.explain_predict(
 
 ### BigQuery DataFrames
 
-試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
 詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -555,7 +551,7 @@ ml.global_explain(
 
 如要刪除專案，請進行以下操作：
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -576,15 +572,16 @@ ml.global_explain(
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-03 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-03 (世界標準時間)。"],[],[]]

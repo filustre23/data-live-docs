@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -406,5 +407,5 @@ field of `feature`:
 
 ```
 SELECT * FROM
-ML.PREDICT(
+ML.PREDICT
 ```

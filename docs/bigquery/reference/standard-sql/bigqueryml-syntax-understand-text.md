@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -225,5 +226,5 @@ CREATE TABLE
       STRUCT('classify_text' AS nlu_option))
   );
 
-SELECT * FROM `
+SELECT * FROM
 ```

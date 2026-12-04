@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 查看標籤
 
@@ -21,7 +22,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 您可以透過下列方式查看標籤：
 
 * 使用 Google Cloud 控制台
-* 查詢 `INFORMATION_SCHEMA` 個檢視表
+* 正在查詢 `INFORMATION_SCHEMA` 個檢視表
 * 使用 bq 指令列工具的 `bq show` 指令
 * 呼叫 [`datasets.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get?hl=zh-tw) 或 [`tables.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get?hl=zh-tw) API 方法
 * 使用用戶端程式庫
@@ -40,7 +41,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要查看資料集詳細資料，您必須具備 `bigquery.datasets.get` IAM 權限。
 
-下列各項預先定義的 IAM 角色，都具備查看資料集詳細資料所需的權限：
+下列各項預先定義的 IAM 角色，都包含查看資料集詳細資料所需的權限：
 
 * `roles/bigquery.user`
 * `roles/bigquery.metadataViewer`
@@ -82,11 +83,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 ### 控制台
 
 1. 在 Google Cloud 控制台中，選取資料集、資料表或檢視表。
-2. 按一下「Details」(詳細資料) 分頁標籤。標籤資訊會顯示在「Labels」(標籤) 列中。
+2. 按一下「Details」(詳細資料) 分頁標籤。標籤資訊會顯示在「Labels」列中。
 
 ### SQL
 
-查詢 [`INFORMATION_SCHEMA.SCHEMATA_OPTIONS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-datasets?hl=zh-tw#schemata_options_view)，即可查看資料集的標籤；查詢 [`INFORMATION_SCHEMA.TABLE_OPTIONS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-table-options?hl=zh-tw)，則可查看資料表的標籤。例如，下列 SQL 查詢會傳回名為 `mydataset` 的資料集標籤：
+查詢 [`INFORMATION_SCHEMA.SCHEMATA_OPTIONS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-datasets?hl=zh-tw#schemata_options_view)，查看資料集的標籤，或查詢 [`INFORMATION_SCHEMA.TABLE_OPTIONS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-table-options?hl=zh-tw)，查看資料表的標籤。例如，下列 SQL 查詢會傳回名為 `mydataset` 的資料集標籤：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -475,7 +476,7 @@ else:
 
 ### bq
 
-如要使用 bq 指令列工具查看查詢工作的標籤，請輸入 `bq show -j` 指令，並附上查詢工作的 ID。`--format` 旗標可用於控制輸出內容。舉例來說，如果查詢工作的 工作 ID 為 `bqjob_r1234d57f78901_000023746d4q12_1`，請輸入下列指令：
+如要使用 bq 指令列工具查看查詢工作的標籤，請輸入 `bq show -j` 指令，並附上查詢工作的工作 ID。`--format` 旗標可用來控制輸出內容。舉例來說，如果查詢工作的 ID 為 `bqjob_r1234d57f78901_000023746d4q12_1`，請輸入下列指令：
 
 ```
 bq show -j --format=pretty bqjob_r1234d57f78901_000023746d4q12_1
@@ -575,15 +576,16 @@ bq show --format=prettyjson --reservation=true --location=LOCATION RESERVATION_N
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

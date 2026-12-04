@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將資料匯出為 Protobuf 資料欄
 
@@ -27,25 +28,25 @@ BigQuery 提供多項內建函式，可設定所選資料的格式。其中一�
 * 靈活度，因為大多數程式設計語言都有處理 Protobuf 的程式庫。
 * 從多個資料欄讀取資料並建構單一物件時，負擔較少。
 
-雖然其他資料欄類型也能提供類型安全，但使用 Protobuf 資料欄可提供完整類型的物件，減少應用程式層或管道其他部分所需的工作量。
+雖然其他資料欄類型也能提供類型安全，但使用 Protobuf 資料欄可提供完整類型的物件，進而減少應用程式層或管道其他部分所需的工作量。
 
 不過，將 BigQuery 資料匯出為 Protobuf 資料欄時，有一些限制：
 
 * Protobuf 資料欄未妥善建立索引或篩選。依 Protobuf 資料欄的內容搜尋，可能較不有效。
-* Protobuf 格式的資料可能難以排序。
+* 以 Protobuf 格式排序資料可能很困難。
 
 如果這些限制適用於匯出工作流程，建議您考慮其他匯出 BigQuery 資料的方法：
 
-* 使用[排定的查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)和 [`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement)，依日期或時間排序匯出的 BigQuery 資料，並排定定期匯出作業。BigQuery 支援將資料匯出為 Avro、CSV、JSON 和 Parquet 格式。
+* 使用[排定查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)和 [`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement)，依日期或時間排序匯出的 BigQuery 資料，並排定定期匯出作業。BigQuery 支援將資料匯出為 Avro、CSV、JSON 和 Parquet 格式。
 * 使用 [Dataflow](https://docs.cloud.google.com/dataflow/docs/overview?hl=zh-tw)，以 Avro 或 CSV 檔案格式匯出 BigQuery 資料。
 
 ## 必要的角色
 
 如要取得將 BigQuery 資料匯出為 Protobuf 資料欄所需的權限，請要求管理員授予您專案的下列 IAM 角色：
 
-* 建立 user-defined function：[BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor)  (`roles/bigquery.dataEditor`)
-* 從 BigQuery 資料表匯出資料：[BigQuery 資料檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataViewer)  (`roles/bigquery.dataViewer`)
-* 讀取檔案並上傳至 Cloud Storage：[Storage 物件建立者](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.objectCreator)  (`roles/storage.objectCreator`)
+* 建立 user-defined function：[BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
+* 從 BigQuery 資料表匯出資料：[BigQuery 資料檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataViewer) (`roles/bigquery.dataViewer`)
+* 讀取檔案並上傳至 Cloud Storage：[Storage 物件建立者](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.objectCreator) (`roles/storage.objectCreator`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -73,7 +74,7 @@ BigQuery 提供多項內建函式，可設定所選資料的格式。其中一�
    ```
    npm install
    ```
-5. 使用 webpack 建立套件組合：
+5. 使用 webpack 建立套件：
 
    ```
    npx webpack --config webpack.config.js --stats-error-details
@@ -142,9 +143,9 @@ BigQuery 提供多項內建函式，可設定所選資料的格式。其中一�
 
 * `UDF_DATASET_ID`：包含 UDF 的資料集 ID。
 * `INPUT_COLUMNS`：要格式化為 Protobuf 值的資料欄名稱，格式為 `column_name_1 [, column_name_2, ...]`。資料欄可以是任何支援的[純量值類型](https://protobuf.dev/programming-guides/proto3/#scalar)或非純量類型，包括 `ARRAY` 和 `STRUCT`。輸入資料欄必須與 proto 訊息類型欄位的類型和數量相符。
-* `PROJECT_ID`：資料表所在專案的 ID。如果資料集位於目前的專案中，則可略過識別專案的步驟。
+* `PROJECT_ID`：資料表所在專案的 ID。如果資料集位於目前專案中，則可略過識別專案的步驟。
 * `DATASET_ID`：資料表所在資料集的 ID。
-* `TABLE_NAME`：資料表名稱，其中包含要設定格式的資料欄。
+* `TABLE_NAME`：包含要設定格式的資料欄的資料表名稱。
 
 舉例來說，如果您使用以 `dummy.proto` 為基礎的 `toMyProtoMessage` UDF，下列 `SELECT` 陳述式會運作：
 
@@ -158,7 +159,7 @@ LIMIT 100;
 
 ## 使用 Protobuf 值
 
-以 Protobuf 格式匯出 BigQuery 資料後，您現在可以將資料做為完整類型的物件或結構體使用。
+以 Protobuf 格式匯出 BigQuery 資料後，您現在可以將資料做為完整輸入的物件或結構體。
 
 下列程式碼範例提供幾種處理或使用匯出資料的方法：
 
@@ -353,15 +354,16 @@ def main():
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

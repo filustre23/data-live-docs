@@ -100,9 +100,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### 查看運算單元用量資訊
 
-您可以使用 [`ASSIGNMENTS`](https://docs.cloud.google.com/bigquery/docs/information-schema-assignments?hl=zh-tw)、[`RESERVATIONS`](https://docs.cloud.google.com/bigquery/docs/information-schema-reservations?hl=zh-tw) 和 [`JOBS_TIMELINE`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline?hl=zh-tw) 檢視表，取得持續查詢運算單元消耗資訊。
+您可以使用 [`ASSIGNMENTS`](https://docs.cloud.google.com/bigquery/docs/information-schema-assignments?hl=zh-tw)、[`RESERVATIONS`](https://docs.cloud.google.com/bigquery/docs/information-schema-reservations?hl=zh-tw) 和 [`JOBS_TIMELINE`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline?hl=zh-tw) 檢視表，取得持續查詢運算單元用量資訊。
 
-傳回持續查詢的運算單元用量資訊：
+傳回持續查詢的運算單元消耗資訊：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -153,11 +153,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 您可以在個人工作記錄或專案工作記錄中，查看持續查詢工作詳細資料。詳情請參閱「[查看工作詳細資料](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#view-job)」。
 
-請注意，工作歷來清單會依工作開始時間排序，因此已執行一段時間的持續查詢可能不會排在清單開頭。
+請注意，工作歷程記錄清單會依工作開始時間排序，因此已執行一段時間的持續查詢可能不會排在清單開頭。
 
 ## 使用工作探索工具
 
-在工作探索工具中，將「Job category」(工作類別) 篩選器設為「Continuous query」(持續查詢)，[篩選工作](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer?hl=zh-tw#filter-jobs)來顯示持續查詢。
+在工作探索工具中，[篩選工作](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer?hl=zh-tw#filter-jobs)，將「Job category」(工作類別) 篩選器設為「Continuous query」(持續查詢)，即可顯示持續查詢。
 
 ## 使用 Cloud Monitoring
 
@@ -167,7 +167,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 建議您建立快訊，在持續查詢失敗時通知您，而不必定期檢查。其中一種方法是建立自訂 [Cloud Logging 記錄指標](https://docs.cloud.google.com/logging/docs/logs-based-metrics/counter-metrics?hl=zh-tw)，並為工作設定篩選器，然後根據該指標建立 [Cloud Monitoring 警告政策](https://docs.cloud.google.com/monitoring/alerts/using-alerting-ui?hl=zh-tw)：
 
-1. 建立持續查詢時，請使用[自訂工作 ID 前置字元](https://docs.cloud.google.com/bigquery/docs/continuous-queries?hl=zh-tw#custom-job-id)。多項持續查詢可共用相同的前置字串。舉例來說，您可以使用前置字串 `prod-` 來表示正式版查詢。
+1. 建立持續查詢時，請使用[自訂工作 ID 前置字元](https://docs.cloud.google.com/bigquery/docs/continuous-queries?hl=zh-tw#custom-job-id)。多個持續查詢可以共用相同的前置字元。舉例來說，您可以使用前置字串 `prod-` 來表示正式版查詢。
 2. 前往 Google Cloud 控制台的「Log-based Metrics」(記錄指標) 頁面。
 
    [前往「Log-based Metrics」(記錄指標)](https://console.cloud.google.com/logs/metrics?hl=zh-tw)
@@ -205,7 +205,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 以下是自動重試查詢的一種可能方法：
 
-1. 根據符合下列條件的納入篩選器，建立 [Cloud Logging 接收器](https://docs.cloud.google.com/logging/docs/export/configure_export_v2?hl=zh-tw#creating_sink)，將記錄檔轉送至 Pub/Sub 主題：
+1. 根據符合下列條件的「包含」篩選器，建立 [Cloud Logging 記錄檔接收器](https://docs.cloud.google.com/logging/docs/export/configure_export_v2?hl=zh-tw#creating_sink)，將記錄檔轉送至 Pub/Sub 主題：
 
    ```
    resource.type = "bigquery_project"
@@ -357,11 +357,11 @@ def retry_continuous_query(event, context):
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

@@ -310,4 +310,3 @@ Additional details:
 
 * The input array can contain `NULL` elements. `NULL` elements are included
   in the resulting array.
-* Returns

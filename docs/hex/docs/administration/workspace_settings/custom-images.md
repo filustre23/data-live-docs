@@ -399,7 +399,7 @@ Hex utilizes EC2 Image Builder to bundle Hex on top of your image. As part of th
 In order to be able to properly build the image, the following are required:
 
 * The operating system supports AMD64 architecture
-* A supported Python version is installed (3.10, 3.11, 3.12)
+* A supported Python version is installed (3.11, 3.12)
 * Root user has execute access on the `/tmp/` directory
 * The image is based on a Debian-compatible distribution
 * The following tools are installed and accessible in the image's `PATH`:
@@ -411,7 +411,7 @@ In order to be able to properly build the image, the following are required:
 Hex defaults to using a Poetry virtual environment and the default version of Python set in the image. If multiple versions of Python are installed, you can set the `HEX_POETRY_ENV_USE` variable to the desired version of Python. For example:
 
 ```
-ENV HEX_POETRY_ENV_USE=3.10
+ENV HEX_POETRY_ENV_USE=3.11
 ```
 
 This value will be used to [set the Poetry environment](https://python-poetry.org/docs/managing-environments/#switching-between-environments) via the `env use` command. The Poetry virtual environment will also set the [system-site-packages virtualenv option](https://python-poetry.org/docs/configuration/#virtualenvsoptionssystem-site-packages) to `true`, retaining the environment's access to system site packages.

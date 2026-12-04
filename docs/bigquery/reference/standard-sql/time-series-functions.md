@@ -346,4 +346,4 @@ The `CHANGES` function returns a table with the following columns:
   [qualifying `DELETE` statement](/bigquery/docs/using-dml-with-partitioned-tables#using_dml_delete_to_delete_partitions)
   that covers all rows in a partition, the `CHANGES` function might return
   additional deleted events.
-* Partition pseudo-columns for ingestion-time partitioned tables, such as
+* Partition pseudo-columns for ingestion-time partitioned tables, such

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 修改資料表結構定義
 
@@ -22,7 +23,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 您可以將資料表資料[匯出](https://docs.cloud.google.com/bigquery/docs/exporting-data?hl=zh-tw)至 Cloud Storage，然後將資料[載入](https://docs.cloud.google.com/bigquery/docs/loading-data?hl=zh-tw)至具有修改後結構定義定義的新資料表，藉此以本頁所述的所有方式修改資料表結構定義。BigQuery 載入和擷取工作不收費，但將匯出的資料儲存在 Cloud Storage 會產生費用。以下各節說明執行各種結構定義修改作業的其他方式。
 
-在 BigQuery 更新結構定義不會導致資料遺失。
+在 BigQuery 中更新結構定義不會導致資料遺失。
 
 **注意：**更新結構定義時，[`INFORMATION_SCHEMA.TABLES`](https://docs.cloud.google.com/bigquery/docs/information-schema-tables?hl=zh-tw) 和 [`INFORMATION_SCHEMA.COLUMNS`](https://docs.cloud.google.com/bigquery/docs/information-schema-columns?hl=zh-tw) 檢視畫面可能不會立即反映變更。如要查看即時結構定義變更，請呼叫 [`tables.get` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get?hl=zh-tw)。
 
@@ -81,11 +82,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
-**注意：**您無法使用 `ALTER TABLE ADD COLUMN` 陳述式，在[外部資料表](https://docs.cloud.google.com/bigquery/docs/external-tables?hl=zh-tw)中新增資料欄。
+**注意：**您無法使用 `ALTER TABLE ADD COLUMN` 陳述式在[外部資料表](https://docs.cloud.google.com/bigquery/docs/external-tables?hl=zh-tw)中新增資料欄。
 
 ### bq
 
-發出 `bq update` 指令並提供 JSON 結構定義檔。如果要更新的資料表位於預設專案以外的專案，請按照下列格式，將專案 ID 新增至資料集名稱：`PROJECT_ID:DATASET`。
+發出 `bq update` 指令並提供 JSON 結構定義檔。如果更新的資料表位於預設專案以外的專案，請按照下列格式，在資料集名稱中加入專案 ID：`PROJECT_ID:DATASET`。
 
 ```
 bq update PROJECT_ID:DATASET.TABLE SCHEMA
@@ -154,7 +155,7 @@ from REPEATED to NULLABLE.`
      }
    ]
    ```
-3. 將資料欄新增至結構定義的結尾處。如果嘗試在陣列的其他位置新增資料欄，系統會傳回以下錯誤：`BigQuery error in update operation: Precondition
+3. 將資料欄新增至結構定義的結尾處。如果嘗試在陣列的其他位置新增資料欄，系統會傳回下列錯誤：`BigQuery error in update operation: Precondition
    Failed`。在資料表建立後修改結構定義順序，不會影響資料欄或巢狀欄位的順序。
 
    您可以使用 JSON 檔案為新資料欄指定說明、`NULLABLE` 或 `REPEATED` 模式以及 `RECORD` 類型。例如，如果使用上一個步驟中的結構定義，新的 JSON 陣列會如下所示。此範例中會新增名為 `column4` 的 `NULLABLE` 資料欄，且 `column4` 包含說明。
@@ -388,7 +389,7 @@ else:
 
 ### 控制台
 
-Google Cloud 控制台不支援在現有`RECORD`資料欄中新增巢狀欄位。
+Google Cloud 控制台不支援在現有 `RECORD` 資料欄中新增巢狀欄位。
 
 ### SQL
 
@@ -545,13 +546,13 @@ bq update PROJECT_ID:DATASET.TABLE SCHEMA
 
 #### 在載入附加工作中新增資料欄
 
-在載入工作中將資料附加至資料表時，您可以將資料欄新增至資料表。新結構定義由下列其中一項決定：
+在載入工作中將資料附加至資料表時，可以新增資料欄。新結構定義由下列其中一項決定：
 
 * 自動偵測 (適用於 CSV 和 JSON 檔案)
 * 在 JSON 結構定義檔案中指定的結構定義 (適用於 CSV 和 JSON 檔案)
 * Avro、ORC、Parquet 和 Datastore 匯出檔案的自述式來源資料
 
-若您在 JSON 檔中指定結構，則必須在其中定義新的資料欄。如果缺少新的資料欄定義，系統會在您嘗試附加資料時傳回錯誤。
+若您在 JSON 檔中指定結構，則必須在其中定義新的資料欄。如果缺少新的資料欄定義，當您嘗試附加資料時，系統會傳回錯誤。
 
 當您在附加作業期間新增資料欄時，系統將會針對現有資料列將新資料欄中的值設為 `NULL`。
 
@@ -1024,6 +1025,5 @@ func createTableAndWidenQuery(projectID, datasetID, tableID string) error {
 	original := &bigquery.TableMetadata{
 		Schema: sampleSchema,
 	}
-	tableRef := client.Dataset(datasetID).Table(tableID)
-	if err :=
+	tableRef := client.Dataset(datasetID).
 ```

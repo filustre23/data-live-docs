@@ -16,13 +16,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 使用可相加的指標，從貢獻分析模型取得資料洞察
 
-在本教學課程中，您將使用[貢獻分析](https://docs.cloud.google.com/bigquery/docs/contribution-analysis?hl=zh-tw)模型，分析愛荷華州酒類銷售資料集中 2020 年至 2021 年的銷售變化。本教學課程會逐步引導您執行下列工作：
-
-* 根據公開的愛荷華州酒類資料建立輸入資料表。
-* 建立使用[可相加指標](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis?hl=zh-tw#use_a_summable_metric)的[貢獻分析模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis?hl=zh-tw)。這類模型會匯總資料中一或多個維度組合的特定指標，判斷這些維度對指標值的貢獻。
-* 使用 [`ML.GET_INSIGHTS` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights?hl=zh-tw)，從模型取得指標洞察。
-
-開始本教學課程之前，請先熟悉[貢獻分析](https://docs.cloud.google.com/bigquery/docs/contribution-analysis?hl=zh-tw)用途。
+您可以在 BigQuery ML 中使用[貢獻分析模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis?hl=zh-tw)，評估維度組合對測試和控制資料集之間指標變化的影響。本教學課程說明如何準備 `bigquery-public-data.iowa_liquor_sales` 資料集的資料、使用[可加總指標](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis?hl=zh-tw#use_a_summable_metric)訓練貢獻分析模型，以及使用 [`ML.GET_INSIGHTS` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights?hl=zh-tw)檢查輸出洞察。
 
 ## 所需權限
 
@@ -40,7 +34,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您將使用下列 Google Cloud計費元件：
+在本文件中，您會使用下列 Google Cloud計費元件：
 
 * **BigQuery ML**: You incur costs for the data that you
   process in BigQuery.
@@ -57,17 +51,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派某個專案的角色，即可選取該專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您獲派任何專案角色，即可選取該專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
-   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，而不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
+   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
    [前往專案選取器](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-2. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+2. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 3. 啟用 BigQuery API (如果尚未啟用)。
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com&hl=zh-tw)
 
@@ -83,14 +77,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -182,9 +176,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    SELECT * FROM bqml_tutorial.iowa_liquor_sales_sum_data;
    ```
 
-查詢大約需要 60 秒才能完成，完成後，模型 `iowa_liquor_sales_sum_model` 會顯示在 `bqml_tutorial` 資料集中。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會產生查詢結果。
+查詢大約需要 60 秒才能完成，完成後，模型 `iowa_liquor_sales_sum_model` 會顯示在 `bqml_tutorial` 資料集中。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會有查詢結果。
 
-## 從模型中取得洞察資料
+## 從模型中收集洞察資料
 
 使用 `ML.GET_INSIGHTS` 函式，取得貢獻分析模型產生的洞察資料。
 
@@ -209,7 +203,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
        MODEL `bqml_tutorial.iowa_liquor_sales_sum_model`);
    ```
 
-輸出內容的前幾列應如下所示。系統會截斷值，以提高可讀性。
+輸出內容的前幾列應大致如下。為提高可讀性，系統會截斷值。
 
 | 貢獻者 | metric\_test | metric\_control | 差異 | relative\_difference | unexpected\_difference | relative\_unexpected\_difference | apriori\_support | 貢獻 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -219,11 +213,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 | vendor\_name=DIAGEO AMERICAS | 84681073 | 77259259 | 7421814 | 0.096 | 1571126 | 0.018 | 0.197 | 7421814 |
 | category\_name=100% AGAVE TEQUILA | 23915100 | 17252174 | 6662926 | 0.386 | 5528662 | 0.3 | 0.055 | 6662926 |
 
-輸出內容會自動依貢獻度 (`ABS(difference)`) 遞減排序。在 `all` 列中，`difference` 欄顯示 2020 年至 2021 年的總銷售額增加了 $31,595,222 美元，`relative_difference` 欄則顯示增幅為 7.9%。在第二列中，`vendor_name=SAZERAC COMPANY INC` 的 `unexpected_difference` 為 $11,491,923，表示這部分資料的成長率比整體資料的成長率高出 28%，如 `relative_unexpected_difference` 欄所示。詳情請參閱「[可加總指標輸出資料欄](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights?hl=zh-tw#output_for_summable_metric_contribution_analysis_models)」。
+輸出內容會自動依貢獻度 (`ABS(difference)`) 遞減排序。在 `all` 列中，`difference` 欄顯示 2020 年至 2021 年的總銷售額增加了 $31,595,222 美元，`relative_difference` 欄則顯示增幅為 7.9%。在第二列中，`vendor_name=SAZERAC COMPANY INC` 的 `unexpected_difference` 為 $11,491,923，表示這部分資料的成長率比整體資料高出 28%，如 `relative_unexpected_difference` 欄所示。詳情請參閱「[可加總指標輸出資料欄](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-get-insights?hl=zh-tw#output_for_summable_metric_contribution_analysis_models)」。
 
 ## 清除所用資源
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -243,11 +237,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

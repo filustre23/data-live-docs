@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -515,4 +516,4 @@ This option accepts the following values:
 * `CN`: China
 * `CO`: Colombia
 * `CZ`: Czechia
-* `DE`: Germany
+* `DE`: Germa

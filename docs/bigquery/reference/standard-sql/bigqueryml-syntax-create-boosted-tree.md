@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -498,5 +499,3 @@ new depth level reached in a tree. Columns are subsampled from the set of
 columns chosen for the current tree.
 
 **Arguments**
-
-If you aren't running hyperparameter tuning, then you can specify a

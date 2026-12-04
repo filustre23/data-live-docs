@@ -159,4 +159,3 @@ Container for connection properties specific to Azure.
 | Fields | |
 | --- | --- |
 | `application` | `string`  Output only. The name of the Azure Active Directory Application. |
-|

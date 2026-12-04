@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -364,4 +365,4 @@ ORDER BY
   date ASC;
 ```
 
-If the time series input column names are `date` and
+If the time series input column names are

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 管理資料表資料
 
@@ -22,7 +23,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 附加或覆寫資料表資料
 * 瀏覽 (或預覽) 資料表資料
 * 查詢資料表資料
-* 使用資料操縱語言 (DML) 修改資料表資料
+* 使用 data manipulation language (DML) 修改資料表資料
 * 複製資料表資料
 * 匯出資料表資料
 * 稽核資料表資料
@@ -31,7 +32,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 事前準備
 
-授予角色，將必要權限授予需要執行本文件各項工作的使用者。執行工作所需的權限 (如有) 會列在工作「必要權限」部分。
+請授予角色，為需要執行本文件各項工作的使用者提供必要權限。執行工作所需的權限 (如有) 會列在工作的「必要權限」部分。
 
 ## 將資料載入至資料表
 
@@ -46,8 +47,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   + [載入 JSON 資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json?hl=zh-tw)
   + [載入 Parquet 資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet?hl=zh-tw)
   + [載入 ORC 資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-orc?hl=zh-tw)
-  + [從 Datastore 匯出檔案載入資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-datastore?hl=zh-tw)
-  + [從 Firestore 匯出檔案載入資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-firestore?hl=zh-tw)
+  + [從 Datastore 匯出作業載入資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-datastore?hl=zh-tw)
+  + [從 Firestore 匯出作業載入資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-firestore?hl=zh-tw)
 * 如要進一步瞭解如何從本機來源載入資料，請參閱「[從本機檔案載入資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw)」。
 
 ## 附加與覆寫資料表資料
@@ -68,7 +69,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * Append to table (附加到資料表中)：將查詢結果附加至現有資料表。
 * [Overwrite table] (覆寫資料表)：使用查詢結果覆寫名稱相同的現有資料表。
 
-您可以使用下列查詢，將一個資料表的記錄附加到另一個資料表：
+您可以使用下列查詢，將一項資料表的記錄附加至另一項資料表：
 
 ```
   INSERT INTO <projectID>.<datasetID>.<table1> (
@@ -76,11 +77,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
     <column3>) (SELECT * FROM <projectID>.<datasetID>.<table2>)
 ```
 
-如要進一步瞭解如何使用查詢結果附加或覆寫資料，請參閱「[寫入查詢結果](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw#write_query_results)」一文。
+如要進一步瞭解如何使用查詢結果附加或覆寫資料，請參閱「[寫入查詢結果](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw#write_query_results)」。
 
 ## 瀏覽資料表中的資料
 
-您可以透過下列方式瀏覽或讀取資料表中的資料：
+您可以透過下列方式瀏覽或讀取資料表資料：
 
 * 使用 Google Cloud 控制台
 * 使用 bq 指令列工具的 `bq head` 指令
@@ -91,18 +92,18 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要讀取資料表和分區資料，您需要 `bigquery.tables.getData` Identity and Access Management (IAM) 權限。
 
-**注意：** 在 `bigquery.tables.getData` 權限上建立 [IAM 拒絕政策](https://docs.cloud.google.com/iam/docs/deny-overview?hl=zh-tw)時，請考量[特殊情況](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#special_cases)。
+**注意：**在 `bigquery.tables.getData` 權限上建立 [IAM 拒絕政策](https://docs.cloud.google.com/iam/docs/deny-overview?hl=zh-tw)時，請考量[特殊情況](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#special_cases)。
 
-下列每個預先定義的 IAM 角色都包含瀏覽表格和分割區資料所需的權限：
+下列各項預先定義的 IAM 角色，都包含瀏覽資料表和分區資料所需的權限：
 
 * `roles/bigquery.dataViewer`
 * `roles/bigquery.dataEditor`
 * `roles/bigquery.dataOwner`
 * `roles/bigquery.admin`
 
-如果您擁有 `bigquery.datasets.create` 權限，即可瀏覽所建立資料集中的資料表和分區資料。
+如果您具備 `bigquery.datasets.create` 權限，則可瀏覽所建立資料集的資料表和分區中的資料。
 
-如要進一步瞭解 BigQuery 中的 IAM 角色和權限，請參閱[預先定義的角色與權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)一文。
+如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
 ### 瀏覽資料表中的資料
 
@@ -116,9 +117,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」窗格中展開專案，按一下「Datasets」(資料集)，然後選取資料集。
-4. 依序點選「總覽」**>「表格」**，然後選取所需表格。
-5. 按一下「詳細資料」，並記下「列數」中的值。使用 bq 指令列工具或 API 時，您可能需要這個值來控管結果的起點。
+3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+4. 依序點選**「總覽」>「資料表」**，然後選取資料表。
+5. 按一下「詳細資料」，並記下「資料列數量」中的值。您可能需要使用這個值，透過 bq 指令列工具或 API 控制結果的起始點。
 6. 按一下 [Preview] (預覽)。畫面上會顯示一組資料範例。
 
 ### 指令列
@@ -182,13 +183,13 @@ bq head --start_row 100 --selected_fields "field1,field2" mydataset.mytable
 
 **附註：**如果您要求的 `startIndex` 超過最後一列，則這個方法雖然仍會成功傳回結果，但不會包含 `rows` 屬性。您可以呼叫 [`tables.get`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get?hl=zh-tw) 方法並檢查 `numRows` 屬性，藉此查看資料表的列數。
 
-傳回的值會以 JSON 物件包裝，而您必須剖析這個物件，如 [`tabledata.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list?hl=zh-tw) 參考文件所述。
+傳回的值會包裝在 JSON 物件中，您必須按照 [`tabledata.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list?hl=zh-tw) 參考文件中的說明剖析。
 
 ### C#
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 C# 設定說明操作。詳情請參閱 [BigQuery C# API 參考說明文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.BigQuery.V2/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 C# 設定操作說明進行操作。詳情請參閱 [BigQuery C# API 參考文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.BigQuery.V2/latest?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 using Google.Api.Gax;
@@ -226,11 +227,11 @@ public class BigQueryBrowseTable
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考說明文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-根據預設，[Go 專用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)會自動進行分頁，因此您無須自行實作分頁程序，例如：
+[Go 適用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)預設會自動分頁，因此您不需要自行實作分頁，例如：
 
 ```
 import (
@@ -274,9 +275,9 @@ func browseTable(w io.Writer, projectID, datasetID, tableID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考說明文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 import com.google.cloud.bigquery.BigQuery;
@@ -327,11 +328,11 @@ public class BrowseTable {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考說明文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-根據預設，[Node.js 適用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)會自動進行分頁，因此您無須自行實作分頁程序，例如：
+[Node.js 適用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)預設會自動分頁，因此您不必自行實作分頁，例如：
 
 ```
 // Import the Google Cloud client library and create a client
@@ -360,11 +361,11 @@ async function browseRows() {
 
 ### PHP
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 PHP 設定說明操作。詳情請參閱 [BigQuery PHP API 參考說明文件](https://docs.cloud.google.com/php/docs/reference/cloud-bigquery/latest/BigQueryClient?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 PHP 設定操作說明進行操作。詳情請參閱 [BigQuery PHP API 參考文件](https://docs.cloud.google.com/php/docs/reference/cloud-bigquery/latest/BigQueryClient?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-[PHP 適用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)會透過產生器函式 `rows` 在疊代作業期間擷取下一頁的結果，藉此自動進行分頁。
+[PHP 適用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)會使用產生器函式 `rows` 自動分頁，在疊代期間擷取下一頁結果。
 
 ```
 use Google\Cloud\BigQuery\BigQueryClient;
@@ -399,9 +400,9 @@ foreach ($table->rows($options) as $row) {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考說明文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
 ```
 from google.cloud import bigquery
@@ -443,11 +444,11 @@ for row in rows:
 
 ### Ruby
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Ruby 設定說明操作。詳情請參閱 [BigQuery Ruby API 參考說明文件](https://googleapis.dev/ruby/google-cloud-bigquery/latest/Google/Cloud/Bigquery.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Ruby 設定操作說明進行操作。詳情請參閱 [BigQuery Ruby API 參考文件](https://googleapis.dev/ruby/google-cloud-bigquery/latest/Google/Cloud/Bigquery.html)。
 
-如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證作業](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-[Ruby 適用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)會透過 `Table#data` 和 `Data#next` 自動進行分頁。
+[Ruby 適用的 Cloud 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)會使用 `Table#data` 和 `Data#next` 自動分頁。
 
 ```
 require "google/cloud/bigquery"
@@ -472,25 +473,24 @@ end
 
 您可以使用下列其中一種查詢工作類型[查詢 BigQuery 資料](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw)：
 
-* **[互動式查詢作業](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)**。根據預設，BigQuery 會以互動式查詢工作執行查詢，這類工作會盡快開始執行。
-* **[批次查詢工作](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#batch)**。批次查詢的優先順序低於互動式查詢。如果專案或預訂項目已用盡所有可用的運算資源，批次查詢就更有可能排入佇列，並留在佇列中。批次查詢開始執行後，運作方式與互動式查詢相同。詳情請參閱「[查詢佇列](https://docs.cloud.google.com/bigquery/docs/query-queues?hl=zh-tw)」。
-* **[持續查詢工作](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw)**。
-  透過這些工作，查詢會持續執行，讓您即時分析傳入 BigQuery 的資料，然後將結果寫入 BigQuery 資料表，或將結果匯出至 Bigtable 或 Pub/Sub。您可以使用這項功能執行具時效性的工作，例如建立洞察資料並立即採取行動、套用即時機器學習 (ML) 推論，以及建構事件導向資料管道。
+* **[互動式查詢工作](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)**。根據預設，BigQuery 會以互動式查詢工作的形式執行查詢，並盡快開始執行。
+* **[批次查詢工作](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#batch)**。批次查詢的優先順序低於互動式查詢。如果專案或預留項目已用盡所有可用的運算資源，批次查詢就更有可能排入佇列，並留在佇列中。批次查詢開始執行後，執行方式與互動式查詢相同。詳情請參閱「[查詢佇列](https://docs.cloud.google.com/bigquery/docs/query-queues?hl=zh-tw)」。
+* **[持續查詢工作](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw)**。這類工作會持續執行查詢，即時分析傳入 BigQuery 的資料，然後將結果寫入 BigQuery 資料表，或匯出至 Bigtable 或 Pub/Sub。您可以使用這項功能執行具時效性的工作，例如建立洞察資料並立即採取行動、套用即時機器學習 (ML) 推論，以及建構事件導向的資料管道。
 
-您可以使用下列方法執行查詢工作：
+您可以透過下列方法執行查詢工作：
 
-* 在[Google Cloud 控制台](https://docs.cloud.google.com/bigquery/bigquery-web-ui?hl=zh-tw#overview)中編寫及執行查詢。
+* 在 [Google Cloud 控制台](https://docs.cloud.google.com/bigquery/bigquery-web-ui?hl=zh-tw#overview)中編寫及執行查詢。
 * 在 [bq 指令列工具](https://docs.cloud.google.com/bigquery/bq-command-line-tool?hl=zh-tw)中執行 `bq query` 指令。
-* 透過程式呼叫 BigQuery [REST API](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2?hl=zh-tw) 中的 [`jobs.query`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query?hl=zh-tw) 或 [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 方法。
+* 透過程式輔助方式，呼叫 BigQuery [REST API](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2?hl=zh-tw) 中的 [`jobs.query`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query?hl=zh-tw) 或 [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 方法。
 * 使用 BigQuery [用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)。
 
 關於如何查詢 BigQuery 資料表的詳情，請參閱[查詢 BigQuery 資料簡介](https://docs.cloud.google.com/bigquery/docs/query-overview?hl=zh-tw)。
 
-除了查詢儲存在 BigQuery 表格中的資料外，您還可以查詢儲存在外部的資料。詳情請參閱[外部資料來源簡介](https://docs.cloud.google.com/bigquery/external-data-sources?hl=zh-tw)。
+除了查詢儲存在 BigQuery 資料表中的資料外，您還可以查詢儲存在外部的資料。詳情請參閱[外部資料來源簡介](https://docs.cloud.google.com/bigquery/external-data-sources?hl=zh-tw)。
 
 ## 修改資料表資料
 
-您可以使用 SQL 中的資料操縱語言 (DML) 陳述式，修改資料表中的資料。您可以使用 DML 陳述式[更新](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#update_statement)、[合併](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#merge_statement)、[插入](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#insert_statement)及[刪除](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#delete_statement)資料表中的資料列。如需各類型 DML 陳述式的語法參考資料和範例，請參閱「[GoogleSQL 中的資料操縱語言陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw)」。
+您可以使用 SQL 中的 data manipulation language (DML) 陳述式修改資料表中的資料。DML 陳述式可讓您[更新](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#update_statement)、[合併](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#merge_statement)、[插入](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#insert_statement)和[刪除](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw#delete_statement)資料表中的資料列。如需各類 DML 陳述式的語法參考資料和範例，請參閱「[GoogleSQL 中的 data manipulation language 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw)」。
 
 舊版 SQL 方言不支援 DML 陳述式。若要使用舊版 SQL 更新或刪除資料，您必須先刪除資料表，然後以新資料重新建立該資料表。另外，您也可以撰寫查詢來修改資料，並將查詢結果寫入新的目標資料表。
 
@@ -507,16 +507,16 @@ end
 
 ## 匯出資料表資料
 
-您可以將資料表資料匯出至 Cloud Storage bucket，格式為 CSV、JSON、Avro 或 Parquet ([預覽版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages))。系統不支援將資料匯出至本機電腦，但您可使用 Google Cloud 控制台[下載和儲存查詢結果](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw#downloading-saving-results-console)。
+您可以將資料表資料匯出至 Cloud Storage bucket，格式為 CSV、JSON、Avro 或 Parquet ([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages))。不支援匯出至本機電腦，但您可以使用 Google Cloud 控制台[下載並儲存查詢結果](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw#downloading-saving-results-console)。
 
 詳情請參閱[匯出資料表資料](https://docs.cloud.google.com/bigquery/docs/exporting-data?hl=zh-tw)一文。
 
 ## 稽核資料表資料
 
-如要稽核活動及追蹤資料表中的資料修改，請執行下列其中一項操作：
+如要稽核活動並追蹤資料表的資料修改，請執行下列任一操作：
 
-* 如要追蹤特定時間範圍內對資料表所做的變更記錄，請使用 [BigQuery 變更記錄](https://docs.cloud.google.com/bigquery/docs/change-history?hl=zh-tw)。您可以使用 GoogleSQL 資料表函式查看特定類型的變更，例如附加或突變。
-* 如要判斷特定時間範圍內是否修改過資料表資料，請查詢 [`INFORMATION_SCHEMA.TABLE_STORAGE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage?hl=zh-tw) 檢視區塊中的 `storage_last_modified_time` 欄位。這個欄位會傳回資料寫入資料表的最新時間。
+* 如要追蹤特定日期範圍內資料表的變更記錄，請使用 [BigQuery 變更記錄](https://docs.cloud.google.com/bigquery/docs/change-history?hl=zh-tw)。您可以使用 GoogleSQL 資料表函式查看特定類型的變更，例如附加或異動。
+* 如要判斷資料表資料是否在特定時間範圍內經過修改，請查詢 [`INFORMATION_SCHEMA.TABLE_STORAGE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage?hl=zh-tw) 檢視表中的 `storage_last_modified_time` 欄位。這個欄位會傳回資料寫入資料表的最近時間。
 
 ## 資料表安全性
 
@@ -534,15 +534,16 @@ end
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-17 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-17 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

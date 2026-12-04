@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 SQL、物件資料表和 BigQuery DataFrame 分析多模態資料 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 SQL、物件資料表和 BigQuery DataFrame 分析多模態資料 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 使用 SQL 和 [BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction?hl=zh-tw) 分析多模態資料，可結合結構化和非結構化資料，擷取更深入的洞察資訊。您可以對[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)呼叫生成式 AI 函式，建立嵌入、分析內容，並執行語意[向量搜尋](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions?hl=zh-tw#vector_search)，找出資料中的相似實體。
 
@@ -1278,6 +1278,7 @@ embedding_model = bbq.ml.create_model(
 
 * 如要進一步瞭解如何處理多模態資料，請參閱「[在 BigQuery 中分析多模態資料](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data?hl=zh-tw)」。
 * 如要進一步瞭解 `ObjectRef` 值，請參閱「[使用 ObjectRef 值](https://docs.cloud.google.com/bigquery/docs/work-with-objectref?hl=zh-tw)」。
+
 
 
 

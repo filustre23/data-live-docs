@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,13 +10,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 指定結構定義
 
-結構定義會定義 BigQuery 資料表的資料欄名稱、資料類型和其他屬性，因此資料會以您預期的結構儲存及查詢。在 BigQuery 將資料載入資料表或建立空白資料表時，可以指定結構定義。或者，您也可以針對支援的資料格式使用結構定義[自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw)功能。
+結構定義會定義 BigQuery 資料表的資料欄名稱、資料類型和其他屬性，因此資料會以您預期的結構儲存及查詢。在 BigQuery 將資料載入資料表或建立空白資料表時，您可以指定結構定義。或者，您也可以針對支援的資料格式使用結構定義[自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw)功能。
 
 如果是自述式格式，例如 Avro、Parquet、ORC、Firestore 匯出檔和 Datastore 匯出檔，BigQuery 會從來源資料擷取結構定義。載入資料或建立空白資料表後，您可以[修改結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)。
 
@@ -26,7 +27,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### 欄名稱
 
-資料欄名稱可以包含英文字母 (a-z、A-Z)、數字 (0-9) 或底線 (\_)，且開頭必須是英文字母或底線。如果使用彈性資料欄名稱，BigQuery 支援以數字開頭的資料欄名稱。如果資料欄名稱開頭為數字，請務必謹慎，因為搭配使用 BigQuery Storage Read API 或 BigQuery Storage Write API (gRPC) 時，需要特別處理彈性資料欄名稱。如要進一步瞭解彈性資料欄名稱支援，請參閱「[彈性資料欄名稱](#flexible-column-names)」。
+資料欄名稱可以包含英文字母 (a-z、A-Z)、數字 (0-9) 或底線 (\_)，且開頭必須是英文字母或底線。如果使用彈性資料欄名稱，BigQuery 支援以數字開頭的資料欄名稱。如果資料欄名稱開頭為數字，請務必謹慎，因為搭配 BigQuery Storage Read API 或 BigQuery Storage Write API (gRPC) 使用彈性資料欄名稱時，需要特殊處理。如要進一步瞭解彈性資料欄名稱支援，請參閱「[彈性資料欄名稱](#flexible-column-names)」。
 
 資料欄名稱長度上限為 300 個半形字元。資料欄名稱不得使用下列任何前置字元：
 
@@ -59,14 +60,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### 彈性設定資料欄名稱
 
-您可以更靈活地命名資料欄，包括使用更多非英文字元和其他符號。如果彈性資料欄名稱是[引號 ID](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#quoted_identifiers)，請務必使用倒引號 (`` ` ``) 字元括住。
+您可以更靈活地命名資料欄，包括使用英文以外的語言字元和更多符號。如果彈性資料欄名稱是[加上引號的 ID](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#quoted_identifiers)，請務必使用倒引號 (`` ` ``) 字元括住。
 
 彈性資料欄名稱支援下列字元：
 
 * 任何語言的任何字母，以 Unicode 規則運算式 [`\p{L}`](https://www.unicode.org/reports/tr44/#General_Category_Values) 表示。
 * 任何語言中的任何數字字元，以 Unicode 規則運算式 [`\p{N}`](https://www.unicode.org/reports/tr44/#General_Category_Values) 表示。
 * 任何連接標點符號字元，包括底線，以 Unicode 規則運算式 [`\p{Pc}`](https://www.unicode.org/reports/tr44/#General_Category_Values) 表示。
-* 以 Unicode 規則運算式 [`\p{Pd}`](https://www.unicode.org/reports/tr44/#General_Category_Values) 表示的連字號或破折號。
+* Unicode 規則運算式 [`\p{Pd}`](https://www.unicode.org/reports/tr44/#General_Category_Values) 表示的連字號或破折號。
 * 任何用於搭配其他字元的標記，以 Unicode 規則運算式 [`\p{M}`](https://www.unicode.org/reports/tr44/#General_Category_Values) 表示。例如重音符號、變音符號或外框。
 * 下列特殊字元：
   + 以 Unicode 規則運算式 `\u0026` 表示的 & 符號 (`&`)。
@@ -74,7 +75,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   + 等號 (`=`)，以 Unicode 規則運算式 `\u003D` 表示。
   + 加號 (`+`)，以 Unicode 規則運算式 `\u002B` 表示。
   + 冒號 (`:`)，以 Unicode 規則運算式 `\u003A` 表示。
-  + 縮寫符號 (`'`)，以 Unicode 規則運算式 `\u0027` 表示。
+  + 以萬國碼 (Unicode) 規則運算式 `\u0027` 表示的縮寫符號 (`'`)。
   + 小於符號 (`<`)，以 Unicode 規則運算式 `\u003C` 表示。
   + 大於符號 (`>`)，以 Unicode 規則運算式 `\u003E` 表示。
   + 以 Unicode 規則運算式 `\u0023` 表示的數字符號 (`#`)。
@@ -94,7 +95,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 斜線 (`/`)，以 Unicode 規則運算式 `\u002F` 表示。
 * 分號 (`;`)，以 Unicode 規則運算式 `\u003B` 表示。
 * 問號 (`?`)，以 Unicode 規則運算式 `\u003F` 表示。
-* 以 Unicode 規則運算式 `\u0040` 表示的小老鼠符號 (`@`)。
+* 以 Unicode 規則運算式 `\u0040` 表示的 at 符號 (`@`)。
 * 左方括號 (`[`)，以 Unicode 規則運算式 `\u005B` 表示。
 * 反斜線 (`\`)，以 Unicode 規則運算式 `\u005C` 表示。
 * 右方括號 (`]`)，以 Unicode 規則運算式 `\u005D` 表示。
@@ -106,7 +107,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如需其他規範，請參閱「[資料欄名稱](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#column_names)」。
 
-BigQuery Storage Read API 和 BigQuery Storage Write API (gRPC) 都支援擴充的資料欄字元。如要搭配 BigQuery Storage Read API 使用擴充的 Unicode 字元清單，您必須設定旗標。您可以使用 `displayName` 屬性擷取資料欄名稱。以下範例說明如何使用 Python 用戶端設定旗標：
+BigQuery Storage Read API 和 BigQuery Storage Write API (gRPC) 均支援擴充的資料欄字元。如要透過 BigQuery Storage Read API 使用擴充的 Unicode 字元清單，必須設定旗標。您可以使用 `displayName` 屬性擷取資料欄名稱。以下範例說明如何使用 Python 用戶端設定旗標：
 
 ```
 from google.cloud.bigquery_storage import types
@@ -118,7 +119,7 @@ options.enable_display_name_attribute = True
 requested_session.read_options.avro_serialization_options = options
 ```
 
-如要透過 BigQuery Storage Write API (gRPC) 使用擴充的 Unicode 字元清單，除非您使用 `JsonStreamWriter` 寫入器物件，否則必須提供含有 `column_name` 標記法的結構定義。以下範例說明如何提供結構定義：
+如要透過 BigQuery Storage Write API (gRPC) 使用擴充的 Unicode 字元清單，您必須提供含有 `column_name` 標記的結構定義，除非您使用的是 `JsonStreamWriter` 寫入器物件。以下範例說明如何提供結構定義：
 
 ```
 syntax = "proto2";
@@ -138,9 +139,9 @@ message FlexibleSchema {
 
 #### 限制
 
-* [Iceberg 代管資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-tables?hl=zh-tw)、[Iceberg 外部資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-external-tables?hl=zh-tw)，以及[由 Lakehouse 執行階段目錄代管的 Apache Iceberg 資料表](https://docs.cloud.google.com/lakehouse/docs/manage-tables?hl=zh-tw)，預設支援彈性資料欄名稱。其他[外部資料表](https://docs.cloud.google.com/bigquery/docs/external-tables?hl=zh-tw) (例如 Parquet、ORC、Avro、CSV 或 Delta Lake) 預設不會啟用彈性資料欄名稱。如要申請專案層級啟用，請與 [Cloud Customer Care](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw) 聯絡。
+* [Iceberg 代管資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-tables?hl=zh-tw)、[Iceberg 外部資料表](https://docs.cloud.google.com/bigquery/docs/iceberg-external-tables?hl=zh-tw)，以及[由 Lakehouse 執行階段目錄管理的 Apache Iceberg 資料表](https://docs.cloud.google.com/lakehouse/docs/manage-tables?hl=zh-tw)，預設支援彈性資料欄名稱。其他[外部資料表](https://docs.cloud.google.com/bigquery/docs/external-tables?hl=zh-tw) (例如 Parquet、ORC、Avro、CSV 或 Delta Lake) 則預設不啟用彈性資料欄名稱。如要申請專案層級啟用，請與 [Cloud Customer Care](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw) 聯絡。
   + 如果是 Delta Lake 資料表，您也必須在 `id` 或 `name` 模式中啟用[資料欄對應](https://docs.delta.io/latest/delta-column-mapping.html)。
-* 將具有彈性資料欄名稱的外部資料表匯出為開放檔案格式 (例如使用 `EXPORT DATA` 或擷取工作的 Parquet 或 Avro) 時，系統會將不支援的資料欄名稱對應至產生的內部雜湊名稱 (`col_...`)，因為第三方格式不含 BigQuery 顯示名稱中繼資料。
+* 將具有彈性資料欄名稱的外部資料表匯出為開放檔案格式 (例如使用 `EXPORT DATA` 或擷取工作的 Parquet 或 Avro) 時，不支援的資料欄名稱會對應至產生的內部雜湊名稱 (`col_...`)，因為第三方格式不含 BigQuery 顯示名稱中繼資料。
 * 舊版 SQL 不支援彈性資料欄名稱。您必須使用 GoogleSQL。
 
 ### 資料欄說明
@@ -180,7 +181,7 @@ GoogleSQL 可讓您在結構定義中指定下列資料類型。資料類型為�
 | [結構 (記錄)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) | `STRUCT` | 已排序欄位的容器，每個容器都有一個類型 (必填) 和欄位名稱 (選填) |
 | [地理](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#geography_type) | `GEOGRAPHY` | 地表上的地理資訊點集合 ([WGS84](http://earth-info.nga.mil/GandG/update/index.php) 參考橢球體上的點、線與多邊形集合，含測地線) |
 | [JSON](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#json_type) | `JSON` | 代表 JSON，這是一種輕量資料交換格式 |
-| [RANGE](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw#range) | `RANGE` | `DATE`、`DATETIME` 或 `TIMESTAMP` 值的範圍 |
+| [RANGE](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw#range) | `RANGE` | `DATE`、`DATETIME` 或 `TIMESTAMP` 值範圍 |
 
 如要進一步瞭解 GoogleSQL 中的資料類型，請參閱「[GoogleSQL 資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw)」。
 
@@ -200,7 +201,7 @@ BigQuery 支援下列資料欄模式；模式為選用項目。假如未指定�
 
 ### 捨入模式
 
-如果資料欄是 `NUMERIC` 或 `BIGNUMERIC` 類型，您可以設定 [`rounding_mode` 資料欄選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#column_option_list)，決定該資料欄中的值寫入資料表時的四捨五入方式。您可以在頂層資料欄或 `STRUCT` 欄位上設定 `rounding_mode` 選項。支援的捨入模式如下：
+如果資料欄是 `NUMERIC` 或 `BIGNUMERIC` 類型，您可以設定 [`rounding_mode` 資料欄選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#column_option_list)，決定寫入資料表時，該資料欄中的值如何四捨五入。您可以在頂層資料欄或 `STRUCT` 欄位上設定 `rounding_mode` 選項。支援的捨入模式如下：
 
 * `"ROUND_HALF_AWAY_FROM_ZERO"`：這個模式 (預設) 會將中間值四捨五入，遠離零。
 * `"ROUND_HALF_EVEN"`：這個模式會將中間值四捨五入至最接近的偶數。
@@ -300,7 +301,7 @@ VALUES (NUMERIC "1.025", NUMERIC "1.025"),
 * 如要載入資料，請使用 `bq load` 指令。
 * 如要建立空白資料表，請使用 `bq mk` 指令。
 
-在指令列指定結構定義時，無法加入 `RECORD` ([`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type)) 或 [`RANGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw) 類型、資料欄說明，也無法指定資料欄模式。所有模式預設為 `NULLABLE`。如要加入說明、模式、`RECORD` 類型和 `RANGE` 類型，請改為提供 [JSON 結構定義檔案](#specifying_a_json_schema_file)。
+在指令列指定結構定義時，您無法加入 `RECORD` ([`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type)) 或 [`RANGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw) 類型、無法加入資料欄說明，也無法指定資料欄模式。所有模式預設為 `NULLABLE`。如要加入說明、模式、`RECORD` 類型和 `RANGE` 類型，請改為提供 [JSON 結構定義檔案](#specifying_a_json_schema_file)。
 
 如要使用內嵌結構定義將資料載入資料表，請輸入 `load` 指令並使用 `--source_format` 旗標指定資料格式。如要將資料載入預設專案以外的專案中，請使用下列格式加上專案 ID：`project_id:dataset.table_name`。
 
@@ -321,7 +322,7 @@ schema
 * `project_id`：您的專案 ID。
 * `dataset`：資料集，其中包含您要載入資料的資料表。
 * `table_name`：要載入資料的資料表名稱。
-* `path_to_source`：本機電腦或 Cloud Storage 中 CSV 或 JSON 資料檔案的位置。
+* `path_to_source`：本機電腦或 Cloud Storage 中的 CSV 或 JSON 資料檔案位置。
 * `schema`：內嵌結構定義。
 
 範例：
@@ -349,7 +350,7 @@ bq mk --table project_id:dataset.table schema
 * `project_id`：您的專案 ID。
 * `dataset`：專案中的資料集。
 * `table`：要建立的資料表名稱。
-* `schema`：內嵌結構定義定義。
+* `schema`：內嵌結構定義。
 
 舉例來說，下列指令會在預設專案中建立名為 `mytable` 的空白資料表。結構定義是以內嵌方式指定。
 
@@ -357,7 +358,7 @@ bq mk --table project_id:dataset.table schema
 bq mk --table mydataset.mytable qtr:STRING,sales:FLOAT,year:STRING
 ```
 
-如要進一步瞭解如何建立空白資料表，請參閱「[使用結構定義定義建立空白資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create_an_empty_table_with_a_schema_definition)」。
+如要進一步瞭解如何建立空白資料表，請參閱「[建立含有結構定義定義的空白資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create_an_empty_table_with_a_schema_definition)」。
 
 ### C#
 
@@ -719,7 +720,7 @@ print(
 * 選用：資料欄的[預設值](https://docs.cloud.google.com/bigquery/docs/default-values?hl=zh-tw)
 * 選用：如果資料欄是 `NUMERIC` 或 `BIGNUMERIC` 類型，則為資料欄的[捨入模式](#rounding_mode)
 
-**注意：** 您也可以使用 Google Cloud 控制台的「Edit as Text」(以文字形式編輯) 選項，指定在結構定義檔案中建立的 JSON 陣列。此外，您也可以將其做為起點，在 API 中設定 [`schema`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables?hl=zh-tw#tableschema) 屬性。
+**注意：**您也可以使用 Google Cloud 控制台的「Edit as Text」(以文字形式編輯) 選項，指定在結構定義檔案中建立的 JSON 陣列。此外，您也可以將其做為起點，在 API 中設定 [`schema`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables?hl=zh-tw#tableschema) 屬性。
 
 ### 建立 JSON 結構定義檔
 
@@ -822,9 +823,5 @@ with open(schema_path, "r", encoding="utf-8") as schema_file:
 
 # View table properties
 print(f"Got table '{table.project}.{table.dataset_id}.{table.table_id}'.")
-print(f"Table schema: {schema_contents}")
+print(f"Table schema: {schema
 ```
-
-您可以使用輸出檔案做為 JSON 結構定義檔的起點。假如您使用此方法，請確定該檔案僅包含代表資料表結構定義的 JSON 陣列。
-
-舉例來說，下

@@ -16,7 +16,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 可匯出模型
 
-您可以將 BigQuery ML 模型匯出至 Cloud Storage，以便用於線上預測，或在 Python 中編輯。從 BigQuery 擷取模型後，即可將模型整合至外部應用程式或本機部署環境。
+您可以將 BigQuery ML 模型匯出至 Cloud Storage，用於線上預測或在 Python 中編輯。從 BigQuery 擷取模型後，即可將模型整合至外部應用程式或本機部署環境。
 
 您可以匯出下列模型類型：
 
@@ -80,7 +80,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 匯出使用 [`TRANSFORM` 子句](https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform?hl=zh-tw)訓練的模型時，支援下列資料類型，可饋入 [`TRANSFORM` 子句](https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform?hl=zh-tw)。
 
-| TRANSFORM 輸入類型 | TRANSFORM 輸入範例 | 匯出的預先處理模型輸入範例 |
+| TRANSFORM 輸入類型 | TRANSFORM 輸入內容範例 | 匯出的預先處理模型輸入範例 |
 | --- | --- | --- |
 | INT64 | `10,  11` | `tf.constant(    [10, 11],    dtype=tf.int64)` |
 | NUMERIC | `NUMERIC 10,  NUMERIC 11` | `tf.constant(    [10, 11],    dtype=tf.float64)` |
@@ -129,7 +129,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 如果在訓練期間使用下列任一功能，則不支援模型匯出：
 
   + 輸入資料中含有 `ARRAY`、`TIMESTAMP` 或 `GEOGRAPHY` 特徵類型。
-* 匯出的模型類型 `AUTOML_REGRESSOR` 和 `AUTOML_CLASSIFIER` 不支援 Agent Platform 部署作業，無法進行線上預測。
+* 匯出的 `AUTOML_REGRESSOR` 和 `AUTOML_CLASSIFIER` 類型模型不支援 Agent Platform 部署作業，無法用於線上預測。
 * 矩陣分解模型匯出作業的模型大小上限為 1 GB。模型大小與 `num_factors` 大致成正比，因此如果達到上限，您可以在訓練期間減少 `num_factors`，縮減模型大小。
 * 如果模型是使用 [BigQuery ML `TRANSFORM` 子句](https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform?hl=zh-tw)訓練，並[手動預先處理特徵](https://docs.cloud.google.com/bigquery/docs/manual-preprocessing?hl=zh-tw)，請參閱支援匯出的[資料類型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw#export-transform-types)和[函式](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw#export-transform-functions)。
 * 在 2023 年 9 月 18 日前使用 [BigQuery ML `TRANSFORM` 子句](https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform?hl=zh-tw)訓練的模型，必須重新訓練，才能[透過 Model Registry 部署](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex?hl=zh-tw)，用於線上預測。
@@ -137,7 +137,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 匯出 BigQuery ML 模型
 
-如要匯出模型，請選取下列其中一個選項：
+如要匯出模型，請選取下列其中一項：
 
 ### 控制台
 
@@ -155,7 +155,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    * 在「Select GCS location」(選取 GCS 位置) 中，瀏覽要匯出模型的 bucket 或資料夾位置，然後按一下「Select」(選取)。
    * 按一下「Submit」(提交) 即可匯出模型。
 
-如要查看工作進度，請在「Explorer」窗格中點選「Job history」(工作記錄)，然後尋找「EXTRACT」(擷取) 類型的工作。
+如要查看工作進度，請在「Explorer」窗格中點選「Job history」(工作記錄)，然後尋找「EXTRACT」(擷取) 類型工作。
 
 ### SQL
 
@@ -233,7 +233,7 @@ gs://example-bucket/mymodel_folder
 2. 使用包含專案 ID、資料集 ID 和模型 ID 的 `sourceModel` 設定物件，指定來源模型。
 3. `destination URI(s)` 屬性必須是完整網址，格式為 gs://bucket/model\_folder。
 4. 設定 `configuration.extract.destinationFormat` 屬性，指定目的地格式。舉例來說，如要匯出梯度提升決策樹模型，請將這項屬性設為 `ML_XGBOOST_BOOSTER`。
-5. 如要檢查工作狀態，請呼叫 [jobs.get(job\_id)](https://docs.cloud.google.com/bigquery/docs/reference/v2/jobs/get?hl=zh-tw)，並提供初始要求傳回的工作 ID。
+5. 如要查看工作狀態，請呼叫 [jobs.get(job\_id)](https://docs.cloud.google.com/bigquery/docs/reference/v2/jobs/get?hl=zh-tw)，並提供初始要求傳回的工作 ID。
 
    * 如果是 `status.state = DONE`，代表工作已順利完成。
    * 如果出現 `status.errorResult` 屬性，代表要求執行失敗，且該物件將包含所發生錯誤的相關訊息。
@@ -241,8 +241,8 @@ gs://example-bucket/mymodel_folder
 
 **API 附註：**
 
-* 最佳做法是產生專屬 ID，並在呼叫 `jobs.insert` 建立工作時，將該 ID 做為 `jobReference.jobId` 傳遞。這種方法對網路故障更具彈性，因為用戶端可以輪詢或重試已知的任務 ID。
-* 在特定工作 ID 上呼叫 `jobs.insert` 是冪等作業；換句話說，您可以在同一個工作 ID 上重試任意次數，且最多只有一項作業會成功。
+* 最佳做法是產生專屬 ID，並在呼叫 `jobs.insert` 建立工作時，將該 ID 做為 `jobReference.jobId` 傳遞。這種方法對網路故障的容忍度較高，因為用戶端可以輪詢或重試已知的工作 ID。
+* 對特定工作 ID 呼叫 `jobs.insert` 是冪等作業，也就是說，您可以對同一個工作 ID 重試任意次數，但最多只有一項作業會成功。
 
 ### Java
 
@@ -307,7 +307,7 @@ public class ExtractModel {
 
 ## 模型部署
 
-您可以將匯出的模型部署至 Agent Platform，也可以部署至本機。如果模型的 [`TRANSFORM` 子句](https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform?hl=zh-tw)包含 Date 函式、Datetime 函式、Time 函式或 Timestamp 函式，您必須在容器中使用 [bigquery-ml-utils 程式庫](https://pypi.org/project/bigquery-ml-utils/)。例外情況是[透過 Model Registry 部署](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex?hl=zh-tw)，這時不需要匯出模型或提供容器。
+您可以將匯出的模型部署至 Agent Platform，也可以部署至本機。如果模型的 [`TRANSFORM` 子句](https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform?hl=zh-tw)包含 Date 函式、Datetime 函式、Time 函式或 Timestamp 函式，您必須在容器中使用 [bigquery-ml-utils 程式庫](https://pypi.org/project/bigquery-ml-utils/)。例外情況是[透過 Model Registry 部署](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex?hl=zh-tw)，這種情況不需要匯出模型或提供容器。
 
 ### Agent Platform 部署項目
 
@@ -315,7 +315,7 @@ public class ExtractModel {
 | --- | --- |
 | TensorFlow SavedModel (非 AutoML 模型) | [部署 TensorFlow SavedModel](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/deployment?hl=zh-tw)。 您必須使用[支援的版本](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks?hl=zh-tw#tensorflow_1) TensorFlow 建立 SavedModel 檔案。 |
 | TensorFlow SavedModel (AutoML 模型) | 不支援。 |
-| XGBoost 強化器 | 使用[自訂預測常式](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines?hl=zh-tw)。如果是 XGBoost Booster 模型，預先處理和後置處理資訊會儲存在匯出的檔案中，而自訂預測常式可讓您使用額外匯出的檔案部署模型。   您必須使用[支援的 XGBoost 版本](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks?hl=zh-tw#xgboost_2)建立模型檔案。 |
+| XGBoost Booster | 使用[自訂預測常式](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines?hl=zh-tw)。如果是 XGBoost Booster 模型，預先處理和後置處理資訊會儲存在匯出的檔案中，而自訂預測常式可讓您使用額外匯出的檔案部署模型。   您必須使用[支援的 XGBoost 版本](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks?hl=zh-tw#xgboost_2)建立模型檔案。 |
 
 ### 本機部署
 
@@ -323,7 +323,7 @@ public class ExtractModel {
 | --- | --- |
 | TensorFlow SavedModel (非 AutoML 模型) | SavedModel 是標準格式，您可以部署在 [TensorFlow Serving Docker 容器](https://www.tensorflow.org/tfx/serving/serving_basic?hl=zh-tw)中。  您也可以運用 Agent Platform 線上預測的[本機執行](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containerize-run-code-local?hl=zh-tw)功能。 |
 | TensorFlow SavedModel (AutoML 模型) | [將模型容器化並執行](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containerize-run-code-local?hl=zh-tw)。 |
-| XGBoost 強化器 | 如要在本機執行 XGBoost Booster 模型，可以使用匯出的 `main.py` 檔案：  1. 將 Cloud Storage 中的所有檔案下載至本機目錄。 2. 將 `predictor.py` 檔案從 `xgboost_predictor-0.1.tar.gz` 擷取至本機目錄。 3. 執行 `main.py` (請參閱 `main.py` 中的操作說明)。 |
+| XGBoost Booster | 如要在本機執行 XGBoost Booster 模型，可以使用匯出的 `main.py` 檔案：  1. 將 Cloud Storage 中的所有檔案下載至本機目錄。 2. 將 `predictor.py` 檔案從 `xgboost_predictor-0.1.tar.gz` 擷取至本機目錄。 3. 執行 `main.py` (請參閱 `main.py` 中的操作說明)。 |
 
 ## 預測輸出格式
 
@@ -506,11 +506,11 @@ public class ExtractModel {
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

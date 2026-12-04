@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將 YouTube 頻道資料載入 BigQuery
 
@@ -27,36 +28,36 @@ YouTube 頻道連接器的 BigQuery 資料移轉服務支援下列資料移轉�
 | 受支援的報表 | YouTube 頻道連接器支援從[頻道報表](https://developers.google.com/youtube/reporting/v1/reports/channel_reports?hl=zh-tw)轉移資料。 YouTube 頻道連接器支援 [2018 年 6 月 18 日](https://developers.google.com/youtube/reporting/revision_history?hl=zh-tw#june-18,-2018)的 API 版本。  如要瞭解 YouTube 頻道報表如何轉換為 BigQuery 資料表和檢視表，請參閱「[YouTube 頻道報表轉換](https://docs.cloud.google.com/bigquery/docs/youtube-channel-transformation?hl=zh-tw)」。 |
 | 重複頻率 | YouTube 頻道連接器支援每日資料移轉。    根據預設，資料移轉作業會排定在建立資料移轉作業時執行。您可以在[設定資料移轉作業](#set_up_a_youtube_channel_transfer)時，設定資料移轉時間。 |
 | 重新整理時間範圍 | YouTube 頻道連接器會在執行資料移轉作業時，擷取最多 1 天的 YouTube 頻道資料。    詳情請參閱「[重新整理時間範圍](#refresh)」。 |
-| 補充資料可用性 | 在每次排定的移轉作業執行期間，YouTube 頻道連接器會自動回填新產生或更新的報表，最多可回溯至移轉作業執行日期前 60 天。詳情請參閱「[自動補播](#automatic-backfills)」。    您也可以[執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，手動擷取排定資料移轉作業以外的資料。您可以擷取資料來源資料保留政策允許範圍內的資料。    含有歷來資料的 YouTube 報表自產生當日起有 30 天的效期。(不含歷來資料的報表可保留 60 天)。詳情請參閱「[歷來資料](https://developers.google.com/youtube/reporting/v1/reports/?hl=zh-tw#historical-data)」。 |
+| 補充資料可用性 | 在每次排定的移轉作業執行期間，YouTube 頻道連接器會自動回填新產生或更新的報表，最多可回溯至移轉作業執行日期前 60 天。詳情請參閱「[自動補充](#automatic-backfills)」。    您也可以[執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，手動擷取排定資料移轉作業以外的資料。您可擷取資料的時間範圍，取決於資料來源的資料保留政策。    含有歷來資料的 YouTube 報表自產生當日起 30 天內有效。(不含歷來資料的報表可保留 60 天)。詳情請參閱「[歷來資料](https://developers.google.com/youtube/reporting/v1/reports/?hl=zh-tw#historical-data)」。 |
 
 ## 從 YouTube 頻道移轉作業擷取資料
 
-將 YouTube 頻道資料移轉至 BigQuery 時，資料會載入依日期分區的 BigQuery 資料表。資料載入的資料表分區會對應至資料來源的日期。如果您在同一天安排多項移轉作業，BigQuery 資料移轉服務會以最新資料覆寫該日期的分區。在同一天進行多次移轉或執行補充作業，不會產生重複資料，其他日期的分區也不會受到影響。
+將資料從 YouTube 頻道移轉至 BigQuery 時，資料會載入依日期分區的 BigQuery 資料表。資料載入的資料表分區會對應至資料來源的日期。如果您在同一天安排多項移轉作業，BigQuery 資料移轉服務會以最新資料覆寫該日期的分區。在同一天進行多次移轉或執行補充作業，不會產生重複資料，其他日期的分區也不會受到影響。
 
 ### 重新整理時間範圍
 
-「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果更新時間範圍為三天，且每天都會進行移轉，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
+「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果重新整理時間範圍為三天，且每天執行移轉作業，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
 
 首次執行資料移轉作業時，系統會擷取重新整理期間內的所有可用來源資料。舉例來說，如果更新時間範圍為三天，且您首次執行資料移轉作業，BigQuery 資料移轉服務會擷取三天內的所有來源資料。
 
-這個連接器會[自動回填](#automatic-backfills)過去 60 天內延遲或更新的報表。如要擷取更新時間範圍以外的其他資料 (例如歷來資料)，或復原任何因移轉中斷或缺漏而遺失的資料，您可以手動啟動或排定[補充執行作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)。
+這個連接器會[自動回填](#automatic-backfills)過去 60 天內延遲或更新的報表。如要擷取重新整理時間範圍以外的其他資料 (例如歷來資料)，或復原任何因移轉中斷或缺漏而遺失的資料，您可以手動啟動或排定[補充執行作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)。
 
-### 自動候補
+### 自動補播
 
-如果 YouTube 頻道報表延遲或重新產生先前日期的報表，BigQuery 資料移轉服務會自動回填報表。在每次排定的移轉作業執行期間，BigQuery 資料移轉服務會檢查過去 60 天內產生的報表，以及上次排定的移轉作業執行後產生的報表。只要有新報表，BigQuery 資料移轉服務就會自動安排回填移轉作業，將更新後的資料載入對應的資料表分區。如果 YouTube 報表在這 60 天內延遲或更新，您不需要手動觸發回填。
+如果 YouTube 頻道報表延遲或重新產生先前日期的報表，BigQuery 資料移轉服務會自動回填報表。在每次排定的移轉作業執行期間，BigQuery 資料移轉服務會檢查過去 60 天內產生的報表，以及上次排定的移轉作業執行後產生的報表。只要有新報表，BigQuery 資料移轉服務就會自動安排補充移轉作業，將更新後的資料載入對應的資料表分區。如果 YouTube 報表在這 60 天內延遲或更新，您不需要手動觸發回填。
 
 ## 限制
 
-* 資料移轉作業的排程頻率下限為每 24 小時一次。根據預設，資料移轉作業會在您建立移轉作業時開始。不過，您可以在[設定移轉作業](https://docs.cloud.google.com/bigquery/docs/youtube-channel-transfer?hl=zh-tw#set_up_a_youtube_channel_transfer)時，指定資料移轉開始時間。
+* 資料移轉作業的排程頻率最低為每 24 小時一次。根據預設，資料移轉作業會在您建立移轉作業時啟動。不過，您可以在[設定移轉作業](https://docs.cloud.google.com/bigquery/docs/youtube-channel-transfer?hl=zh-tw#set_up_a_youtube_channel_transfer)時，指定資料移轉開始時間。
 * BigQuery 資料移轉服務不支援在 YouTube 內容擁有者移轉期間，進行增量資料移轉。指定資料移轉日期後，系統會移轉該日期可用的所有資料。
-* 如果以聯合身分登入，則無法建立 YouTube 頻道資料移轉作業。您必須使用 Google 帳戶登入，才能建立 YouTube 頻道轉移作業。
-* 您只能從與建立資料移轉作業的 Google 帳戶相關聯的 YouTube 頻道移轉資料。詳情請參閱「[YouTube 頻道移轉作業的授權考量](https://docs.cloud.google.com/bigquery/docs/dts-authentication-authorization?hl=zh-tw#youtube_channel_transfers)」。
+* 如果以聯合身分登入，就無法建立 YouTube 頻道資料移轉作業。您必須登入 Google 帳戶，才能建立 YouTube 頻道轉移作業。
+* 您只能從與建立資料移轉作業的 Google 帳戶相關聯的 YouTube 頻道移轉資料。詳情請參閱「[YouTube 頻道移轉作業的授權考量事項](https://docs.cloud.google.com/bigquery/docs/dts-authentication-authorization?hl=zh-tw#youtube_channel_transfers)」。
 
 ## 事前準備
 
 建立 YouTube 頻道資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * [建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存 YouTube 資料。
 
 ## 所需權限
@@ -95,7 +96,7 @@ YouTube 頻道連接器的 BigQuery 資料移轉服務支援下列資料移轉�
 
 如要設定 YouTube 頻道資料移轉作業，必須具備：
 
-* **表格後置字串**：您在設定資料移轉作業時，為管道提供的容易使用名稱。這個尾碼會附加至工作 ID，以便建立表格名稱，例如 reportTypeId\_suffix。後置字串可用於防止不同的移轉作業寫入同一個資料表。所有將資料載入同個資料集的移轉工作，其資料表後置字串都不能重複，且後置字串應盡量簡短，避免產生過於冗長的資料表名稱。
+* **資料表後置字串**：您在設定資料移轉作業時，為管道提供的易記名稱。這個尾碼會附加至工作 ID，以便建立表格名稱，例如 reportTypeId\_suffix。後置字串可用於防止不同的移轉作業寫入同一個資料表。所有將資料載入同個資料集的移轉工作，其資料表後置字串都不能重複，且後置字串應盡量簡短，避免產生過於冗長的資料表名稱。
 
 如果您使用 [YouTube Reporting API](https://developers.google.com/youtube/reporting/v1/reference/rest/?hl=zh-tw)，且已有報表工作，BigQuery 資料移轉服務會載入報表資料。如果沒有現有的報表工作，設定移轉作業時，系統會自動啟用 YouTube 報表工作。
 
@@ -149,11 +150,11 @@ bq mk \
 
 * project\_id 是您的專案 ID。
 * dataset 是移轉設定的目標資料集。
-* name 是移轉設定的顯示名稱。資料移轉作業名稱可以是任何值，能讓您辨識移轉作業，方便您日後在必要時進行修改。
+* name 是移轉設定的顯示名稱。資料移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 * parameters 包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。如果是 YouTube 頻道資料移轉作業，則必須提供 `table_suffix` 參數。您可以選擇將 `configure_jobs` 參數設為 `true`，允許 BigQuery 資料移轉服務代您管理 YouTube 報表工作。如果您的頻道還沒有特定 YouTube 報表，必須建立新的報表工作才能移轉。
 * data\_source 是資料來源：`youtube_channel`。
 
-**注意：** 您無法使用指令列工具設定通知。
+**注意：**您無法使用指令列工具設定通知。
 
 您還可以提供 `--project_id` 標記來指定特定專案。如果未指定 `--project_id`，系統會採用預設專案。
 
@@ -168,7 +169,7 @@ bq mk \
 --data_source=youtube_channel
 ```
 
-**注意：**使用指令列工具建立 YouTube 頻道移轉作業時，系統會使用**排程**的[預設值](https://docs.cloud.google.com/bigquery/docs/youtube-channel-transfer?hl=zh-tw#connector_overview)設定移轉設定。
+**注意：**使用指令列工具建立 YouTube 頻道轉移作業時，系統會使用**排程**的[預設值](https://docs.cloud.google.com/bigquery/docs/youtube-channel-transfer?hl=zh-tw#connector_overview)設定移轉設定。
 
 ### API
 

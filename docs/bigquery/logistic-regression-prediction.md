@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,15 +8,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 在人口普查資料上建立及使用分類模型 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 在人口普查資料上建立及使用分類模型 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-在本教學課程中，您將在 BigQuery ML 中使用二元[邏輯迴歸模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)，根據人口統計資料預測個人的收入範圍。二元邏輯迴歸模型會預測值是否屬於兩個類別之一，在本例中，是預測個人的年收入是否高於或低於 $50,000 美元。
-
-本教學課程使用 [`bigquery-public-data.ml_datasets.census_adult_income`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=census_adult_income&%3Bpage=table&hl=zh-tw) 資料集。這個資料集包含 2000 年和 2010 年美國居民的人口統計和收入資訊。
+您可以在 BigQuery ML 中使用二元邏輯迴歸模型，預測某個值屬於兩個類別之一的機率。本教學課程使用二元邏輯迴歸模型和 [`bigquery-public-data.ml_datasets.census_adult_income`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=census_adult_income&%3Bpage=table&hl=zh-tw) 資料集，根據美國居民的人口統計和收入資訊，預測個人的年收入是否高於或低於 $50,000 美元。
 
 ## 目標
-
-在本教學課程中，您會執行下列工作：
 
 * 建立邏輯迴歸模型。
 * 評估模型。
@@ -40,12 +36,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您在專案中獲派角色，即可選取該專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
    **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
    [前往專案選取器](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-2. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+2. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 3. 啟用 BigQuery API (如果尚未啟用)。
 
    **啟用 API 所需的角色**
@@ -92,12 +88,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    * 在「Dataset ID」(資料集 ID) 中輸入 `census`。
    * 「位置類型」請選取「多區域」，然後選取「US (多個美國區域)」。
 
-     公開資料集存放在 `US` [多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#multi-regions)。為簡單起見，建議您將資料集放在同一個區域。
-   * 其餘設定請保留預設狀態，然後點選「Create dataset」(建立資料集)。
+     公開資料集儲存在 `US` [多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#multi-regions)。為簡單起見，建議您將資料集放在同一個區域。
+   * 其餘設定請保留預設狀態，然後按一下「Create dataset」(建立資料集)。
 
 ## 檢查資料
 
-檢查資料集，並找出要用做邏輯迴歸模型訓練資料的資料欄。從 `census_adult_income` 資料表選取 100 個資料列：
+檢查資料集，並找出要用於邏輯迴歸模型的訓練資料欄。從 `census_adult_income` 資料表選取 100 個資料列：
 
 ### SQL
 
@@ -162,14 +158,14 @@ df.peek()
 #  23        Private   Married-civ-spouse             10   Handlers-cleaners              40          <=50K              40060
 ```
 
-查詢結果顯示，`census_adult_income` 資料表中的 `income_bracket` 欄只有兩個值：`<=50K` 或 `>50K`。
+查詢結果顯示，`census_adult_income` 資料表中的 `income_bracket` 資料欄只有兩個值：`<=50K` 或 `>50K`。
 
 ## 準備範例資料
 
 在本教學課程中，您將根據 `census_adult_income` 資料表中下列資料欄的值，預測人口普查受訪者的收入：
 
 * `age`：作答者的年齡。
-* `workclass`：執行的工作類別。例如地方政府、私人或自僱。
+* `workclass`：執行的工作類別。例如地方政府、私人企業或自僱人士。
 * `marital_status`
 * `education_num`：作答者的最高教育程度。
 * `occupation`
@@ -177,7 +173,7 @@ df.peek()
 
 排除重複資料的資料欄。例如 `education` 欄，因為 `education` 和 `education_num` 欄值以不同格式表示相同資料。
 
-`functional_weight` 欄是普查機構認為特定資料列代表的人數。由於此資料欄的值與任何指定資料列的 `income_bracket` 值無關，因此您可以使用此資料欄中的值，建立衍生自 `functional_weight` 資料欄的新 `dataframe` 資料欄，將資料分隔為訓練、評估和預測集。您將 80% 的資料標示為訓練模型、10% 的資料用於評估，10% 的資料用於預測。
+`functional_weight` 欄是普查機構認為特定資料列代表的人數。由於此資料欄的值與任何指定資料列的 `income_bracket` 值無關，因此您可以使用此資料欄中的值，建立衍生自 `functional_weight` 資料欄的新 `dataframe` 資料欄，將資料分隔為訓練、評估和預測集。您將 80% 的資料標示為訓練模型、10% 的資料標示為評估，以及 10% 的資料標示為預測。
 
 ### SQL
 
@@ -266,8 +262,8 @@ del input_data["functional_weight"]
 以下是 `CREATE MODEL` 陳述式的實用資訊：
 
 * [`input_label_cols`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw#input_label_cols) 選項會指定 `SELECT` 陳述式中的哪個資料欄要做為標籤欄。這裡的標籤欄是 `income_bracket`，因此模型會根據該列中的其他值，瞭解 `income_bracket` 的兩個值中，哪一個最有可能出現在指定列中。
-* 您不需要指定邏輯迴歸模型是二元還是多元。BigQuery ML 會根據標籤欄中的不重複值數量，決定要訓練哪種模型。
-* [`auto_class_weights`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw#auto_class_weights) 選項設為 `TRUE`，以平衡訓練資料中的類別標籤。根據預設，訓練資料未加權。如果訓練資料中的標籤不平衡，模型可能會更傾向預測最常見的標籤類別。在這個例子中，資料集內的大多數受訪者都屬於低收入族群。這可能導致模型過度預測低收入族群。類別權重會計算每個類別的權重，並與該類別的頻率成反比，藉此平衡類別標籤。
+* 您不需要指定邏輯迴歸模型是二元還是多元。BigQuery ML 會根據標籤欄中的不重複值數量，決定要訓練的模型類型。
+* [`auto_class_weights`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw#auto_class_weights) 選項設為 `TRUE`，以平衡訓練資料中的類別標籤。根據預設，訓練資料不會加權。如果訓練資料中的標籤不平衡，模型可能會更傾向預測最常見的標籤類別。在這個例子中，資料集內的大多數受訪者都屬於低收入族群。這可能導致模型過度預測較低收入級別。類別權重會計算每個類別的權重，並與該類別的頻率成反比，藉此平衡類別標籤。
 * [`enable_global_explain` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw#enable_global_explain)設為 `TRUE`，以便您在教學課程稍後[對模型使用 `ML.GLOBAL_EXPLAIN` 函式](#globally_explain_the_model)。
 * [`SELECT` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw#query_statement)會查詢包含樣本資料的 `input_data` 檢視表。`WHERE` 子句會篩選資料列，因此只有標示為訓練資料的資料列會用於訓練模型。
 
@@ -583,15 +579,16 @@ ml.predict(
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-23 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-23 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

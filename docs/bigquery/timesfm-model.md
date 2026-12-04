@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -32,6 +33,7 @@ TimesFM 模型的预测结果可与 ARIMA 等传统统计方法相媲美。如�
 * [Google 研究博客](https://research.google/blog/a-decoder-only-foundation-model-for-time-series-forecasting/?hl=zh-cn)
 * [GitHub 代码库](https://github.com/google-research/timesfm)
 * [Hugging Face 页面](https://huggingface.co/collections/google/timesfm-release-66e4be5fdb56e960c1e482a6)
+
 
 
 

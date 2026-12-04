@@ -31,12 +31,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您在專案中獲派角色，即可選取該專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
    **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
    [前往專案選取器](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-2. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+2. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 3. 啟用 BigQuery 和 BigQuery Connection API (如果尚未啟用)。
 
    **啟用 API 所需的角色**
@@ -58,7 +58,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   + [Cloud AI 服務的遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw)
   + [Gemini Enterprise Agent Platform 中的遠端模型與自訂模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https?hl=zh-tw)
 
-  連線的服務帳戶也必須具備特定角色，具體取決於遠端模型的類型。
+  視遠端模型類型而定，連線的服務帳戶也必須具備特定角色。
 * 如要匯入模型，您必須將模型上傳至 Cloud Storage bucket。
 
 ## 建立資料集
@@ -81,7 +81,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    2. 在「位置類型」部分，選取「區域」或「多區域」。
 
       * 如果選取「Region」(區域)，請從「Region」(區域) 清單中選取位置。
-      * 如果選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
+      * 如果您選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
    3. 點選「建立資料集」。
 
 ### bq
@@ -122,12 +122,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 迴歸：
 
   + [線性迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)
-  + [Boosted tree 迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)
+  + [提升樹迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)
   + [隨機森林迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)
   + [深層類神經網路 (DNN) 迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)
   + [寬深迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)
   + [AutoML 迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)
-* 分群：[K-means](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-kmeans?hl=zh-tw)
+* 分群法：[K-means](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-kmeans?hl=zh-tw)
 * 建議：[矩陣分解](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw)
 * 降低維度：
 
@@ -210,7 +210,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
     * 如果您已設定[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，或同時具備 BigQuery 管理員和專案 IAM 管理員角色，請選取「Default connection」(預設連線)。
     * 如果未設定預設連線，或缺少適當角色，請選取「Cloud resource connection」(Cloud 資源連結)。
 
-      1. 在「Project」(專案)，選取要使用的連線所在專案。
+      1. 在「Project」(專案)，選取要使用的連線所在的專案。
       2. 在「Location」(位置) 部分，選取連線使用的位置。
       3. 在「Connection」(連線) 部分，選取要用於遠端模型的連線，或選取「Create new connection」(建立新連線) 建立新連線。
 
@@ -248,12 +248,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    * 如果您已設定[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，或同時具備 BigQuery 管理員和專案 IAM 管理員角色，請選取「Default connection」(預設連線)。
    * 如果未設定預設連線，或缺少適當角色，請選取「Cloud resource connection」(Cloud 資源連結)。
 
-     1. 在「Project」(專案)，選取要使用的連線所在專案。
+     1. 在「Project」(專案)，選取要使用的連線所在的專案。
      2. 在「Location」(位置) 部分，選取連線使用的位置。
      3. 在「Connection」(連線) 部分，選取要用於遠端模型的連線，或選取「Create new connection」(建立新連線) 建立新連線。
 
-        **重要事項：**建立新連線後，您必須先為連線的服務帳戶授予適當角色，才能繼續操作。如要進一步瞭解應授予哪些角色，請參閱您要建立的遠端模型類型參考文件。
-10. 在「Required options」(必要選項) 部分，指定要使用的端點。這是部署至 Agent Platform 的模型共用公開端點，格式為 `https://location-aiplatform.googleapis.com/v1/projects/project/locations/location/endpoints/endpoint_id`。詳情請參閱 [`ENDPOINT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https?hl=zh-tw#endpoint)。
+        **重要事項：**如果建立新的連線，必須先為連線的服務帳戶授予適當角色，才能繼續操作。如要進一步瞭解應授予哪些角色，請參閱您要建立的遠端模型類型參考文件。
+10. 在「Required options」(必要選項) 部分，指定要使用的端點。這是部署至 Agent Platform 的模型共用公開端點，格式為 `https://location-aiplatform.googleapis.com/v1/projects/project/locations/location/endpoints/endpoint_id`。詳情請參閱「[`ENDPOINT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https?hl=zh-tw#endpoint)」。
 11. 按一下「建立模型」。
 12. 模型建立完成後，按一下「Go to model」(前往模型) 即可查看模型詳細資料。
 
@@ -284,7 +284,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
     * 如果您已設定[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，或同時具備 BigQuery 管理員和專案 IAM 管理員角色，請選取「Default connection」(預設連線)。
     * 如果未設定預設連線，或缺少適當角色，請選取「Cloud resource connection」(Cloud 資源連結)。
 
-      1. 在「Project」(專案)，選取要使用的連線所在專案。
+      1. 在「Project」(專案)，選取要使用的連線所在的專案。
       2. 在「Location」(位置) 部分，選取連線使用的位置。
       3. 在「Connection」(連線) 部分，選取要用於遠端模型的連線，或選取「Create new connection」(建立新連線) 建立新連線。
 
@@ -332,11 +332,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

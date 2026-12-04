@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 從 Firestore 匯出作業載入資料
 
@@ -24,7 +25,7 @@ BigQuery 可讓您將 [Firestore](https://docs.cloud.google.com/firestore?hl=zh-
 
 * 資料集必須與含有匯出檔案的 Cloud Storage bucket 位於相同位置。
 * 您只能指定一個 Cloud Storage URI，且無法使用 URI 萬用字元。
-* 如要正確載入 Firestore 匯出作業，匯出資料中的文件必須共用一致的結構定義，且不重複的欄位名稱不得超過 10,000 個。
+* 如要正確載入 Firestore 匯出作業，匯出資料中的文件必須共用一致的結構定義，且不重複欄位名稱少於 10,000 個。
 * 您可以建立新資料表來儲存資料，也可以覆寫現有資料表，您無法將 Firestore 匯出資料附加至現有資料表。
 * 您的[匯出指令](https://docs.cloud.google.com/firestore/docs/manage-data/export-import?hl=zh-tw#export_data)必須指定 `collection-ids` 篩選器。未指定集合 ID 篩選器的匯出資料無法載入 BigQuery。
 
@@ -34,11 +35,11 @@ BigQuery 可讓您將 [Firestore](https://docs.cloud.google.com/firestore?hl=zh-
 
 ### 所需權限
 
-如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如果您是從 Cloud Storage 載入資料，也需要 IAM 權限，才能存取含有資料的 bucket。
+如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如要從 Cloud Storage 載入資料，您也需要 IAM 權限，才能存取含有資料的 bucket。
 
 #### 將資料載入 BigQuery 的權限
 
-如要將資料載入新的 BigQuery 資料表或分區，或附加或覆寫現有資料表或分區，您必須具備下列 IAM 權限：
+如要將資料載入新的 BigQuery 資料表或分區，或附加/覆寫現有資料表或分區，您必須具備下列 IAM 權限：
 
 * `bigquery.tables.create`
 * `bigquery.tables.updateData`
@@ -59,7 +60,7 @@ BigQuery 可讓您將 [Firestore](https://docs.cloud.google.com/firestore?hl=zh-
 
 ### 從 Cloud Storage 載入資料的權限
 
-如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的[儲存空間管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin)  (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備從 Cloud Storage bucket 載入資料所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -79,7 +80,7 @@ BigQuery 可讓您將 [Firestore](https://docs.cloud.google.com/firestore?hl=zh-
 
 有時 Google Cloud 控制台和 bq 指令列工具會使用 Datastore 術語，但下列程序與 Firestore 匯出檔案相容。Firestore 和 Datastore 共用匯出格式。
 
-**注意：** 您可以在 bq 指令列工具中使用 [--projection\_fields 旗標](#cloud_firestore_options)，或在 `load` 工作設定中設定 `projectionFields` 屬性，載入特定欄位。
+**注意：**您可以在 bq 指令列工具中使用 [--projection\_fields 旗標](#cloud_firestore_options)，或在 `load` 工作設定中設定 `projectionFields` 屬性，載入特定欄位。
 
 ### 控制台
 
@@ -87,23 +88,23 @@ BigQuery 可讓您將 [Firestore](https://docs.cloud.google.com/firestore?hl=zh-
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「資料集資訊」部分，點選 add\_box「建立資料表」。
+3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
 5. 在「建立資料表」窗格中，指定下列詳細資料：
 
 1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Google Cloud Storage」。接著，按照下列步驟操作：
    1. 從 Cloud Storage bucket 選取檔案，或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且該資料集包含您要建立、附加或覆寫的資料表。  
-       Firestore 匯出檔案的 URI 必須以 `KIND_COLLECTION_ID.export_metadata` 結尾。舉例來說，在 `default_namespace_kind_Book.export_metadata` 中，`Book` 是集合 ID，`default_namespace_kind_Book` 則是 Firestore 產生的檔案名稱。如果 URI 不是以 `KIND_COLLECTION_ID.export_metadata` 結尾，您會收到下列錯誤訊息：
+       Firestore 匯出檔案的 URI 必須以 `KIND_COLLECTION_ID.export_metadata` 結尾。舉例來說，在 `default_namespace_kind_Book.export_metadata` 中，`Book` 是集合 ID，`default_namespace_kind_Book` 則是 Firestore 產生的檔案名稱。如果 URI 不是以 `KIND_COLLECTION_ID.export_metadata` 結尾，系統會顯示下列錯誤訊息：
       **does not contain valid backup metadata. (錯誤代碼：無效)。**
 
       **注意：**請勿使用結尾為 `overall_export_metadata` 的檔案。BigQuery 無法使用這個檔案。
    2. 在「File format」(檔案格式) 部分，選取「Cloud Datastore Backup」(Cloud Datastore 備份)。Firestore 和 Datastore 共用匯出格式。
 2. 在「Destination」(目的地) 部分，指定下列詳細資料：
-   1. 在「Dataset」(資料集) 部分，選取要在其中建立資料表的資料集。
+   1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
 3. 在「Schema」(結構定義) 區段中，無需採取任何行動。系統會推論 Firestore 匯出作業的結構定義。
-4. 選用：指定**分區和叢集設定**。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
+4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
 5. 按一下「進階選項」，然後執行下列操作：
    * 讓「Write preference」(寫入偏好設定) 的 [Write if empty] (空白時寫入) 選項維持在已選取狀態。這個選項會建立新資料表，並將資料載入其中。
    * 如要忽略資料列中未出現在資料表結構定義的值，請選取「Unknown values」(不明的值)。
@@ -205,7 +206,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 ## 資料類型轉換
 
-BigQuery 會將 Firestore 匯出檔案中各份文件的資料轉換為 BigQuery [資料類型](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types)。下表說明支援資料類型之間的轉換。
+BigQuery 會將 Firestore 匯出檔案中各份文件的資料，轉換為 BigQuery [資料類型](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types)。下表說明支援的資料類型之間的轉換。
 
 | Firestore 資料類型 | BigQuery 資料類型 |
 | --- | --- |
@@ -221,7 +222,7 @@ BigQuery 會將 Firestore 匯出檔案中各份文件的資料轉換為 BigQuery
 
 ## Firestore 金鑰屬性
 
-Firestore 中的每份文件都有專屬金鑰，其中包含文件 ID 和文件路徑等資訊。BigQuery 會為金鑰建立 `RECORD` 資料類型 (也稱為 [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type))，並透過巢狀欄位整理不同類型的資訊，如下表所示。
+Firestore 中的每份文件都有專屬金鑰，內含文件 ID 和文件路徑等資訊。BigQuery 會為金鑰建立 `RECORD` 資料類型 (也稱為 [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type))，並透過巢狀欄位整理不同類型的資訊，如下表所示。
 
 | 金鑰屬性 | 說明 | BigQuery 資料類型 |
 | --- | --- | --- |
@@ -235,15 +236,16 @@ Firestore 中的每份文件都有專屬金鑰，其中包含文件 ID 和文件
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

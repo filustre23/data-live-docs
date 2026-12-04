@@ -8,6 +8,7 @@ Send feedback
 
 
 
+
 Stay organized with collections
 
 Save and categorize content based on your preferences.
@@ -207,5 +208,4 @@ FROM WashingtonStations AS washington_stations
 ORDER BY warm_days DESC;
 ```
 
-This query computes the names of weather stations in Washington state and the
-number of days in 2
+This query computes the names of weather stations in Washington

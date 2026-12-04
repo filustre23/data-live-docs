@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立 Spanner 外部資料集
 
@@ -32,7 +33,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 使用 `CLOUD_RESOURCE` 連線
 
-Spanner 外部資料集可視需要使用 `CLOUD_RESOURCE` 連線與 Spanner 資料庫互動，讓您透過 BigQuery 為使用者提供 Spanner 資料存取權，而不必直接授予 Spanner 資料庫存取權。由於 `CLOUD_RESOURCE` 連線的服務帳戶會處理從 Spanner 擷取資料的作業，因此您只需授予使用者 Spanner 外部資料集的存取權。
+Spanner 外部資料集可視需要使用 `CLOUD_RESOURCE` 連線與 Spanner 資料庫互動，讓您透過 BigQuery 提供使用者 Spanner 資料存取權，而不必直接授予 Spanner 資料庫存取權。`CLOUD_RESOURCE` 連線的服務帳戶會負責從 Spanner 擷取資料，因此您只需授予使用者 Spanner 外部資料集的存取權。
 
 使用 `CLOUD_RESOURCE` 連線建立 Spanner 外部資料集前，請先完成下列操作：
 
@@ -79,7 +80,7 @@ Spanner 外部資料集可視需要使用 `CLOUD_RESOURCE` 連線與 Spanner 資
 
    替換下列內容：
 
-   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推論。
+   * `CONNECTION_NAME`：連線名稱，格式為 `PROJECT_ID.LOCATION.CONNECTION_ID`、`LOCATION.CONNECTION_ID` 或 `CONNECTION_ID`。如果省略專案或位置，系統會根據執行陳述式的專案和位置推斷。
    * `FRIENDLY_NAME` (選用)：連線的描述性名稱。
    * `DESCRIPTION` (選用)：連線說明。
 3. 按一下「play\_circle 執行」。
@@ -330,7 +331,7 @@ resource "google_bigquery_connection" "default" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -360,7 +361,7 @@ resource "google_bigquery_connection" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -423,11 +424,11 @@ resource "google_bigquery_connection" "default" {
 
    * 針對「Dataset ID」(資料集 ID)，輸入唯一的資料集名稱。
    * 在「Location type」(位置類型) 部分，選擇資料集的位置，例如 `us-central1` 或多區域 `us`。資料集建立後即無法變更位置。
-   * 在「External Dataset」(外部資料集) 部分，執行下列操作：
+   * 針對「External Dataset」(外部資料集)，執行下列操作：
 
      + 勾選「外部資料集的連結」旁的方塊。
      + 在「External dataset type」(外部資料集類型) 部分，選取「`Spanner`」。
-     + 在「External source」(外部來源) 中，輸入 Spanner 資料庫的完整 ID，格式如下：`projects/PROJECT_ID/instances/INSTANCE/databases/DATABASE`。例如：`projects/my_project/instances/my_instance/databases/my_database`。
+     + 在「External source」(外部來源) 部分，按照下列格式輸入 Spanner 資料庫的完整 ID：`projects/PROJECT_ID/instances/INSTANCE/databases/DATABASE`。例如：`projects/my_project/instances/my_instance/databases/my_database`。
      + (選用) 在「Database role」(資料庫角色) 部分，輸入 Spanner 資料庫角色的名稱。如要進一步瞭解用於[建立 Spanner 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-spanner?hl=zh-tw#create-spanner-connection)的資料庫角色，請參閱相關說明
      + (選用) 勾選「使用 Cloud 資源連結」旁的方塊，即可使用連結建立外部資料集。
    * 其他設定均保留預設值。
@@ -461,8 +462,8 @@ resource "google_bigquery_connection" "default" {
 
    * `DATASET_NAME`：BigQuery 中新資料集的名稱。
    * `SPANNER_EXTERNAL_SOURCE`：Spanner 資料庫的完整名稱，前置字串用於識別來源，格式如下：`google-cloudspanner://[DATABASE_ROLE@]/projects/PROJECT_ID/instances/INSTANCE/databases/DATABASE`。例如：`google-cloudspanner://admin@/projects/my_project/instances/my_instance/databases/my_database` 或 `google-cloudspanner:/projects/my_project/instances/my_instance/databases/my_database`。
-   * `LOCATION`：新資料集在 BigQuery 中的位置，例如 `us-central1`。資料集建立後即無法變更位置。
-   * (選用) `CONNECTION_NAME`：Cloud 資源連結的名稱。
+   * `LOCATION`：新資料集在 BigQuery 中的位置，例如 `us-central1`。資料集建立後，即無法變更位置。
+   * (選用)`CONNECTION_NAME`：Cloud 資源連結的名稱。
 3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
@@ -491,7 +492,7 @@ bq --location=LOCATION mk --dataset \
 * `LOCATION`：新資料集在 BigQuery 中的位置，例如 `us-central1`。資料集建立後即無法變更位置。您可以使用 [`.bigqueryrc` 檔案](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw#setting_default_values_for_command-line_flags)設定預設位置值。
 * `SPANNER_EXTERNAL_SOURCE`：Spanner 資料庫的完整名稱，前置字串用於識別來源，格式如下：`google-cloudspanner://[DATABASE_ROLE@]/projects/PROJECT_ID/instances/INSTANCE/databases/DATABASE`。例如：`google-cloudspanner://admin@/projects/my_project/instances/my_instance/databases/my_database` 或 `google-cloudspanner:/projects/my_project/instances/my_instance/databases/my_database`。
 * `DATASET_NAME`：BigQuery 中新資料集的名稱。如要在預設專案以外的專案中建立資料集，請按照下列格式，將專案 ID 新增至資料集名稱：`PROJECT_ID`:`DATASET_NAME`。
-* (選用) `CONNECTION_NAME`：Cloud 資源連結的名稱。
+* (選用)`CONNECTION_NAME`：Cloud 資源連結的名稱。
 
 ### Terraform
 
@@ -501,7 +502,7 @@ bq --location=LOCATION mk --dataset \
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-以下範例會建立 Spanner 外部資料集：
+以下範例說明如何建立 Spanner 外部資料集：
 
 ```
 resource "google_bigquery_dataset" "default" {
@@ -525,7 +526,7 @@ resource "google_bigquery_dataset" "default" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -555,7 +556,7 @@ resource "google_bigquery_dataset" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -591,11 +592,11 @@ resource "google_bigquery_dataset" "default" {
 
 ## 控管資料表的存取權
 
-Spanner 外部資料集支援 Google 帳戶使用者憑證。也就是說，從外部資料集存取 Spanner 資料表的權限是由 Spanner 控管。使用者必須在 Spanner 中獲得存取權，才能查詢這些資料表。
+Spanner 外部資料集支援 Google 帳戶使用者憑證。也就是說，從外部資料集存取 Spanner 資料表的權限是由 Spanner 控管。使用者必須在 Spanner 取得存取權，才能查詢這些資料表。
 
-Spanner 外部資料集也支援存取權委派。存取權委派功能可將 Spanner 資料表的存取權，與外部資料集和直接存取基礎 Spanner 資料表的功能分開。與服務帳戶相關聯的 Cloud 資源連結，用於連線至 Spanner。即使使用者未在 Spanner 獲得存取權，也能從外部資料集查詢這些 Spanner 資料表。
+Spanner 外部資料集也支援存取權委派。存取權委派功能可將 Spanner 資料表的存取權，與外部資料集和直接存取基礎 Spanner 資料表的功能分開。與服務帳戶相關聯的 Cloud 資源連結，用於連線至 Spanner。即使使用者未在 Spanner 取得存取權，也能從外部資料集查詢這些 Spanner 資料表。
 
-## 列出外部資料集內的資料表
+## 列出外部資料集中的資料表
 
 如要列出外部資料集中可供查詢的資料表，請參閱「[列出資料集](https://docs.cloud.google.com/bigquery/docs/listing-datasets?hl=zh-tw)」。
 
@@ -609,7 +610,7 @@ Spanner 外部資料集也支援存取權委派。存取權委派功能可將 Sp
 
 根據預設，針對 Spanner 外部資料集中的資料表執行查詢時，會使用 [Data Boost](https://docs.cloud.google.com/bigquery/docs/spanner-federated-queries?hl=zh-tw#data_boost)，且無法變更。因此，您需要[額外權限](https://docs.cloud.google.com/bigquery/docs/spanner-federated-queries?hl=zh-tw#before_you_begin_2)才能執行這類查詢。
 
-查詢結果會[儲存在 BigQuery](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw)。查詢 Spanner 時，查詢結果預設會儲存在暫存資料表中。您也可以選擇將結果儲存為新的 BigQuery 資料表、與其他資料表彙整，或使用 [DML](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw) 與現有資料表合併。
+查詢結果會[儲存在 BigQuery](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw)。查詢 Spanner 時，查詢結果預設會儲存在臨時資料表。您也可以選擇將結果儲存為新的 BigQuery 資料表、與其他資料表彙整，或使用 [DML](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw) 與現有資料表合併。
 
 ## 在外部資料集中建立檢視表
 
@@ -623,7 +624,7 @@ Spanner 外部資料集也支援存取權委派。存取權委派功能可將 Sp
 
 繼續操作前，請務必使用 [`CLOUD_RESOURCE` 連線](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets?hl=zh-tw#use_a_cloud_resource_connection)建立基礎 Spanner 外部資料集。
 
-您可以使用 `allow_non_incremental_definition` 選項，建立參照 [Spanner 外部資料集資料表](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets?hl=zh-tw)的非漸進式 materialized view。以下範例使用基礎 Spanner 外部資料集資料表：
+您可以使用 `allow_non_incremental_definition` 選項，建立參照 [Spanner 外部資料集資料表](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets?hl=zh-tw)的非增量 materialized view。以下範例使用基礎 Spanner 外部資料集資料表：
 
 ```
 /*
@@ -651,11 +652,11 @@ AS
 * 與資料表建立預設值相關的資料集層級設定不會影響外部資料集，因為您無法手動建立資料表。
 * 不支援 Write API 和 Read API。
 * 不支援資料列層級安全性、資料欄層級安全性和資料遮罩。
-* 不支援以 Spanner 外部資料集資料表為基礎的增量 materialized view，但預先發布版支援非增量 materialized view。
+* 系統不支援以 Spanner 外部資料集資料表為基礎的增量 materialized view，但支援非增量 materialized view (預先發布版)。
 * 不支援與 Knowledge Catalog 整合。舉例來說，系統不支援資料剖析和資料品質掃描。
 * 不支援資料表層級的標記。
 * 編寫查詢時，SQL 自動完成功能不適用於 Spanner 外部資料表。
-* 外部資料集不支援「透過 Sensitive Data Protection 掃描」。
+* 外部資料集不支援「[透過 Sensitive Data Protection 掃描](https://docs.cloud.google.com/bigquery/docs/scan-with-dlp?hl=zh-tw#scanning-bigquery-data-using-the-cloud-console)」。
 * 外部資料集不支援透過 BigQuery sharing (舊稱 Analytics Hub) 共用。
 * 如果 Spanner 外部資料集使用 Google 帳戶使用者憑證，您可以建立參照外部資料集的授權檢視表。不過，查詢這個檢視表時，執行查詢者的 Google 帳戶使用者憑證會傳送至 Spanner。
 * 如果 Spanner 外部資料集使用 Cloud 資源連結委派存取權，您可以建立參照外部資料集的授權檢視表或授權常式。
@@ -663,7 +664,8 @@ AS
 ## 後續步驟
 
 * 進一步瞭解 [Spanner 聯合查詢](https://docs.cloud.google.com/bigquery/docs/spanner-federated-queries?hl=zh-tw)。
-* 進一步瞭解如何[依據 Spanner 外部資料集建立 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=zh-tw#spanner)。
+* 進一步瞭解如何[為 Spanner 外部資料集建立 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=zh-tw#spanner)。
+
 
 
 
@@ -672,11 +674,11 @@ AS
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

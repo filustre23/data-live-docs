@@ -27,6 +27,53 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 03, 2026
+
+Feature
+
+The BigQuery Migration Service interactive SQL translator provides
+[query optimization suggestions](/bigquery/docs/interactive-sql-translator#optimize-translated-queries)
+in the Google Cloud console to help reduce slot consumption and bytes scanned.
+This feature is in
+[Preview](https://cloud.google.com/products#product-launch-stages).
+
+## December 02, 2026
+
+Feature
+
+You can view the data products that a Delta Sharing connection catalog has
+published to SAP Business Data Cloud (BDC), and unpublish them, in the Google
+Cloud console or with the `gcloud biglake data-product-sharing unpublish`
+command. Unpublishing deletes the share in SAP BDC and revokes SAP BDC's access
+to the shared Apache Iceberg tables. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+For more information, see [View and unpublish data
+products](/lakehouse/docs/publish-data-to-sap-bdc#unpublish).
+
+## December 01, 2026
+
+Feature
+
+You can now use Google Drive objects with
+[`ObjectRef` values](/bigquery/docs/work-with-objectref#create-objectref-drive)
+and the
+[`OBJ.LIST`](/bigquery/docs/reference/standard-sql/objectref_functions#objlist),
+[`OBJ.MAKE_REF`](/bigquery/docs/reference/standard-sql/objectref_functions#objmake_ref),
+and
+[`OBJ.FETCH_METADATA`](/bigquery/docs/reference/standard-sql/objectref_functions#objfetch_metadata)
+functions to discover and analyze unstructured data that's stored in Google Drive.
+You can pass Google Drive `ObjectRef` values directly into BigQuery
+[generative AI functions](/bigquery/docs/analyze-multimodal-data#generative_ai_functions)
+for multimodal analysis using your Google Account user credentials.
+
+This feature is in
+[Preview](https://cloud.google.com/products#product-launch-stages) and requires
+allowlisting. To request access for your project, send an email to
+[bq-objectref-feedback@google.com](mailto:bq-objectref-feedback@google.com)
+with your project ID.
+
 ## November 25, 2026
 
 Feature
@@ -5065,33 +5112,4 @@ Google Cloud console user interface](/bigquery/docs/create-machine-learning-mode
 
 Feature
 
-You can now add comments to [notebooks](/bigquery/docs/create-notebooks#create-notebook-console), [data canvases](/bigquery/docs/data-canvas#work-with-data-canvas), [data preparation files](/bigquery/docs/data-prep-get-suggestions#open-data-prep-editor), or [saved queries](/bigquery/docs/work-with-saved-queries#create_saved_queries). You can also reply to existing comments or get a link to them. This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
-
-## July 15, 2025
-
-Feature
-
-You can flatten [JSON columns](/bigquery/docs/data-prep-get-suggestions#flatten-json) in BigQuery data preparation with a single operation. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
-
-Feature
-
-You can now [commercialize your BigQuery sharing listings on Google Cloud Marketplace](/bigquery/docs/analytics-hub-cloud-marketplace). This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
-
-## July 08, 2025
-
-Announcement
-
-Starting August 1, 2025, GoogleSQL will become the default dialect for queries run from the command line interface (CLI) or API. To use LegacySQL, you will need to explicitly specify it in your requests or [set the configuration setting](/bigquery/docs/reference/standard-sql/data-definition-language#alter_project_set_options_statement) `default_sql_dialect_option` to `'default_legacy_sql'` at the project or organization level.
-
-## July 07, 2025
-
-Feature
-
-You can now use your Google Account user credentials to authorize the execution of a data preparation in development. For more information, see
-[Manually run a data preparation in development](/bigquery/docs/orchestrate-data-preparations#run-undeployed-manually). This feature is in [preview](https://cloud.google.com/products#product-launch-stages).
-
-## July 01, 2025
-
-Feature
-
-You can now [update a Cloud KMS encryption key](/bigquery/docs/customer-managed-encryption#key_rotation) by updating the table with the same key. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
+You can now add comments to [notebooks](/bigquery/docs/create-notebooks#create-notebook-console), [data canvases](/bigquery/docs/data-canvas#work-with-data-canvas), [data preparation files](/bigquery/docs/data-prep-get-suggestions#open-data-prep-editor), or [saved queries](/bigquery/docs/work-with-saved-queries#create_saved_queries). You can also reply to e

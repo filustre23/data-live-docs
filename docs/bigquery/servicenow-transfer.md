@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將 ServiceNow 資料載入 BigQuery
 
@@ -217,4 +218,4 @@ bq mk
   | `watermarkColumns` | 選用 | 如果使用遞增擷取，來源資料表欄位 (通常是日期時間) 會用於追蹤上次成功同步處理的時間點，讓連接器能有效率地查詢及轉移自該特定時間以來建立或修改的記錄。如要進行增量移轉，則必須填寫這個欄位。 |
   | `primaryKeys` | 選用 | 如果使用增量擷取，則為不重複資料欄或資料欄組合，用於不重複識別來源資料表中的每個資料列。如要進行增量移轉，則必須填寫這個欄位。 |
   | `valueType` | 選用 | 控管 ServiceNow 的特定資料類型如何對應至 BigQuery 資料類型。 |
-  | `connector.legacyM` |
+  |  |

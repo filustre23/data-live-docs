@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -7,7 +7,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用舊版串流 API 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用舊版串流 API 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 本文說明如何使用舊版 [`tabledata.insertAll`](https://docs.cloud.google.com/bigquery/docs/reference/v2/tabledata/insertAll?hl=zh-tw) 方法，將資料以串流方式傳入 BigQuery。
 
@@ -711,6 +711,7 @@ ORDER BY 1 DESC
   + 如果您使用 Dataflow 工作插入資料，請考慮使用載入工作，而非串流插入。詳情請參閱「[設定插入方法](https://beam.apache.org/documentation/io/built-in/google-bigquery/#setting-the-insertion-method)」。如果您使用 Dataflow 和自訂 I/O 連接器，請考慮改用內建 I/O 連接器。詳情請參閱「[自訂 I/O 模式](https://beam.apache.org/documentation/patterns/custom-io/)」。
   + 如果您看到 `QUOTA_EXCEEDED` 錯誤，或整體流量持續超過配額的 80%，請提交增加配額的要求。詳情請參閱「[要求調整配額](https://docs.cloud.google.com/docs/quotas/help/request_increase?hl=zh-tw)」。
   + 您也可以考慮使用較新的 [Storage Write API](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw) 取代串流插入作業，因為這項 API 的輸送量較高、價格較低，而且提供許多實用功能。
+
 
 
 

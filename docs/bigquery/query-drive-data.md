@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 查詢雲端硬碟外部資料表
 
@@ -50,7 +51,7 @@ BigQuery 可讓您對儲存在 [Google 雲端硬碟外部資料表](https://docs
 
 ## Compute Engine 執行個體的範圍
 
-建立 Compute Engine 執行個體時，您可以指定執行個體的範圍清單。範圍會控管執行個體對 Google Cloud產品 (包括雲端硬碟) 的存取權。VM 中運作的應用程式會透過服務帳戶呼叫 Google Cloud API。
+建立 Compute Engine 執行個體時，您可以指定執行個體的範圍清單。範圍會控管執行個體對 Google Cloud產品 (包括雲端硬碟) 的存取權。在 VM 中運作的應用程式會透過服務帳戶呼叫 Google Cloud API。
 
 如果您將 Compute Engine 執行個體設為以[服務帳戶](https://docs.cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances?hl=zh-tw)身分執行，且該服務帳戶會存取連結至雲端硬碟資料來源的外部資料表，則必須將[雲端硬碟的 OAuth 範圍](https://developers.google.com/identity/protocols/googlescopes?hl=zh-tw#drivev3) (`https://www.googleapis.com/auth/drive.readonly`) 新增至執行個體。
 
@@ -71,9 +72,9 @@ FROM mydataset.my_drive_table;`。
 * 內嵌結構定義
 * [JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)
 
-系統會使用資料表定義檔案或提供的結構定義，建立臨時外部資料表，並對該資料表執行查詢。
+系統會使用資料表定義檔或提供的結構定義建立臨時外部資料表，並針對臨時外部資料表執行查詢。
 
-使用臨時外部資料表時，並不會在某個 BigQuery 資料集中建立資料表。由於資料表並非永久儲存在資料集中，因此無法與他人共用。
+使用臨時外部資料表時，並不會在某個 BigQuery 資料集中建立資料表。由於資料表不會永久儲存在資料集中，因此無法與他人共用。
 
 ### 建立及查詢暫時資料表
 
@@ -127,12 +128,12 @@ bq --location=LOCATION query \
 * `LOCATION`是你的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
   `--location` 是選用旗標。
 * `TABLE` 是要建立的臨時資料表名稱。
-* `SCHEMA` 是內嵌結構定義定義，格式為 `FIELD:DATA_TYPE,FIELD:DATA_TYPE`。
+* `SCHEMA` 是內嵌結構定義，格式為 `FIELD:DATA_TYPE,FIELD:DATA_TYPE`。
 * `SOURCE_FORMAT` 為 `CSV`、`NEWLINE_DELIMITED_JSON`、`AVRO` 或 `GOOGLE_SHEETS`。
 * `DRIVE_URI` 是[雲端硬碟 URI](#drive-uri)。
 * `QUERY` 是要提交至臨時資料表的查詢。
 
-舉例來說，下列指令會建立並查詢名為 `sales` 的臨時資料表，該資料表連結至儲存在雲端硬碟中的 CSV 檔案，並具有下列結構定義：`Region:STRING,Quarter:STRING,Total_sales:INTEGER`。
+舉例來說，下列指令會建立並查詢名為 `sales` 的臨時資料表，該資料表連結至儲存在雲端硬碟中的 CSV 檔案，並具有下列結構定義定義：`Region:STRING,Quarter:STRING,Total_sales:INTEGER`。
 
 ```
 bq --location=US query \
@@ -324,7 +325,7 @@ public class QueryExternalSheetsTemp {
 錯誤字串：`Resources exceeded during query execution: Google Sheets service
 overloaded.`
 
-這可能是暫時性錯誤，重新執行查詢即可修正。如果重新執行查詢後仍發生錯誤，建議簡化試算表，例如盡量減少使用公式。詳情請參閱「[外部資料表限制](https://docs.cloud.google.com/bigquery/docs/external-tables?hl=zh-tw#limitations)」。
+這可能是暫時性錯誤，重新執行查詢即可修正。如果重新執行查詢後仍發生錯誤，請考慮簡化試算表，例如盡量減少使用公式。詳情請參閱「[外部資料表限制](https://docs.cloud.google.com/bigquery/docs/external-tables?hl=zh-tw#limitations)」。
 
 錯誤字串：`Access Denied: BigQuery BigQuery: Permission denied while getting
 Drive credentials`
@@ -344,15 +345,16 @@ Drive credentials`
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

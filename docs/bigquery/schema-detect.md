@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,15 +10,16 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用結構定義自動偵測功能
 
 BigQuery 結構定義自動偵測功能可自動推論 CSV、JSON 或 Google 試算表資料的結構定義，不必手動定義資料欄類型。將資料[載入](https://docs.cloud.google.com/bigquery/docs/loading-data?hl=zh-tw) BigQuery 或查詢[外部資料來源](https://docs.cloud.google.com/bigquery/external-data-sources?hl=zh-tw)時，可以使用結構定義自動偵測功能。
 
-啟用自動偵測功能後，BigQuery 會推論每個資料欄的資料類型。BigQuery 會從資料來源隨機選取一個檔案，並掃描前 500 個資料列做為代表性樣本。接著，BigQuery 會檢查每個欄位，並嘗試根據樣本中的值，為該欄位指派資料類型。如果資料欄中的所有資料列都是空白，自動偵測功能會將該資料欄預設為 `STRING` 資料類型。
+啟用自動偵測功能後，BigQuery 會推測每個資料欄的資料類型。BigQuery 會從資料來源隨機選取一個檔案，並掃描前 500 個資料列做為代表性樣本。接著，BigQuery 會檢查每個欄位，並嘗試根據樣本中的值，為該欄位指派資料類型。如果資料欄中的所有資料列都是空白，自動偵測功能會將該資料欄預設為 `STRING` 資料類型。
 
 如未啟用 CSV、JSON 或 Google 試算表資料的結構定義自動偵測功能，則必須在建立資料表時手動提供結構定義。
 
@@ -44,11 +45,12 @@ BigQuery 偵測到結構定義時，在極少數情況下，可能會變更欄�
 如要在載入資料時啟用結構定義自動偵測功能，請採用下列任一方法：
 
 * 在 Google Cloud 控制台的「結構定義」部分，勾選「自動偵測」下方的「結構定義和輸入參數」選項。
-* 在 bq 指令列工具中，使用 `bq load` 指令並加上 `--autodetect` 參數。
+* 在 bq 指令列工具中，使用 `bq load` 指令搭配 `--autodetect` 參數。
 
-啟用結構定義自動偵測功能後，BigQuery 會盡可能自動推論 CSV 和 JSON 檔案的結構定義。自動偵測邏輯會讀取最多前 500 列資料，推論結構定義欄位類型。如果出現 `--skip_leading_rows` 旗標，系統會略過前置行。欄位類型取決於欄位最多的資料列。因此，只要至少有一列資料在每個資料欄/欄位中都有值，自動偵測功能就會正常運作。
+啟用結構定義自動偵測功能後，BigQuery 會盡可能自動推論 CSV 和 JSON 檔案的結構定義。自動偵測邏輯會讀取最多前 500 列資料，推論結構定義欄位類型。如果出現 `--skip_leading_rows` 旗標，系統會略過前置行。欄位類型取決於欄位最多的資料列。
+因此，只要至少有一列資料在每個資料欄/欄位中都有值，自動偵測功能就應該能正常運作。
 
-結構定義自動偵測功能不適用於 Avro 檔案、Parquet 檔案、ORC 檔案、Firestore 匯出檔案或 Datastore 匯出檔案。您將這些檔案載入至 BigQuery 時，系統會透過自述式來源資料自動擷取資料表結構定義。
+結構定義自動偵測功能不適用於 Avro、Parquet、ORC、Firestore 匯出檔或 Datastore 匯出檔。您將這些檔案載入至 BigQuery 時，系統會透過自述式來源資料自動擷取資料表結構定義。
 
 如何在載入 JSON 和 CSV 資料時使用結構定義自動偵測功能：
 
@@ -65,7 +67,7 @@ BigQuery 偵測到結構定義時，在極少數情況下，可能會變更欄�
 5. 在「Create table」(建立資料表) 頁面的「Source」(來源) 區段中：
 
    * 在「Create table from」(建立資料表來源) 部分，選取來源類型。
-   * 在來源欄位中，瀏覽檔案/Cloud Storage bucket，或輸入 [Cloud Storage URI](#gcs-uri)。請注意，您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且資料集須包含您要建立的資料表。
+   * 在來源欄位中，瀏覽檔案/Cloud Storage bucket，或輸入 [Cloud Storage URI](#gcs-uri)。請注意，您無法在 Google Cloud 控制台中加入多個 URI，但支援[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且資料集須包含您要建立的資料表。
    * 在「File format」(檔案格式) 部分，選取 [CSV]  或 [JSON]。
 6. 在「Create table」(建立資料表) 頁面的「Destination」(目的地) 區段中：
 
@@ -115,7 +117,7 @@ mydataset.mytable ./myfile.json
 
 ### API
 
-1. 建立指向來源資料的 `load` 工作。如要瞭解如何建立工作，請參閱「[透過程式輔助方式執行 BigQuery 工作](https://docs.cloud.google.com/bigquery/docs/running-jobs?hl=zh-tw)」。在 `jobReference` 區段的 `location` 屬性中指定您的位置。
+1. 建立指向來源資料的 `load` 工作。如要瞭解如何建立工作，請參閱「[以程式輔助方式執行 BigQuery 工作](https://docs.cloud.google.com/bigquery/docs/running-jobs?hl=zh-tw)」。在 `jobReference` 區段的 `location` 屬性中指定您的位置。
 2. 設定 `sourceFormat` 屬性來指定資料格式。如要使用結構定義自動偵測功能，這個值必須設為 `NEWLINE_DELIMITED_JSON` 或 `CSV`。
 3. 使用 `autodetect` 屬性，將結構定義自動偵測功能設為 `true`。
 
@@ -482,16 +484,16 @@ BigQuery 會根據來源資料的格式偵測日期和時間值。
 
 `DATE` 欄中的值必須採用以下格式：`YYYY-MM-DD`。
 
-`TIME` 欄中的值必須採用以下格式：`HH:MM:SS[.SSSSSS]` (秒數的小數部分可省略)。
+`TIME` 欄中的值必須採用以下格式：`HH:MM:SS[.SSSSSS]` (秒數的小數部分為選填)。
 
-對於 `TIMESTAMP` 資料欄，BigQuery 會偵測多種時間戳記格式，包括但不限於：
+針對 `TIMESTAMP` 資料欄，BigQuery 會偵測多種時間戳記格式，包括但不限於：
 
 * `YYYY-MM-DD HH:MM`
 * `YYYY-MM-DD HH:MM:SS`
 * `YYYY-MM-DD HH:MM:SS.SSSSSS`
 * `YYYY/MM/DD HH:MM`
 
-時間戳記也可以包含世界標準時間偏移或世界標準時間時區指定碼 (「Z」)。
+時間戳記也可以包含世界標準時間偏移量或世界標準時間時區指定碼 (「Z」)。
 
 以下是 BigQuery 會自動偵測為時間戳記值的一些範例：
 
@@ -502,7 +504,7 @@ BigQuery 會根據來源資料的格式偵測日期和時間值。
 
 如果未啟用自動偵測功能，且值的格式不在上述範例中，BigQuery 只能將資料欄載入為 `STRING` 資料類型。您可以啟用自動偵測功能，讓 BigQuery 將這些資料欄辨識為時間戳記。舉例來說，只有在啟用自動偵測功能時，BigQuery 才會將 `2025-06-16T16:55:22Z` 載入為時間戳記。
 
-或者，您也可以在載入來源資料前，先預先處理資料。舉例來說，如果您從試算表匯出 CSV 資料，請將日期格式設為符合此處顯示的其中一個範例。您也可以在將資料載入 BigQuery 後進行轉換。
+或者，您也可以在載入來源資料前先進行預先處理。舉例來說，如果您從試算表匯出 CSV 資料，請將日期格式設為符合此處顯示的其中一個範例。您也可以在將資料載入 BigQuery 後進行轉換。
 
 ### CSV 資料的結構定義自動偵測功能
 
@@ -516,11 +518,11 @@ BigQuery 可偵測以下分隔符號：
 
 #### CSV 標頭
 
-BigQuery 會比較檔案的第一列與其他列，藉此推論標頭。如果第一行只包含字串，其他行包含其他資料類型，BigQuery 會假設第一列是標頭列。BigQuery 會根據標頭列中的欄位名稱指派資料欄名稱。系統可能會修改名稱，以符合 BigQuery 資料欄的[命名規則](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#column_names)。例如，空格會替換為底線。
+BigQuery 會比較檔案的第一列與其他列，藉此推論標頭。如果第一行只包含字串，而其他行包含其他資料類型，BigQuery 會假設第一列是標頭列。BigQuery 會根據標頭列中的欄位名稱指派資料欄名稱。系統可能會修改名稱，以符合 BigQuery 資料欄的[命名規則](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#column_names)。例如，空格會替換為底線。
 
-否則，BigQuery 會假設第一列是資料列，並指派一般資料欄名稱，例如 `string_field_1`。請注意，資料表建立後，您無法在結構定義中更新資料欄名稱，但可以[手動變更名稱](https://docs.cloud.google.com/bigquery/docs/manually-changing-schemas?hl=zh-tw#changing_a_columns_name)。另一個選項是提供明確的結構定義，而非使用自動偵測功能。
+否則，BigQuery 會假設第一列是資料列，並指派一般資料欄名稱，例如 `string_field_1`。請注意，資料表建立後，結構定義中的資料欄名稱就無法更新，但您可以在資料表建立後[手動變更名稱](https://docs.cloud.google.com/bigquery/docs/manually-changing-schemas?hl=zh-tw#changing_a_columns_name)。另一個選項是提供明確的結構定義，而非使用自動偵測功能。
 
-您可能有一個包含標頭列的 CSV 檔案，其中所有資料欄位都是字串。在這種情況下，BigQuery 不會自動偵測第一列是否為標頭。使用 `--skip_leading_rows` 選項略過標頭列。否則，標頭會以資料形式匯入。在這種情況下，也建議您提供明確的結構定義，以便指派資料欄名稱。
+您可能有一個 CSV 檔案，其中包含標頭列，且所有資料欄位都是字串。在這種情況下，BigQuery 不會自動偵測第一列是否為標頭。使用 `--skip_leading_rows` 選項略過標頭列。否則，標頭會以資料形式匯入。在這種情況下，也建議您提供明確的結構定義，以便指派資料欄名稱。
 
 #### CSV 引用的新行
 
@@ -543,7 +545,7 @@ BigQuery 會推論 JSON 檔案中的巢狀和重複欄位。如果欄位值是 J
 
 #### 字串轉換
 
-如果啟用結構定義自動偵測功能，BigQuery 會盡可能將字串轉換為布林值、數值或日期/時間類型。舉例來說，使用下列 JSON 資料時，結構定義自動偵測功能會將 `id` 欄位轉換為 `INTEGER` 欄：
+如果啟用結構定義自動偵測功能，BigQuery 會盡可能將字串轉換為布林值、數值或日期/時間類型。舉例來說，使用下列 JSON 資料時，結構定義自動偵測功能會將 `id` 欄位轉換為 `INTEGER` 資料欄：
 
 ```
 { "name":"Alice","id":"12"}
@@ -555,7 +557,7 @@ BigQuery 會推論 JSON 檔案中的巢狀和重複欄位。如果欄位值是 J
 
 ### Google 試算表的結構定義自動偵測功能
 
-如果是 Google 試算表，BigQuery 會自動偵測第一列是否為標題列，類似於 CSV 檔案的自動偵測功能。如果第一行判定為標頭，BigQuery 會根據標頭列中的欄位名稱指派資料欄名稱，並略過該列。系統可能會修改名稱，以符合 BigQuery 資料欄的[命名規則](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#column_names)。例如，空格會替換為底線。
+如果是試算表，BigQuery 會自動偵測第一列是否為標題列，類似於 CSV 檔案的自動偵測功能。如果第一行判定為標頭，BigQuery 會根據標頭列中的欄位名稱指派資料欄名稱，並略過該列。系統可能會修改名稱，以符合 BigQuery 資料欄的[命名規則](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#column_names)。例如，空格會替換為底線。
 
 ## 資料表安全性
 
@@ -564,15 +566,16 @@ BigQuery 會推論 JSON 檔案中的巢狀和重複欄位。如果欄位值是 J
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-03 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-03 (世界標準時間)。"],[],[]]

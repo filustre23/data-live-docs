@@ -20,17 +20,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 本教學課程涵蓋下列工作：
 
-* 在 Cloud Storage bucket 中，為圖片資料建立 [BigQuery 物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)。
+* 在 Cloud Storage bucket 中，建立圖片資料的 [BigQuery 物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)。
 * 在 [BigQuery 使用 Colab Enterprise 筆記本](https://docs.cloud.google.com/bigquery/docs/programmatic-analysis?hl=zh-tw)探索圖片資料。
-* 建立 BigQuery ML [遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)，指定 [Gemini Enterprise Agent Platform `multimodalembedding` 基礎模型](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/models?hl=zh-tw#foundation_model_apis)。
+* 建立指定 [Gemini Enterprise Agent Platform `multimodalembedding` 基礎模型](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/models?hl=zh-tw#foundation_model_apis)的 BigQuery ML [遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)。
 * 使用遠端模型搭配 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)，從物件資料表中的圖片生成嵌入。
 * 修正所有嵌入生成錯誤。
-* 視需要建立[向量索引](https://docs.cloud.google.com/bigquery/docs/vector-index?hl=zh-tw)，為圖片嵌入建立索引。
+* 視需要建立[向量索引](https://docs.cloud.google.com/bigquery/docs/vector-index?hl=zh-tw)，為圖像嵌入建立索引。
 * 為指定搜尋字串建立文字嵌入。
-* 使用 [`VECTOR_SEARCH` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions?hl=zh-tw#vector_search)，對與文字嵌入相似的圖片嵌入執行語意搜尋。
-* 使用筆記本將結果製成圖表。
+* 使用 [`VECTOR_SEARCH` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions?hl=zh-tw#vector_search)，對與文字嵌入相似的圖像嵌入執行語意搜尋。
+* 使用筆記本以視覺化方式呈現結果。
 
-本教學課程使用[大都會藝術博物館](https://www.metmuseum.org/)的公有領域藝術圖片，這些圖片可在公有雲 Storage [`gcs-public-data--met` bucket](https://console.cloud.google.com/storage/browser/gcs-public-data--met;tab=objects?amp%3BforceOnObjectsSortingFiltering=false&hl=zh-tw) 中取得。
+本教學課程使用[大都會藝術博物館](https://www.metmuseum.org/)的公有領域藝術圖片，這些圖片可在公有雲 Cloud Storage [`gcs-public-data--met` bucket](https://console.cloud.google.com/storage/browser/gcs-public-data--met;tab=objects?amp%3BforceOnObjectsSortingFiltering=false&hl=zh-tw) 中取得。
 
 ## 必要的角色
 
@@ -47,7 +47,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 建立、委派及使用連線：
   `bigquery.connections.*`
 * 設定預設連線：`bigquery.config.*`
-* 設定服務帳戶權限：`resourcemanager.projects.getIamPolicy`和`resourcemanager.projects.setIamPolicy`
+* 設定服務帳戶權限：`resourcemanager.projects.getIamPolicy` 和 `resourcemanager.projects.setIamPolicy`
 * 建立物件資料表：`bigquery.tables.create` 和 `bigquery.tables.update`
 * 建立模型並執行推論：
   + `bigquery.jobs.create`
@@ -67,7 +67,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   + `dataform.locations.list`
   + `dataform.repositories.create`  
       
-    具備 `dataform.repositories.create` 權限的使用者，可使用預設 Dataform 服務帳戶和授予該服務帳戶的所有權限執行程式碼。詳情請參閱「[Dataform 權限的安全考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
+    具備 `dataform.repositories.create` 權限的使用者，可使用預設 Dataform 服務帳戶和該帳戶的所有權限執行程式碼。詳情請參閱「[Dataform 權限的安全考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
   + `dataform.repositories.list`
   + `dataform.collections.create`
   + `dataform.collections.list`
@@ -85,7 +85,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您將使用下列 Google Cloud計費元件：
+在本文件中，您會使用下列 Google Cloud計費元件：
 
 * **BigQuery ML**: You incur costs for the data that you
   process in BigQuery.
@@ -106,17 +106,17 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派某個專案的角色，即可選取該專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
-   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，而不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
+   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
    [前往專案選取器](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-2. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+2. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 3. 啟用 BigQuery、BigQuery Connection 和 Agent Platform API (如有尚未啟用的 API)。
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com%2Cbigqueryconnection.googleapis.com%2Caiplatform.googleapis.com&hl=zh-tw)
 
@@ -132,14 +132,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -174,7 +174,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 建立物件資料表
 
-在公開 Cloud Storage [`gcs-public-data--met` bucket](https://console.cloud.google.com/storage/browser/gcs-public-data--met;tab=objects?amp%3BforceOnObjectsSortingFiltering=false&hl=zh-tw) 中，建立藝術圖片的物件資料表。有了物件資料表，您不必將圖片從 Cloud Storage 移出，就能分析圖片。
+在公開 Cloud Storage [`gcs-public-data--met` bucket](https://console.cloud.google.com/storage/browser/gcs-public-data--met;tab=objects?amp%3BforceOnObjectsSortingFiltering=false&hl=zh-tw) 中，建立藝術圖片的物件資料表。物件資料表可讓您分析圖片，而不必從 Cloud Storage 移動圖片。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -297,11 +297,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
      OPTIONS (ENDPOINT = 'gemini-embedding-2-preview');
    ```
 
-   查詢會在幾秒內完成，完成後，您就能存取 `bqml_tutorial` 資料集中的 `multimodal_embedding_model` 模型。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會有查詢結果。
+   查詢會在幾秒內完成，之後您就能存取 `bqml_tutorial` 資料集中的 `multimodal_embedding_model` 模型。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會有查詢結果。
 
-## 生成圖片嵌入
+## 生成圖像嵌入
 
-使用 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)，從物件資料表中的圖片生成嵌入，然後將嵌入寫入資料表，以便在後續步驟中使用。生成嵌入項目是一項高成本作業，因此查詢會使用包含 `LIMIT` 子句的子查詢，將嵌入項目生成作業限制為 10,000 張圖片，而非嵌入 601,294 張圖片的完整資料集。這也有助於將圖片數量控制在 `AI.GENERATE_EMBEDDING` 函式的 25,000 張上限內。這項查詢大約需要 40 分鐘才能執行完畢。
+使用 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)，從物件資料表中的圖片生成嵌入，然後將嵌入寫入資料表，以便在後續步驟中使用。生成嵌入是一項昂貴的操作，因此查詢會使用包含 `LIMIT` 子句的子查詢，將嵌入生成限制為 10,000 張圖片，而不是嵌入 601,294 張圖片的完整資料集。這也有助於將圖片數量控制在 `AI.GENERATE_EMBEDDING` 函式的 25,000 張上限內。這項查詢大約需要 40 分鐘才能執行完畢。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -322,12 +322,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 檢查並修正所有嵌入生成錯誤。如果 [Agent Platform 上的生成式 AI 配額](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/quotas?hl=zh-tw)不足或服務無法使用，嵌入生成作業可能會失敗。
 
-`AI.GENERATE_EMBEDDING` 函式會在 `status` 欄中傳回錯誤詳細資料。如果成功生成嵌入，這個資料欄會留空；如果生成失敗，則會顯示錯誤訊息。
+`AI.GENERATE_EMBEDDING` 函式會在 `status` 欄中傳回錯誤詳細資料。如果嵌入生成成功，這個資料欄會留空；如果嵌入生成失敗，則會顯示錯誤訊息。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在查詢編輯器中執行下列查詢，查看是否有任何嵌入生成失敗：
+2. 在查詢編輯器執行下列查詢，查看是否有任何嵌入生成失敗：
 
    ```
    SELECT DISTINCT(status),
@@ -344,7 +344,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 建立向量索引
 
-您可以視需要使用 [`CREATE VECTOR INDEX` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_vector_index_statement)，在 `met_images_embeddings` 資料表的 `embedding` 欄建立 `met_images_index` 向量索引。向量索引可讓您更快速地執行向量搜尋，但缺點是會降低檢索率，因此會傳回更多近似結果。
+您可以視需要使用 [`CREATE VECTOR INDEX` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_vector_index_statement)，在 `met_images_embeddings` 資料表的 `embedding` 欄建立 `met_images_index` 向量索引。向量索引可加快向量搜尋速度，但會降低檢索率，因此會傳回更多近似結果。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -371,7 +371,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 為搜尋文字生成嵌入
 
-如要搜尋與指定文字搜尋字串對應的圖片，您必須先為該字串建立文字嵌入。使用建立圖片嵌入時所用的遠端模型，建立文字嵌入，然後將文字嵌入寫入資料表，以便在後續步驟中使用。搜尋字串為 `pictures of white or cream colored dress from victorian era`。
+如要搜尋與指定文字搜尋字串對應的圖片，您必須先為該字串建立文字嵌入。使用建立圖像嵌入時所用的遠端模型，建立文字嵌入，然後將文字嵌入寫入資料表，以便在後續步驟中使用。搜尋字串為 `pictures of white or cream colored dress from victorian era`。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -412,7 +412,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 以圖表呈現語意搜尋結果
 
-使用筆記本，以視覺化方式呈現語意搜尋結果。
+使用筆記本，以圖表呈現語意搜尋結果。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -437,7 +437,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 清除所用資源
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -457,11 +457,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

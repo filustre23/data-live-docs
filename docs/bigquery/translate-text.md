@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,11 +8,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 AI.TRANSLATE 函式翻譯文字 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 AI.TRANSLATE 函式翻譯文字 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 [`AI.TRANSLATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate?hl=zh-tw)可讓您直接在 BigQuery 中翻譯文字。舉例來說，您可以將產品目錄本地化、為全球支援團隊翻譯客戶意見回饋，或將多語言問卷調查回覆標準化，而不必建立個別的資料管道。函式會使用您的使用者憑證，將 BigQuery 連結至 Cloud Translation API，因此您不需要建立連線或遠端模型。
 
-在本教學課程中，您將建立多語言顧客意見回饋的範例資料表、使用自動偵測語言功能將文字翻譯成英文、檢查翻譯中繼資料，以及使用[翻譯 LLM](https://docs.cloud.google.com/translate/docs/translation-llm?hl=zh-tw) 模型將電影評論翻譯成西班牙文。
+在本教學課程中，您將建立多語言顧客意見回饋範例資料表、使用自動偵測語言功能將文字翻譯成英文、檢查翻譯中繼資料，以及使用[翻譯 LLM](https://docs.cloud.google.com/translate/docs/translation-llm?hl=zh-tw) 模型將電影評論翻譯成西班牙文。
 
 ## 目標
 
@@ -59,7 +59,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and Translation APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -90,7 +91,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and Translation APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -127,7 +129,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    3. 按一下person\_add「Grant access」(授予存取權)。
    4. 在「New principals」(新增主體) 欄位中，輸入您的使用者 ID。
       這通常是指 Google 帳戶的電子郵件地址。
-   5. 按一下「Select a role」(選取角色)，然後搜尋角色。
+   5. 按一下「請選擇角色」，然後搜尋角色。
    6. 如要授予其他角色，請按一下add「Add another role」(新增其他角色)，然後新增其他角色。
    7. 按一下「Save」(儲存)。
 
@@ -145,7 +147,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
   **選取或建立專案所需的角色**
 
-  * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您在專案中獲派角色，即可選取該專案。
+  * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
   * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
   * 建立 Google Cloud 專案：
@@ -162,7 +164,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
     ```
 
     將 `PROJECT_ID` 替換為 Google Cloud 專案名稱。
-- [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+- 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 - 啟用 BigQuery 和 Translation API (如果尚未啟用)：
 
   **啟用 API 所需的角色**
@@ -184,7 +186,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
   **選取或建立專案所需的角色**
 
-  * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您在專案中獲派角色，即可選取該專案。
+  * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
   * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
   * 建立 Google Cloud 專案：
@@ -201,7 +203,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
     ```
 
     將 `PROJECT_ID` 替換為 Google Cloud 專案名稱。
-- [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+- 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 - 啟用 BigQuery 和 Translation API (如果尚未啟用)：
 
   **啟用 API 所需的角色**
@@ -212,7 +214,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   gcloud services enable bigquery.googleapis.com translate.googleapis.com
   ```
 
-1. 將角色授予使用者帳戶。針對下列各個 IAM 角色執行下列指令一次：`roles/bigquery.dataEditor,
+1. 將角色授予使用者帳戶。針對下列各個 IAM 角色，執行下列指令一次：`roles/bigquery.dataEditor,
    roles/bigquery.jobUser,
    roles/cloudtranslate.user`
 
@@ -239,7 +241,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」中展開專案，然後點選「資料集」。
-4. 在「Datasets」(資料集) 頁面，按一下「Create dataset」(建立資料集)。add
+4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
@@ -347,7 +349,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 傳回翻譯詳細資料和偵測到的語言
 
-處理多個區域的文字時，您可能需要記錄偵測到的來源語言和各項翻譯，或檢查每列是否有錯誤。在 [`AI.TRANSLATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate?hl=zh-tw)中設定 `return_details => TRUE`，傳回包含翻譯文字、執行狀態和 API 回應中繼資料的 `STRUCT` 值：
+處理多個區域的文字時，您可能需要記錄每筆翻譯偵測到的來源語言，或檢查每列是否有錯誤。在 [`AI.TRANSLATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate?hl=zh-tw)中設定 `return_details => TRUE`，傳回包含翻譯文字、執行狀態和 API 回應中繼資料的 `STRUCT` 值：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -404,7 +406,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 使用翻譯 LLM 翻譯文字
 
-如果文字包含非正式用語、俚語或複雜情緒 (例如顧客或電影評論)，請在 [`AI.TRANSLATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate?hl=zh-tw)中設定 `model => 'translation-llm'`，改用 [Translation LLM](https://docs.cloud.google.com/translate/docs/translation-llm?hl=zh-tw) 模型，而非預設 NMT 模型。如果您知道輸入資料欄的語言，也可以指定 `source_language` 引數：
+如果文字包含非正式用語、俚語或複雜情緒 (例如顧客或電影評論)，請在 [`AI.TRANSLATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate?hl=zh-tw)中設定 `model => 'translation-llm'`，改用 [Translation LLM](https://docs.cloud.google.com/translate/docs/translation-llm?hl=zh-tw) 模型，而非預設的 NMT 模型。如果您知道輸入資料欄的語言，也可以指定 `source_language` 引數：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -494,15 +496,16 @@ bq rm --dataset --recursive bqml_tutorial
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-17 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-17 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

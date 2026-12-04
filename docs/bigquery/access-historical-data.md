@@ -16,11 +16,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 存取歷來資料
 
-BigQuery 可讓您查詢及還原儲存在 BigQuery 資料儲存庫中，且在[時光旅行](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw)期間內變更或刪除的資料。存取這類歷來資料，即可從意外刪除事件中復原，或分析過去特定時間點的資料確切狀態，不必維護個別備份。
+BigQuery 可讓您查詢及還原在[時間旅行](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw)期間內變更或刪除的 BigQuery 資料。存取這類歷來資料，即可從意外刪除事件中復原，或分析過去特定時間點的資料確切狀態，不必另外維護備份。
 
 ## 查詢特定時間點的資料
 
-您可以使用 [`FOR SYSTEM_TIME AS OF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#for_system_time_as_of) 子句，查詢時光旅行期間內任何時間點的資料表歷來資料。這個子句會採用常數時間戳記運算式，並參照該時間戳記當時的資料表版本。資料表必須儲存在 BigQuery 中，不得為外部資料表。使用 `SYSTEM_TIME AS OF` 時，資料表大小沒有限制。
+您可以使用 [`FOR SYSTEM_TIME AS OF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#for_system_time_as_of) 子句，查詢時間旅行期間內任何時間點的資料表歷來資料。這個子句會採用常數時間戳記運算式，並參照該時間戳記時的資料表版本。資料表必須儲存在 BigQuery 中，不得為外部資料表。使用 `SYSTEM_TIME AS OF` 時，資料表大小沒有限制。
 
 舉例來說，下列查詢會傳回一小時前的資料表歷來版本：
 
@@ -30,9 +30,9 @@ FROM `mydataset.mytable`
   FOR SYSTEM_TIME AS OF TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR);
 ```
 
-**注意：** GoogleSQL 支援 `FOR SYSTEM_TIME AS OF` 子句。如果是舊版 SQL，[時間修飾詞](https://docs.cloud.google.com/bigquery/docs/table-decorators?hl=zh-tw#time_decorators)可提供同等功能。
+**注意：**GoogleSQL 支援 `FOR SYSTEM_TIME AS OF` 子句。如果是舊版 SQL，[時間修飾符](https://docs.cloud.google.com/bigquery/docs/table-decorators?hl=zh-tw#time_decorators)可提供同等功能。
 
-如果時間戳記指定的時間早於時光旅行時間範圍，或早於資料表建立時間，查詢就會失敗，並傳回類似下列的錯誤：
+如果時間戳記指定的時間早於時間旅行時間範圍，或早於資料表建立時間，則查詢會失敗，並傳回類似下列的錯誤：
 
 ```
 Invalid snapshot time 1601168925462 for table
@@ -57,7 +57,7 @@ Not found: Table myproject:mydataset.table was not found in location LOCATION
 
 您只能還原整個資料表，無法還原個別分區。例如，不支援使用分區裝飾器 (例如 `bq cp mydataset.mytable$20260712@1418864998000 mydataset.mytable_restored`) 複製分區。
 
-如要還原已刪除但仍在時光旅行時間範圍內的資料表，可以使用 `@<time>` 時間修飾符，將資料表複製到新資料表。即使使用時間修飾符，也無法查詢已刪除的資料表。必須先還原。
+您可以使用 `@<time>` 時間裝飾器，將已刪除但仍在時間旅行時間範圍內的資料表複製到新資料表，藉此還原資料表。即使使用時間修飾符，也無法查詢已刪除的資料表。您必須先還原。
 
 請使用下列語法搭配 `@<time>` 時間修飾符：
 
@@ -83,7 +83,7 @@ Not found: Table myproject:mydataset.table was not found in location LOCATION
    ```
    date -d '2023-08-04 16:00:34.456789Z' +%s000
    ```
-3. 接著，使用 `bq copy` 指令搭配 `@<time>` 時光旅行裝飾器，執行資料表複製作業。
+3. 接著，使用 `bq copy` 指令搭配 `@<time>` 時間旅行修飾符，執行資料表複製作業。
 
    例如，輸入下列指令，將 `1418864998000` 時間點的 `mydataset.mytable` 資料表複製到新資料表 `mydataset.newtable`。
 
@@ -99,7 +99,7 @@ Not found: Table myproject:mydataset.table was not found in location LOCATION
    bq cp mydataset.mytable@-3600000 mydataset.newtable
    ```
 
-   **注意：** 如果您嘗試復原時歷窗口之前的資料，或資料表建立之前的資料，系統會顯示 `Invalid time travel timestamp` 錯誤。詳情請參閱「[排解資料表復原問題](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw#troubleshoot_table_recovery)」。
+   **注意：**如果您嘗試復原時間旅行時間範圍之前的資料，或資料表建立之前的資料，就會收到 `Invalid time travel timestamp` 錯誤。詳情請參閱「[排解資料表復原問題](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw#troubleshoot_table_recovery)」。
 
 ### Go
 
@@ -333,16 +333,16 @@ print(
 )
 ```
 
-如果您預期可能需要在時光旅行期間允許的時間之後還原資料表，請建立資料表的資料表快照。詳情請參閱「[資料表快照簡介](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)」。
+如果您預期可能需要在時光旅行時間範圍允許的時間之後還原資料表，請建立資料表的資料表快照。詳情請參閱「[資料表快照簡介](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)」。
 
-您無法直接還原邏輯檢視表。詳情請參閱「[還原檢視表](https://docs.cloud.google.com/bigquery/docs/managing-views?hl=zh-tw#restore_a_view)」。
+您無法直接還原邏輯檢視表。詳情請參閱「[還原檢視畫面](https://docs.cloud.google.com/bigquery/docs/managing-views?hl=zh-tw#restore_a_view)」。
 
-**注意：** 如果刪除資料表後，又建立同名的新資料表，您可以使用[時間點復原](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw#bq)功能，還原原始已刪除資料表中的資料。時間戳記必須指定原始資料表存在的時間。
+**注意：**如果刪除資料表後，又建立同名的新資料表，您可以使用[時間點復原](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw#bq)功能，還原原始已刪除資料表中的資料。時間戳記必須指定原始資料表存在的時間。
 
 ## 後續步驟
 
 * 進一步瞭解[資料表快照](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)。
-* 進一步瞭解[時間旅行和安全防護機制的資料保留功能](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw)。
+* 進一步瞭解[時間旅行和安全失效機制的資料保留功能](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw)。
 * 進一步瞭解如何[管理表格](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)。
 
 
@@ -352,11 +352,11 @@ print(
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

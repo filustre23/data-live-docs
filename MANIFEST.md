@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-03T20:18+00:00_
+_Generated 2026-12-04T15:27+00:00_
 
-**9 sources, 4952 topics total**
+**9 sources, 4955 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_993 topics_
+_996 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -792,11 +792,14 @@ _993 topics_
 - `anthropic-sdk/cli-sdks-libraries/sdks/php`
 - `anthropic-sdk/cli-sdks-libraries/sdks/python`
 - `anthropic-sdk/cli-sdks-libraries/sdks/ruby`
+- `anthropic-sdk/cli-sdks-libraries/sdks/terraform`
+- `anthropic-sdk/cli-sdks-libraries/sdks/terraform/authentication`
+- `anthropic-sdk/cli-sdks-libraries/sdks/terraform/behavior`
+- `anthropic-sdk/cli-sdks-libraries/sdks/terraform/operations`
 - `anthropic-sdk/cli-sdks-libraries/sdks/typescript`
 - `anthropic-sdk/get-api-key`
 - `anthropic-sdk/get-started`
 - `anthropic-sdk/home`
-- `anthropic-sdk/intro`
 - `anthropic-sdk/manage-claude/access-transparency`
 - `anthropic-sdk/manage-claude/access-transparency-log`
 - `anthropic-sdk/manage-claude/admin-api`

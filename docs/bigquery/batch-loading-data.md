@@ -26,15 +26,15 @@ BigQuery 批次載入功能可讓您透過單一載入工作，將 Cloud Storage
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備必要權限，可執行本文件中的各項工作，並建立資料集來儲存資料。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限，並建立資料集來儲存資料。
 
 ### 所需權限
 
-如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如果您是從 Cloud Storage 載入資料，也需要 IAM 權限，才能存取含有資料的 bucket。
+如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如要從 Cloud Storage 載入資料，您也需要 IAM 權限，才能存取含有資料的 bucket。
 
 #### 將資料載入 BigQuery 的權限
 
-如要將資料載入新的 BigQuery 資料表或分區，或附加或覆寫現有資料表或分區，您必須具備下列 IAM 權限：
+如要將資料載入新的 BigQuery 資料表或分區，或附加/覆寫現有資料表或分區，您必須具備下列 IAM 權限：
 
 * `bigquery.tables.create`
 * `bigquery.tables.updateData`
@@ -55,7 +55,7 @@ BigQuery 批次載入功能可讓您透過單一載入工作，將 Cloud Storage
 
 ### 從 Cloud Storage 載入資料的權限
 
-如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的[儲存空間管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin)  (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備從 Cloud Storage bucket 載入資料所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -92,7 +92,7 @@ BigQuery 支援從以下任何一種 Cloud Storage [儲存空間級別](https://
 * [Datastore 匯出檔案](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-datastore?hl=zh-tw)
 * [Firestore 匯出](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-firestore?hl=zh-tw)
 
-如要瞭解如何設定從 Cloud Storage 到 BigQuery 的週期性載入作業，請參閱「[Cloud Storage 移轉作業](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer?hl=zh-tw)」。
+如要瞭解如何設定從 Cloud Storage 週期性載入 BigQuery 的作業，請參閱「[Cloud Storage 移轉作業](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer?hl=zh-tw)」。
 
 ### 位置注意事項
 
@@ -105,7 +105,7 @@ BigQuery 支援從以下任何一種 Cloud Storage [儲存空間級別](https://
 
 如要從 Cloud Storage 資料來源載入資料，您必須提供 Cloud Storage URI。
 
-Cloud Storage 資源路徑包含 bucket 名稱和物件 (檔案名稱)。舉例來說，如果 Cloud Storage bucket 名為 `mybucket`，資料檔案名為 `myfile.csv`，則資源路徑為 `gs://mybucket/myfile.csv`。
+Cloud Storage 資源路徑包含 bucket 名稱和物件 (檔案名稱)。舉例來說，如果 Cloud Storage bucket 名稱為 `mybucket`，資料檔案名稱為 `myfile.csv`，則資源路徑為 `gs://mybucket/myfile.csv`。
 
 BigQuery 不支援在初始雙斜線後方包含多個連續斜線的 Cloud Storage 資源路徑。Cloud Storage 物件名稱可以包含多個連續斜線 (「/」) 字元。不過，BigQuery 會將多個連續斜線轉換為單一斜線。舉例來說，下列資源路徑雖然在 Cloud Storage 中有效，但在 BigQuery 中無法運作：`gs://bucket/my//object//name`。
 
@@ -120,7 +120,7 @@ BigQuery 不支援在初始雙斜線後方包含多個連續斜線的 Cloud Stor
    「物件詳細資料」頁面隨即開啟。
 4. 複製「gsutil URI」欄位中提供的值，開頭為 `gs://`。
 
-**注意：** 您也可以使用 [`gcloud storage ls`](https://docs.cloud.google.com/sdk/gcloud/reference/storage/ls?hl=zh-tw) 指令列出 bucket 或物件。
+**注意：**您也可以使用 [`gcloud storage ls`](https://docs.cloud.google.com/sdk/gcloud/reference/storage/ls?hl=zh-tw) 指令列出 bucket 或物件。
 
 Google Datastore 匯出檔案只能指定一個 URI，而且必須以 `.backup_info` 或 `.export_metadata` 結尾。
 
@@ -144,7 +144,7 @@ Google Datastore 匯出檔案只能指定一個 URI，而且必須以 `.backup_i
   ```
   gs://mybucket/fed-samples/*.csv
   ```
-* 以下範例說明如何在名為 `fed-samples` 的資料夾中，選取命名模式為 `fed-sample*.csv` 的檔案。這個範例不會選取 `fed-samples` 子資料夾中的檔案。
+* 以下範例說明如何選取名為 `fed-samples` 的資料夾中，命名模式為 `fed-sample*.csv` 的檔案。這個範例不會選取 `fed-samples` 子資料夾中的檔案。
 
   ```
   gs://mybucket/fed-samples/fed-sample*.csv
@@ -213,12 +213,12 @@ Google Datastore 匯出檔案只能指定一個 URI，而且必須以 `.backup_i
 
        **注意：**輸入下列指令即可查看現有資料表的 JSON 格式結構定義：`bq show --format=prettyjson dataset.table`。
      + 使用 [Add Field] (新增欄位) 手動輸入結構定義。
-8. 在「Advanced options」(進階選項) 區段中選取適合的項目。如要瞭解可用選項，請參閱 [CSV 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#csv-options)和 [JSON 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json?hl=zh-tw#json-options)。
+8. 在「Advanced options」(進階選項) 區段中選取適合的項目。如要瞭解可用選項，請參閱「[CSV 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#csv-options)」和「[JSON 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json?hl=zh-tw#json-options)」。
 9. 選用：在「Advanced options」(進階選項) 中選擇寫入配置：
 
-   * **空白時寫入**：只有在資料表空白時才寫入資料。
+   * **空白時寫入**：只在資料表空白時寫入資料。
    * **附加至資料表**：將資料附加至資料表結尾。這是預設設定。
-   * **覆寫資料表**：在寫入新資料前，清除資料表中的所有現有資料。
+   * 「Overwrite table」(覆寫資料表)：在寫入新資料前，清除資料表中的所有現有資料。
 10. 點選「建立資料表」。
 
 ### bq
@@ -247,7 +247,7 @@ SCHEMA
 * `path_to_source`：本機檔案的路徑。
 * `schema`：有效的結構定義。結構定義可以是本機 JSON 檔案，也可以在指令中內嵌輸入。您也可以使用 `--autodetect` 旗標，而不提供結構定義定義。
 
-此外，您也可以為選項新增旗標，控管 BigQuery 剖析資料的方式。舉例來說，您可以使用 `--skip_leading_rows` 旗標，忽略 CSV 檔案中的標題列。詳情請參閱「[CSV 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#csv-options)」和「[JSON 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json?hl=zh-tw#json-options)」。
+此外，您也可以為選項新增旗標，控制 BigQuery 剖析資料的方式。舉例來說，您可以使用 `--skip_leading_rows` 旗標，忽略 CSV 檔案中的標題列。詳情請參閱「[CSV 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#csv-options)」和「[JSON 選項](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json?hl=zh-tw#json-options)」。
 
 範例：
 
@@ -271,7 +271,7 @@ SCHEMA
     qtr:STRING,sales:FLOAT,year:STRING
 ```
 
-**注意：** 在指令列中指定結構定義時，不得包含 `RECORD` ([`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type)) 類型、欄位說明，也無法指定欄位模式。所有欄位模式預設為 `NULLABLE`。如要加入欄位說明、模式和 `RECORD` 類型，請改為提供 [JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)。
+**注意：**在指令列指定結構定義時，不得包含 `RECORD` ([`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type)) 類型、欄位說明，也無法指定欄位模式。所有欄位模式預設為 `NULLABLE`。如要加入欄位說明、模式和 `RECORD` 類型，請改為提供 [JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)。
 
 下列指令會將本機 CSV 檔案 (`mydata.csv`) 載入預設專案中 `mydataset` 內名為 `mytable` 的資料表。結構定義是使用[結構定義自動偵測功能](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw)定義。
 
@@ -562,17 +562,17 @@ end
 從本機資料來源載入資料時，會受到以下限制：
 
 * 從本機資料來源載入檔案時，不支援萬用字元和逗號分隔清單。檔案必須個別載入。
-* 使用 Google Cloud 控制台時，從本機資料來源載入的檔案不得超過 100 MB。如果檔案較大，請從 Cloud Storage 載入。
+* 使用 Google Cloud 控制台時，從店面資料來源載入的檔案不得超過 100 MB。如果檔案較大，請從 Cloud Storage 載入。
 
 ## 載入工作容量
 
-與查詢的隨選模式類似，載入工作預設會使用共用的運算單元集區。如果載入工作使用共用集區，工作詳細資料會顯示預留項目 `default-pipeline`。BigQuery 不保證這個共用集區的可用容量或載入工作處理量。
+與查詢的隨選模式類似，載入工作根據預設會使用共用的運算單元集區。如果載入工作使用共用集區，工作詳細資料會顯示預留項目 `default-pipeline`。BigQuery 不保證這個共用集區的可用容量或載入工作處理量。
 
-如要提高處理量，或以可預測的方式控管載入工作的容量，您可以建立[運算單元預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw)，並指派專屬 `PIPELINE` 運算單元來執行載入工作。詳情請參閱「[預留項目指派作業](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)」。
+如要提高處理量或以可預測的方式控管載入工作的容量，您可以建立[預留運算單元](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw)，並指派專屬 `PIPELINE` 運算單元來執行載入工作。詳情請參閱「[預留項目指派作業](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)」。
 
 ## 載入壓縮與未壓縮資料
 
-如果是 Avro、Parquet 和 ORC 格式，BigQuery 支援載入檔案資料已使用支援轉碼器壓縮的檔案。不過，BigQuery 不支援載入這些格式中本身已壓縮的檔案，例如使用 `gzip` 公用程式壓縮的檔案。
+如果是 Avro、Parquet 和 ORC 格式，BigQuery 支援載入檔案資料已使用支援轉碼器壓縮的檔案。不過，BigQuery 不支援載入這些格式本身已壓縮的檔案，例如使用 `gzip` 公用程式壓縮的檔案。
 
 Avro 二進位格式是載入壓縮資料的建議格式。Avro 資料的載入速度較快，因為即使資料區塊經過壓縮，仍可平行讀取資料。如需支援的壓縮轉碼器清單，請參閱「[Avro 壓縮](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-avro?hl=zh-tw#avro_compression)」。
 
@@ -582,7 +582,7 @@ ORC 二進位制格式提供類似於 Parquet 格式的優點。ORC 檔案中的
 
 對於其他資料格式 (CSV 以及 JSON) 而言，BigQuery 可以快速載入未壓縮的檔案，甚至比壓縮檔還快，這是因為可以平行讀取未壓縮的檔案。由於未壓縮檔案比較大，使用這種檔案可能會超出頻寬限制，在載入到 BigQuery 之前暫存在 Cloud Storage 的資料成本也比較高。請注意，無論是已壓縮還是未壓縮的檔案，都無法保證行的排序。建議您先評估自己的使用情況，再決定要採行哪一種做法。
 
-一般來說，如果頻寬有限，請先使用 `gzip` 壓縮 CSV 和 JSON 檔案，再上傳至 Cloud Storage。將資料載入 BigQuery 時，CSV 和 JSON 檔案僅支援 `gzip` 檔案壓縮類型。如果載入速度對應用程式很重要，且您有大量頻寬可載入資料，請不要壓縮檔案。
+一般來說，如果頻寬有限，請先使用 `gzip` 壓縮 CSV 和 JSON 檔案，再上傳至 Cloud Storage。將資料載入 BigQuery 時，`gzip` 是 CSV 和 JSON 檔案唯一支援的檔案壓縮類型。如果載入速度對應用程式很重要，且您有大量頻寬可載入資料，請不要壓縮檔案。
 
 ## 附加或覆寫資料表
 
@@ -609,7 +609,7 @@ ORC 二進位制格式提供類似於 Parquet 格式的優點。ORC 檔案中的
 
 ### 查看目前的配額用量
 
-您可以執行 `INFORMATION_SCHEMA` 查詢，查看指定時間範圍內執行的工作中繼資料，瞭解目前查詢、載入、擷取或複製工作的使用量。您可以比較目前用量與[配額限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#copy_jobs)，判斷特定類型工作的配額用量。以下查詢範例使用 `INFORMATION_SCHEMA.JOBS` 檢視表，依專案列出查詢、載入、擷取和複製工作的數量：
+您可以執行 `INFORMATION_SCHEMA` 查詢，查看指定時間範圍內執行的工作中繼資料，瞭解目前查詢、載入、擷取或複製工作的用量。您可以將目前用量與[配額限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#copy_jobs)進行比較，判斷特定類型工作的配額用量。下列查詢範例使用 `INFORMATION_SCHEMA.JOBS` 檢視表，依專案列出查詢、載入、擷取和複製工作的數量：
 
 ```
 SELECT
@@ -625,19 +625,19 @@ WHERE date(creation_time)= CURRENT_DATE()
 
 使用共用運算單元集區將資料批次載入 BigQuery，不需支付任何費用。詳情請參閱「[BigQuery 資料擷取定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#data_ingestion_pricing)」。
 
-如果嘗試從 Cloud Storage bucket 載入資料，但 bucket 與目的地 BigQuery 資料集位於不同位置，則須支付[資料移轉費用](https://cloud.google.com/storage/pricing?hl=zh-tw#network-buckets)。
+如果嘗試從 Cloud Storage bucket 載入資料，但該 bucket 與目的地 BigQuery 資料集位於不同位置，則須支付[資料移轉費用](https://cloud.google.com/storage/pricing?hl=zh-tw#network-buckets)。
 
 ## 用途範例
 
 假設有一個夜間批次處理管道，必須在固定期限內完成。資料必須在這個期限前準備就緒，才能由另一個批次處理程序進一步處理，產生要傳送給監管機構的報表。這種用途常見於金融等受監管的產業。
 
-[透過載入工作批次載入資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw)是這個用途的正確做法，因為只要能趕上期限，就不必擔心延遲問題。確認 Cloud Storage bucket [符合地點規定](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#data-locations)，可將資料載入 BigQuery 資料集。
+[透過載入工作批次載入資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw)是這個用途的正確做法，因為只要能趕上期限，延遲時間就不是問題。確認 Cloud Storage bucket [符合位置規定](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#data-locations)，可將資料載入 BigQuery 資料集。
 
-BigQuery 載入工作的結果是不可分割的，也就是說，系統會插入所有記錄，或是不插入任何記錄。最佳做法是，在單一載入工作中插入所有資料時，使用 [`JobConfigurationLoad`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobconfigurationquery) 資源的 `WRITE_TRUNCATE` 處置方式建立新資料表。重試失敗的載入工作時，這項功能非常重要，因為用戶端可能無法區分失敗的工作，以及因將成功狀態傳回用戶端等原因而導致的失敗。
+BigQuery 載入工作的結果是不可分割的，要不就是插入所有記錄，要不就是不插入任何記錄。最佳做法是，在單一載入工作中插入所有資料時，使用 [`JobConfigurationLoad`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobconfigurationquery) 資源的 `WRITE_TRUNCATE` 處置方式建立新資料表。重試失敗的載入工作時，這項功能非常重要，因為用戶端可能無法區分失敗的工作，以及因將成功狀態傳回用戶端等原因而造成的失敗。
 
 假設要擷取的資料已成功複製到 Cloud Storage，只要使用指數輪詢重試，即可解決擷取失敗的問題。
 
-建議您不要讓夜間批次工作達到[預設配額](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#load_jobs) (每個資料表每天 1,500 次載入)，即使重試也一樣。以遞增方式載入資料時，預設配額足以每 5 分鐘執行一次載入工作，且平均每項工作至少有 1 次重試的未消耗配額。
+建議您不要讓夜間批次工作達到[預設配額](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#load_jobs)，即每個資料表每天 1,500 次載入，即使重試也一樣。以遞增方式載入資料時，預設配額足以每 5 分鐘執行一次載入工作，且平均每項工作至少有 1 次重試的未用配額。
 
 
 
@@ -646,11 +646,11 @@ BigQuery 載入工作的結果是不可分割的，也就是說，系統會插�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

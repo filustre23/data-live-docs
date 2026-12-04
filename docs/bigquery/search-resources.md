@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -116,6 +117,7 @@ BigQuery 中的搜索结果会根据您对底层资源的 IAM 权限进行限定
 
 * 了解如何[在 BigQuery Studio 中分析数据](https://docs.cloud.google.com/bigquery/docs/query-overview?hl=zh-cn#bigquery-studio)。
 * 了解如何[在 Dataplex Universal Catalog 中使用关键字搜索](https://docs.cloud.google.com/dataplex/docs/search-assets?hl=zh-cn)。
+
 
 
 

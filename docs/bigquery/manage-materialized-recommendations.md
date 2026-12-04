@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -310,6 +311,7 @@ LIMIT 3;
 查看建议时，无需支付任何费用，也不会对工作负载性能产生负面影响。
 
 通过创建具体化视图来应用建议时，可能会产生存储、维护和查询费用。如需了解详情，请参阅[具体化视图价格](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-cn#materialized_views_pricing)。
+
 
 
 

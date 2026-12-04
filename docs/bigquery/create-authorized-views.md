@@ -12,7 +12,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 在本教學課程中，您將[在 BigQuery 中建立授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)，讓資料分析師用來分析查詢結果，而不必存取基礎來源資料。
 
-方法是透過 SQL 查詢建立授權檢視表，限制資料分析師可在查詢結果中查看的資料欄。
+方法是透過 SQL 查詢建立授權檢視表，限制資料分析師在查詢結果中可查看的資料欄。
 
 ## 目標
 
@@ -21,7 +21,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 建立資料集，以便加入授權檢視表。
 * 透過 SQL 查詢建立授權檢視表，限制資料分析師可在查詢結果中查看的資料欄。
 * 授予資料分析師執行查詢工作的權限。
-* 向資料分析師授予包含授權檢視表的資料集存取權。
+* 將包含授權檢視表的資料集存取權授予資料分析師。
 * 將來源資料集的檢視權限授予授權檢視表。
 
 ## 費用
@@ -77,15 +77,15 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
 
-1. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+1. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 2. 啟用 BigQuery API (如果尚未啟用)。
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com&hl=zh-tw)
-3. 確認您具備[必要權限](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#required_permissions)，可執行本文件中的工作。
+3. 請確認您具備[必要權限](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#required_permissions)，可執行本文件中的工作。
 
 ## 建立資料集來儲存來源資料
 
@@ -106,7 +106,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    1. 在「Dataset ID」(資料集 ID) 中輸入 `github_source_data`。
    2. 在「位置類型」部分，確認已選取「多區域」。
-   3. 在「多區域」部分，選擇「美國」或「歐盟」。您在本教學課程中建立的所有資源都應位於同一個多區域位置。
+   3. 在「多區域」部分，選擇「美國」或「歐盟」。您在本教學課程中建立的所有資源，都應位於同一個多區域位置。
    4. 點選「建立資料集」。
 
 ### SQL
@@ -185,10 +185,11 @@ source_dataset = client.create_dataset(source_dataset)  # API request
 
    將 `PROJECT_ID` 替換為專案 ID。
 6. 在「Table Id」(資料表 ID) 部分輸入 `github_contributors`。
-7. 按一下 [儲存]。
+7. 按一下「儲存」。
 8. 按一下「執行」。
-9. 查詢完成後，在「Explorer」窗格中，依序點選「Datasets」(資料集) 和「`github_source_data`」資料集。
-10. 依序點選**「總覽」 > 「資料表」**，然後點選**`github_contributors`**
+9. 查詢完成後，在「**Explorer**」窗格中，依序點選「**Datasets**」(資料集)
+   和「**`github_source_data`**」資料集。
+10. 依序點選**「總覽」>「資料表」**，然後點選「**`github_contributors`**」
     資料表。
 11. 如要確認資料已寫入資料表，請點選「預覽」分頁標籤。
 
@@ -237,11 +238,11 @@ client.query_and_wait(
 
 ## 建立資料集來儲存授權檢視表
 
-建立來源資料集後，請建立新的獨立資料集，用於儲存要與資料分析師共用的授權檢視表。在後續步驟中，您會授予授權檢視表存取來源資料集資料的權限。資料分析師可以存取授權檢視表，但無法直接存取來源資料。
+建立來源資料集後，請建立新的獨立資料集，用於儲存要與資料分析師共用的授權檢視表。在後續步驟中，您會授予授權檢視表存取來源資料集資料的檢視權限。資料分析師可以存取授權檢視表，但無法直接存取來源資料。
 
-授權檢視表應建立在與來源資料不同的資料集中。這樣一來，資料擁有者就能授予使用者授權檢視表的存取權，而不必同時授予基礎資料的存取權。來源資料集和授權檢視表資料集必須位於相同的區域[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
+授權檢視表應建立在與來源資料不同的資料集中。這樣一來，資料擁有者就能授予使用者授權檢視表的存取權，而不必同時授予基礎資料的存取權。來源資料資料集和授權檢視表資料集必須位於相同的區域[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
 
-如要建立資料集來儲存檢視表，請選擇下列任一選項：
+如要建立資料集來儲存檢視表，請選擇下列其中一個選項：
 
 ### 控制台
 
@@ -255,7 +256,7 @@ client.query_and_wait(
 
    1. 在「Dataset ID」(資料集 ID) 中輸入 `shared_views`。
    2. 在「位置類型」部分，確認已選取「多區域」。
-   3. 在「多區域」部分，選擇「美國」或「歐盟」。您在本教學課程中建立的所有資源都應位於同一個多區域位置。
+   3. 在「多區域」部分，選擇「美國」或「歐盟」。您在本教學課程中建立的所有資源，都應位於同一個多區域位置。
    4. 點選「建立資料集」。
 
 ### SQL
@@ -303,7 +304,7 @@ shared_dataset = client.create_dataset(shared_dataset)  # API request
 
 ## 在新資料集中建立授權檢視表
 
-您可在新資料集中建立您想要授權的視圖。這是您與資料分析師分享的視圖。建立這個檢視表時，您可以使用 SQL 查詢，排除不希望資料分析師看到的資料欄。
+您可在新資料集中建立您想要授權的視圖。這是您與資料分析師分享的視圖。這個檢視表是使用 SQL 查詢建立，會排除您不希望資料分析師看到的資料欄。
 
 `github_contributors` 來源資料表包含兩個 [`RECORD`](https://docs.cloud.google.com/bigquery/docs/nested-repeated?hl=zh-tw#define_nested_and_repeated_columns) 類型的欄位：`author` 和 `committer`。在本教學課程中，授權檢視表會排除作者姓名以外的所有作者資料，以及提交者姓名以外的所有提交者資料。
 
@@ -333,7 +334,7 @@ shared_dataset = client.create_dataset(shared_dataset)  # API request
    1. 在「Project」(專案) 部分，確認已選取專案。
    2. 在「Dataset」部分，輸入 `shared_views`。
    3. 在「Table」(資料表) 中輸入 `github_analyst_view`。
-   4. 按一下 [儲存]。
+   4. 按一下「儲存」。
 
 ### SQL
 
@@ -414,19 +415,19 @@ view = client.create_table(view)  # API request
 1. 前往 Google Cloud 控制台的「IAM」(身分與存取權管理) 頁面。
 
    [前往「IAM」(身分與存取權管理) 頁面](https://console.cloud.google.com/iam-admin/iam?hl=zh-tw)
-2. 確認專案選取器中選取的專案，是分析師用來執行工作的專案。
+2. 確認在專案選取器中，已選取分析師用來執行工作的專案。
 3. 按一下person\_add「Grant access」(授予存取權)。
 4. 在「Grant access to」(授予存取權) 對話方塊中，執行下列操作：
 
    1. 在「New principals」(新增主體) 欄位中，輸入資料分析師所屬的群組。例如：`data_analysts@example.com`。
-   2. 在「Select a role」(請選擇角色) 欄位中，搜尋並選取「BigQuery User」(BigQuery 使用者) 角色。
-   3. 按一下 [儲存]。
+   2. 在「請選擇角色」欄位中，搜尋並選取「BigQuery 使用者」角色。
+   3. 按一下「儲存」。
 
-## 授予資料分析師查詢授權 view 的權限
+## 授予資料分析師查詢授權檢視表的權限
 
-如要讓資料分析師查詢檢視表，您必須在資料集層級或檢視表層級授予 `bigquery.dataViewer` 角色。在資料集層級授予這個角色，分析師就能存取資料集內的所有資料表和檢視表。本教學課程建立的資料集包含單一授權檢視表，因此您會在資料集層級授予存取權。如果您有一組授權檢視表需要授予存取權，建議改用[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)。
+資料分析師必須在資料集或檢視表層級取得 `bigquery.dataViewer` 角色，才能查詢檢視表。在資料集層級授予這個角色，分析師就能存取資料集內的所有資料表和檢視表。本教學課程建立的資料集包含單一授權檢視表，因此您會在資料集層級授予存取權。如果您有一組授權檢視表需要授予存取權，建議改用[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)。
 
-您先前授予資料分析師的 `bigquery.user` 角色，可讓他們在執行查詢工作的專案中，取得建立查詢工作所需的權限。不過，除非他們也具備已授權檢視表或包含該檢視表的資料集的 `bigquery.dataViewer` 存取權，否則無法成功查詢檢視表。
+您先前授予資料分析師的 `bigquery.user` 角色，可讓他們在執行查詢工作的專案中，取得建立查詢工作所需的權限。不過，他們必須同時具備授權檢視表或檢視表所在資料集的 `bigquery.dataViewer` 存取權，才能成功查詢檢視表。
 
 如要將包含授權檢視表的資料集存取權授予資料分析師 `bigquery.dataViewer`，請按照下列步驟操作：
 
@@ -439,9 +440,9 @@ view = client.create_table(view)  # API request
 3. 在「Explorer」窗格中，點選「Datasets」(資料集)，然後選取「`shared_views`」資料集，開啟「Details」(詳細資料) 分頁。
 4. 依序點選「person\_add」「共用」>「權限」。
 5. 在「Share permissions」(共用權限) 窗格中，按一下「Add principal」(新增主體)。
-6. 在「New principals」(新增主體) 部分，輸入資料分析師所屬的群組，例如 `data_analysts@example.com`。
+6. 在「New principals」(新增主體) 部分，輸入包含資料分析師的群組，例如 `data_analysts@example.com`。
 7. 按一下「Select a role」(選取角色)，然後依序選取「BigQuery」>「BigQuery Data Viewer」(BigQuery 資料檢視者)。
-8. 按一下 [儲存]。
+8. 按一下「儲存」。
 9. 按一下 [關閉]。
 
 ### Java
@@ -477,9 +478,9 @@ shared_dataset = client.update_dataset(
 
 ## 授權視圖存取來源資料集
 
-為包含授權檢視表的資料集建立存取控管機制後，請授予授權檢視表對來源資料集的存取權。這項授權會授予檢視表存取來源資料的權限，但不會授予資料分析師群組。
+為包含授權檢視表的資料集建立存取控管機制後，請授予授權檢視表對來源資料集的存取權。這項授權會授予檢視表 (而非資料分析師群組) 來源資料的存取權。
 
-如要授予授權檢視表存取來源資料的權限，請選擇下列其中一個選項：
+如要授予授權 view 來源資料的檢視權限，請選擇下列其中一個選項：
 
 ### 控制台
 
@@ -489,7 +490,7 @@ shared_dataset = client.update_dataset(
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中，點選「Datasets」(資料集)，然後選取「`github_source_data`」資料集，開啟「Details」(詳細資料) 分頁。
 4. 依序點選「共用」>「授權檢視表」。
-5. 在「Authorized views」(授權檢視表) 窗格中，為「Authorized view」(授權檢視表) 輸入 `PROJECT_ID.shared_views.github_analyst_view`。
+5. 在「Authorized views」(授權檢視表) 窗格中，在「Authorized view」(授權檢視表) 中輸入 `PROJECT_ID.shared_views.github_analyst_view`。
 
    將 PROJECT\_ID 替換為專案 ID。
 6. 按一下「新增授權」。
@@ -528,7 +529,7 @@ source_dataset = client.update_dataset(
 
 設定完成後，資料分析師群組的成員 (例如 `data_analysts`) 即可查詢檢視表，驗證設定。
 
-為驗證設定，資料分析師應執行下列查詢：
+為驗證設定，資料分析師應執行下列哪項查詢？
 
 1. 前往「BigQuery」頁面
 
@@ -545,7 +546,7 @@ source_dataset = client.update_dataset(
    將 `PROJECT_ID` 替換為專案 ID。
 3. 按一下「play\_circle 執行」。
 
-查詢結果大致如下。結果中只會顯示作者名稱和提交者名稱。
+查詢結果大致如下。結果中只會顯示作者名稱和修訂版本提交者名稱。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
@@ -745,11 +746,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

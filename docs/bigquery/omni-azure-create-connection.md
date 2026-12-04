@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 連線至 Blob 儲存體
 
@@ -25,7 +26,7 @@ BigQuery Omni 支援 [Azure Workload Identity Federation](https://docs.microsoft
 * 請確認您已建立下列資源：
 
   + 已啟用 [BigQuery Connection API](https://console.cloud.google.com/apis/library/bigqueryconnection.googleapis.com?hl=zh-tw) 的[Google Cloud 專案](https://docs.cloud.google.com/docs/overview?hl=zh-tw#projects)。
-  + 如果您採用以運算資源為準的定價模式，請確認專案已啟用 [BigQuery Reservation API](https://console.cloud.google.com/apis/library/bigqueryreservation.googleapis.com?hl=zh-tw)。如要瞭解定價，請參閱「[BigQuery Omni 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bqomni)」。
+  + 如果您採用按處理能力計費模式，請確認專案已啟用 [BigQuery Reservation API](https://console.cloud.google.com/apis/library/bigqueryreservation.googleapis.com?hl=zh-tw)。如要瞭解定價，請參閱「[BigQuery Omni 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bqomni)」。
   + 具備 Azure 訂閱方案的 Azure 租用戶。
   + 符合下列規格的 Azure 儲存體帳戶：
 
@@ -36,7 +37,7 @@ BigQuery Omni 支援 [Azure Workload Identity Federation](https://docs.microsoft
 
 ## 必要的角色
 
-* 如要取得建立連線以存取 Azure Blob 儲存體資料所需的權限，請要求管理員授予您專案的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin)  (`roles/bigquery.connectionAdmin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+* 如要取得建立連線來存取 Azure Blob 儲存體資料所需的權限，請要求管理員授予您專案的 [BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
   您或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，取得必要權限。
 * 確認您在租用戶中具備下列 Azure IAM 權限：
@@ -65,8 +66,8 @@ BigQuery Omni 支援 [Azure Workload Identity Federation](https://docs.microsoft
 ### Azure 入口網站
 
 1. 在 Azure 入口網站中，前往「App registrations」(應用程式註冊)，然後按一下「New registration」(新增註冊)。
-2. 在「Name」(名稱) 中輸入應用程式名稱。
-3. 在「Supported account types」(支援的帳戶類型) 部分，選取「Accounts in this organizational directory only」(僅限這個組織目錄中的帳戶)。
+2. 在「Name」(名稱) 部分，輸入應用程式名稱。
+3. 在「Supported account types」(支援的帳戶類型)，選取「Accounts in this organizational directory only」(僅限這個組織目錄中的帳戶)。
 4. 按一下「Register」，註冊新的應用程式。
 5. 記下**應用程式 (用戶端) ID**，[建立連線](#create-azure-connection)時，您必須提供這個 ID。
 
@@ -100,27 +101,27 @@ BigQuery Omni 支援 [Azure Workload Identity Federation](https://docs.microsoft
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在「資料」窗格中，點選「新增資料」圖示 add。
 
-   「新增資料」對話方塊隨即開啟。
+   「Add data」(新增資料) 對話方塊隨即開啟。
 3. 在「篩選依據」窗格的「資料來源類型」部分，選取「資料庫」。
 
    或者，您也可以在「Search for data sources」(搜尋資料來源) 欄位中輸入 `Azure`。
-4. 在「精選資料來源」部分，按一下「Azure Blob 儲存體」。
+4. 在「Featured data sources」(精選資料來源) 專區，點選「Azure Blob Storage」(Azure Blob 儲存體)。
 5. 點選「Azure Blob Storage Omni: BigQuery Federation」解決方案卡片。
 6. 在「Create table」(建立資料表) 對話方塊的「Connection ID」(連線 ID) 欄位中，選取「Create a new ABS connection」(建立新的 ABS 連線)。
 7. 在「外部資料來源」窗格，輸入下列資訊：
 
-   * 「連線類型」請選取「Azure 中的 BigLake (透過 BigQuery Omni)」。
-   * 在「Connection ID」(連線 ID) 專區中輸入連線資源的 ID。可以使用英文字母、數字、連字號和底線。
+   * 「連線類型」請選取「BigLake on Azure (via BigQuery Omni)」。
+   * 在「Connection ID」(連線 ID) 專區中輸入連線資源的 ID。您可以使用英文字母、數字、連字號和底線。
    * 選取要建立連線的位置。
-   * (選用) 在「Friendly name」(好記名稱) 部分，輸入使用者容易記得的連線名稱，例如 `My connection resource`。這可以是任何值，只要日後需修改時能輕鬆識別即可。
-   * 選用：在「Description」(說明)，輸入連線資源的說明。
-   * 在「Azure tenant id」(Azure 租戶 ID) 部分，輸入 Azure 租戶 ID，也稱為目錄 (租戶) ID。
+   * (選用) 在「好記名稱」輸入使用者容易使用的連線名稱，例如 `My connection resource`。這可以是任何值，只要日後需修改時能輕鬆識別即可。
+   * 選用：在「Description」(說明) 部分，輸入連線資源的說明。
+   * 在「Azure tenant id」(Azure 租戶 ID) 部分，輸入 Azure 租戶 ID (也稱為目錄 (租戶) ID)。
    * 勾選「Use federated identity」(使用聯合身分) 核取方塊，然後輸入 Azure 聯合應用程式 (用戶端) ID。
 
      如要瞭解如何取得 Azure ID，請參閱「[在 Azure 租戶中建立應用程式](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-connection?hl=zh-tw#create-azure-tenant)」。
 8. 點選「建立連線」。
 9. 點選「前往連線」。
-10. 在「連線資訊」部分，記下「BigQuery Google 身分」的值，也就是服務帳戶 ID。這個 ID 是Google Cloud 服務帳戶的 ID，[您授權該帳戶存取應用程式](#assigning-a-role)。
+10. 在「連線資訊」部分，記下「BigQuery Google 身分」的值，也就是服務帳戶 ID。這個 ID 是[您授權存取應用程式](#assigning-a-role)的Google Cloud 服務帳戶。
 
 ### Terraform
 
@@ -172,9 +173,9 @@ Identity: SUBJECT_ID
 * `APP_ID`：您建立的應用程式 ID。
 * `SUBJECT_ID`：使用者授權存取其應用程式的 Google Cloud服務帳戶 ID。在 Azure 建立聯盟憑證時，必須提供這個值。
 
-記下 `APP_ID` 和 `SUBJECT_ID` 值，以便在後續步驟中使用。
+請記下 `APP_ID` 和 `SUBJECT_ID` 值，以便在後續步驟中使用。
 
-**注意：** 如要覆寫預設專案，請使用 `--project_id=PROJECT_ID` 參數。將 `PROJECT_ID` 替換為Google Cloud 專案 ID。
+**注意：**如要覆寫預設專案，請使用 `--project_id=PROJECT_ID` 參數。將 `PROJECT_ID` 替換為Google Cloud 專案 ID。
 
 接著，為應用程式新增聯合憑證。
 
@@ -189,8 +190,8 @@ Identity: SUBJECT_ID
    >「Add credentials」(新增憑證)**。接著，按照下列步驟操作：
 
    1. 在「Federated credential scenario」(聯合憑證情境) 清單中，選取「Other issuer」(其他核發者)。
-   2. 在「Issuer」(核發者) 中輸入 `https://accounts.google.com`。
-   3. 在「Subject identifier」(主體 ID) 部分，輸入[建立連線](#create-azure-connection)時取得的 Google Cloud 服務帳戶 **BigQuery Google 身分**。
+   2. 在「Issuer」部分輸入 `https://accounts.google.com`。
+   3. 在「Subject identifier」(主體 ID) 部分，輸入 Google Cloud 服務帳戶的 **BigQuery Google 身分**，該身分是您[建立連線](#create-azure-connection)時取得。
    4. 在「Name」(名稱) 部分，輸入憑證名稱。
    5. 按一下「新增」。
 
@@ -209,7 +210,7 @@ Identity: SUBJECT_ID
   }
 ```
 
-詳情請參閱「[設定應用程式信任外部身分識別提供者](https://docs.microsoft.com/en-us/azure/active-directory/develop/workload-identity-federation-create-trust?tabs=azure-portal)」。
+詳情請參閱「[設定應用程式信任外部識別資訊提供者](https://docs.microsoft.com/en-us/azure/active-directory/develop/workload-identity-federation-create-trust?tabs=azure-portal)」。
 
 ### 將角色指派給 BigQuery 的 Azure 應用程式
 
@@ -217,7 +218,7 @@ Identity: SUBJECT_ID
 
 ### Azure 入口網站
 
-您可以在 Azure 入口網站中，以具備 `Microsoft.Authorization/roleAssignments/write` 權限的使用者身分登入，並指派角色。指派角色後，BigQuery Azure 連線就能根據角色政策存取 Azure 儲存體資料。
+您可以在 Azure 入口網站中，以具備 `Microsoft.Authorization/roleAssignments/write` 權限的使用者身分登入，然後指派角色。指派角色後，BigQuery Azure 連線就能根據角色政策存取 Azure 儲存體資料。
 
 如要使用 Azure 入口網站新增角色指派，請按照下列步驟操作：
 
@@ -225,7 +226,7 @@ Identity: SUBJECT_ID
 2. 按一下「存取控管 (IAM)」。
 3. 按一下「新增」，然後選取「新增角色指派」。
 4. 如要提供唯讀存取權，請選取「Storage Blob Data Reader」(儲存體 Blob 資料讀取者) 角色。如要提供讀取/寫入權限，請選取「Storage Blob Data Contributor」(儲存體 Blob 資料參與者) 角色。
-5. 將「指派存取權給」設為「使用者、群組或服務主體」。
+5. 將「指派存取權對象」設為「使用者、群組或服務主體」。
 6. 按一下「選取成員」。
 7. 在「Select」(選取) 欄位中，輸入[在 Azure 租戶中建立應用程式](#create-azure-tenant)時指定的 Azure 應用程式名稱。
 8. 按一下「儲存」。
@@ -294,7 +295,7 @@ Identity: SUBJECT_ID
 
 ### Microsoft REST API
 
-如要為服務主體新增角色指派，您可以向 Microsoft Management 傳送 HTTP 要求。
+如要為服務主體新增角色指派，可以向 Microsoft Management 傳送 HTTP 要求。
 
 如要呼叫 Microsoft Graph REST API，請擷取應用程式的 OAuth 權杖。詳情請參閱「[在沒有使用者的情況下取得存取權](https://docs.microsoft.com/graph/auth-v2-service)」。呼叫 Microsoft Graph REST API 的應用程式必須具備 `Application.ReadWrite.All` 應用程式權限。
 
@@ -314,7 +315,7 @@ Identity: SUBJECT_ID
 
 更改下列內容：
 
-* `TENANT_ID`：租戶 ID，與含有 Azure 儲存體帳戶的 Azure 目錄 ID 相符。
+* `TENANT_ID`：租用戶 ID，與包含 Azure 儲存體帳戶的 Azure 目錄 ID 相符。
 * `CLIENT_ID`：Azure 用戶端 ID。
 * `CLIENT_SECRET`：Azure 用戶端密鑰。
 
@@ -322,12 +323,11 @@ Identity: SUBJECT_ID
 
 以下是常見的角色：
 
-* [Storage Blob 資料參與者](https://docs.microsoft.com/azure/role-based-access-control/built-in-roles#storage-blob-data-contributor)：
-  `ba92f5b4-2d11-453d-a403-e96b0029c9fe`
+* [Storage Blob Data Contributor](https://docs.microsoft.com/azure/role-based-access-control/built-in-roles#storage-blob-data-contributor)：`ba92f5b4-2d11-453d-a403-e96b0029c9fe`
 * [Storage Blob 資料讀取者](https://docs.microsoft.com/azure/role-based-access-control/built-in-roles#storage-blob-data-reader)：
   `2a2b9908-6ea1-4ae2-8e65-a410df84e7d1`
 
-如要為服務主體指派角色，請呼叫 Microsoft Graph REST API，並傳送至 Azure Resource Management REST API：
+如要將角色指派給服務主體，請呼叫 Microsoft Graph REST API，並傳送至 Azure Resource Management REST API：
 
 ```
   export ROLE_ASSIGNMENT_ID=$(uuidgen)
@@ -355,13 +355,13 @@ Identity: SUBJECT_ID
 
 連線已可供使用。不過，在 Azure 中指派角色後，可能需要一段時間才會全面生效。如果因權限問題而無法使用連線，請稍後再試。
 
-**注意：** 刪除連結後，用於存取 Azure 應用程式的 Google 身分也會一併刪除。Azure 租戶中的應用程式不會刪除。
+**注意：**刪除連結後，用於存取 Azure 應用程式的 Google Identity 也會一併刪除。Azure 租戶中的應用程式不會刪除。
 
-## 與使用者共用連線
+## 與使用者共用連結
 
 您可以授予下列角色，讓使用者查詢資料及管理連結：
 
-* `roles/bigquery.connectionUser`：可讓使用者透過連線連結外部資料來源，並對這些來源執行查詢。
+* `roles/bigquery.connectionUser`：可讓使用者透過連線與外部資料來源連結，並對這些來源執行查詢。
 * `roles/bigquery.connectionAdmin`：可讓使用者管理連線。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
@@ -390,7 +390,7 @@ Identity: SUBJECT_ID
 
 ### API
 
-使用 BigQuery Connections REST API 參考資料部分的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
+使用 BigQuery Connections REST API 參考資料區段中的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
 
 ### Java
 
@@ -452,15 +452,16 @@ public class ShareConnection {
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

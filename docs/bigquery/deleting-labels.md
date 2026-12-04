@@ -39,12 +39,12 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * `bigquery.datasets.get`
 * `bigquery.datasets.update`
 
-下列各項預先定義的 IAM 角色，都具備刪除資料集標籤所需的權限：
+下列每個預先定義的 IAM 角色都包含刪除資料集標籤所需的權限：
 
 * `roles/bigquery.dataOwner`
 * `roles/bigquery.admin`
 
-此外，如果您具備 `bigquery.datasets.create` 權限，則可刪除自己建立的資料集標籤。
+此外，如果您具備 `bigquery.datasets.create` 權限，則可刪除所建立資料集的標籤。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
@@ -296,13 +296,13 @@ print("Labels deleted from {}".format(dataset_id))
 * `roles/bigquery.dataOwner`
 * `roles/bigquery.admin`
 
-此外，如果您具備 `bigquery.datasets.create` 權限，則可刪除所建立資料集中資料表和檢視表的標籤。
+此外，如果您具備 `bigquery.datasets.create` 權限，則可刪除您建立的資料集中資料表和檢視表的標籤。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
 ### 刪除資料表或檢視表標籤
 
-如要從資料表或檢視表刪除標籤，請選擇下列任一選項：
+如要從資料表或檢視表刪除標籤，請選擇下列其中一個選項：
 
 ### 控制台
 
@@ -537,7 +537,7 @@ print(f"Deleted label '{label_key}' from {table_id}.")
 
 ### 必要的 IAM 角色
 
-如要取得刪除預留項目標籤所需的權限，請要求管理員授予管理專案的 [BigQuery 資源編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.resourceEditor)  (`roles/bigquery.resourceEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得刪除預留標籤所需的權限，請要求管理員授予管理專案的 [BigQuery 資源編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.resourceEditor) (`roles/bigquery.resourceEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備 `bigquery.reservations.delete` 權限，可刪除預留項目標籤。
 
@@ -575,7 +575,7 @@ bq update --clear_label KEY  --reservation RESERVATION_NAME
 
 更改下列內容：
 
-* `KEY`：要從預留項目刪除的標籤鍵。鍵不得重複。鍵和值只能使用小寫字母、數字字元、底線和連字號。所有字元都必須使用 UTF-8 編碼，且可使用國際字元。如要刪除預留項目的多個標籤，請重複 `--clear_label` 旗標，並為每個標籤指定專屬索引鍵。
+* `KEY`：要從預留項目刪除的標籤鍵。鍵不得重複。鍵和值只能使用小寫字母、數字字元、底線和連字號。所有字元都必須使用 UTF-8 編碼，且可使用國際字元。如要刪除預留項目的多個標籤，請重複使用 `--clear_label` 旗標，並為每個標籤指定專屬鍵。
 * `RESERVATION_NAME`：預留項目名稱。
 
 ## 刪除工作標籤
@@ -597,11 +597,11 @@ bq update --clear_label KEY  --reservation RESERVATION_NAME
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

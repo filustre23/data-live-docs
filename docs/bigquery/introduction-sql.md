@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,40 +10,41 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # BigQuery 中的 SQL 簡介
 
-BigQuery 中的 GoogleSQL 可讓您分析大量資料集、管理資料庫物件，以及控管整個資料倉儲的存取權。支援的 SQL 方言和陳述式類型可讓您有效建構複雜查詢，並使用 BigQuery 的全套資料操縱和管理功能。
+BigQuery 中的 GoogleSQL 可讓您分析大量資料集、管理資料庫物件，以及控管整個資料倉儲的存取權。支援的 SQL 方言和陳述式類型可讓您有效建構複雜查詢，並使用 BigQuery 的完整資料操作和管理功能。
 
 GoogleSQL 是符合 ANSI 標準的[結構化查詢語言 (SQL)](https://en.wikipedia.org/wiki/SQL)，支援下列類型的陳述式：
 
-* [查詢陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw)也稱為資料查詢語言 (DQL) 陳述式，是在 BigQuery 中分析資料的主要方法。這類運算子會掃描一或多個資料表或運算式，並傳回運算結果資料列。查詢陳述式可包含 [pipe 語法](https://docs.cloud.google.com/bigquery/docs/pipe-syntax?hl=zh-tw)。
+* [查詢陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw) (又稱資料查詢語言 (DQL) 陳述式) 是在 BigQuery 中分析資料的主要方法。這類運算子會掃描一或多個資料表或運算式，並傳回運算結果資料列。查詢陳述式可包含 [pipe 語法](https://docs.cloud.google.com/bigquery/docs/pipe-syntax?hl=zh-tw)。
 * [程序語言陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw)是 GoogleSQL 的程序擴充功能，可讓您在單一要求中執行多個 SQL 陳述式。程序陳述式可使用變數和控制流程陳述式，且可能產生副作用。
 * [資料定義語言 (DDL) 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw)可讓您建立及修改下列物件：
 
   + 資料集
   + 資料表，包括結構定義和資料欄類型
-  + 資料表本機副本和快照
+  + 資料表副本和快照
   + 瀏覽次數
   + 函式
   + 索引
   + 承諾使用容量、預留項目和指派作業
   + 資料列層級存取政策
 * [資料操縱語言 (DML) 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax?hl=zh-tw)可讓您在 BigQuery 資料表中更新、插入及刪除資料。
-* [資料控管語言 (DCL) 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language?hl=zh-tw)可讓您控管 BigQuery 系統資源，例如存取權和容量。
+* [資料控制語言 (DCL) 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language?hl=zh-tw)可讓您控管 BigQuery 系統資源，例如存取權和容量。
 * [交易控制語言 (TCL) 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#transactions)可讓您管理資料修改交易。
 * [載入陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements?hl=zh-tw)和[匯出陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw)可讓您管理進出 BigQuery 的資料。
 
 ## BigQuery SQL 方言
 
-BigQuery 支援 GoogleSQL 語法，建議所有新專案都使用這種語法。此外，我們也提供舊版 SQL 方言，但有[一些限制](https://docs.cloud.google.com/bigquery/docs/legacy-sql-feature-availability?hl=zh-tw)。建議您[從舊版 SQL 遷移至 GoogleSQL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql?hl=zh-tw)。
+BigQuery 支援 GoogleSQL 方言，這是所有新專案的建議方言。您也可以使用舊版 SQL 方言，但有[一些限制](https://docs.cloud.google.com/bigquery/docs/legacy-sql-feature-availability?hl=zh-tw)。建議您[從舊版 SQL 遷移至 GoogleSQL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql?hl=zh-tw)。
 
 ### 變更為使用非預設方言
 
-您用來查詢資料的介面會決定預設的查詢方言。如要切換至其他方言，請執行下列操作：
+查詢資料時使用的介面會決定預設的查詢語言方言。如要切換至其他方言，請執行下列操作：
 
 ### 控制台
 
@@ -53,7 +54,7 @@ Google Cloud 控制台的預設方言為 GoogleSQL。如要將方言變更為舊
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在查詢編輯器中，依序點選「編輯」>「查詢設定」。
-3. 在「Advanced options」(進階選項) 區段中，按一下「SQL dialect」(SQL 方言) 的「Legacy」(舊版)，然後點選「Save」(儲存)。這會為這項查詢設定舊版 SQL 選項。點選「add\_box SQL Query」(add\_box SQL 查詢)add\_box 建立新查詢時，必須再次選取舊版 SQL 選項。
+3. 在「Advanced options」(進階選項) 區段中，針對「SQL dialect」(SQL 方言) 點選「Legacy」(舊版)，然後按一下「Save」(儲存)。這會為這項查詢設定舊版 SQL 選項。點選「add\_box SQL Query」(add\_box SQL 查詢)add\_box 建立新查詢時，必須再次選取舊版 SQL 選項。
 
 ### SQL
 
@@ -81,7 +82,7 @@ Google Cloud 控制台的預設方言為 GoogleSQL。如要將方言變更為舊
 
 ### bq
 
-`bq` 指令列工具中的預設查詢方言為舊版 SQL。如要切換至 GoogleSQL 方言，請在指令列陳述式中加入 `--use_legacy_sql=false` 或 `--nouse_legacy_sql` 旗標。
+`bq` 指令列工具中的預設查詢語言方言為舊版 SQL。如要切換至 GoogleSQL 方言，請在指令列陳述式中加入 `--use_legacy_sql=false` 或 `--nouse_legacy_sql` 旗標。
 
 **切換至 GoogleSQL 方言**
 
@@ -114,7 +115,7 @@ Google Cloud 控制台的預設方言為 GoogleSQL。如要將方言變更為舊
    --use_legacy_sql=false
    ```
 3. 儲存並關閉檔案。
-4. 如果您使用的是互動式殼層，則必須結束並重新啟動，才能套用變更。
+4. 如果您使用的是互動式殼層，則必須結束並重新啟動，變更才會生效。
 
 如要瞭解可用的指令列旗標，請參閱 [bq 指令列工具參考資料](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw)。
 
@@ -317,7 +318,7 @@ async function queryLegacy() {
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-根據預設，PHP 用戶端程式庫會使用 GoogleSQL。
+PHP 用戶端程式庫預設使用 GoogleSQL。
 
 **切換至舊版 SQL 方言**
 
@@ -429,9 +430,10 @@ end
 ## 後續步驟
 
 * 如要瞭解如何在 BigQuery 中執行 SQL 查詢，請參閱「[執行互動式和批次查詢工作](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw)」。
-* 如要進一步瞭解查詢最佳化的一般資訊，請參閱「[查詢效能最佳化簡介](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview?hl=zh-tw)」。
+* 如要進一步瞭解查詢最佳化的一般資訊，請參閱「[最佳化查詢效能簡介](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview?hl=zh-tw)」。
 * 如要瞭解在 BigQuery 中查詢資料時使用的 GoogleSQL 語法，請參閱「[查詢語法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw)」。
 * 如要進一步瞭解如何在查詢中使用管道語法，請參閱「[管道語法](https://docs.cloud.google.com/bigquery/docs/pipe-syntax?hl=zh-tw)」。
+
 
 
 
@@ -440,11 +442,11 @@ end
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-03 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-03 (世界標準時間)。"],[],[]]

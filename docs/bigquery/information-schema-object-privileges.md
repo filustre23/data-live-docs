@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -125,6 +126,7 @@ WHERE object_schema = "mydataset" AND object_name = "testdata"
 ```
 
 `INFORMATION_SCHEMA.OBJECT_PRIVILEGES` 视图仅显示明确设置的访问权限控制绑定。第一个示例显示，用户 `cloudysanfrancisco@gmail.com` 拥有对 `mydataset` 数据集的 `bigquery.dataOwner` 角色。用户 `cloudysanfrancisco@gmail.com` 继承了在 `mydataset` 中创建、更新和删除表的权限，包括 `testdata` 表。不过，由于未明确针对 `testdata` 表授予这些权限，因此不会显示在第二个示例的结果中。
+
 
 
 

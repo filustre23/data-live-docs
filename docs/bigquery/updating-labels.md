@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 更新標籤
 
@@ -503,11 +504,11 @@ assert table.labels == labels
 
 ## 更新預留項目標籤
 
-您可以更新預留項目的標籤。使用 SQL 更新標籤時，會覆寫預留項目現有的任何標籤。
+您可以更新預留項目的標籤。使用 SQL 更新標籤會覆寫預留項目上的任何現有標籤。
 
 ### 必要的 IAM 角色
 
-如要取得更新預留項目標籤所需的權限，請要求管理員授予您管理專案的 [BigQuery 資源編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.resourceEditor)  (`roles/bigquery.resourceEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得更新預留項目標籤所需的權限，請要求管理員授予您管理專案的 [BigQuery 資源編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.resourceEditor) (`roles/bigquery.resourceEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備 `bigquery.reservations.update` 權限，可更新預留項目的標籤。
 
@@ -525,7 +526,7 @@ assert table.labels == labels
 2. 在導覽選單中，按一下「Workload management」(工作負載管理)。
 3. 點選「Slot reservations」(運算單元預留項目) 分頁標籤。
 4. 找出要更新的預訂。
-5. 展開 more\_vert「Actions」(動作) 選項。
+5. 展開more\_vert「Actions」(動作) 選項。
 6. 按一下 [編輯]。
 7. 如要展開「Advanced settings」(進階設定) 部分，請按一下 expand\_more 展開箭頭。
 8. 更新鍵/值組合的名稱。
@@ -533,7 +534,7 @@ assert table.labels == labels
 
 ### bq
 
-如要更新預留項目的標籤，請執行 `bq update` 指令，並加上 `set_label` 旗標和 `--reservation` 旗標。如要更新多個標籤，請重複使用這個旗標。
+如要更新預留項目的標籤，請執行 `bq update` 指令，並加上 `set_label` 旗標和 `--reservation` 旗標。如要更新多個標籤，請重複使用旗標。
 
 ```
 bq update --set_label KEY:VALUE  --reservation RESERVATION_NAME
@@ -541,12 +542,12 @@ bq update --set_label KEY:VALUE  --reservation RESERVATION_NAME
 
 更改下列內容：
 
-* `KEY:VALUE`：要更新的預留項目標籤鍵/值組合。鍵不得重複。鍵和值只能使用小寫字母、數字字元、底線和連字號。所有字元都必須使用 UTF-8 編碼，且可使用國際字元。如要更新預留項目的多個標籤，請重複使用 `--set_label` 旗標，並為每個標籤指定專屬鍵。
+* `KEY:VALUE`：要更新的預留項目標籤鍵/值組合。鍵不得重複。鍵和值只能使用小寫字母、數字字元、底線和連字號。所有字元都必須使用 UTF-8 編碼，且可使用國際字元。如要更新預留項目的多個標籤，請重複 `--set_label` 旗標，並為每個標籤指定專屬鍵。
 * `RESERVATION_NAME`：預留項目名稱。
 
 ### SQL
 
-如要更新預留項目的標籤，請使用 [`ALTER RESERVATION SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_reservation_set_options_statement)，設定現有預留項目的標籤。設定標籤會覆寫預留項目現有的標籤。以下範例會為預留項目 `myreservation` 設定標籤：
+如要更新預留項目的標籤，請使用 [`ALTER RESERVATION SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_reservation_set_options_statement)，為現有預留項目設定標籤。設定標籤會覆寫預留項目現有的標籤。以下範例會為預留項目 `myreservation` 設定標籤：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -566,7 +567,7 @@ bq update --set_label KEY:VALUE  --reservation RESERVATION_NAME
 
 包含具有空白值的鍵的標籤可做為標記。您可以建立不含任何值的新標籤，或是將資料集內的現有標籤轉換成標記。您無法將工作標籤轉換為標記。
 
-標記適用於標示資源，但不需要 `key:value` 格式的情況。舉例來說，如果資料表包含多個群組 (支援、開發等) 使用的測試資料，您可以在資料表中加入 `test_data` 標記來識別。
+標記適用於標示資源，但不需要 `key:value` 格式的情況。舉例來說，如果資料表包含多個群組 (支援、開發等) 使用的測試資料，您可以在資料表中新增 `test_data` 標記來識別。
 
 ### 所需權限
 
@@ -599,10 +600,10 @@ bq update --set_label KEY:VALUE  --reservation RESERVATION_NAME
 1. 在 Google Cloud 控制台中，選取資料集、資料表或檢視表。
 2. 開啟「編輯詳細資料」窗格：
 
-   * 如果是資料集，請按一下「Details」(詳細資料) 分頁標籤，然後按一下 mode\_edit「Edit details」(編輯詳細資料)。
+   * 在資料集頁面中，依序點選「Details」(詳細資料) 分頁標籤和 mode\_edit「Edit details」(編輯詳細資料)。
    * 如為資料表或檢視表，請在詳細資料窗格中，依序點選
-     **「Edit」>「Edit details」**。
-3. 在「Labels」(標籤) 區段中，刪除要更新的標籤「Value」(值) 欄位中的值。
+     **「Edit」(編輯) >「Edit details」(編輯詳細資料)**。
+3. 在「Labels」(標籤) 部分，刪除要更新的標籤「Value」(值) 欄位中的值。
 4. 按一下「儲存」。
 
 ### bq
@@ -651,15 +652,16 @@ Dataset 'myotherproject:mydataset' successfully updated.
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 從 Cloud Storage 載入 Avro 資料
 
@@ -37,10 +38,10 @@ BigQuery 可讓您將 Cloud Storage 中的 [Avro](https://avro.apache.org) 資�
 
 ## 輸入檔案規定
 
-將 Avro 檔案載入 BigQuery 時，為避免發生 `resourcesExceeded` 錯誤，請遵循下列規範：
+為避免將 Avro 檔案載入 BigQuery 時發生 `resourcesExceeded` 錯誤，請遵循下列規範：
 
 * 資料列大小不得超過 50 MB。
-* 如果資料列包含許多陣列欄位，或任何非常長的陣列欄位，請將陣列值拆分為個別欄位。
+* 如果資料列包含多個陣列欄位，或任何非常長的陣列欄位，請將陣列值拆分為個別欄位。
 
 ## 事前準備
 
@@ -48,11 +49,11 @@ BigQuery 可讓您將 Cloud Storage 中的 [Avro](https://avro.apache.org) 資�
 
 ### 所需權限
 
-如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如果您是從 Cloud Storage 載入資料，也需要 IAM 權限，才能存取含有資料的 bucket。
+如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如要從 Cloud Storage 載入資料，您也需要 IAM 權限，才能存取含有資料的 bucket。
 
 #### 將資料載入 BigQuery 的權限
 
-如要將資料載入新的 BigQuery 資料表或分區，或附加或覆寫現有資料表或分區，您必須具備下列 IAM 權限：
+如要將資料載入新的 BigQuery 資料表或分區，或附加/覆寫現有資料表或分區，您必須具備下列 IAM 權限：
 
 * `bigquery.tables.create`
 * `bigquery.tables.updateData`
@@ -73,7 +74,7 @@ BigQuery 可讓您將 Cloud Storage 中的 [Avro](https://avro.apache.org) 資�
 
 ### 從 Cloud Storage 載入資料的權限
 
-如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的[儲存空間管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin)  (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備從 Cloud Storage bucket 載入資料所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -155,12 +156,12 @@ BigQuery 支援下列 Avro 檔案內容壓縮轉碼器：
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集名稱。
+3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後點選資料集名稱。
 4. 在詳細資料窗格，點選「建立資料表」add\_box。
 5. 在「Create table」(建立資料表) 頁面的「Source」(來源) 區段中：
 
-   * 在「建立資料表來源」部分，選取「Google Cloud Storage」。
-   * 在來源欄位中，瀏覽或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。請注意，您無法在Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，而資料集包含您要建立的資料表。
+   * 在「Create table from」下拉式選單中，選取「Google Cloud Storage」。
+   * 在來源欄位中，瀏覽或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。請注意，您無法在Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與包含您要建立的資料表的資料集位於相同位置。
    * 在「File format」(檔案格式) 中，選取 [Avro]。
 6. 在「Create table」(建立資料表) 頁面的「Destination」(目的地) 區段中：
 
@@ -178,7 +179,7 @@ BigQuery 支援下列 Avro 檔案內容壓縮轉碼器：
     * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 12. 點選「建立資料表」。
 
-**注意：** 使用Google Cloud 控制台將資料載入空白資料表時，無法新增標籤、說明、資料表到期日或分區到期日。  
+**注意：**使用Google Cloud 控制台將資料載入空白資料表時，無法新增標籤、說明、資料表到期日或分區到期日。  
   
 資料表建立後，您可以更新資料表的到期時間、說明和標籤，但無法在使用 Google Cloud 控制台建立資料表後新增分區到期時間。詳情請參閱「[管理資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)」。
 
@@ -209,7 +210,7 @@ BigQuery 支援下列 Avro 檔案內容壓縮轉碼器：
 
 其他選用標記包括：
 
-* `--time_partitioning_type`：針對資料表啟用時間分區並設定分區類型。可能的值為 `HOUR`、`DAY`、`MONTH` 和 `YEAR`。建立依 `DATE`、`DATETIME` 或 `TIMESTAMP` 資料欄分區的資料表時，可以選擇是否使用這個旗標。時間分區的預設分區類型為 `DAY`。您無法變更現有資料表的分區規格。
+* `--time_partitioning_type`：針對資料表啟用時間分區並設定分區類型。可能的值為 `HOUR`、`DAY`、`MONTH` 和 `YEAR`。建立依 `DATE`、`DATETIME` 或 `TIMESTAMP` 資料欄分區的資料表時，這個旗標為選用。時間分區的預設分區類型為 `DAY`。您無法變更現有資料表的分區規格。
 * `--time_partitioning_expiration`：這是一個整數，用來指定系統應在何時刪除時間分區 (以秒為單位)。到期時間為分區的世界標準時間日期加上整數值。
 * `--time_partitioning_field`：用於建立分區資料表的 `DATE` 或 `TIMESTAMP` 欄。如果啟用時間分區，但未提供這個值，系統會建立擷取時間分區資料表。
 * `--require_partition_filter`：這個選項啟用後，系統會要求使用者加入 `WHERE` 子句，以指定要查詢的分區。使用分區篩選器可以降低成本並提升效能。詳情請參閱「[在查詢中要求分區篩選器](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw#require_a_partition_filter_in_queries)」。
@@ -243,7 +244,7 @@ path_to_source
 * format為 `AVRO`。
 * dataset 是現有資料集。
 * table 是您正在載入資料的資料表名稱。
-* path\_to\_source 是完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
+* path\_to\_source 是完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以逗號分隔的清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
 
 範例：
 
@@ -499,7 +500,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 ### 從 Avro 資料擷取 JSON 資料
 
-如要確保 Avro 資料以 [`JSON` 資料](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#json_type)的形式載入 BigQuery，有兩種方法：
+您可以透過下列兩種方式，確保 Avro 資料以 [`JSON` 資料](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#json_type)的形式載入 BigQuery：
 
 1. 為 Avro 結構定義加上註解，並將 `sqlType` 設為 `JSON`。舉例來說，如果您使用下列 Avro 結構定義載入資料，系統會將 `json_field` 欄讀取為 `JSON` 類型：
 
@@ -511,7 +512,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
    ```
 2. 明確指定 BigQuery 目的地資料表結構定義，並將資料欄類型設為 `JSON`。詳情請參閱「[指定結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)」。
 
-如果您未在 Avro 結構定義或 BigQuery 資料表結構定義中，將 JSON 指定為類型，系統會將資料讀取為 `STRING`。
+如果未在 Avro 結構定義或 BigQuery 資料表結構定義中指定 JSON 做為類型，系統會將資料讀取為 `STRING`。
 
 ## 將 Avro 資料附加到資料表或使用 Avro 資料覆寫資料表
 
@@ -529,7 +530,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 如果您將資料載入現有資料表，該載入工作可附加資料，或覆寫資料表。
 
-**注意：** 本頁不涵蓋附加或覆寫分區資料表的內容。如要瞭解如何對分區資料表進行附加或覆寫，請參閱[對分區資料表中的資料執行附加或覆寫操作](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-table-data?hl=zh-tw#append-overwrite)一節。
+**注意：**本頁不涵蓋附加或覆寫分區資料表的內容。如要瞭解如何對分區資料表進行附加或覆寫，請參閱[對分區資料表中的資料執行附加或覆寫操作](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-table-data?hl=zh-tw#append-overwrite)一節。
 
 如要使用 Avro 資料附加或覆寫資料表：
 
@@ -539,7 +540,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集名稱。
+3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後點選資料集名稱。
 4. 在詳細資料窗格，點選「建立資料表」add\_box。
 5. 在「Create table」(建立資料表) 頁面的「Source」(來源) 區段中：
 
@@ -564,7 +565,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 ### SQL
 
-使用 [`LOAD DATA` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements?hl=zh-tw)。以下範例會將 Avro 檔案附加至 `mytable` 資料表：
+使用 [`LOAD DATA` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements?hl=zh-tw)。以下範例會將 Avro 檔案附加至資料表 `mytable`：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -608,7 +609,7 @@ path_to_source
 * format為 `AVRO`。
 * dataset 是現有資料集。
 * table 是您正在載入資料的資料表名稱。
-* path\_to\_source 是完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
+* path\_to\_source 是完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以逗號分隔的清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
 
 範例：
 
@@ -861,7 +862,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 ## 正在載入 Hive 分區的 Avro 資料
 
-BigQuery 支援載入儲存在 Cloud Storage 的 Hive 分區 Avro 資料，並將 Hive 分區資料欄填入目的地 BigQuery 代管資料表。詳情請參閱「[載入外部分區資料](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-loads-gcs?hl=zh-tw)」。
+BigQuery 支援載入儲存在 Cloud Storage 資料儲存庫的 Hive 分區 Avro 資料，並將 Hive 分區資料欄填入目的地 BigQuery 代管資料表的資料欄。詳情請參閱「[載入外部分區資料](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-loads-gcs?hl=zh-tw)」。
 
 ## Avro 轉換
 
@@ -900,7 +901,7 @@ BigQuery 會將 Avro 資料類型轉換為下列 BigQuery 資料類型：
 
 如需進一步瞭解 Avro 資料類型，請參閱 [Apache Avro™ 1.8.2 規格](https://avro.apache.org/docs/1.8.2/spec.html)。
 
-**注意：** 從 BigQuery 匯出至 Avro 時，`DATETIME` 會匯出為 `STRING`，並具有自訂邏輯時間，在匯入回 BigQuery 時不會被辨識為 `DATETIME`。
+**注意：**從 BigQuery 匯出至 Avro 時，`DATETIME` 會匯出為 `STRING`，並具有自訂邏輯時間，在匯入回 BigQuery 時不會辨識為 `DATETIME`。
 
 #### 日期邏輯類型
 
@@ -928,7 +929,7 @@ BigQuery 會將 Avro 資料類型轉換為下列 BigQuery 資料類型：
 
 #### 時間邏輯類型
 
-在您要載入的任何 Avro 檔案中，必須以下列其中一種格式指定時間邏輯類型。
+在您要載入的任何 Avro 檔案中，您必須以下列其中一種格式指定時間邏輯類型。
 
 如要精確到毫秒：
 
@@ -1006,15 +1007,16 @@ BigQuery 會將 Avro 資料類型轉換為下列 BigQuery 資料類型：
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

@@ -10,15 +10,13 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 使用矩陣分解模型，根據隱性意見回饋建立建議 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
 
-本教學課程說明如何建立[矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw)，並使用公開[`GA360_test.ga_sessions_sample`資料表](https://console.cloud.google.com/bigquery?p=cloud-training-demos&%3Bd=GA360_test&%3Bt=ga_sessions_sample&%3Bpage=table&hl=zh-tw)中的 Google Analytics 360 使用者工作階段資料訓練模型。接著，您可以使用矩陣分解模型，為網站使用者產生內容推薦。
+您可以在 BigQuery ML 中使用[矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw)，根據間接客戶偏好資訊 (例如使用者工作階段持續時間) 產生內容推薦。本教學課程說明如何建立矩陣分解模型，並使用隱含回饋，在公開 [`GA360_test.ga_sessions_sample`](https://console.cloud.google.com/bigquery?p=cloud-training-demos&%3Bd=GA360_test&%3Bt=ga_sessions_sample&%3Bpage=table&hl=zh-tw) 資料表的 Google Analytics 360 使用者工作階段資料上訓練模型。
 
-使用間接顧客偏好資訊 (例如使用者工作階段持續時間) 訓練模型，稱為使用「隱含回饋」訓練。使用隱含回饋做為訓練資料時，系統會使用[加權交替最小平方法演算法](http://yifanhu.net/PUB/cf.pdf)訓練矩陣分解模型。
+使用隱含回饋做為訓練資料時，矩陣分解模型會使用[加權交替最小平方法演算法](http://yifanhu.net/PUB/cf.pdf)進行訓練
 
-**重要事項：**您必須具備預留項目，才能使用矩陣分解模型。詳情請參閱「[定價](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw#pricing)」。
+**重要事項：**您必須具備預留項目，才能使用矩陣分解模型。詳情請參閱[這篇文章](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw#pricing)，瞭解定價相關資訊。
 
 ## 目標
-
-本教學課程會逐步引導您完成下列工作：
 
 * 使用 `CREATE MODEL` 陳述式建立矩陣分解模型。
 * 使用 [`ML.EVALUATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw)評估模型。
@@ -56,7 +54,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
@@ -76,7 +75,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 1. 新專案會自動啟用 BigQuery。如要在現有專案中啟用 BigQuery，請前往
 
@@ -84,7 +84,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery&hl=zh-tw)
 
@@ -116,14 +116,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -240,13 +240,13 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 建立模型
 
-建立矩陣分解模型，並使用 `analytics_session_data` 資料表中的資料訓練模型。模型經過訓練，可預測每個 `visitorId`-`contentId` 配對的可信度評分。可信度評分是根據工作階段持續時間中位數，進行置中和縮放後產生。如果工作階段持續時間超過中位數的 3.33 倍，系統會將該記錄視為離群值並篩除。
+建立矩陣分解模型，並使用 `analytics_session_data` 資料表中的資料訓練模型。模型經過訓練，可預測每個 `visitorId`-`contentId` 配對的可信度評分。可信度評分是根據工作階段持續時間中位數，進行置中和縮放後建立。如果工作階段持續時間超過中位數的 3.33 倍，系統會將該記錄視為離群值並篩除。
 
 下列 `CREATE MODEL` 陳述式會使用這些資料欄產生建議：
 
 * `visitorId`：訪客 ID。
 * `contentId`：Content ID。
-* `rating`：為每組訪客內容計算的隱含評分，範圍介於 0 到 1 之間，並經過置中和縮放。
+* `rating`：為每個訪客內容組合計算的隱含評分，範圍介於 0 到 1 之間，並經過置中和縮放。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -278,7 +278,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 您也可以在Google Cloud 控制台查看模型的訓練統計資料。
 
-機器學習演算法會使用不同參數，建立多個模型疊代，然後選取[損失](https://en.wikipedia.org/wiki/Loss_function)最低的模型版本。這項程序稱為經驗風險最小化。模型的訓練統計資料會顯示與模型各疊代相關聯的損失。
+機器學習演算法會使用不同參數，建立多個模型疊代，然後選取[損失](https://en.wikipedia.org/wiki/Loss_function)最低的模型版本，藉此建立模型。這項程序稱為經驗風險最小化。模型的訓練統計資料會顯示與模型各疊代相關聯的損失。
 
 請按照下列步驟查看模型的訓練統計資料：
 
@@ -290,7 +290,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案，然後點選「資料集」。
 4. 點選「`bqml_tutorial`」資料集。您也可以使用搜尋功能或篩選器尋找資料集。
-5. 點按「模型」分頁標籤。
+5. 按一下「Models」分頁標籤。
 6. 依序點選「`mf_implicit`」模型和「訓練」分頁標籤
 7. 在「檢視方式」部分，按一下「表格」。結果應大致如下：
 
@@ -308,7 +308,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    +-----------+--------------------+--------------------+
    ```
 
-   「Training Data Loss」(訓練資料損失) 欄代表模型訓練後計算出的損失指標。由於這是矩陣分解模型，因此這個資料欄會顯示[均方誤差](https://developers.google.com/machine-learning/glossary/?hl=zh-tw#MSE)。
+   「Training Data Loss」(訓練資料遺失) 欄代表模型訓練後計算出的遺失指標。由於這是矩陣分解模型，因此這個資料欄會顯示[均方誤差](https://developers.google.com/machine-learning/glossary/?hl=zh-tw#MSE)。
 
 ## 評估模型
 
@@ -340,7 +340,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
    如要進一步瞭解 `ML.EVALUATE` 函式輸出內容，請參閱「[輸出內容](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw#output)」。
 
-## 取得訪客與內容組合子集的預測評分
+## 取得一組訪客與內容配對的預測評分
 
 使用 `ML.RECOMMEND` 取得五位網站訪客對每項內容的預測評分。
 
@@ -384,14 +384,14 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 生成建議
 
-使用預測評分，為每個訪客 ID 產生前五個推薦 Content ID。
+使用預測評分，為每個訪客 ID 產生前五個推薦內容 ID。
 
 請按照下列步驟產生建議：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 將預測評分寫入資料表。在查詢編輯器中，貼上以下查詢，然後點選「Run」(執行)：
+2. 將預測評分寫入資料表。在查詢編輯器中貼上以下查詢，然後點選「Run」(執行)：
 
    ```
    CREATE OR REPLACE TABLE `bqml_tutorial.recommend_content`
@@ -401,7 +401,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    FROM
      ML.RECOMMEND(MODEL `bqml_tutorial.mf_implicit`);
    ```
-3. 選取每位訪客的前五項結果。在查詢編輯器中，貼上以下查詢，然後點選「Run」(執行)：
+3. 選取每位訪客的前五項結果。在查詢編輯器中貼上以下查詢，然後點選「Run」(執行)：
 
    ```
    SELECT
@@ -460,7 +460,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 如要刪除專案，請進行以下操作：
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -486,11 +486,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

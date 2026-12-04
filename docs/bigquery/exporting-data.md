@@ -22,7 +22,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 當您從 BigQuery 匯出資料時，請注意以下幾點：
 
-**注意：**如要將資料匯出至 Cloud Storage bucket，強烈建議您停用 bucket 的[bucket 鎖定](https://docs.cloud.google.com/storage/docs/using-bucket-lock?hl=zh-tw#set-policy)和[虛刪除](https://docs.cloud.google.com/storage/docs/use-soft-delete?hl=zh-tw)資料保留政策。匯出至設有這類資料保留政策的值區時，BigQuery 會嘗試將檔案重寫至值區，但如果值區的資料保留政策禁止覆寫檔案，這項作業可能會失敗，並產生額外費用。匯出完成後，您可以重新啟用這些政策。
+**注意：**如要將資料匯出至 Cloud Storage bucket，強烈建議您停用 bucket 的 [bucket 鎖定](https://docs.cloud.google.com/storage/docs/using-bucket-lock?hl=zh-tw#set-policy)和[虛刪除](https://docs.cloud.google.com/storage/docs/use-soft-delete?hl=zh-tw)資料保留政策。如果匯出至設有這類資料保留政策的值區，BigQuery 會嘗試將檔案重寫至值區，但如果值區的資料保留政策禁止覆寫檔案，這項操作可能會失敗，並產生額外費用。匯出完成後，您可以重新啟用這些政策。
 
 * 您無法將資料表資料匯出至本機檔案、Google 試算表或 Google 雲端硬碟。唯一支援的匯出位置是 Cloud Storage。如要瞭解如何儲存查詢結果，請參閱「[下載及儲存查詢結果](https://docs.cloud.google.com/bigquery/docs/writing-results?hl=zh-tw#downloading-saving-results-console)」。
 * 您最多可以將 1 GB 的邏輯資料表資料匯出至單一檔案。如果您匯出的資料超過 1 GB，請使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/exporting-data?hl=zh-tw#exporting_data_into_one_or_more_files)將資料匯出到多個檔案。將資料匯出至多個檔案時，檔案大小會有所不同。如要[限制匯出檔案的大小](#limit_the_exported_file_size)，您可以將資料分區，並匯出各個分區。如要進一步瞭解匯出大型資料表及相關建議，請參閱「[大型資料表匯出注意事項](https://docs.cloud.google.com/bigquery/docs/export-intro?hl=zh-tw#large_table_export_considerations)」。
@@ -35,8 +35,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 以 JSON 格式匯出資料表時，系統會使用 Unicode 標記 `\uNNNN` 轉換符號 `<`、`>` 和 `&`，其中 `N` 是十六進位數字。舉例來說，`profit&loss` 會變為 `profit\u0026loss`。這項 Unicode 轉換作業是為了避免安全漏洞。
 * 除非您使用 [`EXPORT DATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement) 陳述式，並在 `query_statement` 中指定 `ORDER BY` 子句，否則無法保證匯出的資料表資料順序。匯出至多個檔案時，所有產生的檔案都會保留全域排序序列。
 * BigQuery 不支援在初始雙斜線後方包含多個連續斜線的 Cloud Storage 資源路徑。Cloud Storage 物件名稱可以包含多個連續斜線 (「/」) 字元。不過，BigQuery 會將多個連續斜線轉換為單一斜線。舉例來說，下列資源路徑雖然在 Cloud Storage 中有效，但在 BigQuery 中無法運作：`gs://bucket/my//object//name`。
-* 擷取工作執行期間，載入 BigQuery 的任何新資料都不會納入該擷取工作。您必須建立新的擷取工作，才能匯出新資料。
-* Cloud Storage [世代編號](https://docs.cloud.google.com/storage/docs/metadata?hl=zh-tw#generation-number)在匯出過程中可能會變更一或多次。如果要在匯出後立即對新的 Cloud Storage 物件執行工作，請勿指定產生編號。
+* 在擷取工作執行期間，載入 BigQuery 的任何新資料都不會納入該擷取工作。您必須建立新的擷取工作，才能匯出新資料。
+* Cloud Storage [世代編號](https://docs.cloud.google.com/storage/docs/metadata?hl=zh-tw#generation-number)在匯出過程中可能會變更一或多次。如果要在匯出後立即對新的 Cloud Storage 物件執行工作，請勿指定世代編號。
 
 ## 事前準備
 
@@ -121,11 +121,11 @@ BigQuery 支援下列匯出資料用的資料格式與壓縮類型：
 6. 在「Export to Google Storage」(匯出至 Google Cloud Storage) 對話方塊中：
 
    * 在「GCS Location」(GCS 位置) 部分，瀏覽要匯出資料的值區、資料夾或檔案。
-   * 在「Export format」(匯出格式) 部分，選擇匯出資料的格式：CSV、JSON (以換行符號分隔)、Avro 或 Parquet。
+   * 在「Export format」(匯出格式)，選擇匯出資料的格式：CSV、JSON (以換行符號分隔)、Avro 或 Parquet。
    * 在「Compression」(壓縮) 部分，選取壓縮格式，或選取 `None` 表示不壓縮。
 7. 按一下「儲存」即可匯出表格。
 
-如要查看工作進度，請在「Explorer」窗格中點選「Job history」(工作記錄)，然後尋找「EXTRACT」(擷取) 類型的工作。
+如要查看工作進度，請在「Explorer」窗格中點選「Job history」(工作記錄)，然後尋找「EXTRACT」(擷取) 類型工作。
 
 如要將檢視表匯出至 Cloud Storage，請使用 [`EXPORT DATA OPTIONS` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw)。
 
@@ -185,7 +185,7 @@ gs://bucket/filename.ext
 * location 是您的位置名稱。`--location` 是選用旗標。舉例來說，如果您在東京地區使用 BigQuery，就可以將旗標的值設為 `asia-northeast1`。您可以使用 [.bigqueryrc 檔案](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw#setting_default_values_for_command-line_flags)設定位置的預設值。
 * format 是匯出資料的格式：`CSV`、`NEWLINE_DELIMITED_JSON`、`AVRO` 或 `PARQUET`。
 * compression\_type 是資料格式支援的壓縮類型。請參閱「[匯出格式和壓縮類型](#export_formats_and_compression_types)」。
-* delimiter 是表示 CSV 匯出檔案中資料欄之間界線的字元。`\t` 和 `tab` 都是可接受的 Tab 分隔名稱。
+* delimiter 是在 CSV 匯出檔案中，用來表示資料欄邊界的字元。`\t` 和 `tab` 都是可接受的 Tab 分隔名稱。
 * boolean 為 `true` 或 `false`。設定為 `true` 時，如果資料格式支援標頭，系統在列印匯出的資料時就會列印標頭列。預設值為 `true`。
 * project\_id 是您的專案 ID。
 * dataset 是來源資料集的名稱。
@@ -583,14 +583,14 @@ EXPORT TABLE METADATA FROM `[[PROJECT_NAME.]DATASET_NAME.]TABLE_NAME`;
 1. 在 Google Cloud 控制台開啟「BigQuery」頁面。
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 按一下 add\_box「SQL query」(SQL 查詢)。
+2. 點選「add\_box SQL 查詢」。
 3. 在「查詢編輯器」文字區域中，輸入有效的 GoogleSQL 查詢。
 4. 按一下「執行」。
 5. 傳回結果後，依序點選「儲存結果」>「Cloud Storage」。
 6. 在「Export to Google Storage」(匯出至 Google Cloud Storage) 對話方塊中：
 
    * 在「GCS Location」(GCS 位置) 部分，瀏覽要匯出資料的值區、資料夾或檔案。
-   * 在「Export format」(匯出格式) 部分，選擇匯出資料的格式：CSV、JSON (以換行符號分隔)、Avro 或 Parquet。
+   * 在「Export format」(匯出格式)，選擇匯出資料的格式：CSV、JSON (以換行符號分隔)、Avro 或 Parquet。
    * 在「Compression」(壓縮) 部分，選取壓縮格式，或選取 `None` 表示不壓縮。
 7. 按一下「儲存」，匯出查詢結果。
 
@@ -600,7 +600,7 @@ EXPORT TABLE METADATA FROM `[[PROJECT_NAME.]DATASET_NAME.]TABLE_NAME`;
 
 您也可以使用 [`EXPORT DATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement) 陳述式匯出查詢結果。您可以使用 [`EXPORT DATA OPTIONS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#gcs_s3_export_option) 指定匯出資料的格式。
 
-最後，您可以使用 [Dataflow](https://docs.cloud.google.com/dataflow/what-is-google-cloud-dataflow?hl=zh-tw) 等服務從 BigQuery 讀取資料，而非從 BigLake 匯出資料。如要進一步瞭解如何使用 Dataflow 讀取及寫入 BigQuery，請參閱 [BigQuery I/O 說明文件](https://beam.apache.org/documentation/io/built-in/google-bigquery)。
+最後，您可以使用 [Dataflow](https://docs.cloud.google.com/dataflow/what-is-google-cloud-dataflow?hl=zh-tw) 等服務從 BigQuery 讀取資料，而非從 BigLake 匯出資料。如要進一步瞭解如何使用 Dataflow 從 BigQuery 讀取及寫入資料，請參閱 [BigQuery I/O 說明文件](https://beam.apache.org/documentation/io/built-in/google-bigquery)。
 
 ## Avro 匯出詳細資料
 
@@ -611,10 +611,10 @@ BigQuery 可以透過以下方式表示 Avro 格式的資料：
 * `REQUIRED` 欄位會表示為對應 Avro 類型。舉例來說，BigQuery 的 `INTEGER` 類型就會對應到 Avro 的 `LONG` 類型。
 * `NULLABLE` 欄位會表示為對應類型的 Avro Union 與「空值」。
 * `REPEATED` 欄位會表示為 Avro 陣列。
-* 在擷取工作和匯出資料 SQL 中，`TIMESTAMP` 資料類型預設會以 `timestamp-micros` 邏輯類型表示 (會為 Avro `LONG` 類型加上註解)。(注意：您可以將 `use_avro_logical_types=False` 新增至 `Export Data Options`，停用邏輯類型，改為在時間戳記資料欄使用 `string` 類型，但在擷取工作中，一律會使用 Avro 邏輯類型)。
+* 在擷取工作和匯出資料 SQL 中，`TIMESTAMP` 資料類型預設會以 `timestamp-micros` 邏輯類型表示 (會標註 Avro `LONG` 類型)。(注意：您可以將 `use_avro_logical_types=False` 新增至 `Export Data Options`，停用邏輯類型，改為在時間戳記資料欄使用 `string` 類型，但在擷取工作中，一律會使用 Avro 邏輯類型)。
 * 在匯出資料 SQL 中，`DATE` 資料類型預設會以 `date` 邏輯類型表示 (會為 Avro `INT` 類型加上註解)，但在擷取工作中，預設會以 `string` 類型表示。(注意：您可以在 `Export Data Options` 中加入 `use_avro_logical_types=False` 來停用邏輯類型，或使用 `--use_avro_logical_types=True` 旗標在擷取工作中啟用邏輯類型)。
-* 在匯出資料 SQL 中，`TIME` 資料類型預設會以 `timestamp-micro` 邏輯類型表示 (會為 Avro `LONG` 類型加上註解)，但在擷取工作中，預設會以 `string` 類型表示。(注意：您可以將 `use_avro_logical_types=False` 新增至 `Export Data Options`，停用邏輯類型，或使用 `--use_avro_logical_types=True` 旗標，在擷取工作中啟用邏輯類型)。
-* 在 Export Data SQL 中，`DATETIME` 資料類型預設會以 Avro `STRING` 類型 (具有自訂命名邏輯類型 `datetime` 的字串類型) 表示，但在擷取工作中，預設會以 `string` 類型表示。(注意：您可以將 `use_avro_logical_types=False` 新增至 `Export Data Options`，停用邏輯類型，或使用 `--use_avro_logical_types=True` 旗標，在擷取工作中啟用邏輯類型)。
+* 在匯出資料 SQL 中，`TIME` 資料類型預設會以 `timestamp-micro` 邏輯類型表示 (會為 Avro `LONG` 類型加上註解)，但在擷取工作中，預設會以 `string` 類型表示。(注意：您可以將 `use_avro_logical_types=False` 新增至 `Export Data Options` 來停用邏輯類型，或使用 `--use_avro_logical_types=True` 旗標在擷取工作中啟用邏輯類型)。
+* 在匯出資料 SQL 中，`DATETIME` 資料類型預設會以 Avro `STRING` 類型 (具有自訂命名邏輯類型 `datetime` 的字串類型) 表示，但在擷取工作中，預設會以 `string` 類型表示。(注意：您可以將 `use_avro_logical_types=False` 新增至 `Export Data Options`，停用邏輯類型，或使用 `--use_avro_logical_types=True` 旗標，在擷取工作中啟用邏輯類型)。
 * Avro 匯出作業不支援 [RANGE 類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#range_type)。
 
 **注意：**字串類型的編碼遵循網際網路工程任務組 [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) 規格。
@@ -624,7 +624,7 @@ BigQuery 可以透過以下方式表示 Avro 格式的資料：
 **注意事項：**
 
 * 如果將 `DATETIME` 類型匯出至 Avro，則無法將 Avro 檔案直接載入回相同的資料表結構定義，因為轉換後的 `STRING` 與結構定義不符。如要解決這個問題，請將檔案載入暫存資料表。接著，使用 SQL 查詢將欄位轉換為 `DATETIME` 類型，並將結果儲存至新資料表。詳情請參閱「[變更資料欄的資料類型](https://docs.cloud.google.com/bigquery/docs/manually-changing-schemas?hl=zh-tw#changing_a_columns_data_type)」。
-* 指定資料匯出選項 `use_avro_logical_types` 和擷取工作旗標 `--use_avro_logical_types` 後，系統會同時將這些設定套用至所有邏輯類型。
+* 指定後，匯出資料選項 `use_avro_logical_types` 和擷取工作旗標 `--use_avro_logical_types` 會同時套用至所有邏輯類型。
 
 Avro 格式無法與 GZIP 壓縮搭配使用。如要壓縮 Avro 資料，請使用 bq 指令列工具或 API，並指定 Avro 資料支援的壓縮類型：`DEFLATE` 或 `SNAPPY`。
 
@@ -637,7 +637,7 @@ BigQuery 會將 GoogleSQL 資料類型轉換為下列 Parquet 資料類型：
 | 整數 | `INT64` | `NONE` |
 | 數字 | `FIXED_LEN_BYTE_ARRAY` | `DECIMAL (precision = 38, scale = 9)` |
 | Numeric(P[, S]) | `FIXED_LEN_BYTE_ARRAY` | `DECIMAL (precision = P, scale = S)` |
-| 大數值 | `FIXED_LEN_BYTE_ARRAY` | `DECIMAL (precision = 76, scale = 38)` |
+| BigNumeric | `FIXED_LEN_BYTE_ARRAY` | `DECIMAL (precision = 76, scale = 38)` |
 | BigNumeric(P[, S]) | `FIXED_LEN_BYTE_ARRAY` | `DECIMAL (precision = P, scale = S)` |
 | 浮點 | `FLOAT` | `NONE` |
 | 布林值 | `BOOLEAN` | `NONE` |
@@ -689,18 +689,18 @@ AS (
 
 `destinationUris` 屬性會指出 BigQuery 應將檔案匯出至一或多個位置和檔案名稱。
 
-BigQuery 支援在每個 URI 中使用一個萬用字元運算子 (\*)。萬用字元可以出現在檔案名稱元件中的任何位置。使用萬用字元運算子就會指示 BigQuery 根據提供的模式建立多個資料分割檔案。萬用字元運算子會以數字取代 (從 0 開始)，向左填補到到 12 位數。舉例來說，如果 URI 的檔案名稱結尾有萬用字元，系統會建立檔案，並在第一個檔案附加 `000000000000`，第二個檔案附加 `000000000001`，依此類推。
+BigQuery 支援在每個 URI 中使用一個萬用字元運算子 (\*)。萬用字元可以出現在檔案名稱元件中的任何位置。使用萬用字元運算子就會指示 BigQuery 根據提供的模式建立多個資料分割檔案。萬用字元運算子會以數字取代 (從 0 開始)，向左填補到到 12 位數。舉例來說，如果 URI 的檔案名稱結尾有萬用字元，系統會建立檔案，並在第一個檔案附加 `000000000000`，在第二個檔案附加 `000000000001`，以此類推。
 
 下表說明 `destinationUris` 屬性的幾個可能選項：
 
 | 「`destinationUris`」選項 | |
 | --- | --- |
-| 單一 URI | 如果要匯出的資料表資料不超過 1 GB，請使用單一 URI。這個選項是最常見的使用案例，因為匯出的資料通常小於 1 GB 的上限值。[`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement)不支援這個選項，您必須使用單一萬用字元 URI。  **屬性定義：**  `['gs://my-bucket/file-name.json']`  **建立：**     ``` gs://my-bucket/file-name.json ``` |
-| 單一萬用字元 URI | 單一萬用字元只能用於 URI 的檔案名稱元件。  如果您認為匯出的資料會超過 1 GB 的上限，請使用單一萬用字元 URI。BigQuery 會根據您提供的模式，將資料分割為多個檔案。匯出檔案的大小不一。如果查詢包含 `ORDER BY` 子句，全域排序的結果集會依序分布在產生的檔案中。  **屬性定義：**  `['gs://my-bucket/file-name-*.json']`  **建立：**     ``` gs://my-bucket/file-name-000000000000.json gs://my-bucket/file-name-000000000001.json gs://my-bucket/file-name-000000000002.json ... ```   `['gs://my-bucket/*']`  **建立：**     ``` gs://my-bucket/000000000000 gs://my-bucket/000000000001 gs://my-bucket/000000000002 ... ``` |
+| 單一 URI | 如果要匯出的資料表資料不超過 1 GB，請使用單一 URI。這個選項是最常見的使用案例，因為匯出的資料通常少於 1 GB 的上限值。[`EXPORT DATA` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement)不支援這個選項，您必須使用單一萬用字元 URI。  **屬性定義：**  `['gs://my-bucket/file-name.json']`  **建立：**     ``` gs://my-bucket/file-name.json ``` |
+| 單一萬用字元 URI | 單一萬用字元只能用於 URI 的檔案名稱元件。  如果您認為匯出的資料會超過 1 GB 的上限，請使用單一萬用字元 URI。BigQuery 會根據您提供的模式，將資料分割為多個檔案。匯出檔案的大小不一。如果查詢包含 `ORDER BY` 子句，系統會將全域排序的結果集依序分配到產生的檔案中。  **屬性定義：**  `['gs://my-bucket/file-name-*.json']`  **建立：**     ``` gs://my-bucket/file-name-000000000000.json gs://my-bucket/file-name-000000000001.json gs://my-bucket/file-name-000000000002.json ... ```   `['gs://my-bucket/*']`  **建立：**     ``` gs://my-bucket/000000000000 gs://my-bucket/000000000001 gs://my-bucket/000000000002 ... ``` |
 
 ### 限制匯出檔案大小
 
-如果單次匯出的資料超過 1 GB，則必須使用萬用字元將資料匯出至多個檔案，且檔案大小不一。如需限制每個匯出檔案的大小上限，其中一個選項是隨機分區資料，然後將每個分區匯出至檔案：
+如果單次匯出的資料超過 1 GB，您必須使用萬用字元將資料匯出至多個檔案，檔案大小會有所不同。如需限制每個匯出檔案的大小上限，其中一個選項是隨機分區資料，然後將每個分區匯出至檔案：
 
 1. 決定所需的分區數量，也就是資料總大小除以所選匯出檔案大小。舉例來說，如果您有 8,000 MB 的資料，且希望每個匯出檔案的大小約為 20 MB，則需要 400 個分區。
 2. 建立新的資料表，並依隨機產生的新資料欄 `export_id` 進行分區和分群。以下範例說明如何從名為 `source_table` 的現有資料表建立新的 `processed_table`，該資料表需要 `n` 個分區才能達到所選檔案大小：
@@ -934,19 +934,19 @@ extract_job.result()  # Waits for job to complete.
 
 假設您持續將端點記錄中的資料串流至 Cloud Storage。每日快照會匯出至 Cloud Storage，用於備份和封存。最佳選擇是[擷取工作](#export-data-in-bigquery)，但須遵守特定[配額](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#export_jobs)和[限制](#export_limitations)。
 
-使用 [API](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 或[用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)提交擷取工作，並傳入專屬 ID 做為 **`jobReference.jobId`**。擷取工作是非同步的。使用建立工作時所用的不重複工作 ID [檢查工作狀態](https://docs.cloud.google.com/bigquery/docs/reference/v2/jobs/get?hl=zh-tw)。如果 **`status.status`** 為 **`DONE`**，則工作已順利完成。如果出現 **`status.errorResult`**，表示工作失敗，需要重試。
+使用 [API](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 或[用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)提交擷取工作，並傳入專屬 ID 做為 **`jobReference.jobId`**。擷取工作是非同步的。使用建立工作時所用的不重複工作 ID [檢查工作狀態](https://docs.cloud.google.com/bigquery/docs/reference/v2/jobs/get?hl=zh-tw)。如果 **`status.status`** 為 **`DONE`**，代表工作已順利完成。如果出現 **`status.errorResult`**，表示工作失敗，需要重試。
 
 **批次資料處理**
 
 假設每晚的批次工作會在固定期限前載入資料。這項載入工作完成後，系統會依據上一節所述的查詢，具體化含有統計資料的資料表。系統會擷取這個資料表中的資料，並彙整成 PDF 報表，然後傳送給監管機構。
 
-由於需要讀取的資料量很小，請使用 [`tabledata.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list?hl=zh-tw) API，以 JSON 字典格式擷取資料表的所有資料列。如果資料不只一頁，結果會設定 **`pageToken`** 屬性。如要擷取下一頁結果，請再次發出 `tabledata.list` 呼叫，並將權杖值做為 **`pageToken`** 參數。如果 API 呼叫失敗，並傳回 [5xx 錯誤](https://docs.cloud.google.com/bigquery/docs/error-messages?hl=zh-tw)，請以指數輪詢方式重試。大多數 4xx 錯誤都無法重試。為了更妥善地分離 BigQuery Export 和報表產生作業，結果應保留至磁碟。
+由於需要讀取的資料量很小，請使用 [`tabledata.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list?hl=zh-tw) API，以 JSON 字典格式擷取資料表的所有資料列。如果資料不只一頁，結果會設定 **`pageToken`** 屬性。如要擷取下一頁結果，請再次發出 `tabledata.list` 呼叫，並將權杖值做為 **`pageToken`** 參數。如果 API 呼叫失敗並傳回 [5xx 錯誤](https://docs.cloud.google.com/bigquery/docs/error-messages?hl=zh-tw)，請以指數輪詢方式重試。大多數 4xx 錯誤都無法重試。為了更妥善地分離 BigQuery Export 和報表產生作業，結果應保留至磁碟。
 
 ## 配額政策
 
 如要瞭解擷取工作配額，請參閱「配額與限制」頁面的「[擷取工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#export_jobs)」一節。
 
-`INFORMATION_SCHEMA`會顯示擷取工作的使用情形。擷取工作的 `JOBS_BY_*` 系統資料表中的工作項目包含 `total_bytes_processed` 值，可用於監控匯總用量，確保用量維持在每天 50 TiB 以下。如要瞭解如何查詢 `INFORMATION_SCHEMA.JOBS` 檢視表以取得 `total_bytes_processed` 值，請參閱「[`INFORMATION_SCHEMA.JOBS` 結構定義](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw#schema)」
+`INFORMATION_SCHEMA`會顯示擷取工作的用量。擷取工作的 `JOBS_BY_*` 系統資料表中的工作項目包含 `total_bytes_processed` 值，可用於監控匯總用量，確保用量維持在每天 50 TiB 以下。如要瞭解如何查詢 `INFORMATION_SCHEMA.JOBS` 檢視表以取得 `total_bytes_processed` 值，請參閱「[`INFORMATION_SCHEMA.JOBS` 結構定義](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw#schema)」
 
 ### 查看目前的配額用量
 
@@ -955,5 +955,4 @@ extract_job.result()  # Waits for job to complete.
 ```
 SELECT
   sum(case  when job_type="QUERY" then 1 else 0 end) as QRY_CNT,
-  sum(case  when job_type="LOAD"
 ```

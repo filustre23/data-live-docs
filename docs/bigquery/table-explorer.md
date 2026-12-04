@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -9,9 +9,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用資料表探索工具建立查詢
 
@@ -185,6 +186,7 @@ permission in project [project_id].
 * 瞭解如何[生成資料洞察以探索資料](https://docs.cloud.google.com/bigquery/docs/data-insights?hl=zh-tw)。
 * 瞭解如何[在 BigQuery 中透過 Gemini 輔助撰寫查詢](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini?hl=zh-tw)。
 * 瞭解如何使用[資料畫布](https://docs.cloud.google.com/bigquery/docs/data-canvas?hl=zh-tw)，以自然語言問題疊代查詢結果。
+
 
 
 

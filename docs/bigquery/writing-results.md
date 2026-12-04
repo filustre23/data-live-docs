@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 寫入查詢結果
 
@@ -20,7 +21,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 將查詢結果寫入暫存資料表
 
-BigQuery 會使用臨時資料表[快取查詢結果](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw)，這些結果不會寫入永久資料表。資料表會建立在特殊資料集中，並隨機命名。您也可以使用[多重陳述式查詢](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries?hl=zh-tw#temporary_tables)和[工作階段](https://docs.cloud.google.com/bigquery/docs/sessions-write-queries?hl=zh-tw#use_temporary_tables_in_sessions)，建立臨時資料表供自己使用。
+BigQuery 會使用臨時資料表[快取查詢結果](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw)，這些結果不會寫入永久資料表。資料表會建立在特殊資料集中，並隨機命名。您也可以使用[多重陳述式查詢](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries?hl=zh-tw#temporary_tables)和[工作階段](https://docs.cloud.google.com/bigquery/docs/sessions-write-queries?hl=zh-tw#use_temporary_tables_in_sessions)，建立供自己使用的臨時資料表。
 
 ### 限制
 
@@ -29,8 +30,8 @@ BigQuery 會使用臨時資料表[快取查詢結果](https://docs.cloud.google.
 * 臨時資料表會在 24 小時後刪除。
 * 只有建立查詢工作的使用者或服務帳戶，才能存取臨時資料表資料。
 * 您無法共用臨時資料表，也無法使用任何標準清單或其他資料表操作方法查看。如要分享查詢結果，請將結果寫入永久資料表、下載結果，或透過 Google 試算表或 Google 雲端硬碟分享。
-* 暫存資料表會建立在與查詢資料表相同的區域。
-* 啟用[網域限制組織政策](https://docs.cloud.google.com/resource-manager/docs/organization-policy/restricting-domains?hl=zh-tw)時，無法將查詢結果儲存至暫存資料表。如要解決這個問題，請暫時停用網域限制組織政策，執行查詢，然後重新啟用政策。或者，您也可以將查詢結果儲存至目的地資料表。
+* 臨時資料表會建立在與查詢資料表相同的區域。
+* 啟用[網域限制組織政策](https://docs.cloud.google.com/resource-manager/docs/organization-policy/restricting-domains?hl=zh-tw)時，無法將查詢結果儲存至暫存資料表。如要解決這個問題，請暫時停用網域受限的組織政策，執行查詢，然後重新啟用政策。或者，您也可以將查詢結果儲存至目的地資料表。
 
 ### 在暫存資料表中查看查詢結果
 
@@ -408,7 +409,7 @@ async function queryDestinationTable() {
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-如要將查詢結果儲存至永久資料表，請建立 [QueryJobConfig](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJob?hl=zh-tw#google_cloud_bigquery_job_QueryJob)，並將[目的地](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJob?hl=zh-tw#google_cloud_bigquery_job_QueryJob_destination)設為所需的 [TableReference](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.table.TableReference?hl=zh-tw)。
+如要將查詢結果儲存至永久資料表，請建立 [QueryJobConfig](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJob?hl=zh-tw#google_cloud_bigquery_job_QueryJob)，並將 [destination](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJob?hl=zh-tw#google_cloud_bigquery_job_QueryJob_destination) 設為所需的 [TableReference](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.table.TableReference?hl=zh-tw)。
 將工作設定傳遞至[查詢方法](https://docs.cloud.google.com/python/docs/reference/bigquery/latest/google.cloud.bigquery.client.Client?hl=zh-tw#google_cloud_bigquery_client_Client_query)。
 
 ```
@@ -787,7 +788,7 @@ print("Query results loaded to the table {}".format(table_id))
 
 [暫時快取查詢結果資料表](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw)不會產生費用。
 
-永久資料表可以是您有權存取的任何資料集中之新資料表或現有資料表。如果將查詢結果寫入新資料表，或指定大型查詢結果的資料表，則須支付資料[儲存](https://cloud.google.com/bigquery/pricing?hl=zh-tw#storage)費用。將查詢結果寫入永久資料表時，查詢的資料表必須與包含目的地資料表的資料集位於相同位置。
+永久資料表可以是您有權存取的任何資料集中之新資料表或現有資料表。如果將查詢結果寫入新資料表，或指定大型查詢結果的資料表，則須支付資料[儲存](https://cloud.google.com/bigquery/pricing?hl=zh-tw#storage)費用。將查詢結果寫入永久資料表時，您查詢的資料表必須與包含目的地資料表的資料集位於相同位置。
 
 如果您從某個專案查詢儲存在其他專案的資料，系統會向執行查詢的專案收取查詢工作費用，並向儲存資料的專案收取 BigQuery 資料儲存量費用。
 
@@ -800,15 +801,16 @@ print("Query results loaded to the table {}".format(table_id))
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-12 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-12 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

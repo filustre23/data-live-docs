@@ -16,9 +16,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # BigQuery DataFrames 簡介
 
-您可以使用開放原始碼 BigQuery DataFrames 程式庫，透過熟悉的 Python API 處理數 TB 的資料，並訓練 AI 和機器學習 (ML) 模型。您可以使用 pandas 和 scikit-learn API 建構資料管道，並直接在 BigQuery 中分析大量資料集，不必將資料移至用戶端機器。
+您可以使用開放原始碼 BigQuery DataFrames 程式庫，處理數 TB 的資料，並透過熟悉的 Python API 訓練 AI 和機器學習 (ML) 模型。您可以使用 pandas 和 scikit-learn API 建構資料管道，並直接在 BigQuery 中分析大量資料集，不必將資料移至用戶端機器。
 
-**注意：** BigQuery DataFrames 2.0 版對部分預設參數進行了破壞性變更。如要瞭解這些異動，以及如何遷移至 2.0 版，請參閱「[遷移至 BigQuery DataFrames 2.0](https://docs.cloud.google.com/bigquery/docs/migrate-dataframes?hl=zh-tw)」。
+**注意：**BigQuery DataFrames 2.0 版中，部分預設參數有破壞性變更。如要瞭解這些異動，以及如何遷移至 2.0 版，請參閱「[遷移至 BigQuery DataFrames 2.0](https://docs.cloud.google.com/bigquery/docs/migrate-dataframes?hl=zh-tw)」。
 
 ## BigQuery DataFrames 的優點
 
@@ -31,7 +31,7 @@ BigQuery DataFrames 會執行下列操作：
 
 ## 授權
 
-BigQuery DataFrames 採用 [Apache-2.0 授權](https://github.com/googleapis/python-bigquery-dataframes/blob/main/LICENSE)。
+BigQuery DataFrames 是依據 [Apache-2.0 授權](https://github.com/googleapis/python-bigquery-dataframes/blob/main/LICENSE)發布。
 
 BigQuery DataFrames 也包含衍生自下列第三方套件的程式碼：
 
@@ -53,11 +53,11 @@ BigQuery DataFrames 也包含衍生自下列第三方套件的程式碼：
 
 * BigQuery DataFrames 是一組開放原始碼 Python 程式庫，可不需額外付費下載。
 * BigQuery DataFrames 會使用 BigQuery、Cloud Run functions、Agent Platform 和其他Google Cloud 服務，這些服務會產生各自的費用。
-* 在一般使用情況下，BigQuery DataFrames 會將臨時資料 (例如中繼結果) 儲存在 BigQuery 資料表中。根據預設，這些資料表會保留七天，系統會向您收取儲存資料的費用。系統會在您透過 [`bf.options.bigquery.project` 選項](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html)指定的 Google Cloud 專案中，建立`_anonymous_`資料集內的資料表。
+* 在一般使用期間，BigQuery DataFrames 會將臨時資料 (例如中繼結果) 儲存在 BigQuery 資料表中。根據預設，這些資料表會保留七天，系統會向您收取資料儲存費用。系統會在您透過[`bf.options.bigquery.project` 選項](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html)指定的 Google Cloud 專案中，建立`_anonymous_`資料集。
 
 ## 用途
 
-如果您熟悉 pandas，可以使用 BigQuery DataFrames 處理 BigQuery 資料，只需稍微修改程式碼即可。例如，您可以使用熟悉的 pandas 方法，分析 BigQuery 資料表中的資料：
+如果您熟悉 pandas，可以使用 BigQuery DataFrames 處理 BigQuery 資料，只需稍微修改程式碼即可。舉例來說，您可以使用熟悉的 pandas 方法，分析 BigQuery 資料表中的資料：
 
 ```
 import bigframes.pandas as bpd
@@ -88,7 +88,7 @@ BigQuery DataFrames 可用於下列數據分析和機器學習用途：
 
 * [機器學習與 AI](https://docs.cloud.google.com/bigquery/docs/dataframes-ml-ai?hl=zh-tw)
 * [自訂 Python 函式](https://docs.cloud.google.com/bigquery/docs/dataframes-custom-python-functions?hl=zh-tw)
-* [使用 BigQuery DataFrames 以圖表呈現圖形](https://docs.cloud.google.com/bigquery/docs/dataframes-visualizations?hl=zh-tw)
+* [使用 BigQuery DataFrames 建立圖表](https://docs.cloud.google.com/bigquery/docs/dataframes-visualizations?hl=zh-tw)
 * [在 dbt 中使用 BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/dataframes-dbt?hl=zh-tw)
 * [使用 BigQuery JupyterLab 外掛程式](https://docs.cloud.google.com/bigquery/docs/jupyterlab-plugin?hl=zh-tw)
 
@@ -108,7 +108,7 @@ BigQuery DataFrames 可用於下列數據分析和機器學習用途：
 * [安裝及設定 BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/install-dataframes?hl=zh-tw)。
 * 瞭解如何[操控資料](https://docs.cloud.google.com/bigquery/docs/dataframes-data-manipulation?hl=zh-tw)及[使用資料類型系統](https://docs.cloud.google.com/bigquery/docs/dataframes-data-types?hl=zh-tw)。
 * 瞭解如何[管理工作階段和 I/O](https://docs.cloud.google.com/bigquery/docs/dataframes-sessions-io?hl=zh-tw)。
-* 瞭解如何[提升效能](https://docs.cloud.google.com/bigquery/docs/dataframes-performance?hl=zh-tw)。
+* 瞭解如何[最佳化效能](https://docs.cloud.google.com/bigquery/docs/dataframes-performance?hl=zh-tw)。
 
 
 
@@ -117,11 +117,11 @@ BigQuery DataFrames 可用於下列數據分析和機器學習用途：
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-11 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

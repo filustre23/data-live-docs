@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立物件資料表
 
@@ -39,7 +40,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and BigQuery Connection API APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -70,7 +72,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
   delete the project, removing all resources associated with the project.
 
   [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery and BigQuery Connection API APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -119,9 +122,9 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
-**注意：**如果使用者只需要查詢資料，則**不應**具備下列權限：
+**注意：**如果使用者只需要查詢資料，則「不應」具備下列權限：
 
-* 可直接從 Cloud Storage 讀取物件，由 Storage 物件檢視者角色授予。
+* 直接從 Cloud Storage 讀取物件的能力，由 Storage 物件檢視者角色授予。
 * 將資料表繫結至連線的能力，由 BigQuery 連線管理員角色授予。
 * 物件資料表連線的 [`bigquery.objectRefs.read`](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.objectRefs.read) 權限，由 BigQuery ObjectRef 讀取者和 BigQuery ObjectRef 管理員等角色授予。
 
@@ -145,19 +148,19 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    2. 在「位置類型」部分，選取「區域」或「多區域」。
 
       * 如果選取「Region」(區域)，請從「Region」(區域) 清單中選取位置。
-      * 如果選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
+      * 如果您選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
    3. 點選「建立資料集」。
 
 ## 建立連線
 
 如果您已設定預設連線，或具備 BigQuery 管理員角色，則可略過這個步驟。
 
-為物件資料表建立要使用的 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，並取得連結的服務帳戶。
+建立物件資料表要使用的 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，並取得連結的服務帳戶。
 
 1. 前往「BigQuery」頁面
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在左側窗格中，點選「資料庫」「資料探索工具」：
+2. 點選左側窗格中的「資料庫」「資料探索工具」：
 3. 在「資料」窗格中，點選「新增資料」圖示 add。
 
    「Add data」(新增資料) 對話方塊隨即開啟。
@@ -167,18 +170,18 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 5. 在「精選資料來源」部分，點選「Vertex AI」。
 6. 點選「Vertex AI Models: BigQuery Federation」解決方案資訊卡。
 7. 在「連線類型」清單中，選取「Vertex AI 遠端模型、遠端函式、BigLake 和 Spanner (Cloud 資源)」。
-8. 在「連線 ID」欄位中，輸入連線名稱。
+8. 在「Connection ID」(連線 ID) 欄位中，輸入連線名稱。
 9. 在「位置類型」部分，選取「區域」或「多區域」。
 
    * 如果選取「Region」(區域)，請從「Region」(區域) 清單中選取位置。
-   * 如果選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
+   * 如果您選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
 10. 點選「建立連線」。
 11. 點選「前往連線」。
 12. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
 
 ### 授予服務帳戶存取權
 
-為連線的服務帳戶授予 Storage 物件檢視者角色：
+將 Storage 物件檢視者角色授予連線的服務帳戶：
 
 ### 控制台
 
@@ -243,17 +246,17 @@ gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount
 
      您可以在每個路徑中使用一個星號 (`*`) 萬用字元，限制物件資料表包含的物件。舉例來說，如果 bucket 包含多種非結構化資料，您可以指定 `['gs://bucket_name/*.pdf']`，只針對 PDF 物件建立物件資料表。詳情請參閱「[Cloud Storage URI 的萬用字元支援](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage?hl=zh-tw#wildcard-support)」。
 
-     您可以提供多個路徑，為 `uris` 選項指定多個 bucket，例如 `['gs://mybucket1/*', 'gs://mybucket2/folder5/*']`。為達到最佳效能，每個物件資料表最多只能指定 10 個 URI。如果提供超過 10 個 bucket URI，物件資料表可支援的檔案總數會減少。
+     您可以提供多個路徑，為 `uris` 選項指定多個 bucket，例如 `['gs://mybucket1/*', 'gs://mybucket2/folder5/*']`。為獲得最佳效能，每個物件資料表最多只能指定 10 個 URI。如果提供超過 10 個 bucket URI，物件資料表可支援的檔案總數會減少。
 
      如要進一步瞭解如何在 BigQuery 中使用 Cloud Storage URI，請參閱「[Cloud Storage 資源路徑](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage?hl=zh-tw#google-cloud-storage-uri)」。
    * `STALENESS_INTERVAL`：指定對物件資料表執行的作業是否使用快取中繼資料，以及快取中繼資料必須有多新，作業才能使用。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
 
      如要停用中繼資料快取功能，請指定 0。這是目前的預設做法。
 
-     如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `INTERVAL 4 HOUR`。如果中繼資料在過去 4 小時內重新整理過，系統會使用快取的中繼資料，對資料表執行作業。如果快取的中繼資料超過這個時間，作業會改為從 Cloud Storage 擷取中繼資料。
-   * `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取的注意事項，請參閱「[中繼資料快取對效能的影響](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
+     如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，指定 `INTERVAL 4 HOUR` 可將過時時間間隔設為 4 小時。如果中繼資料在過去 4 小時內重新整理過，則對資料表執行的作業會使用快取的中繼資料。如果快取的中繼資料超過這個時間，作業就會改為從 Cloud Storage 擷取中繼資料。
+   * `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
 
-     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的間隔重新整理，通常是 30 到 60 分鐘。
+     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的時間間隔重新整理，通常介於 30 到 60 分鐘之間。
 
      如要按照指定時間表重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
 
@@ -332,10 +335,10 @@ PROJECT_ID:DATASET_ID.TABLE_NAME
 
   如要停用中繼資料快取功能，請指定 0。這是目前的預設做法。
 
-  如要啟用中繼資料快取功能，請指定 30 分鐘到 7 天之間的間隔值，並使用 [`INTERVAL` 資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#interval_type)說明文件中所述的 `Y-M D H:M:S` 格式。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `0-0 0 4:0:0`。如果中繼資料在過去 4 小時內重新整理過，則對資料表執行的作業會使用快取的中繼資料。如果快取的中繼資料超過這個時間，作業就會改為從 Cloud Storage 擷取中繼資料。
-* `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取的注意事項，請參閱「[中繼資料快取對效能的影響](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
+  如要啟用中繼資料快取，請指定 30 分鐘到 7 天之間的間隔值，並使用 [`INTERVAL` 資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#interval_type)說明文件中所述的 `Y-M D H:M:S` 格式。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `0-0 0 4:0:0`。如果中繼資料在過去 4 小時內重新整理過，系統會使用快取的中繼資料，對資料表執行作業。如果快取的中繼資料超過這個時間，作業會改為從 Cloud Storage 擷取中繼資料。
+* `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
 
-  設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的間隔重新整理，通常是 30 到 60 分鐘。
+  設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的間隔重新整理，通常介於 30 到 60 分鐘之間。
 
   如要按照指定時間表重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
 
@@ -463,7 +466,7 @@ resource "google_bigquery_table" "default" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -493,7 +496,7 @@ resource "google_bigquery_table" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -515,7 +518,7 @@ resource "google_bigquery_table" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -538,15 +541,16 @@ FROM mydataset.myobjecttable;
 
 
 
+
 提供意見
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]

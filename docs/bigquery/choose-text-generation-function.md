@@ -16,15 +16,15 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 # 選擇文字生成函式
 
-本文比較 BigQuery ML 的 [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text?hl=zh-tw) 和 [`AI.GENERATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate?hl=zh-tw) 文字生成函式。如果函式功能重疊，您可以參考本文資訊，決定要使用哪一個函式。
+BigQuery ML 文字生成函式可讓您將提示傳遞至大型語言模型 (LLM)，直接從資料生成文字。比較 [`AI.GENERATE_TEXT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text?hl=zh-tw) 和 [`AI.GENERATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate?hl=zh-tw) 函式的重疊功能，有助於您根據特定 AI 整合需求，選擇最有效率的方法。
 
-## 函式相似度
+## 函式相似之處
 
 `AI.GENERATE_TEXT` 和 `AI.GENERATE` 函式在以下方面相似：
 
 * **用途**：將提示傳遞至大型語言模型 (LLM) 來生成文字。
-* **計費**：BigQuery ML 會針對處理的資料收取費用。詳情請參閱「[BigQuery ML 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bigquery-ml-pricing)」。呼叫 LLM 時，會產生 Gemini Enterprise Agent Platform 費用。如果使用 Gemini 2.0 以上版本模型，則會依 Batch API 費率計費。詳情請參閱「[在 Agent Platform 建構及部署 AI 模型的成本](https://docs.cloud.google.com/vertex-ai/generative-ai/pricing?hl=zh-tw)」。
-* **擴充性**：每項 6 小時查詢工作可處理 100 萬到 1,000 萬列資料。實際處理量取決於輸入資料列中的平均權杖長度等因素。詳情請參閱「[生成式 AI 函式](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#generative_ai_functions)」。
+* **計費**：BigQuery ML 會針對處理的資料收取費用。詳情請參閱「[BigQuery ML 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bigquery-ml-pricing)」。呼叫 LLM 時，會產生 Gemini Enterprise Agent Platform 費用。如果您使用的是 Gemini 2.0 以上版本模型，系統會依據 Batch API 費率收取呼叫費用。詳情請參閱「[在 Agent Platform 建構及部署 AI 模型的成本](https://docs.cloud.google.com/vertex-ai/generative-ai/pricing?hl=zh-tw)」。
+* **擴充性**：每項 6 小時查詢工作可處理 100 萬到 1,000 萬列資料。實際處理量取決於輸入資料列中的平均詞元長度等因素。詳情請參閱「[生成式 AI 函式](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#generative_ai_functions)」。
 * **輸入資料**：支援 BigQuery 標準資料表和物件資料表中的文字和非結構化資料。
 
 ## 功能差異
@@ -49,11 +49,11 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-11-12 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-11-12 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

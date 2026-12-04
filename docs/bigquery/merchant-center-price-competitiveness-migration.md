@@ -9,6 +9,7 @@ Google 会使用 AI 技术将内容翻译成您偏好的语言。AI 翻译可能
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -180,6 +181,7 @@ WHERE
 ## 后续步骤
 
 * 如需详细了解新的价格竞争力报告，请参阅 [Google Merchant Center 价格竞争力表](https://docs.cloud.google.com/bigquery/docs/merchant-center-price-competitiveness-schema?hl=zh-cn)。
+
 
 
 

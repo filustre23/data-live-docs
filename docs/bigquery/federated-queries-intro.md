@@ -42,7 +42,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ## 聯合查詢的替代方案：外部資料表和資料集
 
-如要查詢 Bigtable、Spanner、Cloud Storage、Google 雲端硬碟和 Salesforce Data Cloud 等作業資料庫，另一個方法是使用外部資料表和資料集。外部資料集和資料表可讓您查看資料表及其結構定義，並在不使用 [`EXTERNAL_QUERY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions?hl=zh-tw#external_query) SQL 函式的情況下查詢資料表。您不必將資料帶回 BigQuery，而且可以使用 BigQuery 語法，而不必以特定 SQL 資料庫方言編寫。
+如要查詢 Bigtable、Spanner、Cloud Storage、Google 雲端硬碟和 Salesforce Data Cloud 等作業資料庫，另一個方法是使用外部資料表和資料集。外部資料集和資料表可讓您查看資料表及其結構定義，並在不使用 [`EXTERNAL_QUERY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions?hl=zh-tw#external_query) SQL 函式的情況下查詢資料表。您不必將資料帶回 BigQuery，而且可以使用 BigQuery 語法，而不必以特定 SQL 資料庫方言編寫 SQL。
 
 ## 支援的地區
 
@@ -50,7 +50,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 ### AlloyDB 和 Cloud SQL
 
-聯合查詢僅適用於同時支援外部資料來源和 BigQuery 的區域。
+只有同時支援外部資料來源和 BigQuery 的區域，才支援聯合查詢。
 
 * [Cloud SQL 執行個體位置](https://docs.cloud.google.com/sql/docs/mysql/locations?hl=zh-tw)。
 * [AlloyDB 位置](https://docs.cloud.google.com/alloydb/docs/locations?hl=zh-tw)。
@@ -118,18 +118,18 @@ BigQuery 多區域可以查詢相同大型地理區域 (美國、歐盟) 中的�
 * **成效**。聯合查詢的速度可能不如僅查詢 BigQuery 儲存空間。BigQuery 必須等待來源資料庫執行外部查詢，並暫時將資料從外部資料來源移至 BigQuery。此外，來源資料庫可能不適合執行複雜的分析查詢。
 
   查詢效能也會因資料集與外部資料來源之間的距離而異。詳情請參閱「[支援的區域](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro?hl=zh-tw#supported_regions)」。
-* **聯合查詢為唯讀**。在來源資料庫中執行的外部查詢必須是唯讀。因此不支援 DML 或 DDL 陳述式。
+* **資料修改**。外部查詢不支援 data manipulation language (DML) 和資料定義語言 (DDL) 陳述式。不過，BigQuery 不保證外部查詢為唯讀。為保護資料，請僅授予連線使用者資料表的讀取權限。
 * **不支援的資料類型**。如果外部查詢包含 BigQuery 不支援的資料類型，查詢會立即失敗。您可以將不支援的資料類型轉換為其他支援的資料類型。
 * **客戶自行管理的加密金鑰 (CMEK)**。CMEK 是針對 BigQuery 和外部資料來源分別設定。如果您將來源資料庫設為使用 CMEK，但 BigQuery 未使用，則包含聯合查詢結果的臨時資料表會以 Google-owned and Google-managed encryption key加密。
 
 ## 定價
 
 * 如果採用隨選定價模式，從 BigQuery 執行聯合查詢時，系統會根據外部查詢傳回的位元組數收費。詳情請參閱「[隨選分析定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)」。
-* 如果您使用的是 BigQuery 版本，系統會根據您使用的運算單元數量計費。詳情請參閱「[運算資源計價方式](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)」。
+* 如果使用 BigQuery 版本，系統會依據您使用的運算單元數量計費。詳情請參閱「[運算資源用量定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)」。
 
 ## SQL 下推
 
-聯合查詢會採用 SQL 下推的最佳化技術。這類查詢會將篩選等作業委派給外部資料來源，而非在 BigQuery 中執行，因此可提升查詢效能。減少從外部資料來源移轉的資料量，可縮短查詢執行時間並降低成本。SQL 下推包括資料欄剪除 (`SELECT` 子句) 和篩選器下推 (`WHERE` 子句)。
+聯合查詢會採用 SQL 下推的最佳化技術。這類查詢會將篩選等作業委派給外部資料來源，而非在 BigQuery 中執行，因此可提升查詢效能。減少從外部資料來源移轉的資料量，可縮短查詢執行時間並降低成本。SQL 下推包括資料欄剪除 (`SELECT` 子句) 和篩選下推 (`WHERE` 子句)。
 
 使用 `EXTERNAL_QUERY` 函式時，SQL 下推會重寫原始查詢。在以下範例中，`EXTERNAL_QUERY` 函式用於與 Cloud SQL 資料庫通訊：
 
@@ -141,7 +141,7 @@ FROM (
 WHERE a = 'Y' AND b NOT IN ('COMPLETE','CANCELLED');
 ```
 
-將 `CONNECTION_ID` 替換為 BigQuery 連線 ID。
+將 `CONNECTION_ID` 替換為 BigQuery 連線的 ID。
 
 如果沒有 SQL 下推，系統會將下列查詢傳送至 Cloud SQL：
 
@@ -174,15 +174,15 @@ SQL 下推功能有各種限制，具體取決於外部資料來源和查詢資�
 #### 使用 `EXTERNAL_QUERY` 時的查詢聯合限制
 
 * SQL 下推僅適用於 `SELECT * FROM T` 形式的聯合查詢。
-* 僅支援資料欄剪除和篩選器下推。具體來說，系統不支援運算、彙整、限制、排序依據和匯總下推。
-* 如果是篩選器下推，常值必須是下列其中一種：`BOOL`、`INT64`、`FLOAT64`、`STRING`、`DATE`、`DATETIME`、`TIMESTAMP`。不支援 struct 常值。
+* 僅支援資料欄剪除和篩選下推。具體來說，系統不支援運算、join、limit、order by 和匯總下推。
+* 如果是篩選下推，常值必須是下列其中一種：`BOOL`、`INT64`、`FLOAT64`、`STRING`、`DATE`、`DATETIME`、`TIMESTAMP`。不支援 struct 常值。
 * SQL 函式下推僅適用於 BigQuery 和目的地資料庫都支援的函式。
 * SQL 下推功能僅支援 AlloyDB、Cloud SQL 和 Spanner。如果是其他資料庫，系統會直接傳送查詢，不會進行修改。
 
-#### 使用 Spanner 外部資料集時，查詢聯合的限制
+#### 使用 Spanner 外部資料集時的查詢聯合限制
 
 * 支援資料欄剪除、篩選、運算和部分匯總下推。具體來說，不支援 join、limit 和 order by 下推。
-* 如果是篩選器下推，常值必須是下列其中一種：`BOOL`、`INT64`、`FLOAT64`、`STRING`、`DATE`、`DATETIME`、`TIMESTAMP`、`BYTE` 或陣列。不支援 struct 常值。
+* 如要篩選下推，常值必須是下列其中一種：`BOOL`、`INT64`、`FLOAT64`、`STRING`、`DATE`、`DATETIME`、`TIMESTAMP`、`BYTE` 或陣列。不支援 struct 常值。
 * SQL 函式下推僅適用於 BigQuery 和 Spanner 都支援的函式。
 
 ### 各資料來源支援的函式
@@ -217,7 +217,7 @@ SQL 下推功能有各種限制，具體取決於外部資料來源和查詢資�
 * 執行查詢時，請預期 GoogleSQL 語意，而非 PostgreSQL 語意。例如：
 
   + 根據預設，`NULL` 值會先以遞增順序排序，這與 PostgreSQL 預設最後排序不同。
-  + 從 Spanner 讀取的 PostgreSQL `NUMERIC` 值，會依據 [Spanner 到 BigQuery 類型對應](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions?hl=zh-tw#spanner-mapping)處理。舉例來說，如果數值資料欄含有 `1.1234567891` 值，則下列查詢會傳回 0 列：
+  + 從 Spanner 讀取的 PostgreSQL `NUMERIC` 值，會依據 [Spanner 至 BigQuery 類型對應](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions?hl=zh-tw#spanner-mapping)處理。舉例來說，如果數值資料欄含有 `1.1234567891` 值，則下列查詢會傳回 0 列：
 
     ```
     SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID", "SELECT * from
@@ -259,7 +259,7 @@ SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID", "select * from operations_table wh
 
 上述查詢會傳回 `flag` 為 `y` 或 `Y` 的資料列，因為查詢是在外部資料來源執行。
 
-不過，如果與 Cloud SQL、SAP Datasphere、AlloyDB、Oracle、MySQL 或 PostgreSQL 資料來源進行查詢聯合，並在主要查詢中新增篩選器，系統會使用預設定序在 BigQuery 端執行查詢。請參閱以下查詢：
+不過，如果使用 Cloud SQL、SAP Datasphere、AlloyDB、Oracle、MySQL 或 PostgreSQL 資料來源進行查詢聯合，並在主要查詢中新增篩選器，系統會使用預設定序在 BigQuery 端執行查詢。請參閱以下查詢：
 
 ```
 SELECT * FROM
@@ -297,11 +297,11 @@ WHERE COLLATE(flag, 'und:ci') = 'Y'
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-02 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]
