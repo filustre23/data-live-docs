@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 函式最佳做法
 
@@ -169,6 +170,7 @@ FROM numbers;
 **最佳做法：**如果您的用途支援，請在大型資料集上執行 `AI.IF` 或 `AI.CLASSIFY` 時使用最佳化模式。
 
 如果使用代管 AI 函式處理超過幾千列資料，可以啟用最佳化模式，自動訓練輕量、精簡的模型。這可大幅減少 LLM 詞元消耗量和查詢延遲時間。詳情請參閱「[針對大規模資料最佳化 AI 函式](https://docs.cloud.google.com/bigquery/docs/optimize-ai-functions?hl=zh-tw)」。
+
 
 
 

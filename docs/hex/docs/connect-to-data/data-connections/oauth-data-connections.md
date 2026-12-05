@@ -239,7 +239,7 @@ What to do:
 1. Confirm you are signed in with the expected warehouse account under **Settings → Connected Apps**.
 2. Check whose token is in use from the [OAuth summary](#checking-oauth-settings-for-a-notebook-or-app).
 3. Ask a warehouse admin to grant the missing access, or rewrite the query to use objects you can access.
-4. If this happens often on shared apps or projects, ask a Hex Admin to follow the [recommended configuration](#recommended-configuration): align warehouse access for users on the connection, and restrict the connection with [data connection permissions](/docs/connect-to-data/data-connections/data-connections-introduction#workspace-data-connection-permissions).
+4. If this happens often on shared apps or projects, ask a Hex Admin to follow the [recommended configuration](#recommended-configuration): align warehouse access for users on the connection, and restrict the connection with [data connection permissions](/docs/connect-to-data/data-connections/introduction#workspace-data-connection-permissions).
 
 If users should not share results when their warehouse access differs, set [Sharing results](#sharing-results) to **Keep private to each user** or **Keep private, allow admin access** so outputs stay isolated. That does not remove permission denied errors for users who lack access, but it prevents one user's results from being visible to another.
 

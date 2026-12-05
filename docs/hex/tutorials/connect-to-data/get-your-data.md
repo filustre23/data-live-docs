@@ -27,7 +27,7 @@ To create a DataFrame from your file, you can either select **Copy DataFrame cre
 
 ## Set up a data connection to your database[​](#set-up-a-data-connection-to-your-database "Direct link to Set up a data connection to your database")
 
-We currently support a number of connections types, including Snowflake, BigQuery & Redshift, among others. See the full list [here](/docs/connect-to-data/data-connections/data-connections-introduction).
+We currently support a number of connections types, including Snowflake, BigQuery & Redshift, among others. See the full list [here](/docs/connect-to-data/data-connections/introduction).
 
 You'll need to add our IP addresses to your allow-list in order to allow Hex to connect to your databases. Find more details on how to do this in the [docs](/docs/connect-to-data/data-connections/allow-connections-from-hex-ip-addresses).
 
@@ -35,7 +35,7 @@ tip
 
 Do you use a data source we don't support right now? Let us know at `support@hex.tech` if there's one you want us to prioritize adding.
 
-To add a data connection, go to a project's **Data sources** tab in the sidebar, click the **+ Add** button in the Data Connections section, and fill in your details. More detailed instruction [here](/docs/connect-to-data/data-connections/data-connections-introduction#add-a-new-connection).
+To add a data connection, go to a project's **Data sources** tab in the sidebar, click the **+ Add** button in the Data Connections section, and fill in your details. More detailed instruction [here](/docs/connect-to-data/data-connections/introduction#add-a-new-connection).
 
 As with the manually uploaded files, you can [use a SQL Cell](/docs/explore-data/cells/sql-cells/sql-cells-introduction#querying-data-with-sql-cells) to query your data from the data connection directly.
 

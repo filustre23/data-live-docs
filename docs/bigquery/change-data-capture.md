@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 透過變更資料擷取擷取功能串流資料表更新
 
@@ -379,6 +380,7 @@ BigQuery CDC 擷取工作分為三類：
 * 瞭解如何[實作 Storage Write API (gRPC) 預設串流](https://docs.cloud.google.com/bigquery/docs/write-api-streaming?hl=zh-tw#at-least-once)。
 * 瞭解 [Storage Write API (gRPC) 的最佳做法](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices?hl=zh-tw)。
 * 瞭解如何[使用 Datastream，透過 BigQuery CDC 擷取功能將交易資料庫複製到 BigQuery](https://docs.cloud.google.com/datastream/docs/quickstart-replication-to-bigquery?hl=zh-tw)。
+
 
 
 

@@ -19,7 +19,7 @@ You can browse UC Metric Views directly in the [Data browser](/docs/explore-data
 ## Browse Metric Views[​](#browse-metric-views "Direct link to Browse Metric Views")
 
 1. First, define a metric view in [Unity Catalog](https://docs.databricks.com/aws/en/metric-views/create).
-2. Create a Databricks [Data connection](/docs/connect-to-data/data-connections/data-connections-introduction) in Hex.
+2. Create a Databricks [Data connection](/docs/connect-to-data/data-connections/introduction) in Hex.
 3. Open the [Data browser](/docs/explore-data/data-browser) of your Data connection.
 4. Navigate to the metric view you want to explore (you can search by name).
 5. Preview the available measures and dimensions, including metadata.

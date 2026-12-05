@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立 Cloud Storage BigLake 資料表
 
@@ -1143,6 +1144,7 @@ bq update --project_id=myproject --max_staleness='0-0 0 4:30:0' \
 * 瞭解 [Cloud Storage](https://docs.cloud.google.com/storage/docs/introduction?hl=zh-tw)。
 * 瞭解如何[查詢 Amazon Web Services (AWS) 資料](https://docs.cloud.google.com/bigquery/docs/omni-aws-introduction?hl=zh-tw)。
 * 瞭解如何[查詢 Microsoft Azure 資料](https://docs.cloud.google.com/bigquery/docs/omni-azure-introduction?hl=zh-tw)。
+
 
 
 

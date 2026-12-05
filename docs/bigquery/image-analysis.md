@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 分析圖片
 
@@ -382,6 +383,7 @@ bq rm --connection --location=us CONNECTION_ID
 * 進一步瞭解 [BigQuery 的生成式 AI 函式](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview?hl=zh-tw)。
 * 瞭解如何[調整及評估模型](https://docs.cloud.google.com/bigquery/docs/tune-evaluate?hl=zh-tw)。
 * 查看 Google Cloud 的參考架構、圖表和最佳做法。歡迎瀏覽我們的 [Cloud Architecture Center](https://docs.cloud.google.com/architecture?hl=zh-tw)。
+
 
 
 

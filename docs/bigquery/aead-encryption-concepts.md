@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# AEAD 加密概念 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# AEAD 加密概念 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 BigQuery 的 GoogleSQL 支援 AEAD (支援關聯資料的驗證式加密) 加密功能，可保護機密的資料欄層級資料，並直接在查詢中控管解密作業。AEAD 加密會將密文繫結至額外的驗證資料，藉此驗證資料完整性，並防止未經授權的竄改或密文替換。
 
@@ -140,6 +140,7 @@ GoogleSQL 支援 [AEAD 加密函式](https://docs.cloud.google.com/bigquery/docs
 執行查詢時，請使用 [`KEYS.KEYSET_CHAIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keyskeyset_chain) 函式，提供 KEK 的 KMS 資源路徑，以及包裝 DEK 的密文。BigQuery 會呼叫 Cloud KMS 來解開 DEK，然後使用該金鑰解密查詢中的資料。未包裝的 DEK 版本只會在查詢期間儲存在記憶體中，之後就會刪除。
 
 詳情請參閱「[使用 Cloud KMS 金鑰進行 SQL 資料欄層級加密](https://docs.cloud.google.com/bigquery/docs/column-key-encrypt?hl=zh-tw)」。
+
 
 
 

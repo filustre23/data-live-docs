@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 空間分析的最佳做法
 
@@ -182,6 +183,7 @@ FROM
 * 瞭解如何[管理向量索引](https://docs.cloud.google.com/bigquery/docs/vector-index?hl=zh-tw)。
 * 進一步瞭解 [BigQuery 空間索引和分群的最佳做法](https://cloud.google.com/blog/products/data-analytics/best-practices-for-spatial-clustering-in-bigquery?hl=zh-tw)。
 * 如要進一步瞭解如何在 BigQuery 中分析地理空間資料並以圖表呈現，請參閱「[開始使用地理空間分析](https://docs.cloud.google.com/bigquery/docs/geospatial-get-started?hl=zh-tw)」。
+
 
 
 

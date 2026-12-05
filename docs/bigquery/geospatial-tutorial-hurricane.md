@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用地理空間數據分析繪製颶風路徑 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用地理空間數據分析繪製颶風路徑 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 使用 BigQuery 的地理空間分析功能，可以分析地理資料並以圖表呈現，例如繪製暴風雨隨時間變化的軌跡。您可以將原始經緯度座標轉換為地理點，查詢颶風的時間路徑，並使用整合式視覺化工具繪製結果。
 
@@ -287,6 +287,7 @@ ORDER BY
 * 如要進一步瞭解如何以圖表呈現地理空間分析選項，請參閱「[以圖表呈現地理空間資料](https://docs.cloud.google.com/bigquery/docs/geospatial-visualize?hl=zh-tw)」。
 * 如要使用地理空間資料，請參閱「[使用地理空間資料](https://docs.cloud.google.com/bigquery/docs/geospatial-data?hl=zh-tw)」。
 * 如要進一步瞭解可在地理空間分析中使用的地理函式，請參閱「[GoogleSQL 中的地理函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions?hl=zh-tw)」。
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 已獲授權的資料集
 
@@ -319,6 +320,7 @@ BigQuery 中的[檢視表](https://docs.cloud.google.com/bigquery/docs/views-int
 
 * 如要瞭解如何授權個別檢視表存取資料集中的資料，請參閱「[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)」。
 * 如要瞭解如何授權資料表函式或 user-defined function 存取資料集中的資料，請參閱「[授權函式](https://docs.cloud.google.com/bigquery/docs/authorized-routines?hl=zh-tw)」。
+
 
 
 

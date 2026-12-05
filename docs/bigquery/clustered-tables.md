@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 分群資料表簡介
 
@@ -167,6 +168,7 @@ BigQuery 會透過[配額和限制](https://docs.cloud.google.com/bigquery/quota
 
 * 如要瞭解如何建立及使用分群資料表，請參閱「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
 * 如要瞭解如何查詢分群資料表，請參閱「[查詢分群資料表](https://docs.cloud.google.com/bigquery/docs/querying-clustered-tables?hl=zh-tw)」。
+
 
 
 

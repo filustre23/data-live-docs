@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 ARIMA\_PLUS 單變數模型預測多個時間序列 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 ARIMA\_PLUS 單變數模型預測多個時間序列 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 本教學課程說明如何使用 [`ARIMA_PLUS` 單變數時間序列模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw)，根據特定資料欄的歷來值，預測該資料欄的未來值。
 
@@ -670,6 +670,7 @@ ml.explain_forecast(
 * 瞭解如何[在預測多個資料列的多個時間序列時，擴充單變數模型](https://docs.cloud.google.com/bigquery/docs/arima-speed-up-tutorial?hl=zh-tw)。
 * 瞭解如何[使用單變數模型，以階層方式預測多個時間序列](https://docs.cloud.google.com/bigquery/docs/arima-time-series-forecasting-with-hierarchical-time-series?hl=zh-tw)
 * 如要概略瞭解 BigQuery ML，請參閱「[簡介：在 BigQuery 使用 AI 與機器學習](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
+
 
 
 

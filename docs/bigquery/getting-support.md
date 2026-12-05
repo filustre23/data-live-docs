@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 取得支援
 
@@ -39,6 +40,7 @@ Google Cloud 提供各種支援服務，包括全年無休的支援、電話支�
 ## 提交功能要求和錯誤報告
 
 如要要求 BigQuery 新增功能，或遇到可重現的錯誤，請透過[問題追蹤工具](https://docs.cloud.google.com/support/docs/issue-trackers?hl=zh-tw)回報。您可以[查看待解決問題](https://issuetracker.google.com/savedsearches/559654?hl=zh-tw)，確認是否已有人回報您的錯誤或要求，並為現有討論串加上星號，隨時掌握最新消息。如果沒有現有討論串，可以[要求新功能](https://issuetracker.google.com/issues/new?component=187149&template=1162685&hl=zh-tw)或[建立新錯誤](https://issuetracker.google.com/issues/new?component=187149&template=0&hl=zh-tw)。
+
 
 
 

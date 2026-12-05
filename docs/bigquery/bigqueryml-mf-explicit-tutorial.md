@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用矩陣分解模型，根據明確意見回饋建立建議 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用矩陣分解模型，根據明確意見回饋建立建議 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 您可以在 BigQuery ML 中使用[矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw)，預測使用者偏好並產生個人化推薦。本教學課程說明如何建立矩陣分解模型，並使用 [`movielens1m`](https://grouplens.org/datasets/movielens/1m/) 資料集訓練模型、評估模型效能，以及使用顧客評分做為明確意見回饋，產生電影推薦。
 
@@ -697,6 +697,7 @@ top_movies[["user_id", "movie_title", "genre", "predicted_rating"]]
 * 嘗試[根據隱含回饋建立矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/bigqueryml-mf-implicit-tutorial?hl=zh-tw)。
 * 如需 BigQuery ML 的總覽，請參閱 [BigQuery ML 簡介](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)。
 * 如要進一步瞭解機器學習，請參閱[機器學習密集課程](https://developers.google.com/machine-learning/crash-course/?hl=zh-tw)。
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用根據過往查詢最佳化
 
@@ -201,6 +202,7 @@ LIMIT 1;
 如果這項範例查詢的結果空白，表示沒有任何工作使用根據過往查詢最佳化功能，或所有查詢的最佳化時間都超過 30 天。
 
 這項查詢可套用至其他查詢成效指標，例如 `total_slot_ms` 和 `total_bytes_billed`。詳情請參閱 [`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw#schema) 的結構定義。
+
 
 
 

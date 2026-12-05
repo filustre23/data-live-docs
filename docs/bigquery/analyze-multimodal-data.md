@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -142,6 +143,7 @@ BigQuery 的多模态数据功能具有以下优势：
 * [使用 BigQuery DataFrames 在 Python 中分析多模态数据](https://docs.cloud.google.com/bigquery/docs/multimodal-data-dataframes-tutorial?hl=zh-cn)
 * 详细了解 [BigQuery ML 中的生成式 AI](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview?hl=zh-cn)。
 * 详细了解 [BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction?hl=zh-cn)。
+
 
 
 

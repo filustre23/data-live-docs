@@ -37,11 +37,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ### Node.js
 
-[參加 Node.js 導覽](https://console.cloud.google.com/?walkthrough_id=bigquery--node-client-library&hl=zh-tw)
+[觀看 Node.js 導覽](https://console.cloud.google.com/?walkthrough_id=bigquery--node-client-library&hl=zh-tw)
 
 ### PHP
 
-[參加 PHP 導覽](https://console.cloud.google.com/?walkthrough_id=bigquery--php-client-library&hl=zh-tw)
+[觀看 PHP 導覽](https://console.cloud.google.com/?walkthrough_id=bigquery--php-client-library&hl=zh-tw)
 
 ### Python
 
@@ -59,7 +59,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您在專案中獲派角色，即可選取該專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您獲派任何專案角色，即可選取該專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
    **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
    * 建立 Google Cloud 專案：
@@ -76,11 +76,10 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
      ```
 
      將 `PROJECT_ID` 替換為 Google Cloud 專案名稱。
-2. 選擇[免費使用 BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw)，或[為專案啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw)。 Google Cloud
+2. 選擇[免付費使用 BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw)，或[啟用 Google Cloud 專案的計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw)。
 
    如果專案未啟用計費功能，會自動前往 BigQuery 沙箱讓您執行操作。沙箱可供您免付費使用部分 BigQuery 功能，協助熟悉 BigQuery。如果您只打算將專案用於本文練習，建議使用 BigQuery 沙箱。
-3. 將角色授予使用者帳戶。針對下列每個 IAM 角色，執行一次下列指令：
-   `roles/serviceusage.serviceUsageAdmin, roles/bigquery.jobUser`
+3. 將角色授予使用者帳戶。針對下列各個 IAM 角色，執行下列指令一次：`roles/serviceusage.serviceUsageAdmin, roles/bigquery.jobUser`
 
    ```
    gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
@@ -90,19 +89,19 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    * `PROJECT_ID`：專案 ID。
    * `USER_IDENTIFIER`：使用者帳戶的 ID。 例如：`myemail@example.com`。
-   * `ROLE`：授予使用者帳戶的 IAM 角色。
-4. 如果尚未啟用 BigQuery API，請啟用：
+   * `ROLE`：您授予使用者帳戶的 IAM 角色。
+4. 啟用 BigQuery API (如果尚未啟用)：
 
    **啟用 API 所需的角色**
 
-   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過「擁有者」角色 (`roles/owner`) 取得這項權限。否則，您可以透過「服務使用管理員」角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    ```
    gcloud services enable bigquery
    ```
 
    新專案會自動啟用 BigQuery API。
-5. 在 Google Cloud 控制台中啟用 Cloud Shell。
+5. 在 Google Cloud 控制台啟用 Cloud Shell。
 
    [啟用 Cloud Shell](https://console.cloud.google.com/?cloudshell=true&hl=zh-tw)
 6. 在 Cloud Shell 中啟用 Google Cloud 專案：
@@ -210,7 +209,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
     }
     ```
 11. 按一下「Open terminal」(開啟終端機)。
-12. 在終端機中執行 `Program.cs` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請按一下「Authorize」(授權)。
+12. 在終端機中執行 `Program.cs` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請點選「Authorize」(授權)。
 
     ```
     dotnet run
@@ -368,7 +367,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
     }
     ```
 11. 按一下「Open terminal」(開啟終端機)。
-12. 在終端機中執行 `app.go` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請按一下「Authorize」(授權)。
+12. 在終端機中執行 `app.go` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請點選「Authorize」(授權)。
 
     ```
     go run app.go
@@ -535,7 +534,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
     }
     ```
 
-    此查詢會傳回前 10 個最常觀看的 Stack Overflow 頁面及其觀看次數。
+    查詢會傳回瀏覽量最高的前 10 個 Stack Overflow 頁面，並附上各頁觀看次數。
 11. 對「SimpleApp.java」按一下滑鼠右鍵，然後點選「Run Java」。如果系統提示您授權 Cloud Shell 並同意條款，請點選「Authorize」(授權)。
 
     結果大致如下：
@@ -633,7 +632,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    queryStackOverflow();
    ```
 10. 按一下「Open terminal」(開啟終端機)。
-11. 在終端機中執行 `app.js` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請按一下「Authorize」(授權)。
+11. 在終端機中執行 `app.js` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請點選「Authorize」(授權)。
 
     ```
     node app.js
@@ -737,7 +736,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    }
    ```
 10. 按一下「Open terminal」(開啟終端機)。
-11. 在終端機中執行 `app.php` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請按一下「Authorize」(授權)。
+11. 在終端機中執行 `app.php` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請點選「Authorize」(授權)。
 
     ```
     php app.php
@@ -840,7 +839,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
        query_stackoverflow()
    ```
 10. 按一下「Open terminal」(開啟終端機)。
-11. 在終端機中執行 `app.py` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請按一下「Authorize」(授權)。
+11. 在終端機中執行 `app.py` 指令碼。如果系統提示您授權 Cloud Shell 並同意條款，請點選「Authorize」(授權)。
 
     ```
     python app.py
@@ -972,7 +971,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 6. 點選「Open Editor」(開啟編輯器)。
 7. 在「Explorer」窗格中，找出 `BIGQUERY-RUST-QUICKSTART` 專案。
 8. 點開 `src/main.rs` 檔案。
-9. 如要依據 `bigquery-public-data.stackoverflow` 資料集建立查詢，讓系統傳回瀏覽量最高的前 10 個 Stack Overflow 頁面和相應觀看次數，請將 `src/main.rs` 檔案內容改成下列程式碼：
+9. 如要依據 `bigquery-public-data.stackoverflow` 資料集建立查詢，讓系統傳回瀏覽量最高的前 10 個 Stack Overflow 頁面和相應瀏覽次數，請將 `src/main.rs` 檔案內容改成下列程式碼：
 
    ```
    use google_cloud_bigquery::client::BigQuery;
@@ -1012,7 +1011,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    }
    ```
 10. 按一下「Open terminal」(開啟終端機)。
-11. 在終端機中執行程式。如果系統提示您授權 Cloud Shell 並同意條款，請按一下「Authorize」(授權)。
+11. 在終端機中執行程式。如果系統提示您授權 Cloud Shell 並同意條款，請點選「Authorize」(授權)。
 
     ```
     cargo run
@@ -1047,7 +1046,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 刪除專案的方法如下：
 
-**警告**：刪除專案會造成以下影響：
+**警告**：刪除專案會出現以下結果：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -1202,11 +1201,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

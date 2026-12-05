@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 TRANSFORM 子句執行特徵工程 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 TRANSFORM 子句執行特徵工程 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 在 BigQuery ML 中建立及訓練模型時，您可以使用 `CREATE MODEL` 陳述式的 [`TRANSFORM` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create?hl=zh-tw#transform)執行特徵工程。本教學課程說明如何使用 `TRANSFORM` 子句，預先處理公開[`bigquery-public-data.ml_datasets.penguins`資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=penguins&%3Bpage=table&hl=zh-tw)中的輸入資料，並訓練模型在評估和預測期間自動套用這些轉換。
 
@@ -320,6 +320,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 如要進一步瞭解機器學習，請參閱[機器學習速成課程](https://developers.google.com/machine-learning/crash-course/?hl=zh-tw)。
 * 如需 BigQuery ML 的總覽，請參閱 [BigQuery ML 簡介](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)。
 * 如要進一步瞭解 Google Cloud 控制台，請參閱「[使用 Google Cloud 控制台](https://docs.cloud.google.com/bigquery/bigquery-web-ui?hl=zh-tw)」一文。
+
 
 
 

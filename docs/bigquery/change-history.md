@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -73,6 +74,7 @@
 
 如果您将表的 [`enable_change_history` 选项](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-cn#table_option_list)设置为 `TRUE` 以使用 `CHANGES` 函数，则 BigQuery 会存储表更改元数据。存储的这些元数据会产生额外的 [BigQuery 存储费用](https://cloud.google.com/bigquery/pricing?hl=zh-cn#storage)和 [BigQuery 计算费用](https://cloud.google.com/bigquery/pricing?hl=zh-cn#analysis_pricing_models)。
 账单金额取决于对表所做的更改的数量和类型，通常很小。包含许多更改操作（尤其是大量删除操作）的表最有可能产生明显的费用。
+
 
 
 

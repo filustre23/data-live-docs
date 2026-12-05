@@ -1,8 +1,8 @@
 # Data connections
 
-[## 📄️Data connections introduction
+[## 📄️Introduction
 
-Connect your Hex data notebooks directly to your data warehouse or other database.](/docs/connect-to-data/data-connections/data-connections-introduction)
+Connect your Hex data notebooks directly to your data warehouse or other database.](/docs/connect-to-data/data-connections/introduction)
 
 [## 🗃Setup guides
 
@@ -16,13 +16,13 @@ Add Hex IP addresses to your allow list if your data source is behind a firewall
 
 Connect your Hex data notebooks to your data source via SSH.](/docs/connect-to-data/data-connections/connect-via-ssh)
 
-[## 📄️Hex dbt Integrations
-
-Integrate Hex with your dbt metadata and/or dbt Semantic layer.](/docs/connect-to-data/data-connections/dbt-integration)
-
 [## 📄️OAuth data connections
 
 Require users to authenticate to your data warehouse with their own credentials using OAuth data connections.](/docs/connect-to-data/data-connections/oauth-data-connections)
+
+[## 📄️dbt metadata integrations
+
+Integrate Hex with your dbt metadata and/or dbt Semantic layer.](/docs/connect-to-data/data-connections/dbt-integration)
 
 [## 📄️ClickHouse chDB integration
 

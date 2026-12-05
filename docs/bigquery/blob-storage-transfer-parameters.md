@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # Blob 儲存體移轉作業中的執行階段參數
 
@@ -134,6 +135,7 @@ BigQuery 中的分區資料表有兩種類型：
 
 * 進一步瞭解如何[設定 Azure Blob 儲存體轉移作業](https://docs.cloud.google.com/bigquery/docs/blob-storage-transfer?hl=zh-tw)。
 * 進一步瞭解 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)。
+
 
 
 

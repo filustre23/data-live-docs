@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用陣列 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用陣列 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 在 GoogleSQL for BigQuery 中，陣列是由零或多個相同資料類型的值組成的已排序清單。您可以建構簡單資料類型的陣列 (例如 `INT64`)，或複雜資料類型的陣列 (例如 `STRUCT`)。不過，不支援陣列的陣列。如要進一步瞭解 `ARRAY` 資料類型，包括 `NULL` 處理方式，請參閱「[陣列類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type)」。
 
@@ -924,6 +924,7 @@ SELECT ARRAY(
  |  {point: [4,1]}]  |
  +-------------------*/
 ```
+
 
 
 

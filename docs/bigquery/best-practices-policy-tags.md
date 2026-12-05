@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 在 BigQuery 中使用政策標記的最佳做法
 
@@ -52,6 +53,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * [透過資料欄層級存取控管機制限制存取權](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw)
 * [動態資料遮蓋簡介](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro?hl=zh-tw)
 * [依使用者角色遮蓋資料欄](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw)
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # Google Cloud Ready - BigQuery
 
@@ -88,6 +89,7 @@ Ready - BigQuery 計畫，根據合作夥伴產品的類別，達到[規定](#re
 
 * 請參閱[Google Cloud 適用於 BigQuery 的合作夥伴](https://docs.cloud.google.com/bigquery/docs/bigquery-ready-partners?hl=zh-tw)清單。
 * 查看 [BigQuery 合作夥伴頁面](https://docs.cloud.google.com/bigquery?hl=zh-tw#section-13)。
+
 
 
 

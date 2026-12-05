@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -387,6 +388,7 @@ Bigtable 将数据存储为与数据编码无关的原始字节。但字节值�
 
 * [详细了解 Bigtable 架构设计](https://docs.cloud.google.com/bigtable/docs/schema-design?hl=zh-cn)。
 * [查看外部数据源简介](https://docs.cloud.google.com/bigquery/docs/external-data-sources?hl=zh-cn)。
+
 
 
 

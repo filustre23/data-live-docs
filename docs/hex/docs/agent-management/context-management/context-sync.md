@@ -21,7 +21,7 @@ Supported resources:
 
 tip
 
-Context Sync does not apply to [Snowflake Semantic Views](/docs/connect-to-data/semantic-models/semantic-model-sync/snowflake-semantic-views) or [Databricks Unity Catalog Metric Views](/docs/connect-to-data/semantic-models/semantic-model-sync/unity-catalog-metric-views). Those resources are stored in the warehouse and are kept up to date through the respective [Data connection](/docs/connect-to-data/data-connections/data-connections-introduction) schema refresh.
+Context Sync does not apply to [Snowflake Semantic Views](/docs/connect-to-data/semantic-models/semantic-model-sync/snowflake-semantic-views) or [Databricks Unity Catalog Metric Views](/docs/connect-to-data/semantic-models/semantic-model-sync/unity-catalog-metric-views). Those resources are stored in the warehouse and are kept up to date through the respective [Data connection](/docs/connect-to-data/data-connections/introduction) schema refresh.
 
 ## Create a configuration file[​](#create-a-configuration-file "Direct link to Create a configuration file")
 

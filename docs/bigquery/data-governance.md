@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # BigQuery 資料治理簡介
 
@@ -110,6 +111,7 @@ BigQuery 提供下列共用功能：
 * 進一步瞭解 [IAM 最佳做法](https://docs.cloud.google.com/iam/docs/using-iam-securely?hl=zh-tw)。
 * 瞭解 [Google Cloud的資源階層結構](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy?hl=zh-tw)。
 * 瞭解  [Google Cloud的 IAM](https://docs.cloud.google.com/iam/docs/overview?hl=zh-tw)。
+
 
 
 

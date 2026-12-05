@@ -37,9 +37,9 @@ CloudSQL is a good fit if you're running operational applications on GCP and nee
 
 The data connection form includes several optional sections:
 
-* **Advanced** - Optional settings like [custom SQL formatting](/docs/explore-data/cells/sql-cells/sql-formatting), including schema data for AI, and [connecting via SSH](/docs/connect-to-data/data-connections/data-connections-introduction#database-security).
-* **Access** - Optional [data connection permissions](/docs/connect-to-data/data-connections/data-connections-introduction#workspace-data-connection-permissions).
-* **Schema browsing** - Recommended settings like [scheduling schema browser refreshes](/docs/connect-to-data/data-connections/data-connections-introduction#schema-refresh-schedules) and [schema filtering](/docs/connect-to-data/data-connections/data-connections-introduction#schema-filtering), both of which are recommended for performance and AI agent accuracy.
+* **Advanced** - Optional settings like [custom SQL formatting](/docs/explore-data/cells/sql-cells/sql-formatting), including schema data for AI, and [connecting via SSH](/docs/connect-to-data/data-connections/introduction#database-security).
+* **Access** - Optional [data connection permissions](/docs/connect-to-data/data-connections/introduction#workspace-data-connection-permissions).
+* **Schema browsing** - Recommended settings like [scheduling schema browser refreshes](/docs/connect-to-data/data-connections/introduction#schema-refresh-schedules) and [schema filtering](/docs/connect-to-data/data-connections/introduction#schema-filtering), both of which are recommended for performance and AI agent accuracy.
 
 tip
 

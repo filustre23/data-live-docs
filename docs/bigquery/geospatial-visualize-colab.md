@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 Colab 筆記本將地理空間分析資料視覺化 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 Colab 筆記本將地理空間分析資料視覺化 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 在 Colab 筆記本中以圖表呈現地理空間分析資料，即可使用熟悉的 Python 資料科學工具探索位置資料。在本教學課程中，您將直接從筆記本查詢下列公開資料集，並透過轉譯互動式散布圖、多邊形、choropleth 地圖和熱視圖，找出地理模式：
 
@@ -742,6 +742,7 @@ gcloud projects delete PROJECT_ID
 * 如要進一步瞭解如何在資料框架中使用地理空間資料，請參閱 [GeoPandas 入門頁面](https://geopandas.org/en/stable/getting_started.html)和 [GeoPandas 使用手冊](https://geopandas.org/en/stable/docs/user_guide.html)。
 * 如要進一步瞭解幾何物件操作，請參閱 [Shapely 使用手冊](https://shapely.readthedocs.io/en/stable/manual.html)。
 * 如要瞭解如何在 BigQuery 中使用 Google Earth Engine 資料，請參閱 Google Earth Engine 說明文件中的「[匯出至 BigQuery](https://developers.google.com/earth-engine/guides/exporting_to_bigquery?hl=zh-tw)」。
+
 
 
 

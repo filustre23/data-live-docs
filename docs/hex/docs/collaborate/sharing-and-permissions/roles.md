@@ -21,7 +21,7 @@ Every user in a workspace is assigned one of the following roles: **Admin**, **M
 * Viewer — Find and access data apps, view Threads that have been shared with them
 * Guest — Ad-hoc access to Hex
 
-**¹Only available on Team and Enterprise plans. [Talk to sales to learn more](https://hex.tech/request-explore-demo/).**
+**¹Only available on Team and Enterprise plans with a sales contract. [Talk to sales to learn more](https://hex.tech/request-explore-demo/).**
 
 | Capability | Admin | Manager | Editor | Explorer | Viewer | Guest |
 | --- | --- | --- | --- | --- | --- | --- |

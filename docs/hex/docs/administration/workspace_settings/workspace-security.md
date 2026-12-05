@@ -51,7 +51,7 @@ By disabling this feature, users who are **viewing** a project will no longer be
 
 Note that users who are editing a project will continue to have access to this button.
 
-This setting also gates the ability to download files from agent generated buttons in [Hex 4.0 projects](/docs/hex-4-0/what-is-hex-4-0). When it is off, these downloads are unavailable in 4.0 projects.
+This setting also gates Excel downloads of tables and the ability to download files from agent generated buttons in [Hex 4.0 projects](/docs/hex-4-0/what-is-hex-4-0). When it is turned off, these downloads are unavailable in 4.0 projects, including for users with **Can Edit** or higher permissions.
 
 **Why can't I disable this functionality for users that are editing projects?**
 
@@ -101,7 +101,7 @@ info
 
 Teams on the Enterprise [plan](https://hex.tech/pricing) can disable this setting.
 
-By default, users with the Editor role can create [project data connections](/docs/connect-to-data/data-connections/data-connections-introduction#project-and-workspace-data-connections) that are scoped to the project they are created in.
+By default, users with the Editor role can create [project data connections](/docs/connect-to-data/data-connections/introduction#project-and-workspace-data-connections) that are scoped to the project they are created in.
 
 Admins may choose to disable this feature so that data connections can only be created in workspace settings by Admins.
 

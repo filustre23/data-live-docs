@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用組織政策對 BigQuery 資源套用自訂限制
 
@@ -448,6 +449,7 @@ Operation denied by custom org policies: ["customConstraints/custom.enforceDatas
 * 進一步瞭解[組織政策服務](https://docs.cloud.google.com/organization-policy/overview?hl=zh-tw)。
 * 進一步瞭解如何[建立及管理組織政策](https://docs.cloud.google.com/organization-policy/create-organization-policies?hl=zh-tw)。
 * 查看代管[組織政策限制](https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints?hl=zh-tw)的完整清單。
+
 
 
 

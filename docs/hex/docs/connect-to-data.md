@@ -19,3 +19,7 @@ Import and export files between your Amazon S3 cloud storage and Hex projects](/
 [## 📄️Import data via API
 
 Use secrets and Python to import data to your Hex project with an API](/docs/connect-to-data/import-data-via-api)
+
+[## 📄️dbt integrations
+
+Find the right Hex integration for dbt metadata, MetricFlow semantic models, and the dbt Semantic Layer.](/docs/connect-to-data/integrations/dbt)

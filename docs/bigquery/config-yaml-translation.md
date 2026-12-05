@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -892,6 +893,7 @@ relation:
 | --- | --- |
 | `teradata-input.sql` | ```     create table x(a int); ``` |
 | `bq-output.sql` | ```     CREATE TEMPORARY TABLE x     (       a NUMERIC(31, 2)     )     ; ``` |
+
 
 
 

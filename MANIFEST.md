@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-04T15:27+00:00_
+_Generated 2026-12-05T02:11+00:00_
 
-**9 sources, 4955 topics total**
+**9 sources, 4959 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_996 topics_
+_999 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -182,6 +182,8 @@ _996 topics_
 - `anthropic-sdk/api/beta/organization/analytics/cost_report/list`
 - `anthropic-sdk/api/beta/organization/analytics/plugins`
 - `anthropic-sdk/api/beta/organization/analytics/plugins/list`
+- `anthropic-sdk/api/beta/organization/analytics/projects`
+- `anthropic-sdk/api/beta/organization/analytics/projects/list`
 - `anthropic-sdk/api/beta/organization/analytics/skills`
 - `anthropic-sdk/api/beta/organization/analytics/skills/list`
 - `anthropic-sdk/api/beta/organization/analytics/summaries`
@@ -861,6 +863,7 @@ _996 topics_
 - `anthropic-sdk/manage-claude/inference-hooks`
 - `anthropic-sdk/manage-claude/inference-hooks-configuration`
 - `anthropic-sdk/manage-claude/inference-hooks-endpoint`
+- `anthropic-sdk/manage-claude/inference-hooks-file-checks`
 - `anthropic-sdk/manage-claude/ip-allowlist`
 - `anthropic-sdk/manage-claude/oauth-apps/endpoints-and-parameters`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing`
@@ -4107,7 +4110,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_407 topics_
+_408 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4316,8 +4319,8 @@ _407 topics_
 - `hex/docs/connect-to-data/data-connections/bigquery-dataframes`
 - `hex/docs/connect-to-data/data-connections/clickhouse-chdb`
 - `hex/docs/connect-to-data/data-connections/connect-via-ssh`
-- `hex/docs/connect-to-data/data-connections/data-connections-introduction`
 - `hex/docs/connect-to-data/data-connections/dbt-integration`
+- `hex/docs/connect-to-data/data-connections/introduction`
 - `hex/docs/connect-to-data/data-connections/oauth-data-connections`
 - `hex/docs/connect-to-data/data-connections/setup-guides/connect-to-alloydb`
 - `hex/docs/connect-to-data/data-connections/setup-guides/connect-to-amazon-athena`
@@ -4338,6 +4341,7 @@ _407 topics_
 - `hex/docs/connect-to-data/data-connections/setup-guides/connect-to-trino`
 - `hex/docs/connect-to-data/data-connections/snowpark`
 - `hex/docs/connect-to-data/import-data-via-api`
+- `hex/docs/connect-to-data/integrations/dbt`
 - `hex/docs/connect-to-data/semantic-models/intro-to-semantic-models`
 - `hex/docs/connect-to-data/semantic-models/semantic-authoring/modeling-specification`
 - `hex/docs/connect-to-data/semantic-models/semantic-authoring/semantic-authoring-overview`

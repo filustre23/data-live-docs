@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 分群法總覽
 
@@ -34,6 +35,7 @@ k-means 模型會使用[以群集中心為基礎的分群法](https://developers
 * [機器學習簡介](https://www.kaggle.com/learn/intro-to-machine-learning)
 * [中級機器學習](https://www.kaggle.com/learn/intermediate-machine-learning)
 * [分群](https://developers.google.com/machine-learning/clustering?hl=zh-tw)
+
 
 
 

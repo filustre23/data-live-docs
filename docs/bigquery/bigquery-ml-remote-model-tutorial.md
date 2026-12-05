@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 透過 Gemini Enterprise Agent Platform 上的遠端模型進行預測 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 透過 Gemini Enterprise Agent Platform 上的遠端模型進行預測 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 在本教學課程中，您會在 BigQuery 將 Gemini Enterprise Agent Platform 端點註冊為遠端模型。接著，您可以使用 [`ML.PREDICT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw)，透過遠端模型進行預測。
 
@@ -481,6 +481,7 @@ gcloud projects delete PROJECT_ID
 * 如要進一步瞭解如何在 Gemini Enterprise Agent Platform Model Registry 匯入模型，請參閱「[將模型匯入 Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/import-model?hl=zh-tw)」。
 * 如要進一步瞭解 Gemini Enterprise Agent Platform Model Registry 的模型版本管理功能，請參閱「[使用 Model Registry 管理模型版本](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/versioning?hl=zh-tw)」。
 * 如要瞭解如何使用 Gemini Enterprise Agent Platform VPC Service Controls，請參閱「[搭配使用 VPC Service Controls 與 Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls?hl=zh-tw)」。
+
 
 
 

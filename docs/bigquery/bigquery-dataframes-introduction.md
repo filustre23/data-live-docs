@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # BigQuery DataFrames 簡介
 
@@ -109,6 +110,7 @@ BigQuery DataFrames 可用於下列數據分析和機器學習用途：
 * 瞭解如何[操控資料](https://docs.cloud.google.com/bigquery/docs/dataframes-data-manipulation?hl=zh-tw)及[使用資料類型系統](https://docs.cloud.google.com/bigquery/docs/dataframes-data-types?hl=zh-tw)。
 * 瞭解如何[管理工作階段和 I/O](https://docs.cloud.google.com/bigquery/docs/dataframes-sessions-io?hl=zh-tw)。
 * 瞭解如何[最佳化效能](https://docs.cloud.google.com/bigquery/docs/dataframes-performance?hl=zh-tw)。
+
 
 
 

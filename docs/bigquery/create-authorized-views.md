@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 建立授權檢視表 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 建立授權檢視表 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 在本教學課程中，您將[在 BigQuery 中建立授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)，讓資料分析師用來分析查詢結果，而不必存取基礎來源資料。
 
@@ -738,6 +738,7 @@ gcloud projects delete PROJECT_ID
 * 如要進一步瞭解授權檢視表，請參閱「[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)」。
 * 如要瞭解存取控管的基本概念，請參閱「[IAM 總覽](https://docs.cloud.google.com/iam/docs/overview?hl=zh-tw)」。
 * 如要瞭解如何管理存取控管，請參閱「[管理政策](https://docs.cloud.google.com/iam/docs/managing-policies?hl=zh-tw)」。
+
 
 
 

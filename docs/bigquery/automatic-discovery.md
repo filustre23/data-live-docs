@@ -1,6 +1,6 @@
 自 2026 年 4 月 10 日起，Dataplex Universal Catalog 將更名為 Knowledge Catalog。API、用戶端程式庫、CLI 和 IAM 名稱維持不變。詳情請參閱「[隆重推出 Google Cloud Knowledge Catalog](https://docs.cloud.google.com/blog/products/data-analytics/introducing-the-google-cloud-knowledge-catalog?hl=zh-tw)」。
 
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,7 +10,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 探索 Cloud Storage 資料並匯入目錄 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 探索 Cloud Storage 資料並匯入目錄 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 Knowledge Catalog 自動探索功能 (也稱為獨立探索) 可讓您掃描 Cloud Storage bucket 中的資料，擷取中繼資料並編入目錄。您可以運用這類集中式資料表資料，簡化 AI 輔助資料洞察、資料安全性及管理作業。
 
@@ -576,6 +576,7 @@ gcloud dataplex datascans delete SCAN_ID --location=LOCATION --async
 
 * 瞭解如何[在 Knowledge Catalog 中搜尋資源](https://docs.cloud.google.com/knowledge-catalog/docs/search-assets?hl=zh-tw)。
 * 瞭解如何使用 [Knowledge Catalog 用戶端程式庫](https://docs.cloud.google.com/knowledge-catalog/docs/reference/libraries?hl=zh-tw)。
+
 
 
 

@@ -305,6 +305,11 @@ gcloud projects add-iam-policy-binding ${PROJECT} \
 gcloud projects add-iam-policy-binding ${PROJECT} \
     --member serviceAccount:${TPCH_SVC_ACCOUNT} \
     --role roles/storage.admin
+
+# Grant your user account the Service Account User role on the service account
+gcloud iam service-accounts add-iam-policy-binding ${TPCH_SVC_ACCOUNT} \
+    --member user:$(gcloud config get-value account) \
+    --role roles/iam.serviceAccountUser
 ```
 
 ### 建立暫存 Cloud Storage 值區
@@ -342,7 +347,5 @@ tpch..*
 SELECT
  l_returnflag,
  l_linestatus,
- SUM(l_quantity) AS sum_qty,
- SUM(l_extendedprice) AS sum_base_price,
- SUM(l_extendedprice*(1-l_discount)) AS sum_disc_price
+ SUM(l_quantity) AS sum_qty
 ```

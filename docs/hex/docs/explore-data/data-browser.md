@@ -108,7 +108,7 @@ The contents of the Data browser are generated upon creation of a data connectio
 
 tip
 
-Hex Admins can [schedule automated refreshes](/docs/connect-to-data/data-connections/data-connections-introduction#schedule-automated-refreshes-for-the-data-browser) for each workspace Data connection.
+Hex Admins can [schedule automated refreshes](/docs/connect-to-data/data-connections/introduction#schedule-automated-refreshes-for-the-data-browser) for each workspace Data connection.
 
 The 100-row table previews displayed in the Data browser can be refreshed individually by clicking on the circular arrows at the upper right of the table preview.
 

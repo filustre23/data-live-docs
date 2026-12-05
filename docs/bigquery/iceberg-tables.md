@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # Apache Iceberg 代管資料表
 
@@ -476,6 +477,7 @@ Iceberg 代管資料表有下列限制：
 * 使用 BigQuery Storage Write API (gRPC) 將資料串流至 Iceberg 代管資料表時，資料表的 `lastModifiedTime` 可能不會立即更新，且可能過時。BigLake 狀態中的中繼資料匯出時間戳記，反映的是產生 Iceberg 中繼資料時使用的讀取快照時間，而非資料表的 `lastModifiedTime`。
 * 使用 `tabledata.list` 的記錄式分頁存取不支援 Iceberg 代管資料表。
 * 每個 Iceberg 代管資料表只能同時執行一個變動 DML 陳述式 (`UPDATE`、`DELETE` 和 `MERGE`)。其他變更 DML 陳述式會排入佇列。
+
 
 
 

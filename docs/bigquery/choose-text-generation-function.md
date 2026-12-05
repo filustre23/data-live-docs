@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 選擇文字生成函式
 
@@ -41,6 +42,7 @@ BigQuery ML 文字生成函式可讓您將提示傳遞至大型語言模型 (LLM
 | 權限設定 | 您必須手動建立 BigQuery 連線，並將 Agent Platform 使用者角色權限授予連線的服務帳戶。如果您使用的是 BigQuery [預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw#example-remote-model)，可以略過這個步驟。 | 您可以使用 [Google 帳戶使用者憑證](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions?hl=zh-tw)呼叫這個函式。 |
 | 優點 | 可使用更靈活的輸入和輸出格式。 | 更容易整合至 SQL 查詢。 |
 | 擴充函式 | 您可以使用 [`AI.GENERATE_TABLE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table?hl=zh-tw)，根據指定的 SQL 輸出結構定義生成結構化輸出內容。 | 您可以使用 [`AI.GENERATE_BOOL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-bool?hl=zh-tw)、[`AI.GENERATE_INT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-int?hl=zh-tw) 和 [`AI.GENERATE_DOUBLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-double?hl=zh-tw) 函式，生成不同類型的純量值。 |
+
 
 
 

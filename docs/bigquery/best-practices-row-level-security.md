@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # BigQuery 資料列層級安全防護的最佳做法
 
@@ -117,6 +118,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 資料列層級存取權政策篩選器不會參與[分區和叢集資料表的查詢修剪作業](https://docs.cloud.google.com/bigquery/docs/using-row-level-security-with-features?hl=zh-tw#partitioned_and_clustered_tables)。
 
 如果資料列層級存取權政策指定了分區資料欄，查詢就無法享有查詢修剪的效能優勢。
+
 
 
 

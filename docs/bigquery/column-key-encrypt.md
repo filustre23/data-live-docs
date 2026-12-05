@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用 Cloud KMS 進行資料欄層級加密
 
@@ -421,6 +422,7 @@ FROM DATASET_NAME.TABLE_NAME
 * 進一步瞭解 [Cloud KMS](https://docs.cloud.google.com/kms/docs/resource-hierarchy?hl=zh-tw)。本主題包含 Google Cloud資料欄層級加密的概念資訊。
 * 進一步瞭解 [BigQuery 的 AEAD 加密](https://docs.cloud.google.com/bigquery/docs/aead-encryption-concepts?hl=zh-tw)。本主題包含 BigQuery 專用資料欄層級加密的概念資訊。
 * 進一步瞭解 [BigQuery 的 AEAD 加密函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw)。本主題包含所有可用於 BigQuery 資料欄層級加密的 SQL 函式。
+
 
 
 

@@ -13,7 +13,7 @@ info
 
 To use a dbt Semantic layer cell, first ensure:
 
-* You have enabled the dbt Server integration as outlined [here](/docs/connect-to-data/data-connections/dbt-integration#dbt-server-integration).
+* You have enabled [the dbt Server integration](/docs/connect-to-data/data-connections/dbt-integration#enter-configuration-details).
 * You are using dbt v1.6 or higher. (Legacy versions will only be supported until dbt deprecates them.)
 
 ## Configure dbt Semantic layer cells[​](#configure-dbt-semantic-layer-cells "Direct link to Configure dbt Semantic layer cells")

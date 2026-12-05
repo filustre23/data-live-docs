@@ -39,7 +39,7 @@ This is different from `hex install agent-skill`, which teaches agents how to us
 
 1. In the installed skill folder, copy `credentials/looker.env.example` to `credentials/looker.env`. Fill in your Looker **base URL** plus an **API3 client ID and secret**. You can also use `~/.looker/looker.ini`. Don't commit the filled-in file.
 2. Install and log in to the [Hex CLI](/docs/api-integrations/cli).
-3. Know which Hex [data connection](/docs/connect-to-data/data-connections/data-connections-introduction) the migrated SQL should use. The skill matches the LookML model's `connection:` by dialect and database, not by name.
+3. Know which Hex [data connection](/docs/connect-to-data/data-connections/introduction) the migrated SQL should use. The skill matches the LookML model's `connection:` by dialect and database, not by name.
 4. **Optional:** Install Playwright for screenshot QA (`pip install playwright && playwright install chromium`). The first Hex screenshot run asks you to sign in once; Looker source images render over the API and don't need a browser. Skip this if you'd rather review the app yourself.
 5. Smoke-test access with `python3 scripts/looker_fetch.py whoami`.
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 設定 AWS VPN 和網路連結
 
@@ -86,6 +87,7 @@ Google Cloud 的設定作業包括建立 VPN 閘道和 VPN 通道、設定路由
 * 查看 VPN 記錄，瞭解是否有錯誤或封包遺失。
 * 確認 AWS 和Google Cloud 中的轉送表格設定正確。
 * 確認 AWS 安全性群組和 Google Cloud 防火牆規則中，都已開啟必要通訊埠。
+
 
 
 

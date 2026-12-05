@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 在 Google Cloud 控制台探索 BigQuery
 
@@ -359,6 +360,7 @@ API 端點遭到封鎖的常見症狀包括：自動完成建議的進度指標�
 
 * 如要瞭解如何查詢公開資料集及使用 BigQuery 沙箱，請參閱「[使用沙箱試用 BigQuery](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw)」。
 * 如要瞭解如何在 Google Cloud 控制台載入及查詢資料，請參閱「[載入及查詢資料](https://docs.cloud.google.com/bigquery/docs/quickstarts/load-data-console?hl=zh-tw)」。
+
 
 
 

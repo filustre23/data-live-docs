@@ -82,13 +82,13 @@ Focus endorsements on:
 
 ### 6. Use schema filtering to limit scope[​](#6-use-schema-filtering-to-limit-scope "Direct link to 6. Use schema filtering to limit scope")
 
-If a connection contains hundreds of schemas but your team only uses a handful, use [schema filtering](/docs/connect-to-data/data-connections/data-connections-introduction#schema-filtering) on the connection to restrict which schemas are synced and visible. This reduces metadata overhead and prevents the agent from discovering irrelevant schemas.
+If a connection contains hundreds of schemas but your team only uses a handful, use [schema filtering](/docs/connect-to-data/data-connections/introduction#schema-filtering) on the connection to restrict which schemas are synced and visible. This reduces metadata overhead and prevents the agent from discovering irrelevant schemas.
 
 **Where to set this:** Workspace settings → Data sources → Data connection settings → Schema filtering.
 
 ### 7. Review connection access permissions[​](#7-review-connection-access-permissions "Direct link to 7. Review connection access permissions")
 
-The agent respects your existing [data connection permissions](/docs/connect-to-data/data-connections/data-connections-introduction#workspace-data-connection-permissions). A user can only query connections they have view access to. Before auto-selection is enabled:
+The agent respects your existing [data connection permissions](/docs/connect-to-data/data-connections/introduction#workspace-data-connection-permissions). A user can only query connections they have view access to. Before auto-selection is enabled:
 
 * Verify that connection permissions align with your data governance policies.
 * Ensure users who should not query certain connections do not have "Can Query" access to them.

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # ASSIGNMENT\_CHANGES 檢視表
 
@@ -165,6 +166,7 @@ AND action != 'DELETE';
 * `RESERVATION_NAME`：指派作業使用的預留項目名稱
 * `PROJECT_ID`：執行工作的 Google Cloud 專案 ID
 * `JOB_ID`：檢查指派狀態的工作 ID
+
 
 
 

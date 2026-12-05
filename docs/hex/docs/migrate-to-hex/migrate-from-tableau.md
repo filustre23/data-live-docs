@@ -39,7 +39,7 @@ This is different from `hex install agent-skill`, which teaches agents how to us
 
 1. In the installed skill folder, copy `credentials/tableau.env.example` to `credentials/tableau.env`. Fill in your Tableau **pod URL**, **site**, and **Personal Access Token**, and don't commit the filled-in file.
 2. Install and log in to the [Hex CLI](/docs/api-integrations/cli).
-3. Know which Hex [data connection](/docs/connect-to-data/data-connections/data-connections-introduction) the migrated SQL should use. The skill matches on warehouse type and database, not on connection names.
+3. Know which Hex [data connection](/docs/connect-to-data/data-connections/introduction) the migrated SQL should use. The skill matches on warehouse type and database, not on connection names.
 4. **Optional:** Install Playwright for screenshot QA (`pip install playwright && playwright install chromium`). The first run asks you to sign in to Hex once; later captures are headless. Skip this if you'd rather review the app yourself.
 
 No PAT? In Tableau Desktop, select **File → Export Packaged Workbook** and put the files in one folder. The skill can also pull from Tableau Cloud or Server with `scripts/tableau_fetch.py`.

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 連線至 Databricks
 
@@ -228,6 +229,7 @@ BigQuery 資料表位於[資料集](https://docs.cloud.google.com/bigquery/docs/
 * 瞭解 [BigQuery 範例筆記本](https://docs.databricks.com/_extras/notebooks/source/big-query-python.html)。
 * 瞭解 [Databricks on Google Cloud的 Terraform 供應商](https://github.com/databrickslabs/terraform-provider-databricks/blob/master/CHANGELOG.md)。
 * 閱讀 [Databricks 網誌](https://databricks.com/blog/)，包括[資料科學主題](https://databricks.com/blog/2020/01/30/what-is-a-data-lakehouse.html)和[資料集](https://databricks.com/blog/2020/04/14/covid-19-datasets-now-available-on-databricks.html)的詳細資訊。
+
 
 
 

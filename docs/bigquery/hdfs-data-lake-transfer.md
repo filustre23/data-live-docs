@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將 Apache Hive metastore 資料表遷移至Google Cloud
 
@@ -239,4 +240,4 @@ JSON 檔案中的 `condition` 欄位支援下列值，每個值都有特定的 `
       * `db1..*` 會比對 db1 中的所有資料表。
       * `db1.table1;db2.table2` 與 db1 中的 table1 和 db2 中的 table2 相符。
    3. 在「BQMS discovery dump gcs path」(BQMS 探索轉儲 GCS 路徑)，輸入[建立 Apache Hive 中繼資料檔案](#generate-metadata-dump-for-apache-hive)時產生的 `hive-metadata.zip` 檔案路徑。如果您使用[`cron` 自動擷取中繼資料](#automate-dumper)，請提供在 `--gcs-base-path` 中設定的 Cloud Storage 資料夾路徑，其中包含擷取的中繼資料 ZIP 檔案。
-      1. 在「儲存空間類型」部分，選取下列其中一個選項。只有在「Transfer strategy」(轉移策略) 設為
+      1. 在「儲存空間類型」部分，選取下列其中一個選項。只有在「Transfer strategy」(轉移策略)

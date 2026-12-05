@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 地理空間分析簡介
 
@@ -59,6 +60,7 @@ BigQuery 的地理空間分析功能可讓您分析及視覺化呈現位置資�
 * 如需地理空間分析中 GoogleSQL 函式的說明文件，請參閱「[GoogleSQL 中的地理函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions?hl=zh-tw)」。
 * 如要瞭解不同的格線系統，請參閱「[空間分析格線系統](https://docs.cloud.google.com/bigquery/docs/grid-systems-spatial-analysis?hl=zh-tw)」。
 * 如要進一步瞭解地理空間資料集、地理空間數據分析和 AI，請參閱「[地理空間分析](https://docs.cloud.google.com/solutions/geospatial?hl=zh-tw)」。
+
 
 
 

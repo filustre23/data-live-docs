@@ -419,4 +419,4 @@ support multiple targets:
   `0.95` if you didn't specify a `confidence_level` value. This value is the
   same across all rows.
 * `ai_forecast_status`: a `STRING` value that contains the forecast status.
-  This value is empty if the operation was successfu
+  Th

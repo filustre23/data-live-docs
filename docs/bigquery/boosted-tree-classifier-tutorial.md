@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用增強型樹狀模型執行分類 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用增強型樹狀模型執行分類 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 您可以在 BigQuery ML 中使用[強化型樹狀分類器模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)，根據類別結果進行預測。本教學課程使用增強樹分類器模型和 [`bigquery-public-data.ml_datasets.census_adult_income`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=census_adult_income&%3Bpage=table&hl=zh-tw) 資料集，預測個人收入是否超過 $50,000 美元。
 
@@ -524,6 +524,7 @@ ml.predict(
 
 * 瞭解如何[建立邏輯迴歸分類模型](https://docs.cloud.google.com/bigquery/docs/logistic-regression-prediction?hl=zh-tw)。
 * 如要概略瞭解 BigQuery ML，請參閱「[簡介：在 BigQuery 使用 AI 與機器學習](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
+
 
 
 

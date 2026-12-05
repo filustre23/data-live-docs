@@ -107,7 +107,7 @@ info
 
 The agent can surface all projects that you have [Can view app](/docs/collaborate/sharing-and-permissions/project-sharing#can-view-app) or higher access to, but can only view the source code and outputs for projects you have [Can explore](/docs/collaborate/sharing-and-permissions/project-sharing#can-explore) or higher access to.
 
-In order to view a Thread that has been shared with you, you must have at least [Can view results](/docs/connect-to-data/data-connections/data-connections-introduction#can-view-results) access on all data connections that were used in the Thread, including data connections used in the projects the agent used as context.
+In order to view a Thread that has been shared with you, you must have at least [Can view results](/docs/connect-to-data/data-connections/introduction#can-view-results) access on all data connections that were used in the Thread, including data connections used in the projects the agent used as context.
 
 ## Choosing a model and effort[​](#choosing-a-model-and-effort "Direct link to Choosing a model and effort")
 
@@ -158,7 +158,7 @@ In the modal, choose to share the thread with individual users, groups of users,
 
 Regardless of permission level, only the thread's creator can send new messages in the original agent conversation. Anyone with **Can edit** access or higher can still make changes directly in the unlisted project.
 
-A recipient will only be able to view a thread that has been shared with them if they have [Can view results](/docs/connect-to-data/data-connections/data-connections-introduction#can-view-results) access on all data connections that were used in the Thread, including data connections used in the projects the agent used as context.
+A recipient will only be able to view a thread that has been shared with them if they have [Can view results](/docs/connect-to-data/data-connections/introduction#can-view-results) access on all data connections that were used in the Thread, including data connections used in the projects the agent used as context.
 
 If further prompts are sent and analysis is performed in a Thread that has been shared with users, recipients will be able to see the Thread update in real time.
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -9,9 +9,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立 Delta Lake 的 BigLake 外部資料表
 
@@ -294,6 +295,7 @@ spark.sql("ALTER TABLE delta.`gs://bucket/mydeltatabledir` SET TBLPROPERTIES ('d
 * 確保述詞子句中常用的變數位於分區資料欄。
 
 大型資料集 (大於 100 TB) 可能需要額外的設定和功能。如果上述步驟無法解決問題，請考慮與[客戶服務團隊](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)或 [biglake-help@google.com](mailto:biglake-help@google.com) 聯絡，尤其是資料集大於 100 TB 時。
+
 
 
 

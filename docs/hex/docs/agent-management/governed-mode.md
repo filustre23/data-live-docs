@@ -24,7 +24,7 @@ Data sources are set for the whole workspace and apply to everyone using Governe
 
 Governed mode isn't a security control
 
-Governed mode strongly steers the agent toward the sources you choose, but it isn't a hard security boundary and doesn't replace data permissions. To restrict access to sensitive data, use [data connection permissions](/docs/connect-to-data/data-connections/data-connections-introduction#workspace-data-connection-permissions).
+Governed mode strongly steers the agent toward the sources you choose, but it isn't a hard security boundary and doesn't replace data permissions. To restrict access to sensitive data, use [data connection permissions](/docs/connect-to-data/data-connections/introduction#workspace-data-connection-permissions).
 
 ## Configure trusted data sources[​](#configure-trusted-data-sources "Direct link to Configure trusted data sources")
 

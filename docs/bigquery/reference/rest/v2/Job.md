@@ -74,6 +74,10 @@ Send feedback
 * [StoredColumnsUnusedReason](#StoredColumnsUnusedReason)
   + [JSON representation](#StoredColumnsUnusedReason.SCHEMA_REPRESENTATION)
 * [Code](#Code_2)
+* [SearchIndexingStats](#SearchIndexingStats)
+  + [JSON representation](#SearchIndexingStats.SCHEMA_REPRESENTATION)
+* [VectorSearchIndexingStats](#VectorSearchIndexingStats)
+  + [JSON representation](#VectorSearchIndexingStats.SCHEMA_REPRESENTATION)
 * [PerformanceInsights](#PerformanceInsights)
   + [JSON representation](#PerformanceInsights.SCHEMA_REPRESENTATION)
 * [StagePerformanceStandaloneInsight](#StagePerformanceStandaloneInsight)
@@ -179,4 +183,4 @@ JobConfigurationQuery configures a BigQuery query job.
 
 | JSON representation |
 | --- |
-| ``` {   "query": string,   "destinationTable": {     object (TableReference)   },   "tableDefinitions": {     string: {       object (ExternalDataConfiguration)     },     ...   },   "userDefinedFunctionResources": [     {       object (UserDefinedFunctionResource)     }   ],   "createDisposition": string,   "writeDisposition": string,   "defaultDataset": {     object (DatasetReference)   },   "priority": string,   "preserveNulls": boolean,   "allowLargeResults": boolean,   "useQueryCache": boolean,   "flattenResults": boolean,   "maximumBillingTier": integer,   "maximumBytesBilled": string,   "useLegacySql": boolean,   "parameterMode": string,   "queryParameters": [     {       object (QueryParameter)     }   ],   "schemaUpdateOptions": [     string   ],   "timePartitioning": {     object (TimePartitioning)   },   "rangePartitioning": {     object (RangePartitioning)   },   "clustering": {     object (Clustering) ``` |
+| ``` {   "query": string,   "destinationTable": {     object (TableReference)   },   "tableDefinitions": {     string: {       object (ExternalDataConfiguration)     },     ...   },   "userDefinedFunctionResources": [     {       object (UserDefinedFunctionResource)     }   ],   "createDisposition": string,   "writeDisposition": string,   "defaultDataset": {     object (DatasetReference)   },   "priority": string,   "preserveNulls": boolean,   "allowLargeResults": boolean,   "useQueryCache": boolean,   "flattenResults": boolean,   "maximumBillingTier": integer,   "maximumBytesBilled": string,   "useLegacySql": boolean,   "parameterMode": string,   "queryParameters": [     {       object (QueryParameter)     }   ],   "schemaUpdateOptions": [     string   ],   "timePartitioning": {     object (TimePartitioning)   },   "rangePartitioning": {     object ( ``` |

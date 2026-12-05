@@ -22,7 +22,7 @@ info
 * Users will need the Admin workspace [role](/docs/collaborate/sharing-and-permissions/roles) to create and share workspace data connections.
 * Users will need **Can Edit** or **Full Access** project [permissions](/docs/collaborate/sharing-and-permissions/project-sharing#project-permissions) to use data connections shared with them.
 
-Admins can create shared data connections that can be used by all users in their workspace. The process to create connections is the same as detailed in [Data connections](/docs/connect-to-data/data-connections/data-connections-introduction).
+Admins can create shared data connections that can be used by all users in their workspace. The process to create connections is the same as detailed in [Data connections](/docs/connect-to-data/data-connections/introduction).
 
 Admins can chose a default data connection to be used as the default data source in SQL cells. To assign a default data connection, select the three-dot menu to the right of a data connection, and select **Set as default**.
 

@@ -15,7 +15,7 @@ The Notebook agent offers a natural language experience to assist with code gene
 
 ## Sources for agentic analysis[​](#sources-for-agentic-analysis "Direct link to Sources for agentic analysis")
 
-The Notebook agent can leverage any [Data connections](/docs/connect-to-data/data-connections/data-connections-introduction) or [Semantic models](/docs/connect-to-data/semantic-models/intro-to-semantic-models) that a user has access to in order to properly power analysis. Point the Notebook agent at any Data connection or Semantic model by [mentioning](/docs/explore-data/notebook-view/notebook-agent#mention-cells-and-tables) them in your project.
+The Notebook agent can leverage any [Data connections](/docs/connect-to-data/data-connections/introduction) or [Semantic models](/docs/connect-to-data/semantic-models/intro-to-semantic-models) that a user has access to in order to properly power analysis. Point the Notebook agent at any Data connection or Semantic model by [mentioning](/docs/explore-data/notebook-view/notebook-agent#mention-cells-and-tables) them in your project.
 
 The agent will also reference any Workspace rules that have been defined in the [Workspace rules file](/docs/agent-management/context-management/guides#workspace-rules).
 

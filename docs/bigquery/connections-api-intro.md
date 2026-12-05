@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -124,6 +125,7 @@ BigQuery 会记录有关连接的使用情况和管理请求。如需了解详�
   + [使用远程函数查询非结构化数据](https://docs.cloud.google.com/bigquery/docs/object-table-remote-function?hl=zh-cn)。
   + [使用 Apache Spark 的存储过程查询数据](https://docs.cloud.google.com/bigquery/docs/spark-procedures?hl=zh-cn)。
 * 了解[外部表](https://docs.cloud.google.com/bigquery/docs/external-tables?hl=zh-cn)。
+
 
 
 

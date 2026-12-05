@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用 ML.ANNOTATE\_IMAGE 函式為圖片加上註解 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用 ML.ANNOTATE\_IMAGE 函式為圖片加上註解 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 本教學課程說明如何使用 [`ML.ANNOTATE_IMAGE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image?hl=zh-tw)，從非結構化圖片資料擷取洞察資訊。處理大型圖片存放區時，您可能需要自動分類檔案、偵測特定物件，或擷取圖片屬性，讓資料集可供搜尋。只要建立連結至 Cloud Vision API 的 BigQuery ML [遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw)，即可使用標準 SQL，直接在 BigQuery [物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)上執行這些圖片分析工作，不必移動檔案或建構複雜的資料管道。
 
@@ -269,6 +269,7 @@ gcloud projects delete PROJECT_ID
 * 如要進一步瞭解如何使用 Cloud AI API 執行 AI 任務，請參閱「[AI 應用程式總覽](https://docs.cloud.google.com/bigquery/docs/ai-application-overview?hl=zh-tw)」。
 * 如要瞭解生成式 AI 模型支援的 SQL 陳述式和函式，請參閱「[生成式 AI 模型的端對端使用者歷程](https://docs.cloud.google.com/bigquery/docs/e2e-journey-genai?hl=zh-tw)」。
 * 試用[使用 BigQuery ML 和 Gemini Enterprise Agent Platform 預先訓練模型進行非結構化資料分析](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/bigquery_ml/bq_ml_with_vision_translation_nlp.ipynb)筆記本。
+
 
 
 

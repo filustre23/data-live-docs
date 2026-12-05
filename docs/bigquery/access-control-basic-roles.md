@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 基本角色和權限
 
@@ -53,6 +54,7 @@ BigQuery 支援 IAM [基本角色](https://docs.cloud.google.com/iam/docs/roles-
 | 擁有專案 `Viewer` 存取權的所有使用者 | `READER` |
 | 擁有專案 `Editor` 存取權的所有使用者 | `WRITER` |
 | 具備專案`Owner`存取權的所有使用者、  以及資料集建立者 | `OWNER`  **例外狀況：**使用者執行查詢時，系統會建立[匿名資料集](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw#how_cached_results_are_stored)，以儲存快取結果資料表。只有執行該項查詢的使用者具有匿名資料集時的 `OWNER` 存取權。 |
+
 
 
 

@@ -11,4 +11,4 @@ Data, oh data, it surrounds us like a shimmering mist! In episode 3 of our Hex F
 * [Different ways to get your data into Hex](/docs/getting-started/connect-your-data)
 * [Uploading files](/docs/connect-to-data/upload-files)
 * [Referencing uploaded files in your notebook](/docs/connect-to-data/upload-files#reference-files-in-your-project)
-* [Data warehouse connections](/docs/connect-to-data/data-connections/data-connections-introduction)
+* [Data warehouse connections](/docs/connect-to-data/data-connections/introduction)

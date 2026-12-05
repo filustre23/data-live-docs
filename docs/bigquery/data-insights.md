@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 資料洞察總覽
 
@@ -219,6 +220,7 @@ LIMIT 5;
 * 瞭解如何[在 BigQuery 中使用 Gemini 撰寫查詢](https://docs.cloud.google.com/bigquery/docs/write-sql-gemini?hl=zh-tw)。
 * 進一步瞭解 [Gemini in BigQuery](https://docs.cloud.google.com/gemini/docs/bigquery/overview?hl=zh-tw)。
 * 瞭解如何使用[資料畫布](https://docs.cloud.google.com/bigquery/docs/data-canvas?hl=zh-tw)，透過自然語言問題反覆調整查詢結果。
+
 
 
 

@@ -21,13 +21,13 @@ The default data connection in your Hex workspace should tailored to only have a
 You can control the data exposed in the default data connection by either:
 
 1. Creating a new role/permissioning structure in your warehouse directly. This will prevent users from querying tables outside of the schema/databases this role has access to.
-2. Use Hex's [schema filter](/docs/connect-to-data/data-connections/data-connections-introduction#schema-filtering) feature - this will only pull in schema details based on regex rules you set. This is a lightweight way to curate your data connection without any extra work in the data warehouse.
+2. Use Hex's [schema filter](/docs/connect-to-data/data-connections/introduction#schema-filtering) feature - this will only pull in schema details based on regex rules you set. This is a lightweight way to curate your data connection without any extra work in the data warehouse.
 
 caution
 
 Schema filtering is not a security feature and users can still query the underlying tables directly if the user has proper permissions to do so.
 
-Once you have your default connection set up, you can set up [scheduled refreshes](/docs/connect-to-data/data-connections/data-connections-introduction#schedule-automated-refreshes-for-the-data-browser) to ensure we're regularly resyncing and making sure agents have access to up-to-date schema information and metadata.
+Once you have your default connection set up, you can set up [scheduled refreshes](/docs/connect-to-data/data-connections/introduction#schedule-automated-refreshes-for-the-data-browser) to ensure we're regularly resyncing and making sure agents have access to up-to-date schema information and metadata.
 
 ### Endorse data the agent should use[​](#endorse-data-the-agent-should-use "Direct link to Endorse data the agent should use")
 

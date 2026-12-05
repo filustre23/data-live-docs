@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 承諾使用折扣
 
@@ -88,6 +89,7 @@ BigQuery 提供 10% 的一年期折扣，以及 20% 的三年期依支出計算�
 ## 後續步驟
 
 * 瞭解如何[購買依支出計算的承諾使用合約](https://docs.cloud.google.com/docs/cuds-multiprice?hl=zh-tw#steps_to_purchase)。
+
 
 
 

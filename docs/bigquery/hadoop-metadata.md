@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -174,6 +175,7 @@ dwh-migration-dumper \
 
 * [从 Hadoop 迁移权限](https://docs.cloud.google.com/bigquery/docs/hadoop-permissions-migration?hl=zh-cn)
 * [安排 Hadoop 转移](https://docs.cloud.google.com/bigquery/docs/hadoop-transfer?hl=zh-cn)
+
 
 
 

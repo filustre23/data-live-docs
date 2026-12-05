@@ -12,7 +12,7 @@ Anyone can start exploring Hex right away on our demo data connection, **[Demo] 
 
 There are several ways to start working with your own data in Hex:
 
-1. Connect to your data warehouse or other database (read more in **[Data connections](/docs/connect-to-data/data-connections/data-connections-introduction)**).
+1. Connect to your data warehouse or other database (read more in **[Data connections](/docs/connect-to-data/data-connections/introduction)**).
 2. Upload a CSV, JSON, or other file to your project (read more in **[Upload files](/docs/connect-to-data/upload-files)**).
 3. Import data via API (read more in **[Import data via API](/docs/connect-to-data/import-data-via-api)**).
 

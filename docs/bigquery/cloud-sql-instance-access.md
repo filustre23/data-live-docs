@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 設定 Cloud SQL 執行個體存取權
 
@@ -148,6 +149,7 @@ BigQuery 資料移轉服務可讓您透過內部 IP 位址，從不同 Google Cl
 * 確認防火牆規則允許所需通訊埠的流量。
 * 檢查 Cloud SQL Proxy 記錄檔是否有錯誤，並確認 Proxy 正常運作。
 * 請確認網路連結設定正確且已連線。
+
 
 
 

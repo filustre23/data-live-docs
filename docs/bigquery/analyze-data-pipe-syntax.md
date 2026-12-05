@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用管道語法分析資料
 
@@ -424,6 +425,7 @@ ORDER BY active_date DESC;
 
 * 如要進一步瞭解管道語法的運作方式，請參閱「[使用管道查詢語法](https://docs.cloud.google.com/bigquery/docs/pipe-syntax-guide?hl=zh-tw)」。
 * 如需更多技術資訊，請參閱[管道查詢語法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw)參考文件。
+
 
 
 

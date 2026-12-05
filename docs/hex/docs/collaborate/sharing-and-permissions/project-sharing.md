@@ -115,7 +115,7 @@ Similarly, if you were granted **Can Explore** access to a project (including vi
 
 ### Unable to edit due to missing workspace asset permissions[​](#unable-to-edit-due-to-missing-workspace-asset-permissions "Direct link to Unable to edit due to missing workspace asset permissions")
 
-Workspace assets (which include: [data connections](/docs/connect-to-data/data-connections/data-connections-introduction), [secrets](/docs/administration/workspace_settings/workspace-assets#shared-secrets), [Git export repos](/docs/explore-data/projects/git-export) and [Git packages](/docs/administration/workspace_settings/workspace-assets#git-package-import)) have additional permissions on who is allowed to edit a project when this asset is used in the project.
+Workspace assets (which include: [data connections](/docs/connect-to-data/data-connections/introduction), [secrets](/docs/administration/workspace_settings/workspace-assets#shared-secrets), [Git export repos](/docs/explore-data/projects/git-export) and [Git packages](/docs/administration/workspace_settings/workspace-assets#git-package-import)) have additional permissions on who is allowed to edit a project when this asset is used in the project.
 
 In some cases, you may have been granted **Can Edit** access to a project, but downgraded to **Can Explore** since you do not have access to all workspace assets used in the project. **This is the feature working as intended**, since it is designed as a security feature that prevents access.
 
@@ -134,7 +134,7 @@ If you require edit access to this project, you can do one of the following:
 
 ### Unable to view a project due to missing data connection permissions[​](#unable-to-view-a-project-due-to-missing-data-connection-permissions "Direct link to Unable to view a project due to missing data connection permissions")
 
-Workspaces on the Enterprise plan have [an additional data connection permission](/docs/connect-to-data/data-connections/data-connections-introduction#can-view-results) feature that can prevent users from viewing a project when certain data connections are used.
+Workspaces on the Enterprise plan have [an additional data connection permission](/docs/connect-to-data/data-connections/introduction#can-view-results) feature that can prevent users from viewing a project when certain data connections are used.
 
 If you do not have access to a project because it uses a data connection you don't have **Can view results** access to, you'll see the following screen. **This is the feature working as intended**.
 
@@ -142,7 +142,7 @@ If you require access to this project, follow the same debugging steps as above.
 
 ### Unable to explore from a published app due to missing data connection permissions[​](#unable-to-explore-from-a-published-app-due-to-missing-data-connection-permissions "Direct link to Unable to explore from a published app due to missing data connection permissions")
 
-The [**Can explore**](#can-explore) permission allows users to both view the project's notebook and [explore](/docs/share-insights/explore) from the published app. As mentioned [above](#unable-to-edit-due-to-missing-workspace-asset-permissions), users can see notebooks that use a given data connection without requiring [**Can query** access](/docs/connect-to-data/data-connections/data-connections-introduction#can-query) to that data connection. However, a user's ability to explore from a published app is dependent on the user having **Can query** access to the data connections used in the project.
+The [**Can explore**](#can-explore) permission allows users to both view the project's notebook and [explore](/docs/share-insights/explore) from the published app. As mentioned [above](#unable-to-edit-due-to-missing-workspace-asset-permissions), users can see notebooks that use a given data connection without requiring [**Can query** access](/docs/connect-to-data/data-connections/introduction#can-query) to that data connection. However, a user's ability to explore from a published app is dependent on the user having **Can query** access to the data connections used in the project.
 This means that if a user is granted **Can explore** access to a project that uses a data connection they do not have **Can query** access to, they will be able to view the project's notebook, but not explore from the published app. Users will see a tooltip that explains this lack of connection permissions if they attempt to explore from the app.
 
 ### Debugging access to a project[​](#debugging-access-to-a-project "Direct link to Debugging access to a project")

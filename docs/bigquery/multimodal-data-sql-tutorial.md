@@ -12,7 +12,10 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 使用 SQL 和 [BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction?hl=zh-tw) 分析多模態資料，可結合結構化和非結構化資料，擷取更深入的洞察資訊。您可以對[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)呼叫生成式 AI 函式，建立嵌入、分析內容，並執行語意[向量搜尋](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/search_functions?hl=zh-tw#vector_search)，找出資料中的相似實體。
 
-在本教學課程中，您將使用 SQL 查詢、[`AI.GENERATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate?hl=zh-tw)、[`AI.EMBED` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed?hl=zh-tw)和 [BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction?hl=zh-tw)，[分析`cymbal_pets` 公開資料集的多模態資料](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data?hl=zh-tw)。
+在本教學課程中，您將使用 SQL 查詢、[`AI.GENERATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate?hl=zh-tw)、[`AI.EMBED` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed?hl=zh-tw)和
+[BigQuery DataFrames](https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes-introduction?hl=zh-tw)，
+[分析](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data?hl=zh-tw)
+`cymbal_pets` 公開資料集的多模態資料。
 
 ## 目標
 
@@ -49,17 +52,17 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時不需要特定 IAM 角色，只要您獲派某個專案的角色，即可選取該專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您獲派任何專案角色，即可選取該專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
    **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
    [前往專案選取器](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-2. [確認 Google Cloud 專案已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
+2. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
 3. 啟用 BigQuery、BigQuery Connection、Cloud Storage 和 Agent Platform API (如有尚未啟用的 API)。
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過「擁有者」角色 (`roles/owner`) 取得這項權限。否則，您可以透過「Service Usage 管理員」角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com%2Cbigqueryconnection.googleapis.com%2Cstorage.googleapis.com%2Caiplatform.googleapis.com&hl=zh-tw)
 
@@ -67,11 +70,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 如要取得完成本教學課程所需的權限，請要求管理員授予您下列 IAM 角色：
 
-* 建立資料集和資料表：[BigQuery 資料擁有者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner)  (`roles/bigquery.dataOwner`)
-* 執行 BigQuery 工作：[BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser)  (`roles/bigquery.jobUser`)
-* 建立連線：[BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin)  (`roles/bigquery.connectionAdmin`)
-* 將權限授予連線的服務帳戶：[專案 IAM 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager?hl=zh-tw#resourcemanager.projectIamAdmin)  (`roles/resourcemanager.projectIamAdmin`)
-* 建立網址，以便讀取及修改 Cloud Storage 物件：[BigQuery ObjectRef 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.objectRefAdmin)  (`roles/bigquery.objectRefAdmin`)
+* 建立資料集和資料表：[BigQuery 資料擁有者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`)
+* 執行 BigQuery 工作：[BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`)
+* 建立連線：[BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
+* 將權限授予連線的服務帳戶：[專案 IAM 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager?hl=zh-tw#resourcemanager.projectIamAdmin) (`roles/resourcemanager.projectIamAdmin`)
+* 建立可讓您讀取及修改 Cloud Storage 物件的網址：[BigQuery ObjectRef 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.objectRefAdmin) (`roles/bigquery.objectRefAdmin`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -83,7 +86,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ### 建立資料集
 
-請選擇下列其中一種方式，建立 BigQuery 資料集，用來存放您在本教學課程中建立的物件：
+請選擇下列其中一種方法，建立 BigQuery 資料集，用來存放您在本教學課程中建立的物件：
 
 ### 控制台
 
@@ -93,13 +96,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
-4. 在「Datasets」(資料集) 頁面，按一下「Create dataset」(建立資料集)add。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
+4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「Create dataset」(建立資料集) 頁面執行下列操作：
 
    1. 在「Dataset ID」(資料集 ID) 中輸入 `cymbal_pets`。
    2. 在「資料位置」部分，選取「US」。
-   3. 其餘設定請保留預設狀態，然後點選「Create dataset」(建立資料集)。
+   3. 其餘設定請保留預設狀態，然後按一下**「Create dataset」(建立資料集)**。
 
 ### SQL
 
@@ -138,12 +141,12 @@ named cymbal_pets was created.`
    2. 在「連線 ID」欄位輸入 `cymbal_conn`。
    3. 其餘設定維持不變，然後點選「Create connection」(建立連線)。
 5. 在「Connections」(連線) 頁面中，按一下 `cymbal_conn`。
-6. 在「連線資訊」窗格，複製「服務帳戶 ID」值，後續步驟會用到這項資訊。
+6. 在「連線資訊」窗格中，複製「服務帳戶 ID」值。後續步驟會用到這項資訊。
 
 ### 授予 Agent Platform 模型的使用權限
 
-將 Agent Platform 使用者角色授予連線的服務帳戶，以便存取 Agent Platform 中的遠端模型。您必須在先前建立或選取的專案中授予這個角色。如果在其他專案授予角色，會導致 `bqcx-1234567890-abcd@gcp-sa-bigquery-condel.iam.gserviceaccount.com
-does not have the permission to access resource` 錯誤。
+將 Agent Platform 使用者角色授予連線的服務帳戶，以便存取 Agent Platform 中的遠端模型。您必須在先前建立或選取的專案中授予這個角色。如果在其他專案中授予角色，會導致錯誤 `bqcx-1234567890-abcd@gcp-sa-bigquery-condel.iam.gserviceaccount.com
+does not have the permission to access resource`。
 
 如要授予服務帳戶使用 Agent Platform 模型的權限，請按照下列步驟操作：
 
@@ -155,7 +158,7 @@ does not have the permission to access resource` 錯誤。
 
    1. 在「新增主體」欄位，輸入先前複製的服務帳戶 ID。
    2. 在「選取角色」欄位中，選擇或搜尋「Agent Platform User」。
-   3. 按一下 [儲存]。
+   3. 按一下「儲存」。
 
 ### 建立 `products` 資料表
 
@@ -223,7 +226,7 @@ does not have the permission to access resource` 錯誤。
 
 ### 建立 `product_images` 資料表
 
-如要建立包含 Cymbal Pets 產品圖片的物件資料表 (`product_images`)，請選取下列其中一個選項：
+如要建立含有 Cymbal Pets 產品圖片的物件資料表 (`product_images`)，請選取下列其中一個選項：
 
 ### SQL
 
@@ -279,11 +282,11 @@ bbq.create_external_table(
 
 ### 可建立模型
 
-本教學課程中的 SQL 指令說明如何呼叫 AI 函式，不需建立模型。如果您按照 BigQuery DataFrames 操作說明操作，請選取該選項，建立代表 Gemini 模型和多模態嵌入模型的[遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)。
+本教學課程中的 SQL 指令說明如何呼叫 AI 函式，而不必建立模型。如果您按照 BigQuery DataFrames 操作說明操作，請選取該選項，建立代表 Gemini 模型和多模態嵌入模型的[遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)。
 
 ### SQL
 
-您可以略過這個步驟。
+可以略過這個步驟。
 
 ### BigQuery DataFrames
 
@@ -330,7 +333,7 @@ embedding_model = bbq.ml.create_model(
 
 ## 建立含有多模態資料的 `products_mm` 資料表
 
-建立 `products_mm` 資料表，其中包含 `image` 資料欄，並填入 `product_images` 物件資料表中的產品圖片。建立的 `image` 資料欄是 [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) 資料欄，使用 [`ObjectRef`](https://docs.cloud.google.com/bigquery/docs/work-with-objectref?hl=zh-tw) 值將圖片資料與結構化資料一併儲存在 BigQuery [標準資料表](https://docs.cloud.google.com/bigquery/docs/tables-intro?hl=zh-tw#standard-tables)中。
+建立 `products_mm` 資料表，其中包含 `image` 資料欄，並填入 `product_images` 物件資料表中的產品圖片。建立的 `image` 資料欄是 [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) 資料欄，使用 [`ObjectRef`](https://docs.cloud.google.com/bigquery/docs/work-with-objectref?hl=zh-tw) 值，在 BigQuery [標準資料表](https://docs.cloud.google.com/bigquery/docs/tables-intro?hl=zh-tw#standard-tables)中，與結構化資料一起儲存圖片資料。
 
 `ObjectRef` 值是 `STRUCT` 類型，具有預先定義的結構定義，可參照 Cloud Storage 物件進行[多模態分析](https://docs.cloud.google.com/bigquery/docs/analyze-multimodal-data?hl=zh-tw)。`ObjectRef` 值可由 [`OBJ` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions?hl=zh-tw)、[AI 函式](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview?hl=zh-tw)或 [Python 使用者定義函式](https://docs.cloud.google.com/bigquery/docs/user-defined-functions-python?hl=zh-tw)處理。
 
@@ -456,7 +459,7 @@ embedding_model = bbq.ml.create_model(
 
    ### BigQuery DataFrames
 
-   試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+   在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
    如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
    詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -550,11 +553,11 @@ embedding_model = bbq.ml.create_model(
    | ...                            | ...                                 |
    +--------------------------------+-------------------------------------+
    ```
-3. 如要使用產生的資料更新 `animal_type`、`search_keywords` 和 `subcategory` 資料欄，請選擇下列其中一個選項：
+3. 如要使用生成的資料更新 `animal_type`、`search_keywords` 和 `subcategory` 欄，請選擇下列其中一個選項：
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    UPDATE cymbal_pets.products_mm t
@@ -581,7 +584,7 @@ embedding_model = bbq.ml.create_model(
 
    ### BigQuery DataFrames
 
-   試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+   在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
    如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
    詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -625,7 +628,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    SELECT
@@ -693,7 +696,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    SELECT
@@ -789,9 +792,9 @@ embedding_model = bbq.ml.create_model(
 
 ## 生成嵌入項目並執行向量搜尋
 
-從圖片資料生成嵌入，然後使用[向量搜尋](https://docs.cloud.google.com/bigquery/docs/vector-search-intro?hl=zh-tw)，透過嵌入傳回相似圖片。
+從圖片資料生成嵌入，然後使用[向量搜尋](https://docs.cloud.google.com/bigquery/docs/vector-search-intro?hl=zh-tw)，透過嵌入傳回相似的圖片。
 
-在正式環境中，建議您先建立[向量索引](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_vector_index_statement)，再執行向量搜尋。向量索引可讓您更快速地執行向量搜尋，並傳回更近似的結果，但召回率會降低。
+在正式環境中，建議先建立[向量索引](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_vector_index_statement)，再執行向量搜尋。向量索引可讓您更快速地執行向量搜尋，並傳回更近似的結果，但召回率會降低。
 
 如要建立嵌入並執行向量搜尋，請按照下列步驟操作：
 
@@ -799,7 +802,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    CREATE OR REPLACE TABLE cymbal_pets.products_embedding
@@ -843,7 +846,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    SELECT *
@@ -858,7 +861,7 @@ embedding_model = bbq.ml.create_model(
 
    ### BigQuery DataFrames
 
-   試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+   在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
    如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
    詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -931,14 +934,14 @@ embedding_model = bbq.ml.create_model(
 
 ## 使用 `ObjectRef` 值陣列處理排序的多模態資料
 
-本節說明如何使用 `ObjectRef` 值陣列處理排序的多模態資料，產生使用手冊摘要。BigQuery 可使用陣列，同時分析多個非結構化檔案。
+本節說明如何使用 `ObjectRef` 值陣列處理排序的多模態資料，進而總結使用手冊。BigQuery 可使用陣列同時分析多個非結構化檔案。
 
 您將完成下列工作：
 
 1. 建立 `product_manuals` 資料表，其中包含 `Crittercuisine Pro 5000` 產品手冊的 PDF 檔案，以及該手冊各頁面的 PDF 檔案。
 2. 建立表格，將手冊對應至其區塊。完整手冊和手冊頁面分別儲存在 `ObjectRef` 資料欄中。
 3. 一併分析 `ObjectRef` 值陣列，傳回單一生成值。
-4. 分別分析 `ObjectRef` 值陣列，並傳回每個陣列值的生成值。
+4. 分別分析 `ObjectRef` 值陣列，並為每個陣列值傳回產生的值。
 
 如要使用 `ObjectRef` 值處理排序的多模態資料，請按照下列步驟操作：
 
@@ -946,7 +949,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    CREATE OR REPLACE EXTERNAL TABLE `cymbal_pets.product_manuals`
@@ -963,7 +966,7 @@ embedding_model = bbq.ml.create_model(
 
    ### BigQuery DataFrames
 
-   試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+   在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
    如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
    詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -1001,7 +1004,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    -- Extract the file and chunks into a single table.
@@ -1066,7 +1069,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    SELECT *
@@ -1075,7 +1078,7 @@ embedding_model = bbq.ml.create_model(
 
    ### BigQuery DataFrames
 
-   試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+   在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
    如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
    詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -1109,7 +1112,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    SELECT
@@ -1123,7 +1126,7 @@ embedding_model = bbq.ml.create_model(
 
    ### BigQuery DataFrames
 
-   試用這個範例前，請先按照[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)中的 BigQuery DataFrames 設定操作說明操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
+   在試用這個範例之前，請先按照「[使用 BigQuery DataFrames 的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/dataframes-quickstart?hl=zh-tw)」中的 BigQuery DataFrames 設定操作說明進行操作。詳情請參閱 [BigQuery DataFrames 參考文件](https://docs.cloud.google.com/python/docs/reference/bigframes/latest?hl=zh-tw)。
 
    如要向 BigQuery 進行驗證，請設定應用程式預設憑證。
    詳情請參閱「[為本機開發環境設定 ADC](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
@@ -1178,7 +1181,7 @@ embedding_model = bbq.ml.create_model(
 
    ### SQL
 
-   將下列內容貼到查詢編輯器，然後按一下「play\_circle 執行」：
+   將下列內容貼到查詢編輯器，然後點選「play\_circle 執行」：
 
    ```
    WITH results AS (
@@ -1268,11 +1271,11 @@ embedding_model = bbq.ml.create_model(
 2. 在左側窗格中展開專案，然後點選「資料集」。
 3. 在 `bqml_tutorial` 資料集，依序點按 more\_vert
    **「Open actions」(開啟動作) >「Delete」(刪除)**。
-4. 在「Delete dataset」(刪除資料集) 對話方塊中，按一下「Delete」(刪除) 即可確認。
+4. 在「刪除資料集」對話方塊中，點選「刪除」確認操作。
 5. 點選左側窗格中的「連線」。
-6. 針對 `cymbal_conn` 連線，依序點選more\_vert
-   **「Open actions」(開啟動作) > 「Delete」(刪除)**。
-7. 在「Delete connection」(刪除連線) 對話方塊中輸入 `delete`，然後按一下「Delete」(刪除) 確認操作。
+6. 針對 `cymbal_conn` 連線，依序點選
+   **「Open actions」>「Delete」**。more\_vert
+7. 在「Delete connection」(刪除連線) 對話方塊中輸入 `delete`，然後按一下「Delete」(刪除) 進行確認。
 
 ## 後續步驟
 
@@ -1287,11 +1290,11 @@ embedding_model = bbq.ml.create_model(
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-04 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]

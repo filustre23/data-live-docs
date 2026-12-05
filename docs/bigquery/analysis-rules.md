@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用分析規則限制資料存取權
 
@@ -745,6 +746,7 @@ CREATE OR REPLACE TABLE mydataset.StudentTable AS (
 
 * 將分析規則附加至檢視表不會產生額外費用。
 * 分析作業適用標準 [BigQuery 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw)。
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 在 BigQuery 中持續整合資料 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 在 BigQuery 中持續整合資料 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 本文說明實作可重複工作流程的原則和技術，協助您將資料變更整合至以 BigQuery 為基礎的資料倉儲 (DWH)。這些異動可能包括新資料集、新資料來源，或現有資料集的更新和變更。此外，這份文件也說明瞭這項工作的參考架構。
 
@@ -196,6 +196,7 @@ BigQuery 資料表快照是資料表 (稱為「基礎資料表」) 在特定時�
 * 如要瞭解 BigQuery 資料表快照，請參閱「[資料表快照簡介](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)」。
 * 如要進一步瞭解軟體開發的持續整合，請參閱「[開發運作技術：持續整合](https://docs.cloud.google.com/architecture/devops/devops-tech-continuous-integration?hl=zh-tw)」。
 * 如要查看更多參考架構、圖表和最佳做法，請瀏覽 [Cloud Architecture Center](https://docs.cloud.google.com/architecture?hl=zh-tw)。
+
 
 
 

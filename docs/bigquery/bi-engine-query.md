@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -9,9 +9,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 什麼是 BI Engine？
 
@@ -89,6 +90,7 @@ BigQuery (以及 BI Engine) 會將 SQL 查詢產生的查詢計畫分解為子�
 * 如要瞭解如何建立 BI Engine 預留項目，請參閱「[預留 BI Engine 容量](https://docs.cloud.google.com/bigquery/docs/bi-engine-reserve-capacity?hl=zh-tw)」。
 * 如要瞭解如何指定偏好資料表，請參閱「[BI Engine 偏好資料表](https://docs.cloud.google.com/bigquery/docs/bi-engine-preferred-tables?hl=zh-tw)」。
 * 如要瞭解 BI Engine 的使用率，請參閱「[透過 Cloud Monitoring 監控 BI Engine](https://docs.cloud.google.com/bigquery/docs/bi-engine-monitor?hl=zh-tw)」。
+
 
 
 

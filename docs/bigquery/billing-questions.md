@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 帳單問題
 
@@ -25,6 +26,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 如要變更或停用專案的計費功能，請前往Google Cloud 主控台的「Billing」(帳單) 頁面。詳情請參閱「[修改專案的帳單設定](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw)」。
 
   **注意事項：**在您停用專案的計費功能時，系統會一併停用該項專案中的所有產品資源。
+
 
 
 

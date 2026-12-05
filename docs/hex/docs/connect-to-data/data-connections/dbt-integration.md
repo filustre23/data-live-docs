@@ -1,10 +1,10 @@
 On this page
 
-# dbt Integrations
+# dbt metadata integrations
 
-Hex pulls in your metadata and semantic models from dbt, enabling analytics engineers and business users to work closer together than ever.
+Hex pulls in your metadata from dbt, enabling analytics engineers and business users to work closer together than ever.
 
-## dbt Metadata integration[​](#dbt-metadata-integration "Direct link to dbt Metadata integration")
+## Overview[​](#overview "Direct link to Overview")
 
 If you use dbt Cloud, Hex can use metadata from your [dbt](https://www.getdbt.com/) project to enrich the [Data browser](/docs/explore-data/data-browser) with additional information.
 
@@ -25,13 +25,13 @@ tip
 
 If a new table has been added to a data connection, you will need to [refresh the Data browser](/docs/explore-data/data-browser#refresh-the-data-browser) in order to see the new table.
 
-### Configure the dbt Metadata integration[​](#configure-the-dbt-metadata-integration "Direct link to Configure the dbt Metadata integration")
+## Enable dbt[​](#enable-dbt "Direct link to Enable dbt")
 
 Compatibility Notice
 
 Hex does not currently support Postgres with dbt 1.6+
 
-Each data connection can be individually configured to integrate with dbt. From the [connection settings](/docs/connect-to-data/data-connections/data-connections-introduction), you can toggle on the **dbt Metadata** integration and provide your credentials. Hex will automatically find the relevant schemas and tables as modeled in dbt.
+Each data connection can be individually configured to integrate with dbt. From the [connection settings](/docs/connect-to-data/data-connections/introduction), you can toggle on the **dbt** integration and provide your credentials. Hex will automatically find the relevant schemas and tables as modeled in dbt.
 
 **Account ID**, **Project ID** and **Environment ID** can be most easily found in the URL of the "Environment" page for your project, following this structure: `https://cloud.getdbt.com/#/accounts/<ACCOUNT_ID>/projects/<PROJECT_ID>/jobs/environments/<ENVIRONMENT_ID>/`
 
@@ -46,7 +46,7 @@ For the metadata integration, use a service token with the following permissions
 
 Hex reads dbt metadata and, for **1.5 and below**, lists jobs to find that metadata. Available permission sets depend on your dbt Cloud plan; see dbt's [service token permissions](https://docs.getdbt.com/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens).
 
-For **1.6+** connections with **Use dbt Semantic layer** enabled, also grant **Semantic Layer Only** and map the token to the appropriate Semantic Layer credentials. Follow the [Semantic layer setup instructions](#configuring-the-dbt-semantic-layer).
+For **1.6+** connections with **Use dbt Semantic layer** enabled, also grant **Semantic Layer Only** and map the token to the appropriate Semantic Layer credentials. Follow the [Semantic layer setup instructions](#enter-configuration-details).
 
 To generate a service token:
 
@@ -72,7 +72,7 @@ If you're experiencing errors, check the error message by hovering over the warn
 | Error type | Troubleshooting |
 | --- | --- |
 | No jobs found for this project | The dbt Cloud integration pulls information from jobs invoked via the dbt Cloud Scheduler. Check that at least one job in dbt Cloud has the "generate docs" checkbox enabled ([more info](https://docs.getdbt.com/docs/dbt-cloud/using-dbt-cloud/cloud-generating-documentation)), and that it has been run successfully. |
-| 401 Unauthorized | This error message often means the token provided on the connection is invalid, or does not have the correct permissions. To fix this, follow the steps in the above section on [Configuring the dbt integration](#configuring-the-dbt-integration) to create a new token. |
+| 401 Unauthorized | This error message often means the token provided on the connection is invalid, or does not have the correct permissions. To fix this, follow the steps in the above section on [Enable dbt](#enable-dbt) to create a new token. |
 | All other errors | For all other errors, first check the [dbt Cloud status page](https://status.getdbt.com/) to see if there is an active issue. Then [contact dbt support](mailto:support@getdbt.com) for more assistance. |
 
 If you receive no errors on the dbt integration but don't see any dbt data coming through to the Data browser, check that:
@@ -83,7 +83,9 @@ If you receive no errors on the dbt integration but don't see any dbt data comin
   + The job uses a command other than `dbt docs generate` (if you want to use a command that doesn't build anything in your warehouse, consider using `dbt list` or `dbt compile`)
   + The job has run successfully at least once, and docs have been produced as a result
 
-## dbt Semantic layer integration (legacy)[​](#dbt-semantic-layer-integration-legacy "Direct link to dbt Semantic layer integration (legacy)")
+
+
+## Enable dbt Semantic layer (legacy integration)[​](#enable-dbt-semantic-layer-legacy-integration "Direct link to Enable dbt Semantic layer (legacy integration)")
 
 warning
 
@@ -96,7 +98,9 @@ Hex also integrates with dbt's MetricFlow integration to unlock the [dbt Semanti
 * Redshift
 * Databricks
 
-### Configuring the dbt Semantic layer[​](#configuring-the-dbt-semantic-layer "Direct link to Configuring the dbt Semantic layer")
+
+
+### Enter configuration details[​](#enter-configuration-details "Direct link to Enter configuration details")
 
 To turn on the dbt Semantic layer for your data connection:
 
@@ -139,12 +143,12 @@ Note that this will **not** populate other information about your dbt project, l
 
 #### On this page
 
-* [dbt Metadata integration](#dbt-metadata-integration)
-  + [Configure the dbt Metadata integration](#configure-the-dbt-metadata-integration)
+* [Overview](#overview)
+* [Enable dbt](#enable-dbt)
   + [Supported connection types](#supported-connection-types)
   + [Troubleshooting](#troubleshooting)
-* [dbt Semantic layer integration (legacy)](#dbt-semantic-layer-integration-legacy)
-  + [Configuring the dbt Semantic layer](#configuring-the-dbt-semantic-layer)
+* [Enable dbt Semantic layer (legacy integration)](#enable-dbt-semantic-layer-legacy-integration)
+  + [Enter configuration details](#enter-configuration-details)
   + [Migrating from dbt's legacy semantic layer](#migrating-from-dbts-legacy-semantic-layer)
   + [Known limitations when using v1.6+ dbt Semantic layer](#known-limitations-when-using-v16-dbt-semantic-layer)
 * [FAQs](#faqs)

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將資料表資料匯出至 Cloud Storage
 
@@ -36,7 +37,8 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 除非您使用 [`EXPORT DATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement) 陳述式，並在 `query_statement` 中指定 `ORDER BY` 子句，否則無法保證匯出的資料表資料順序。匯出至多個檔案時，所有產生的檔案都會保留全域排序序列。
 * BigQuery 不支援在初始雙斜線後方包含多個連續斜線的 Cloud Storage 資源路徑。Cloud Storage 物件名稱可以包含多個連續斜線 (「/」) 字元。不過，BigQuery 會將多個連續斜線轉換為單一斜線。舉例來說，下列資源路徑雖然在 Cloud Storage 中有效，但在 BigQuery 中無法運作：`gs://bucket/my//object//name`。
 * 在擷取工作執行期間，載入 BigQuery 的任何新資料都不會納入該擷取工作。您必須建立新的擷取工作，才能匯出新資料。
-* Cloud Storage [世代編號](https://docs.cloud.google.com/storage/docs/metadata?hl=zh-tw#generation-number)在匯出過程中可能會變更一或多次。如果要在匯出後立即對新的 Cloud Storage 物件執行工作，請勿指定世代編號。
+* 即使 `overwrite` 選項設為 `false`，Cloud Storage 物件[產生編號](https://docs.cloud.google.com/storage/docs/metadata?hl=zh-tw#generation-number)仍可能在匯出期間或匯出後不久變更。請勿在匯出後立即固定世代編號。詳情請參閱「[物件世代編號和覆寫](#object-overwrites)」。
+* `EXPORT DATA` 陳述式和擷取工作不會建立完成標記檔案，例如 `_SUCCESS` 或資訊清單檔案。如果匯出工作失敗，BigQuery 會捨棄進行中的 shard 上傳作業，但已在 Cloud Storage 中完成的 shard 仍會保留在 bucket 中。
 
 ## 事前準備
 
@@ -928,6 +930,99 @@ extract_job = client.extract_table(
 extract_job.result()  # Waits for job to complete.
 ```
 
+## 設定一次寫入匯出作業，並加上暫存前置字串
+
+如果下游消費者需要嚴格的一次寫入不變性、單次觸發物件建立觸發條件或完成標記，請在暫存前置字元後方隔離 BigQuery Export。您可以使用 Managed Service for Apache Airflow 等工作流程服務，或使用自己的自動化調度管理指令碼，自動調度管理這個從暫存到傳出的升級模式。詳情請參閱「[Managed Airflow 總覽](https://docs.cloud.google.com/composer/docs/latest/composer-overview?hl=zh-tw)」。
+
+### 物件產生編號和覆寫
+
+為避免工作站速度緩慢導致匯出作業停滯，BigQuery 會使用內部落後者緩解機制，搭配推測性備份工作。如果較慢的工作站進入最終 Cloud Storage 物件完成步驟，而取消作業尚未生效，則該工作站可能會在完成後覆寫 shard。在 [`EXPORT DATA`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/export-statements?hl=zh-tw#export_data_statement) 陳述式中，如果 `overwrite` 選項設為 `false`，BigQuery 會在寫入 shard 前檢查目的地前置字串一次。這項初始檢查可防止覆寫先前工作的檔案，但無法防止工作內備份任務覆寫 shard 檔案。
+
+由於 Cloud Storage 物件替換是不可分割的，且未完成的寫入作業會遭到捨棄，因此工作成功時，匯出的檔案仍會保持完整且可讀取。如果是確定性單階段匯出，延遲覆寫會寫入相等資料。不過，嵌入個別檔案中繼資料的格式 (例如 Avro 同步標記)，在位元組和核對和方面仍可能有所不同。多階段查詢或使用非確定性函式 (例如 `RAND()` 或 `GENERATE_UUID()`) 的查詢，不保證會產生等效資料。
+
+延遲覆寫會變更 Cloud Storage 物件[產生編號](https://docs.cloud.google.com/storage/docs/metadata?hl=zh-tw#generation-number)，並可能觸發重複的 `storage.objects.create` 稽核記錄項目或 `OBJECT_FINALIZE` 通知。匯出後立即讀取匯出的物件時，請勿固定世代編號。為避免下游消費者受到延遲覆寫的影響，請使用下列各節中的「從暫存到傳出」工作流程。
+
+### 宣傳匯出的檔案
+
+如要安全地推送匯出的檔案，請將 shard 寫入暫存前置字串、複製到傳出前置字串、建立完成標記，並設定下游觸發條件。這些步驟中的 `staging/` 和 `outbound/` 前置字串，是 Cloud Storage bucket 中的物件前置字串範例。
+
+1. 如要將匯出的 shard 寫入每個工作嘗試的專屬暫存前置字串，並將 `overwrite` 選項設為 `false`，請執行下列 `EXPORT DATA` 陳述式：
+
+   ```
+   EXPORT DATA
+     OPTIONS (
+       uri = 'gs://BUCKET/staging/RUN_ID/data_*.csv',
+       format = 'CSV',
+       overwrite = false)
+   AS (
+     SELECT *
+     FROM DATASET.TABLE
+   );
+   ```
+
+   更改下列內容：
+
+   * BUCKET：Cloud Storage bucket 的名稱。
+   * RUN\_ID：每次管道嘗試的專屬 ID，例如工作流程執行 ID 和重試次數。
+   * DATASET：來源 BigQuery 資料集的名稱。
+   * TABLE：來源 BigQuery 資料表的名稱。
+
+   匯出至每次嘗試的暫存前置字串，可將外送前置字串與工作內備份任務隔離。如果將 `overwrite` 選項設為 `false`，內部查詢重試或意外重複使用前置字元會立即失敗，而不會混合多次嘗試的檔案。
+2. 匯出工作成功後，請將物件從 `staging/RUN_ID/` 前置字串複製到相同 Cloud Storage bucket 中的 `outbound/RUN_ID/` 前置字串。您可以使用 Google Cloud CLI、Cloud Storage JSON API `objects.rewrite` 方法或 Apache Airflow `GCSToGCSOperator` 轉移運算子複製物件。例如，使用 [`gcloud storage cp` 指令](https://docs.cloud.google.com/sdk/gcloud/reference/storage/cp?hl=zh-tw)：
+
+   ```
+   gcloud storage cp \
+       --if-generation-match=0 \
+       'gs://BUCKET/staging/RUN_ID/*' \
+       gs://BUCKET/outbound/RUN_ID/
+   ```
+
+   在同一個 bucket 內複製時，系統會執行伺服器端重寫，而非透過自動調度管理工具 worker 串流資料。
+   在同一個 bucket 內重寫不會產生網路輸出費用，但須支付標準 Cloud Storage A 級作業費用。
+   複製物件時，請注意下列事項：
+
+   * 從 `staging/` 前置字元複製時，請勿固定來源產生編號，因為延遲的備份工作可能會變更來源產生編號。
+   * 如要在 `outbound/` 前置字元中強制執行一次寫入建立作業，請視需要將 `--if-generation-match` 旗標或 `ifGenerationMatch` 查詢參數設為 `0`。如果重試部分失敗的複製作業，並使用相同的 `outbound/RUN_ID/` 前置字元，現有的 shard 會傳回 HTTP `412 Precondition Failed` 狀態碼。請處理該狀態碼、重試並使用不重複的輸出前置字串，或使用 `--no-clobber` 旗標 (而非 `--if-generation-match` 旗標) 略過已複製的 shard。
+   * 如果您使用 Apache Airflow `GCSToGCSOperator` 轉移運算子，該運算子不會公開 `ifGenerationMatch` 查詢參數。請將 `move_object` 參數設為 `False`，讓物件生命週期管理功能處理暫存清除作業。
+
+   詳情請參閱「[複製物件](https://docs.cloud.google.com/storage/docs/copying-renaming-moving-objects?hl=zh-tw#copy)」、「[`Objects: rewrite`](https://docs.cloud.google.com/storage/docs/json_api/v1/objects/rewrite?hl=zh-tw)」和「[世代比對前置條件中的 `0` 值](https://docs.cloud.google.com/storage/docs/request-preconditions?hl=zh-tw#special-case)」。
+3. `outbound/RUN_ID/` 前置字串的所有複製作業完成後，請在該前置字串或專屬 `markers/` 前置字串中建立 `_SUCCESS` 或 `manifest.json` 標記檔案。請勿將標記檔案寫入原始 `EXPORT DATA` 目的地前置字串，因為延遲的備份工作可能會在之後覆寫 shard。
+4. 請僅將下游觸發條件 (例如 Cloud Storage Pub/Sub 通知) 附加至 `outbound/` 前置字元或專用標記前置字元。Cloud Storage 通知設定和 Pub/Sub 訂閱項目篩選器會依前置字串比對，而非檔案名稱後置字串。如要只在完成時觸發通知，請將標記檔案寫入專屬前置字元，例如 `markers/` 前置字元。或者，您也可以將通知附加至 `outbound/` 前置字元，並在下游消費者的 `objectId` 屬性中篩選標記檔案名稱。詳情請參閱「[Cloud Storage 的 Pub/Sub 通知](https://docs.cloud.google.com/storage/docs/pubsub-notifications?hl=zh-tw)」。
+
+### 自動清理暫存區
+
+請在 bucket 上設定一次[物件生命週期管理](https://docs.cloud.google.com/storage/docs/lifecycle?hl=zh-tw)`Delete`規則，而不是只依賴複製後立即刪除。如果立即刪除暫存檔案，延遲的備份工作可能會在 `staging/` 前置字元下重新建立孤立的 shard 檔案。
+
+1. 儲存名為 `staging-lifecycle.json` 的生命週期設定檔，在 1 天後刪除前置字串為 `staging/` 的物件。如果 bucket 已有生命週期規則，請將這項規則合併至現有設定，因為更新 bucket 會取代現有規則：
+
+   ```
+   {
+     "lifecycle": {
+       "rule": [
+         {
+           "action": {"type": "Delete"},
+           "condition": {
+             "age": 1,
+             "matchesPrefix": ["staging/"]
+           }
+         }
+       ]
+     }
+   }
+   ```
+2. 使用 [`gcloud storage buckets update` 指令](https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/update?hl=zh-tw)，將生命週期設定套用至 bucket：
+
+   ```
+   gcloud storage buckets update gs://BUCKET \
+       --lifecycle-file=staging-lifecycle.json
+   ```
+
+   詳情請參閱「[設定 bucket 的生命週期](https://docs.cloud.google.com/storage/docs/managing-lifecycles?hl=zh-tw#set)」。
+
+### 監控匯出的物件
+
+實作暫存至輸出模式後，BigQuery worker 就不會寫入 `outbound/` 前置字元。請避免在 Cloud Logging 中，針對 `staging/` 前置字元的重複 `storage.objects.create` 稽核記錄項目發出警告，因為正常的備份工作會觸發偽陽性。只有在不使用暫存前置字串直接匯出時，或在 `outbound/` 前置字串上進行選用稽核檢查時，才監控重複的 `storage.objects.create` 項目。如要記錄 `storage.objects.create` 項目，請啟用 Cloud Storage 的 `DATA_WRITE` 資料存取稽核記錄，因為資料存取稽核記錄預設為停用。詳情請參閱「[啟用稽核記錄](https://docs.cloud.google.com/storage/docs/audit-logging?hl=zh-tw#settings)」。
+
 ## 用途範例
 
 這個範例說明如何將資料匯出至 Cloud Storage。
@@ -955,4 +1050,178 @@ extract_job.result()  # Waits for job to complete.
 ```
 SELECT
   sum(case  when job_type="QUERY" then 1 else 0 end) as QRY_CNT,
+  sum(case  when job_type="LOAD" then 1 else 0 end) as LOAD_CNT,
+  sum(case  when job_type="EXTRACT" then 1 else 0 end) as EXT_CNT,
+  sum(case  when job_type="COPY" then 1 else 0 end) as CPY_CNT
+FROM `region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+WHERE date(creation_time)= CURRENT_DATE()
 ```
+
+您可以設定 [Cloud Monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring?hl=zh-tw) 警告政策，監控匯出的位元組數。
+
+1. 前往 Google Cloud 控制台的 *notifications*「Alerting」(警告) 頁面：
+
+   [前往「Alerting」(警告)](https://console.cloud.google.com/monitoring/alerting?hl=zh-tw)
+
+   如果您是使用搜尋列尋找這個頁面，請選取子標題為「Monitoring」的結果。
+2. 在「Alerting」(警告) 頁面中，按一下「Create Policy」(建立政策)。
+3. 在「Policy configuration mode」(政策設定模式) 下方，選取「Code editor (MQL or PromQL)」(程式碼編輯器 (MQL 或 PromQL))。
+4. 在「PromQL」**PromQL**查詢編輯器中，輸入下列查詢：
+
+   ```
+   (
+     sum by (project_id, quota_metric, location) (increase({"serviceruntime.googleapis.com/quota/rate/net_usage", monitored_resource="consumer_quota", service="bigquery.googleapis.com"}[1m]))
+     /
+     max by (project_id, quota_metric, location) ({"serviceruntime.googleapis.com/quota/limit", monitored_resource="consumer_quota", service="bigquery.googleapis.com", limit_name="ExtractBytesPerDay"})
+   ) > 0.01
+   ```
+
+   如果未啟用「自動執行」，請點選「執行查詢」。
+5. 設定其餘警告，然後點選「建立政策」。
+
+如需建立 PromQL 警告政策的詳細步驟，請參閱「[建立 PromQL 警告政策 (控制台)](https://docs.cloud.google.com/monitoring/promql/create-promql-alerts-console?hl=zh-tw)」。
+
+## 疑難排解
+
+診斷及排解擷取工作的問題。
+
+### 使用 Logs Explorer 診斷問題
+
+如要診斷擷取工作的問題，您可以使用 [Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface?hl=zh-tw) 查看特定擷取工作的記錄，並找出可能發生的錯誤。下列 Logs Explorer 篩選器會傳回擷取工作的相關資訊：
+
+```
+resource.type="bigquery_resource"
+protoPayload.methodName="jobservice.insert"
+(protoPayload.serviceData.jobInsertRequest.resource.jobConfiguration.query.query=~"EXPORT" OR
+protoPayload.serviceData.jobCompletedEvent.eventName="extract_job_completed" OR
+protoPayload.serviceData.jobCompletedEvent.job.jobConfiguration.query.query=~"EXPORT")
+```
+
+### 超過每日擷取位元組配額錯誤
+
+如果擷取作業超出專案預設的每日 50 TiB 上限，BigQuery 就會傳回這項錯誤。如要進一步瞭解擷取工作的限制，請參閱「[擷取工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#export_jobs)」。
+
+**錯誤訊息**
+
+```
+Your usage exceeded quota for ExtractBytesPerDay
+```
+
+#### 診斷
+
+如果匯出的資料表大於 50 TiB，匯出作業會因[超過擷取限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#export_jobs)而失敗。如要[匯出特定資料表分區的資料表資料](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw#export_table_data)，可以使用[分區修飾符](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw#partition_decorators)，找出要匯出的分區。
+
+如要收集最近幾天的匯出資料用量，可以嘗試下列做法：
+
+* [查看專案配額](https://docs.cloud.google.com/docs/quotas/view-manage?hl=zh-tw#view_project_quotas)時，可使用 `Name: Extract bytes per day` 或 `Metric: bigquery.googleapis.com/quota/extract/bytes` 等篩選條件，並搭配「顯示用量」圖表，查看幾天內的用量趨勢。
+* 或者，您也可以查詢 [`INFORMATION_SCHEMA.JOBS_BY_PROJECT`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)，查看幾天內的擷取位元組總數。舉例來說，下列查詢會傳回過去七天內 `EXTRACT` 工作每日處理的總位元組數。
+
+  ```
+  SELECT
+  TIMESTAMP_TRUNC(creation_time, DAY) AS day,
+  SUM ( total_bytes_processed ) / POW(1024, 3) AS total_gibibytes_processed
+  FROM
+  `region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+  WHERE
+  creation_time BETWEEN TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND CURRENT_TIMESTAMP()
+  AND job_type = "EXTRACT"
+  GROUP BY 1
+  ORDER BY 2 DESC
+  ```
+* 接著，您可以找出耗用位元組數超出預期的特定工作，進一步縮小結果範圍。以下範例會傳回過去七天內，處理超過 100 GB 資料的前 100 項 `EXTRACT` 工作。
+
+  ```
+  SELECT
+  creation_time,
+  job_id,
+  total_bytes_processed/POW(1024, 3) AS total_gigabytes_processed
+  FROM
+  `region-REGION_NAME`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+  WHERE
+  creation_time BETWEEN TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND CURRENT_TIMESTAMP()
+  AND job_type="EXTRACT"
+  AND total_bytes_processed > (POW(1024, 3) * 100)
+  ORDER BY
+  total_bytes_processed DESC
+  LIMIT 100
+  ```
+
+您也可以使用[工作探索工具](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer?hl=zh-tw)，並搭配 `Bytes processed more than` 等篩選器，篩選出指定時間範圍內處理量較高的工作。
+
+#### 解析度
+
+解決這項配額錯誤的方法之一，是建立運算單元[預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)，並將專案[指派](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)至具有 `PIPELINE` 工作類型的預留項目。這種方法使用專屬預留項目，而非免費的共用運算單元集區，因此可以略過限制檢查。如有需要，您可以刪除預留項目，以便日後使用共用運算單元集區。
+
+如要瞭解如何匯出*超過* 50 TiB 的資料，請參閱「[擷取工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#export_jobs)」中的附註部分。
+
+### 巢狀結構定義錯誤，無法匯出
+
+如果嘗試將含有巢狀或重複欄位 (例如 `STRUCT` 或 `ARRAY` 資料類型) 的資料表匯出為平面檔案格式 (例如 CSV 或以換行符號分隔的 JSON)，就會發生這項錯誤。
+
+**錯誤訊息**
+
+```
+Failed to export: Operation cannot be performed on a nested schema. Field: [COLUMN_NAME]
+```
+
+發生這項錯誤的原因是 CSV 等平面檔格式無法代表階層式或多值資料。BigQuery 匯出作業需要您先*扁平化*或轉換這類複雜資料，將其轉換為表格結構，才能以平面檔格式寫入。在這種情況下，COLUMN\_NAME 是指含有[巢狀或重複欄位](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-nested?hl=zh-tw)的資料欄，必須先扁平化或轉換，才能匯出資料。
+
+**解決方式**
+
+視來源結構定義而定，您可以透過多種方法簡化結構定義，以便匯出。
+
+以下範例顯示含有巢狀 `STRUCT` 欄位的結構定義，以及將這些欄位扁平化以便匯出的查詢。在範例中，由於 `user_details` 欄中的巢狀欄位，匯出查詢失敗。您可以使用建議的修正方式，將檔案結構扁平化為 `user_details.name` 和 `user_details.email` 兩欄。
+
+```
+  -- Schema example:
+  root
+    ├── id (INTEGER)
+    ├── user_details (RECORD / STRUCT, NULLABLE)
+    │   ├── name (STRING)
+    │   └── email (STRING)
+    └── created_at (TIMESTAMP)
+
+  -- Export query:
+  SELECT * FROM my_dataset.my_table;
+
+  -- Suggested fix:
+  SELECT
+      id,
+      user_details.name AS user_name,
+      user_details.email AS user_email,
+      created_at
+  FROM
+      my_dataset.my_table;
+```
+
+以下範例顯示含有重複 `ARRAY` 欄位的結構定義，以及將這些欄位扁平化以便匯出的查詢。在範例中，匯出查詢失敗，因為 `line_items` 欄中有重複欄位。您可以使用建議的修正方式，透過 `UNNEST()` 運算子將陣列元素轉換為個別資料列。
+
+```
+  -- Schema example:
+  root
+    ├── order_id (STRING)
+    ├── customer_name (STRING)
+    └── line_items (REPEATED / ARRAY of RECORD/STRUCT, NULLABLE)
+        ├── product_id (STRING)
+        └── quantity (INTEGER)
+
+
+  -- Export query:
+  SELECT * FROM my_dataset.my_orders_table;
+
+  -- Suggested fix:
+  SELECT
+      t.order_id,
+      t.customer_name,
+      item.product_id,
+      item.quantity
+  FROM
+      my_dataset.my_orders_table AS t
+  LEFT JOIN
+      UNNEST(t.line_items) AS item
+  ;
+```
+
+或者，如果您只需要將陣列 (例如 `ARRAY<STRING>`) 表示為 CSV 檔案中的單一字串欄，可以使用 `ARRAY_TO_STRING()`。
+
+`ARRAY_TO_STRING()` 會將興趣陣列的所有元素串連成單一字串，並以半形逗號分隔。如果每個陣列元素的確切結構對匯出作業不重要，這項轉換就非常實用。

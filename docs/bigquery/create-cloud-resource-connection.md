@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立及設定 Cloud 資源連結
 
@@ -650,6 +651,7 @@ public class ShareConnection {
 * 瞭解[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)和[建立方式](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)。
 * 瞭解如何[實作遠端函式](https://docs.cloud.google.com/bigquery/docs/remote-functions?hl=zh-tw)。
 * 瞭解如何[建立 Spanner 外部資料集](https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets?hl=zh-tw#create_an_external_dataset)。
+
 
 
 

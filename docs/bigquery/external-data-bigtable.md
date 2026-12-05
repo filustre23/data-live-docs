@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -348,6 +349,7 @@ CREATE OR REPLACE EXTERNAL TABLE project.dataset.table
     FROM
       project.dataset.table;
 ```
+
 
 
 

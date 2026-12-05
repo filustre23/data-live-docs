@@ -12,7 +12,7 @@ To learn more about Snowpark, visit the [Snowpark Developer Guide](https://docs.
 
 ## Enable Snowpark[​](#enable-snowpark "Direct link to Enable Snowpark")
 
-Snowpark can be enabled on both workspace and project-level [Data connections](/docs/connect-to-data/data-connections/data-connections-introduction). To enable Snowpark on a Workspace Data connection, a Hex Admin will need to update the connection via the **Data sources** page of the Admin settings. To enable Snowpark in a project data connection, navigate to the **Data sources** tab in the left sidebar of the project, locate the data connection for which you'd like to enable Snowpark, and select **Edit** from its 3-dot menu.
+Snowpark can be enabled on both workspace and project-level [Data connections](/docs/connect-to-data/data-connections/introduction). To enable Snowpark on a Workspace Data connection, a Hex Admin will need to update the connection via the **Data sources** page of the Admin settings. To enable Snowpark in a project data connection, navigate to the **Data sources** tab in the left sidebar of the project, locate the data connection for which you'd like to enable Snowpark, and select **Edit** from its 3-dot menu.
 
 In the Snowflake Data connection's settings, scroll to the **Integrations** section, and toggle on **Snowpark**.
 

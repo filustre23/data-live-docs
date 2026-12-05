@@ -105,7 +105,7 @@ info
 Using the MCP, external agents can:
 
 * **Use your workspace context**, including workspace guides, semantic models, table schemas, and existing projects
-* **Build 4.0 projects** on your workspace's [data connections](/docs/connect-to-data/data-connections/data-connections-introduction)
+* **Build 4.0 projects** on your workspace's [data connections](/docs/connect-to-data/data-connections/introduction)
 * **Check their work** by running queries and previewing the app before it's shared
 * **Publish apps** that others open in Hex, with your workspace's permissions
 * **Bring existing work into Hex**, such as rebuilding a dashboard created in Claude as a 4.0 project

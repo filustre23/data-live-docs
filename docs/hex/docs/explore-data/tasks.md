@@ -88,7 +88,7 @@ Because Tasks are single-player (see [Permissions](#permissions)), this view is 
 
 Tasks themselves are single-player: only the user who created a Task can view and edit the configuration of the Task. The Threads produced by Tasks follow the same [sharing model as any other Thread](/docs/explore-data/threads#sharing): they can be shared with individual users, groups, or the entire workspace, and recipients can fully interact with them — including exploring from results — but additional prompts can only be sent by the original Task creator.
 
-Notification recipients need at least [Can view results](/docs/connect-to-data/data-connections/data-connections-introduction#can-view-results) access on the underlying data connections used in the Thread to open it in Hex.
+Notification recipients need at least [Can view results](/docs/connect-to-data/data-connections/introduction#can-view-results) access on the underlying data connections used in the Thread to open it in Hex.
 
 ## OAuth and Tasks[​](#oauth-and-tasks "Direct link to OAuth and Tasks")
 

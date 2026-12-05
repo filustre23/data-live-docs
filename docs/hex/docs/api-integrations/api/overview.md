@@ -82,7 +82,7 @@ Initially designed to run published Hex projects with specific inputs—enabling
 
 * **Users** and their roles
 * **Groups** and access controls
-* **Data connections** and credentials (for [Tier 1](/docs/connect-to-data/data-connections/data-connections-introduction#tier-1) connectors)
+* **Data connections** and credentials (for [Tier 1](/docs/connect-to-data/data-connections/introduction#tier-1) connectors)
 * **Threads** and their metadata
 
 This expanded API surface allows teams to automate administration, enforce governance, and integrate Hex more deeply into existing systems. You can find the full reference documentation for the Hex API [here](/docs/api-integrations/api/reference).
@@ -351,7 +351,7 @@ To rotate secrets (e.g., passwords, service accounts), use the [`EditDataConnect
 
 info
 
-This is only applicable for [Tier 1](/docs/connect-to-data/data-connections/data-connections-introduction#tier-1) data connectors.
+This is only applicable for [Tier 1](/docs/connect-to-data/data-connections/introduction#tier-1) data connectors.
 
 #### Step 1: Get data connection ID[​](#step-1-get-data-connection-id "Direct link to Step 1: Get data connection ID")
 

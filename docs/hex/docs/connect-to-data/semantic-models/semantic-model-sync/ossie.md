@@ -2,13 +2,14 @@ On this page
 
 # Syncing from Apache Ossie
 
-Apache Ossie is an open, vendor-neutral specification for defining semantic models in YAML. For more information, see [the documentation](https://ossie.apache.org/).
+[Apache Ossie](https://ossie.apache.org/) is an open, vendor-neutral specification for defining semantic models in YAML.
 
 info
 
 * Available on the Team and Enterprise [plans](https://hex.tech/pricing/).
 * Requires the [Hex CLI](/docs/api-integrations/cli#installation) and a [workspace token](/docs/api-integrations/api/overview#workspace-tokens) to sync.
-* **Ossie support is in Alpha.** Use the [Hex CLI](/docs/api-integrations/cli), locally or in CI, to convert and sync Ossie files with [Context Sync](/docs/agent-management/context-management/context-sync). Conversion commands, flags, and supported Ossie features are subject to change.
+
+Use the [Hex CLI](/docs/api-integrations/cli), locally or in CI, to convert and sync Ossie semantic model files with [Hex Context Sync](/docs/agent-management/context-management/context-sync).
 
 ## Concepts[​](#concepts "Direct link to Concepts")
 
@@ -26,12 +27,12 @@ To effectively leverage your Ossie models within Hex, check how key concepts tra
 
 To get started, you need an Ossie semantic model document, such as `my-semantic-model.ossie.yaml`. For dbt projects, the Hex CLI can convert a semantic manifest to Hex through Ossie in one command; see [dbt conversion](#dbt). For other formats, the Ossie project maintains [reference converters](https://github.com/apache/ossie-converters) that you can use to create an Ossie document first.
 
-The converter expects a single Ossie document that follows the [`0.2.0.dev0` specification](https://github.com/apache/ossie/blob/main/core-spec/spec.md).
+The converter expects a single Ossie document that follows the [latest specification](https://github.com/apache/ossie/blob/main/core-spec/spec.md) (`0.3.0.dev0`).
 
 my-semantic-model.ossie.yaml
 
 ```
-version: 0.2.0.dev0
+version: 0.3.0.dev0
 
 
 
@@ -75,15 +76,7 @@ expression:
 
 
 
-dialects:
-
-
-
-- dialect: ANSI_SQL
-
-
-
-expression: opportunity_id
+sql: opportunity_id
 
 
 
@@ -99,15 +92,7 @@ expression:
 
 
 
-dialects:
-
-
-
-- dialect: ANSI_SQL
-
-
-
-expression: account_id
+sql: account_id
 
 
 
@@ -119,27 +104,11 @@ datatype: Date
 
 
 
-dimension:
-
-
-
-is_time: true
-
-
-
 expression:
 
 
 
-dialects:
-
-
-
-- dialect: ANSI_SQL
-
-
-
-expression: created_date
+sql: created_date
 
 
 
@@ -175,15 +144,7 @@ expression:
 
 
 
-dialects:
-
-
-
-- dialect: ANSI_SQL
-
-
-
-expression: account_id
+sql: account_id
 
 
 
@@ -199,15 +160,7 @@ expression:
 
 
 
-dialects:
-
-
-
-- dialect: ANSI_SQL
-
-
-
-expression: account_name
+sql: account_name
 
 
 
@@ -259,20 +212,12 @@ expression:
 
 
 
-dialects:
-
-
-
-- dialect: ANSI_SQL
-
-
-
-expression: COUNT(DISTINCT opportunities.opportunity_id)
+sql: COUNT(DISTINCT opportunities.opportunity_id)
 ```
 
 Before converting, check that:
 
-* **The document uses `version: 0.2.0.dev0`.** Earlier Ossie snapshots wrap models in a top-level `semantic_model:` list and declare a top-level `dialects:` key. Both cause an `Invalid Ossie document` error. See [Migrating earlier document shapes](https://github.com/apache/ossie/blob/main/core-spec/spec.md#migrating-earlier-document-shapes) to update older files.
+* **The document uses `version: 0.3.0.dev0`.** Breaking changes between versions can cause an `Invalid Ossie document` error. See [Migrating earlier document shapes](https://github.com/apache/ossie/blob/main/core-spec/spec.md#migrating-earlier-document-shapes) to update older files.
 * **Every field and metric has a `datatype`.** Supported values are `String`, `Integer`, `Decimal`, `Float`, `Boolean`, `Date`, `Time`, `DateTime`, `DateTimeTz`, and `Opaque`. Without datatype annotations, the conversion succeeds with warnings and falls back to default types.
 * **Metric expressions reference fields defined on a dataset, not raw warehouse columns.** References to undefined fields are reported as errors and the affected measures are skipped.
 
@@ -418,312 +363,7 @@ Hex also provides support for some vendor-specific conversion paths.
 
 ### dbt[​](#dbt "Direct link to dbt")
 
-Use the Hex CLI to convert a dbt semantic manifest to Hex through Ossie. Your project can use either the legacy or latest dbt Semantic Layer YAML specification. The example below uses the [dbt 1.12+ syntax](https://docs.getdbt.com/docs/build/semantic-models).
-
-The examples below assume you run commands from your dbt project root (the directory containing `dbt_project.yml`) and use the default `target/` output directory. If your dbt project is elsewhere, pass `--project-dir <path>` to `dbt parse`. If you use a different output directory, set `--target-path <path>` as needed. Adjust the converter's `--input` path and the Context Sync `path` to match the generated manifest's location; Context Sync paths are relative to `hex_context.config.yaml`.
-
-#### Prepare the dbt project[​](#prepare-the-dbt-project "Direct link to Prepare the dbt project")
-
-Add datatype annotations to your dbt models to preserve the types of the underlying values during conversion.
-
-* In the latest specification (dbt 1.12+ syntax), set `entity.config.meta.ossie.datatype` or `dimension.config.meta.ossie.datatype` inside each column, and `config.meta.ossie.datatype` on each metric.
-* In the legacy specification, set `config.meta.ossie.datatype` on each entity, dimension, measure, and metric.
-
-Valid datatype values are `String`, `Integer`, `Decimal`, `Float`, `Boolean`, `Date`, `Time`, `DateTime`, `DateTimeTz`, and `Opaque`, as defined in the [Ossie specification](https://github.com/apache/ossie/blob/main/core-spec/spec.md#data-types).
-
-Your project must also have a [configured time spine](https://docs.getdbt.com/docs/build/metricflow-time-spine). The example below assumes an existing SQL model named `opportunities` that exposes `opportunity_id`, `created_date`, and `arr`.
-
-models/opportunities.yaml
-
-```
-version: 2
-
-
-
-models:
-
-
-
-- name: opportunities
-
-
-
-description: Sales opportunities
-
-
-
-config:
-
-
-
-alias: DIM_OPPORTUNITIES
-
-
-
-semantic_model:
-
-
-
-enabled: true
-
-
-
-agg_time_dimension: created_date
-
-
-
-columns:
-
-
-
-- name: opportunity_id
-
-
-
-description: A uuid for the opportunity
-
-
-
-entity:
-
-
-
-name: opportunity_id
-
-
-
-type: primary
-
-
-
-description: A uuid for the opportunity
-
-
-
-config:
-
-
-
-meta:
-
-
-
-ossie:
-
-
-
-datatype: String
-
-
-
-- name: created_date
-
-
-
-description: Date the opportunity was created
-
-
-
-dimension:
-
-
-
-type: time
-
-
-
-config:
-
-
-
-meta:
-
-
-
-ossie:
-
-
-
-datatype: Date
-
-
-
-granularity: day
-
-
-
-- name: arr
-
-
-
-description: Annual recurring revenue attributed to the opportunity
-
-
-
-dimension:
-
-
-
-type: categorical
-
-
-
-config:
-
-
-
-meta:
-
-
-
-ossie:
-
-
-
-datatype: Float
-
-
-
-metrics:
-
-
-
-- name: opportunity_count
-
-
-
-description: Count of unique opportunities
-
-
-
-label: Opportunity count
-
-
-
-type: simple
-
-
-
-config:
-
-
-
-meta:
-
-
-
-ossie:
-
-
-
-datatype: Integer
-
-
-
-agg: count_distinct
-
-
-
-expr: opportunity_id
-
-
-
-- name: opportunity_arr_average
-
-
-
-description: The average opportunity ARR
-
-
-
-label: Opportunity ARR average
-
-
-
-type: simple
-
-
-
-config:
-
-
-
-meta:
-
-
-
-ossie:
-
-
-
-datatype: Float
-
-
-
-agg: average
-
-
-
-expr: arr
-```
-
-#### Convert the dbt project[​](#convert-the-dbt-project "Direct link to Convert the dbt project")
-
-The dbt to Ossie converter expects a dbt semantic manifest as the input. Run `dbt parse` to generate the manifest. Then run `hex context semantic-project convert`, declaring the manifest as the input and a local folder as the output:
-
-```
-dbt parse
-
-
-
-hex context semantic-project convert \
-
-
-
---from dbt \
-
-
-
---to hex \
-
-
-
---input ./target/semantic_manifest.json \
-
-
-
---output ./tmp
-```
-
-#### Convert during Context Sync[​](#convert-during-context-sync "Direct link to Convert during Context Sync")
-
-After reviewing a local conversion, configure [Context Sync](/docs/agent-management/context-management/context-sync) to convert the dbt semantic manifest during preview. [Create a Hex semantic project](/docs/connect-to-data/semantic-models/semantic-authoring/semantic-authoring-overview#create-a-semantic-project), then add an entry to `semanticProjects` in `hex_context.config.yaml`. Set `path` to the manifest file and `convert.from` to `dbt`:
-
-hex\_context.config.yaml
-
-```
-semanticProjects:
-
-
-
-- id: <semantic-project-uuid>
-
-
-
-path: ./target/semantic_manifest.json
-
-
-
-convert:
-
-
-
-from: dbt
-```
-
-An explicitly configured dbt conversion input can be ignored by Git, so you can point directly at the generated manifest in dbt's `target/` directory. The manifest must still be inside the configuration file's Git repository. For this example, place the context configuration file at your dbt project root.
-
-Context Sync doesn't run `dbt parse`; run it to regenerate the manifest before each preview, including in CI. Follow the [preview and publish instructions](#preview-and-publish) or the [CI setup instructions](#sync-automatically-in-ci) using this configuration.
+See our [dbt conversion guide](/docs/connect-to-data/semantic-models/semantic-model-sync/dbt-metricflow#convert-your-project) for step-by-step instructions on converting dbt Semantic Layer MetricFlow definitions to Hex with Apache Ossie.
 
 #### On this page
 

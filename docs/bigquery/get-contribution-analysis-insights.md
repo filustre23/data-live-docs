@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用可相加的指標，從貢獻分析模型取得資料洞察
 
@@ -229,6 +230,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
    [前往「Manage resources」(管理資源)](https://console.cloud.google.com/iam-admin/projects?hl=zh-tw)
 2. 在專案清單中選取要刪除的專案，然後點選「Delete」(刪除)。
 3. 在對話方塊中輸入專案 ID，然後按一下 [Shut down] (關閉) 以刪除專案。
+
 
 
 

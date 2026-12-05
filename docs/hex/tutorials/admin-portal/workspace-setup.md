@@ -54,7 +54,7 @@ Do you have some data sources whose access needs to be highly restricted?
 
 For example: At Hex, our data team has an unfettered connection to our Snowflake warehouse. However, the vast majority of our team only uses a more-curated Snowflake connection that contains “production-ready” data only. These two data connections have different permissions configured at the Snowflake level as well as different Hex User and Group membership.
 
-Use this example table to work through your key data sources and identify which groups of folks should have which levels of access. [Here](https://learn.hex.tech/docs/connect-to-data/data-connections/data-connections-introduction#workspace-data-connection-permissions)’s a primer on what these access levels mean!
+Use this example table to work through your key data sources and identify which groups of folks should have which levels of access. [Here](https://learn.hex.tech/docs/connect-to-data/data-connections/introduction#workspace-data-connection-permissions)’s a primer on what these access levels mean!
 
 |  | Can Query | Can View |
 | --- | --- | --- |

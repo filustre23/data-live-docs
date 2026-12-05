@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # INFORMATION\_SCHEMA 簡介
 
@@ -145,4 +146,3 @@ SELECT * FROM myProject.myDataset.INFORMATION_SCHEMA.TABLES;
 
 * [取得資料表資訊](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#get_table_information_using_information_schema)。
 * [查看 Iceberg 代管資料表中繼資料](https://docs.cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery?hl=zh-tw#view-iceberg-table-metadata-snapshot)。
-* [查看圖表結構定](https://docs.cloud.google.com/bigquery/docs/graph-schema-overview?hl=zh-tw#view_graph_schemas)

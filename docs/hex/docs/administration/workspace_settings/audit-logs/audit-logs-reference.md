@@ -211,7 +211,7 @@ The following resource types appear as target resources in audit log events:
 | Code project ref | A branch of a 4.0 project |
 | Code project view | An object that represents an instance of a user viewing a 4.0 project |
 | Collection | A [collection](/docs/organize-content/collections) of Hex projects and components |
-| Data connection | A [connection](/docs/connect-to-data/data-connections/data-connections-introduction) to an external data warehouse |
+| Data connection | A [connection](/docs/connect-to-data/data-connections/introduction) to an external data warehouse |
 | Data source database | A database in a data connection's schema browser |
 | Data source schema | A schema in a data connection's schema browser |
 | Data source table | A table in a data connection's schema browser |

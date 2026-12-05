@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # Comparison Shopping Service Center 資料表結構定義
 
@@ -64,6 +65,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 | 已停售的地區 | `STRING`、`REPEATED` | 報表內容中降級的區域清單，以 ISO 3166 格式表示 |
 | 匯總嚴重性 | `STRING` | 針對問題影響的所有報表內容，匯總問題的嚴重程度。其值可以是 `AGGREGATED_ISSUE_SEVERITY_UNSPECIFIED`、`DISAPPROVED`、`DEMOTED` 或 `PENDING` |
 | 解析度 | `STRING` | 商家是否可解決這個問題 |
+
 
 
 

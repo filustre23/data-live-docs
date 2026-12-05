@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 預留 BI Engine 容量
 
@@ -290,6 +291,7 @@ LIMIT 3;
 * 瞭解 [BI Engine 定價](https://cloud.google.com/bi-engine/pricing?hl=zh-tw)。
 * [使用數據分析分析資料](https://docs.cloud.google.com/bigquery/docs/visualize-looker-studio?hl=zh-tw)。
 * [監控 BI Engine](https://docs.cloud.google.com/bigquery/docs/bi-engine-monitor?hl=zh-tw)
+
 
 
 

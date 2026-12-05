@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 空間分析格線系統
 
@@ -110,6 +111,7 @@ S2 儲存格在全域性質的分析中效果較佳，例如涉及距離和角�
 * 瞭解 [GitHub 上的 S2 幾何圖形](https://github.com/google/s2geometry)。
 * 瞭解 [GitHub 上的 H3 幾何圖形](https://github.com/uber/h3)。
 * 查看[使用 H3、BigQuery 和 Earth Engine 的範例](https://github.com/Prindle19/ee_python_esg_intro/blob/main/01%20-%20Dataframes%20and%20Zonal%20Statistics.ipynb)。
+
 
 
 

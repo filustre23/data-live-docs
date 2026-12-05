@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 驗證 BigQuery 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 驗證 BigQuery 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 本文說明如何以程式輔助方式向 BigQuery 進行驗證。向 BigQuery 進行驗證的方法，取決於您用來存取 API 的介面，以及執行程式碼的環境。
 
@@ -217,6 +217,7 @@ gcloud auth application-default login --impersonate-service-account=SERVICE_ACCT
 * [使用 JSON Web Token 進行驗證](https://docs.cloud.google.com/bigquery/docs/json-web-tokens?hl=zh-tw)。
 * 瞭解[Google Cloud 驗證方式](https://docs.cloud.google.com/docs/authentication?hl=zh-tw#auth-decision-tree)。
 * 查看[驗證用途](https://docs.cloud.google.com/docs/authentication/use-cases?hl=zh-tw)清單。
+
 
 
 

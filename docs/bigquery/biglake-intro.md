@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # BigLake 資料表簡介
 
@@ -379,6 +380,7 @@ BigQuery 與 Cloud Storage 互動時，可能會產生下列 Cloud Storage 費�
 * 瞭解如何[建立 Amazon S3 BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/omni-aws-create-external-table?hl=zh-tw)。
 * 瞭解如何[建立 Blob 儲存體 BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-external-table?hl=zh-tw)。
 * 瞭解如何[使用 Knowledge Catalog 建立資料品質檢查](https://docs.cloud.google.com/bigquery/docs/data-quality-scan?hl=zh-tw)。
+
 
 
 

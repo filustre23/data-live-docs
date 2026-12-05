@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # Google Analytics 4 報表轉換
 
@@ -204,6 +205,7 @@ Google Analytics 4 報表移轉至 BigQuery 時，會轉換成下列 BigQuery �
 | totalUsers | 記錄至少一項事件的不重複使用者人數，無論記錄事件時是否正在使用網站或應用程式。 |
 | userEngagementDuration | 網站或應用程式在使用者裝置前景運作的總時間 (以秒為單位)。 |
 | userKeyEventRate | 觸發任何重要事件的使用者百分比。 |
+
 
 
 

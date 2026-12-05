@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 使用矩陣分解模型，根據隱性意見回饋建立建議 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 使用矩陣分解模型，根據隱性意見回饋建立建議 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 您可以在 BigQuery ML 中使用[矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-matrix-factorization?hl=zh-tw)，根據間接客戶偏好資訊 (例如使用者工作階段持續時間) 產生內容推薦。本教學課程說明如何建立矩陣分解模型，並使用隱含回饋，在公開 [`GA360_test.ga_sessions_sample`](https://console.cloud.google.com/bigquery?p=cloud-training-demos&%3Bd=GA360_test&%3Bt=ga_sessions_sample&%3Bpage=table&hl=zh-tw) 資料表的 Google Analytics 360 使用者工作階段資料上訓練模型。
 
@@ -478,6 +478,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * 嘗試[根據明確回饋建立矩陣分解模型](https://docs.cloud.google.com/bigquery/docs/bigqueryml-mf-explicit-tutorial?hl=zh-tw)。
 * 如需 BigQuery ML 的總覽，請參閱 [BigQuery ML 簡介](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)。
 * 如要進一步瞭解機器學習，請參閱[機器學習密集課程](https://developers.google.com/machine-learning/crash-course/?hl=zh-tw)。
+
 
 
 

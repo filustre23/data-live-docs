@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 使用連結試算表
 
@@ -435,6 +436,7 @@ ORDER BY
 * 完成「[連結試算表：Qwik Start](https://www.skills.google/focuses/18108?amp%3Bparent=catalog&hl=zh-tw)」實驗室。
 * 完成「[在 Google 試算表中檢視 BigQuery 帳單資料](https://www.skills.google/focuses/6916?amp%3Bparent=catalog&hl=zh-tw)」實驗室。
 * 取得[「在連結試算表中分析 BigQuery 資料」技能徽章](https://www.skills.google/course_templates/632+doc?hl=zh-tw)。
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 搭配 BigQuery 使用 Colab Enterprise 資料科學代理
 
@@ -223,6 +224,7 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 ## 支援的地區
 
 如要查看 Colab Enterprise 資料科學代理支援的地區，請參閱「[位置](https://docs.cloud.google.com/colab/docs/locations?hl=zh-tw)」。
+
 
 
 

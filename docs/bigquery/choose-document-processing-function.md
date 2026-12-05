@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 選擇文件處理函式
 
@@ -44,6 +45,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 | 監督式調整 | 部分模型支援[監督式調整](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/models?hl=zh-tw#languages-gemini)。 | 不支援。 |
 | 支援的語言 | 支援情形會因您選擇的大型語言模型而異。 | 支援的語言取決於文件處理器類型，大多數僅支援英文。詳情請參閱[處理器清單](https://docs.cloud.google.com/document-ai/docs/processors-list?hl=zh-tw)。 |
 | 支援的地區 | 支援所有 Generative AI for Agent Platform [區域](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations?hl=zh-tw#available-regions)。 | 所有處理器均支援 `EU` 和 `US` 多區域。部分處理器也適用於特定單一區域。詳情請參閱「[區域和多區域支援](https://docs.cloud.google.com/document-ai/docs/regions?hl=zh-tw)」。 |
+
 
 
 

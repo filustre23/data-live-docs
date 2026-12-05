@@ -47,8 +47,8 @@ Existing data connections authenticated using username & password authentication
 The data connection form includes several optional sections:
 
 * **Advanced** - Optional settings like [custom SQL formatting](/docs/explore-data/cells/sql-cells/sql-formatting) and including schema data for AI.
-* **Access** - Optional [data connection permissions](/docs/connect-to-data/data-connections/data-connections-introduction#workspace-data-connection-permissions).
-* **Schema browsing** - Recommended settings like [scheduling schema browser refreshes](/docs/connect-to-data/data-connections/data-connections-introduction#schema-refresh-schedules) and [schema filtering](/docs/connect-to-data/data-connections/data-connections-introduction#schema-filtering), both of which are recommended for performance and AI agent accuracy.
+* **Access** - Optional [data connection permissions](/docs/connect-to-data/data-connections/introduction#workspace-data-connection-permissions).
+* **Schema browsing** - Recommended settings like [scheduling schema browser refreshes](/docs/connect-to-data/data-connections/introduction#schema-refresh-schedules) and [schema filtering](/docs/connect-to-data/data-connections/introduction#schema-filtering), both of which are recommended for performance and AI agent accuracy.
 
 tip
 
@@ -156,7 +156,7 @@ In a project, the current role appears in the data connection details menu in th
 
 ### Configure a service account[​](#creating-a-service-account-for-snowflake-oauth-connections "Direct link to Configure a service account")
 
-Admins can attach a service account used for schema refreshes. A scoped service account keeps schema data consistent and controls how much metadata Hex syncs. Without a service account, schema data reflects the permissions of whoever last ran a [schema refresh](/docs/connect-to-data/data-connections/data-connections-introduction#configure-schema-browsing-settings).
+Admins can attach a service account used for schema refreshes. A scoped service account keeps schema data consistent and controls how much metadata Hex syncs. Without a service account, schema data reflects the permissions of whoever last ran a [schema refresh](/docs/connect-to-data/data-connections/introduction#configure-schema-browsing-settings).
 
 info
 

@@ -18,7 +18,7 @@ information on data type literals and constructors, see
 
 | Name | Summary |
 | --- | --- |
-| [Array type](#array_type) | An ordered list of zero or more elements of non-array values.  SQL type name: `ARRAY` |
+| [Array type](#array_type) | An ordered list of zero or more elements of any non-array type.  SQL type name: `ARRAY` |
 | [Boolean type](#boolean_type) | A value that can be either `TRUE` or `FALSE`.  SQL type name: `BOOL`  SQL aliases: `BOOLEAN` |
 | [Bytes type](#bytes_type) | Variable-length binary data.  SQL type name: `BYTES` |
 | [Date type](#date_type) | A Gregorian calendar date, independent of time zone.  SQL type name: `DATE` |
@@ -261,9 +261,8 @@ SELECT x + y;
 
 | Name | Description |
 | --- | --- |
-| `ARRAY` | Ordered list of zero or more elements of any non-array type. |
+| `ARRAY` | An ordered list of zero or more elements of any non-array type. |
 
-An array is an ordered list of zero or more elements of non-array values.
 Elements in an array must share the same type.
 
 Arrays of arrays aren't allowed. Queries that would produce an array of
@@ -352,7 +351,7 @@ arrays:
   SELECT [1, NULL, 3] as numbers;
   ```
 
-### Declaring an array type
+### Declare an array type
 
 ```
 ARRAY<T>
@@ -364,5 +363,6 @@ an array can't directly contain another array.
 
 **Examples**
 
-| Type Declaration |  |
+| Type declaration | Meaning |
 | --- | --- |
+|  |

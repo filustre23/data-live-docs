@@ -2633,11 +2633,3 @@ https://app.hex.tech/api/v1/cells/{cellId}
 Content type
 
 application/json
-
-Copy
-
- Expand all  Collapse all
-
-`{
-
-* "dataConnectionId"`

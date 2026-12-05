@@ -8,6 +8,7 @@
 
 
 
+
 使用集合让一切井井有条
 
 根据您的偏好保存内容并对其进行分类。
@@ -314,6 +315,7 @@ WHERE
 * 如需查看 DML 语法信息和示例，请参阅 [DML 语法](https://docs.cloud.google.com/bigquery/sql-reference/dml-syntax?hl=zh-cn)。
 * 详细了解如何[使用 DML 更新分区表数据](https://docs.cloud.google.com/bigquery/docs/using-dml-with-partitioned-tables?hl=zh-cn)。
 * 如需了解如何在计划查询中使用 DML 语句，请参阅[计划查询](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-cn)。
+
 
 
 

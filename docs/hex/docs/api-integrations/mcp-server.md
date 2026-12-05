@@ -457,7 +457,7 @@ Add a cell to a project's draft version.
 **Input**: Project ID, the cell type, and the matching cell contents:
 
 * **CODE**: A [Python cell](/docs/explore-data/cells/python-cells). Pass the Python source.
-* **SQL**: A [SQL cell](/docs/explore-data/cells/sql-cells/sql-cells-introduction). Pass the query source, plus either a data connection ID to query a [data connection](/docs/connect-to-data/data-connections/data-connections-introduction), or a flag to query the results of other SQL cells in the project. These two options are mutually exclusive. You can also set a custom output dataframe name; one is generated automatically if you don't.
+* **SQL**: A [SQL cell](/docs/explore-data/cells/sql-cells/sql-cells-introduction). Pass the query source, plus either a data connection ID to query a [data connection](/docs/connect-to-data/data-connections/introduction), or a flag to query the results of other SQL cells in the project. These two options are mutually exclusive. You can also set a custom output dataframe name; one is generated automatically if you don't.
 * **MARKDOWN**: A [text cell](/docs/explore-data/cells/text-cells). Pass the Markdown source.
 
 You can also pass a label, and a location. By default a new cell is appended to the end of the project; to place it elsewhere, insert it after a specific cell, or add it as a child of a [section](/docs/explore-data/notebook-view/sections) cell at either the beginning or end of that section.

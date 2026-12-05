@@ -89,7 +89,7 @@ To send an app notification to a private Slack channel, first add the Hex integr
 
 App notifications can optionally include an app screenshot attachment.
 
-To attach a screenshot to a notification, enable the **Attach screenshot** toggle and choose from PNG or PDF format. The ability to attach a screenshot to a notification is disabled for projects that use a data connection with any limitations on which users [**Can view results**](/docs/connect-to-data/data-connections/data-connections-introduction#can-view-results).
+To attach a screenshot to a notification, enable the **Attach screenshot** toggle and choose from PNG or PDF format. The ability to attach a screenshot to a notification is disabled for projects that use a data connection with any limitations on which users [**Can view results**](/docs/connect-to-data/data-connections/introduction#can-view-results).
 
 tip
 
@@ -109,7 +109,7 @@ When configuring a notification, users can customize the subject line and add an
 
 App notifications can optionally include CSV attachments for any data table in the published app.
 
-To attach a data export to a notification, enable the **Attach data** toggle and select a table from the drop-down menu. The ability to attach CSVs to a notification is disabled for projects that use a data connection with any limitations on which users [**Can view results**](/docs/connect-to-data/data-connections/data-connections-introduction#can-view-results).
+To attach a data export to a notification, enable the **Attach data** toggle and select a table from the drop-down menu. The ability to attach CSVs to a notification is disabled for projects that use a data connection with any limitations on which users [**Can view results**](/docs/connect-to-data/data-connections/introduction#can-view-results).
 
 App notifications are limited to a maximum of 5 CSV file attachments and a maximum of 8MB total CSV file size.
 

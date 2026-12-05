@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -8,7 +8,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 提供意見
 
-# 開始使用地理空間分析 透過集合功能整理內容 你可以依據偏好儲存及分類內容。
+# 開始使用地理空間分析 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
 BigQuery 的地理空間分析功能可讓您順暢分析及視覺化呈現位置資料。將原始經緯度座標轉換為地理點，即可直接從資料倉儲執行空間查詢及繪製互動式地圖。
 
@@ -278,6 +278,7 @@ WHERE num_bikes_available > 30
 * 如要進一步瞭解如何使用地理空間分析資料，請參閱「[使用地理空間資料](https://docs.cloud.google.com/bigquery/docs/geospatial-data?hl=zh-tw)」。
 * 如需地理空間分析的使用教學課程，請參閱「[使用地理空間分析繪製颶風路徑](https://docs.cloud.google.com/bigquery/docs/geospatial-tutorial-hurricane?hl=zh-tw)」。
 * 如需地理空間分析中 GoogleSQL 函式的說明文件，請參閱「[GoogleSQL 中的地理函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions?hl=zh-tw)」。
+
 
 
 

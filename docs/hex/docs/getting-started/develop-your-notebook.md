@@ -14,7 +14,7 @@ Hex projects typically begin by adding a [SQL cell](/docs/explore-data/cells/sql
 
 ### Choose your data source[​](#choose-your-data-source "Direct link to Choose your data source")
 
-Browse available [data connections](/docs/connect-to-data/data-connections/data-connections-introduction) in the **Data browser** sidebar. You can also [upload files](/docs/connect-to-data/upload-files) as a data source from the **Files** tab in the left sidebar.
+Browse available [data connections](/docs/connect-to-data/data-connections/introduction) in the **Data browser** sidebar. You can also [upload files](/docs/connect-to-data/upload-files) as a data source from the **Files** tab in the left sidebar.
 
 ### Bring data into your project[​](#bring-data-into-your-project "Direct link to Bring data into your project")
 

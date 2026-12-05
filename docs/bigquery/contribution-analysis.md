@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 貢獻分析總覽
 
@@ -71,6 +72,7 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 * [進一步瞭解`AI.KEY_DRIVES` TVF](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-key-drivers?hl=zh-tw)
 * [建立貢獻分析模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-contribution-analysis?hl=zh-tw)
 * [從貢獻分析模型取得資料洞察](https://docs.cloud.google.com/bigquery/docs/get-contribution-analysis-insights?hl=zh-tw)
+
 
 
 

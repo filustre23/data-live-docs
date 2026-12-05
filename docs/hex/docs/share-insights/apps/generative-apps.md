@@ -182,7 +182,7 @@ Every Generative app runs inside a nested iframe with a strict content security 
 
 ### How does the app access my data?[​](#how-does-the-app-access-my-data "Direct link to How does the app access my data?")
 
-The iframe has no independent way to fetch data. It receives data exclusively from the backing project's Notebook through a single controlled channel, which means Generative apps automatically inherit your existing Hex permissions. [Data connection access](/docs/connect-to-data/data-connections/data-connections-introduction#workspace-data-connection-permissions) (including OAuth), [workspace roles](/docs/collaborate/sharing-and-permissions/roles), and [project sharing](/docs/collaborate/sharing-and-permissions/project-sharing) settings all apply to Generative apps the same way they do to Classic apps.
+The iframe has no independent way to fetch data. It receives data exclusively from the backing project's Notebook through a single controlled channel, which means Generative apps automatically inherit your existing Hex permissions. [Data connection access](/docs/connect-to-data/data-connections/introduction#workspace-data-connection-permissions) (including OAuth), [workspace roles](/docs/collaborate/sharing-and-permissions/roles), and [project sharing](/docs/collaborate/sharing-and-permissions/project-sharing) settings all apply to Generative apps the same way they do to Classic apps.
 
 ## Limitations[​](#limitations "Direct link to Limitations")
 

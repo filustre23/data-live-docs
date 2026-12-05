@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 建立筆記本
 
@@ -340,6 +341,7 @@ projects/projectid/global/networks/default' was not found.`
 * 瞭解如何[管理筆記本](https://docs.cloud.google.com/bigquery/docs/manage-notebooks?hl=zh-tw)。
 * 瞭解如何[排定筆記本執行時間](https://docs.cloud.google.com/bigquery/docs/orchestrate-notebooks?hl=zh-tw)。
 * 瞭解如何[存取 BigQuery Studio Git 存放區掛接中的筆記本檔案](https://docs.cloud.google.com/bigquery/docs/git-repositories?hl=zh-tw#notebook-mount)。
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 授權檢視表
 
@@ -470,6 +471,7 @@ BigQuery sharing (舊稱 Analytics Hub) 是資料交換平台，具備下列功�
 * 如要建立支援其他存取控管類型的 materialized view，請參閱「[建立 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=zh-tw#access_control)」。
 * 如要取得檢視表中繼資料，請參閱「[取得檢視表相關資訊](https://docs.cloud.google.com/bigquery/docs/view-metadata?hl=zh-tw)」。
 * 如要管理檢視畫面，請參閱「[管理檢視畫面](https://docs.cloud.google.com/bigquery/docs/managing-views?hl=zh-tw)」。
+
 
 
 

@@ -1,4 +1,4 @@
-Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出錯。
+Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出錯。
 
 * [Home](https://docs.cloud.google.com/?hl=zh-tw)
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
@@ -10,9 +10,10 @@ Google 會運用 AI 技術將內容翻譯成你偏好的語言，但可能會出
 
 
 
+
 透過集合功能整理內容
 
-你可以依據偏好儲存及分類內容。
+您可以依據偏好儲存及分類內容。
 
 # 將 Google Analytics 4 資料載入 BigQuery
 
@@ -196,6 +197,7 @@ Google Analytics 適用的 BigQuery 資料移轉服務連接器，支援在 Goog
 ## 配額
 
 Google Analytics 4 移轉作業須遵守 Google Analytics 4 [Analytics 資源配額](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas?hl=zh-tw#analytics_property_quotas)。如要提高每項資源的配額，請升級至 [Google Analytics 360](https://marketingplatform.google.com/about/analytics-360/features/?hl=zh-tw)。
+
 
 
 
