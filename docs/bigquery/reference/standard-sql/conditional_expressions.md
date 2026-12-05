@@ -303,12 +303,3 @@ SELECT
 ```
 
 ### `IFNULL`
-
-```
-IFNULL(expr, null_result)
-```
-
-**Description**
-
-If `expr` evaluates to `NULL`, returns `null_result`. Otherwise, returns
-`expr`.</

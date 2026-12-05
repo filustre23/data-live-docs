@@ -200,5 +200,5 @@ namespace GoogleCloudSamples
             ProjectName project = ProjectName.FromProject(projectId);
             var sources = client.ListDataSources(project);
             Console.WriteLine("Supported Data Sources:");
-            foreach (DataSource source in
+            foreach (DataSource source in sources
 ```
