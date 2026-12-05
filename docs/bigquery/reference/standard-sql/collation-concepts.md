@@ -331,12 +331,4 @@ collation-supported types. In a collation-supported operation:
   be the same, otherwise an error is thrown.
 * If an input doesn't contain an explicitly defined collation
   and another input contains an explicitly defined collation, the
-  explicitly defined collation is used for both.
-
-For example:
-
-```
--- Assume there's a table with this column declaration:
-CREATE TABLE table_a
-(
-```
+  explicitly defined collation is used fo
