@@ -483,4 +483,6 @@ Specify one of the following values:
 HPARAM_TUNING_OBJECTIVES = { 'MEAN_ABSOLUTE_ERROR' | 'MEAN_SQUARED_ERROR' | 'MEAN_SQUARED_LOG_ERROR' }
 ```
 
-**Desc**
+**Description**
+
+The hyperparameter tuni
