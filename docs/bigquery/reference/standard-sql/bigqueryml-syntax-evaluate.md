@@ -463,4 +463,10 @@ ML.EVALUATE(
 )
 ```
 
-</
+### Arguments
+
+`ML.EVALUATE` takes the following arguments:
+
+* `PROJECT_ID`: the project that contains the resource.
+* `DATASET`: the project that contains the resource.
+* `MODEL`: the name of the model.

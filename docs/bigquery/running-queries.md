@@ -233,7 +233,7 @@ resource "google_bigquery_job" "my_query_job" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -1053,12 +1053,5 @@ public class QueryBatch {
 
       System.out.println("Query batch performed successfully.");
     } catch (BigQueryException | InterruptedException e) {
-      System.out.println("Query batch not performed \n" + e.toString());
-    }
-  }
-}
+      System.out.println("Query batch not performed \n" + e.toSt
 ```
-
-### Node.js
-
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中

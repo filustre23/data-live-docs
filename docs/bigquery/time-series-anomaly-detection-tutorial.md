@@ -46,7 +46,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您將使用下列 Google Cloud計費元件：
+在本文件中，您會使用下列 Google Cloud計費元件：
 
 * **BigQuery:** You incur costs for the data you
   process in BigQuery.
@@ -136,14 +136,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -178,11 +178,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 準備訓練資料
 
-PM2.5、溫度和風速資料分別位於不同的資料表。合併這些公開資料表中的資料，建立訓練資料的 `bqml_tutorial.seattle_air_quality_daily` 資料表。`bqml_tutorial.seattle_air_quality_daily` 包含下列資料欄：
+PM2.5、溫度和風速資料位於不同的資料表中。合併這些公開資料表中的資料，建立訓練資料的 `bqml_tutorial.seattle_air_quality_daily` 資料表。`bqml_tutorial.seattle_air_quality_daily` 包含下列資料欄：
 
 * `date`：觀測日期
 * `PM2.5`：每天的平均 PM2.5 值
-* `wind_speed`：每日平均風速
+* `wind_speed`：每天的平均風速
 * `temperature`：每天的最高溫
 
 新資料表包含 2009 年 8 月 11 日至 2022 年 1 月 31 日的每日資料。
@@ -259,7 +259,7 @@ PM2.5、溫度和風速資料分別位於不同的資料表。合併這些公開
 
    查詢會在幾秒內完成，之後模型 `arimax_model` 會顯示在 `bqml_tutorial` 資料集中，並可在「Explorer」窗格中存取。
 
-   由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會有查詢結果。
+   由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此沒有查詢結果。
 
 ## 對歷來資料執行異常偵測
 
@@ -351,7 +351,7 @@ PM2.5、溫度和風速資料分別位於不同的資料表。合併這些公開
 
 ## 清除所用資源
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -372,11 +372,11 @@ PM2.5、溫度和風速資料分別位於不同的資料表。合併這些公開
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

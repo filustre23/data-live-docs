@@ -340,4 +340,4 @@ A `STRUCT` value that contains the following fields:
 
 **Examples**
 
-In the following example, the `mydataset.films` table has a
+In the following example, the `m`

@@ -41,7 +41,7 @@ BigQuery 可讓您將 Cloud Storage 中的 [Parquet](http://parquet.apache.org) 
 
 ### 所需權限
 
-如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如果您是從 Cloud Storage 載入資料，也需要 IAM 權限，才能存取含有資料的 bucket。
+如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如要從 Cloud Storage 載入資料，您也需要 IAM 權限，才能存取含有資料的 bucket。
 
 #### 將資料載入 BigQuery 的權限
 
@@ -66,7 +66,7 @@ BigQuery 可讓您將 Cloud Storage 中的 [Parquet](http://parquet.apache.org) 
 
 ### 從 Cloud Storage 載入資料的權限
 
-如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備從 Cloud Storage bucket 載入資料所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -144,7 +144,7 @@ BigQuery 支援下列 Parquet 檔案內容壓縮轉碼器：
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
 4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
 5. 在「建立資料表」窗格中，指定下列詳細資料：
 
@@ -578,7 +578,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
+3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
 4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
 5. 在「建立資料表」窗格中，指定下列詳細資料：
 
@@ -989,4 +989,5 @@ BigQuery 會將 Parquet 資料類型轉換為 BigQuery 資料類型，詳情請�
 | INT64 | [DECIMAL](#decimal_logical_type) | NUMERIC、BIGNUMERIC 或 STRING |
 | `INT64` | `TIME`，`precision=MICROS` (`TIME_MICROS`) | 時間 |
 | `INT64` | `TIMESTAMP`，`precision=MILLIS` (`TIMESTAMP_MILLIS`) | TIMESTAMP |
-| `INT64` | `TIMESTAMP`，`precision=MICROS` (`TIMESTAMP_MICROS`) |
+| `INT64` | `TIMESTAMP`，`precision=MICROS` (`TIMESTAMP_MICROS`) | TIMESTAMP |
+|  |

@@ -50,12 +50,12 @@ BigQuery 資料檢視有下列幾項限制：
 在 BigQuery 中，檢視表會視為資料表資源，因此建立檢視表所需的權限與建立資料表相同。您也必須具備權限，才能查詢檢視表 SQL 查詢參照的任何資料表。
 
 * 如要建立資料集，您必須具備專案的 `bigquery.datasets.create` IAM 權限。
-* 如要建立檢視表，您必須具備資料集的 `bigquery.tables.create` IAM 權限。`roles/bigquery.dataEditor` 預先定義的 IAM 角色包含建立檢視表所需的權限。
+* 如要建立檢視表，您必須具備資料集的 `bigquery.tables.create` IAM 權限。預先定義的 [BigQuery 資料編輯者角色](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) 包含建立檢視表所需的權限。
 * 如要建立檢視表來查詢您無權存取的資料表，您必須具備該資料表的 `bigquery.tables.getData` 權限。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
-**注意：**如要建立或更新[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)，或[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw#create_or_update_view)中的檢視表，您需要額外權限。詳情請參閱「[授權檢視表的必要權限](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#required_permissions)」和「[授權資料集內檢視表的必要權限](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw#permissions_datasets)」。
+**注意：**如要授權[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)或更新其 SQL 查詢，您需要來源資料集的額外權限。在[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)中建立或更新檢視表，所需的權限與標準檢視表相同，除非該檢視表也已在來源資料集上個別授權。詳情請參閱「[授權檢視表所需的角色](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw#required_permissions)」和「[在授權資料集中建立或更新檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw#create_or_update_view)」。
 
 ## 檢視表命名
 
@@ -272,7 +272,7 @@ resource "google_bigquery_table" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -488,11 +488,11 @@ print(f"Created {view.table_type}: {str(view.reference)}")
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-02 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-02 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

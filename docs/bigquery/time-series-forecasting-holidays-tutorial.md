@@ -46,7 +46,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您將使用下列 Google Cloud計費元件：
+在本文件中，您會使用下列 Google Cloud計費元件：
 
 * **BigQuery:** You incur costs for the data you
   process in BigQuery.
@@ -136,14 +136,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -201,9 +201,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
      DATETIME_TRUNC(datehour, DAY)
    ```
 
-## 建立使用內建假日的時序預測模型
+## 建立使用內建節慶資料的時間序列預測模型
 
-建立模型，根據 2022 年前的網頁瀏覽資料，並考量內建節慶，預測維基百科「Google I/O」網頁的每日瀏覽量：
+建立模型，根據 2022 年前的網頁瀏覽資料，並考量內建節日，預測維基百科「Google I/O」網頁的每日瀏覽量：
 
 1. 前往「BigQuery」頁面
 
@@ -230,7 +230,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 以圖表呈現預測結果
 
-使用內建節日建立模型後，請將 `bqml_tutorial.googleio_page_views` 資料表中的原始資料與 [`ML.EXPLAIN_FORECAST` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-explain-forecast?hl=zh-tw)的預測值彙整，然後[使用數據分析](https://docs.cloud.google.com/bigquery/docs/visualize-looker-studio?hl=zh-tw)以視覺化方式呈現：
+使用內建節日建立模型後，請將 `bqml_tutorial.googleio_page_views` 資料表中的原始資料與 [`ML.EXPLAIN_FORECAST` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-explain-forecast?hl=zh-tw)的預測值彙整，然後[使用數據分析](https://docs.cloud.google.com/bigquery/docs/visualize-looker-studio?hl=zh-tw)以圖表呈現：
 
 1. 前往「BigQuery」頁面
 
@@ -260,21 +260,21 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    ORDER BY
      original.date;
    ```
-3. 在「查詢結果」窗格中，依序點選「開啟方式」>「數據分析」。在新分頁中開啟數據分析。
-4. 在「數據分析」分頁中，點選 **新增圖表**，然後點選時間序列圖表：
+3. 在「查詢結果」窗格中，依序點選「開啟方式」>「數據分析」。數據分析會在新分頁中開啟。
+4. 在「數據分析」分頁中，點選「新增圖表」，然後點選時序圖：
 
    將圖表放在報表上。
 5. 在「Chart」(圖表) 窗格的「Setup」(設定) 分頁中，點選「Add metric」(新增指標)，然後選取「adjusted\_views\_without\_custom\_holiday」：
 
    圖表應如下所示：
 
-   您可以看到預測模型能準確掌握一般趨勢。不過，這個模型無法擷取與先前 Google I/O 活動相關的流量增加情形，也無法準確預測
+   您可以看到預測模型能準確掌握一般趨勢。不過，這項模型並未擷取與先前 Google I/O 活動相關的流量增加情形，因此無法準確預測
 
    1. 下一節將說明如何處理其中一些限制。
 
 ## 建立時間序列預測模型，並使用內建和自訂節日
 
-如 [Google I/O 歷史記錄](https://en.wikipedia.org/wiki/Google_I/O#History)所示，Google I/O 活動在 2017 年至 2022 年間的舉辦日期各不相同。為考量這項變化，請建立模型，根據 2022 年之前的網頁瀏覽資料，預測維基百科「Google\_I/O」網頁在 2022 年之前的網頁瀏覽量，並使用自訂節日代表每年的 Google I/O 活動。在這個模型中，您也將節慶效果時間範圍調整為涵蓋活動日期前後三天，以便更準確地擷取活動前後的潛在網頁流量。
+如 [Google I/O 歷史記錄](https://en.wikipedia.org/wiki/Google_I/O#History)所示，Google I/O 活動在 2017 年至 2022 年間的舉辦日期不盡相同。為考量這項變化，請建立模型，根據 2022 年之前的網頁瀏覽資料，預測維基百科「Google\_I/O」網頁在 2022 年之前的網頁瀏覽量，並使用自訂節日代表每年的 Google I/O 活動。在這個模型中，您也調整了節慶效果時間範圍，涵蓋活動日期前後三天，以便更準確地擷取活動前後的潛在網頁流量。
 
 1. 前往「BigQuery」頁面
 
@@ -322,7 +322,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 以圖表呈現預測結果
 
-使用自訂節慶假日建立模型後，請將 `bqml_tutorial.googleio_page_views` 資料表中的原始資料與 [`ML.EXPLAIN_FORECAST` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-explain-forecast?hl=zh-tw)的預測值彙整，然後[使用數據分析](https://docs.cloud.google.com/bigquery/docs/visualize-looker-studio?hl=zh-tw)以視覺化方式呈現：
+使用自訂節日建立模型後，請將 `bqml_tutorial.googleio_page_views` 資料表中的原始資料與 [`ML.EXPLAIN_FORECAST` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-explain-forecast?hl=zh-tw)的預測值彙整，然後[使用數據分析](https://docs.cloud.google.com/bigquery/docs/visualize-looker-studio?hl=zh-tw)以視覺化方式呈現：
 
 1. 前往「BigQuery」頁面
 
@@ -353,17 +353,17 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    ORDER BY
      original.date;
    ```
-3. 在「Query results」(查詢結果) 窗格中，依序點選「Explore data」(探索資料) 和「Explore with Data Studio」(透過數據分析探索)。在新分頁中開啟數據分析。
-4. 在「數據分析」分頁中，按一下「新增圖表」，點選「時間序列圖」，然後將圖表放在報表上。
+3. 在「Query results」(查詢結果) 窗格中，依序點選「Explore data」(探索資料) 和「Explore with Data Studio」(透過數據分析探索)。數據分析會在新分頁中開啟。
+4. 在「數據分析」分頁中，依序點選「新增圖表」和時序圖，然後將圖表放在報表上。
 5. 在「Chart」(圖表) 窗格的「Setup」(設定) 分頁中，點選「Add metric」(新增指標)，然後選取「adjusted\_views\_with\_custom\_holiday」。
 
    圖表應如下所示：
 
-   如您所見，自訂節日提升了預測模型的成效。現在，這個模型能有效擷取 Google I/O 帶來的網頁瀏覽量增幅。
+   如您所見，自訂節日提升了預測模型的成效。現在，這個模型能有效擷取 Google I/O 造成的網頁瀏覽量增加。
 
 ## 檢查節慶資訊
 
-使用 [`ML.HOLIDAY_INFO` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-holiday-info?hl=zh-tw)，檢查模型建立期間考量的節日清單：
+使用 [`ML.HOLIDAY_INFO` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-holiday-info?hl=zh-tw)，檢查建模期間考量的節日清單：
 
 1. 前往「BigQuery」頁面
 
@@ -377,7 +377,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
        MODEL `bqml_tutorial.forecast_googleio_with_custom_holiday`);
    ```
 
-   結果會同時顯示 Google I/O 和內建的假日清單：
+   結果會同時顯示 Google I/O 和內建節日：
 
 ## 評估自訂假日的影響
 
@@ -407,7 +407,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 比較模型效能
 
-使用 [`ML.EVALUATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw)，比較第一個模型 (未自訂節日) 和第二個模型 (已自訂節日) 的成效。如要查看第二個模型在預測未來自訂節慶時的成效，請將日期範圍設為 2022 年 Google I/O 大會當週：
+使用 [`ML.EVALUATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw)，比較第一個模型 (未自訂節慶) 和第二個模型 (已自訂節慶) 的成效。如要查看第二個模型在預測未來自訂節慶時的表現，請將日期範圍設為 2022 年 Google I/O 大會當週：
 
 1. 前往「BigQuery」頁面
 
@@ -459,7 +459,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 清除所用資源
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -480,11 +480,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

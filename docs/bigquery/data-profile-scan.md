@@ -133,7 +133,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
   + `bigquery.tables.get`
     (在資料表上)
   + `bigquery.tables.getData`
-    在表格中
+    (在資料表上)
 * 對使用 Cloud Storage 資料的 BigQuery 外部資料表執行資料剖析掃描：
   + `storage.buckets.get`
     (位於值區)

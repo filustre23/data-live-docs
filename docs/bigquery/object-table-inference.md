@@ -17,7 +17,7 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
 ## 目標
 
 * 建立 BigQuery 預留項目，以便在物件資料表上使用匯入的模型執行推論。
-* 建立資料集、Cloud 資源連線，以及 Cloud Storage 中範例產品圖片的物件資料表。
+* 建立資料集、Cloud 資源連結，以及 Cloud Storage 中範例產品圖片的物件資料表。
 * 將預先訓練的 ResNet-18 ONNX 模型匯入 BigQuery ML，並檢查其輸入和輸出欄位。
 * 使用 `ML.DECODE_IMAGE`、`ML.RESIZE_IMAGE` 和 `ML.PREDICT` 函式預先處理及分類圖片。
 
@@ -64,7 +64,8 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
   [verify that you have
   the permissions required to complete this guide](#required-roles). If you created a new
   project, then you already have the required permissions.
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Connection, and BigQuery Reservation APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -99,7 +100,8 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
   [verify that you have
   the permissions required to complete this guide](#required-roles). If you created a new
   project, then you already have the required permissions.
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project).
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 - Enable the BigQuery, BigQuery Connection, and BigQuery Reservation APIs, if any are not already enabled.
 
   **Roles required to enable APIs**
@@ -131,11 +133,11 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
 
 使用匯入的模型對圖片物件資料表執行推論時，有下列限制：
 
-* **定價和預留項目：**如要搭配物件資料表使用 BigQuery ML [匯入的模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/inference-overview?hl=zh-tw#inference_using_imported_models)，必須透過 [Enterprise 或 Enterprise Plus 版](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)的預留項目，採用依運算資源計價的模式。不支援隨選定價。
-* **圖片檔：**物件資料表參照的圖片必須符合下列規定：
+* **定價和預留項目：**如要搭配物件資料表使用 BigQuery ML [匯入的模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/inference-overview?hl=zh-tw#inference_using_imported_models)，必須透過 [Enterprise 或 Enterprise Plus 版本](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)的預留項目，採用按處理能力計費模式。不支援隨選定價。
+* **圖片檔案：**物件資料表參照的圖片必須符合下列規定：
   + 每個圖片檔的大小不得超過 20 MB，且必須為 JPEG、PNG 或 BMP 格式。將圖片傳遞至 `ML.DECODE_IMAGE` 時，圖片大小不得超過 10 MB。
   + 物件資料表中所有圖片檔的總大小必須小於 1 TB。
-  + 在物件資料表的 `uris` 選項中，最多指定 10 個來源 URI。如果指定超過 10 個 bucket URI，在列出大量檔案時，查詢可能會失敗並顯示 `Resources exceeded during query execution` 記憶體錯誤。如需參照超過 10 個 bucket，請將這些 bucket 分散到多個物件資料表。
+  + 在物件資料表的 `uris` 選項中，最多指定 10 個來源 URI。如果指定超過 10 個 bucket URI，在列出大量檔案時，查詢可能會失敗，並顯示 `Resources exceeded during query execution` 記憶體錯誤。如需參照超過 10 個 bucket，請將這些 bucket 分散到多個物件資料表。
 * **匯入的模型：**模型必須符合下列規定：
   + 模型必須是 [TensorFlow](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow?hl=zh-tw) 或 [TensorFlow Lite](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tflite?hl=zh-tw) 模型，或是 [ONNX 格式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw)的 PyTorch 模型，且必須符合該模型類型的一般限制。
   + 序列化模型大小必須小於 450 MB，反序列化 (記憶體內) 模型大小則必須小於 1,000 MB。
@@ -183,7 +185,7 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」中展開專案，然後點選「資料集」。
-4. 在「Datasets」(資料集) 頁面，按一下「Create dataset」(建立資料集)。add
+4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
@@ -516,7 +518,7 @@ resource "google_bigquery_connection" "default" {
 1. 啟動 [Cloud Shell](https://shell.cloud.google.com/?hl=zh-tw)。
 2. 設定要套用 Terraform 設定的預設 Google Cloud 專案。
 
-   這項指令在每個專案中只需執行一次，且可在任何目錄中執行。
+   每個專案只需執行這個指令一次，而且可以在任何目錄中執行。
 
    ```
    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
@@ -546,7 +548,7 @@ resource "google_bigquery_connection" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -574,7 +576,7 @@ resource "google_bigquery_connection" "default" {
 
 ### 將權限授予連線的服務帳戶
 
-將 Storage 物件檢視者 (`roles/storage.objectViewer`) 角色授予連線的服務帳戶，讓物件資料表能讀取 Cloud Storage 中的圖片檔：
+將 Storage 物件檢視者 (`roles/storage.objectViewer`) 角色授予連線的服務帳戶，讓物件資料表可以讀取 Cloud Storage 中的圖片檔：
 
 ### 控制台
 
@@ -624,7 +626,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 
 ## 將模型匯入 BigQuery ML
 
-使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw)，從公開 Cloud Storage bucket 將預先建構的 ResNet-18 圖片分類模型 (ONNX 格式) 匯入資料集。如要使用自己的 TensorFlow、TensorFlow Lite 或 ONNX 模型，請[將模型構件上傳](https://docs.cloud.google.com/storage/docs/uploading-objects?hl=zh-tw)至 Cloud Storage bucket，並在 `MODEL_PATH` 中指定 bucket URI。
+使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw)，從公開 Cloud Storage bucket 匯入預先建構的 ResNet-18 圖片分類模型 (ONNX 格式) 到資料集。如要使用自己的 TensorFlow、TensorFlow Lite 或 ONNX 模型，請[將模型構件上傳](https://docs.cloud.google.com/storage/docs/uploading-objects?hl=zh-tw)至 Cloud Storage bucket，並在 `MODEL_PATH` 中指定 bucket URI。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -698,7 +700,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
    +-----------------------------------------------------------------------------------------------------+-------------+
    ```
 
-   每個 `class_label` 值都會對應至 [ImageNet 標籤](https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt)清單中以零為索引的項目。例如，`852` 對應 Playful Pup 網球產品圖片的 `tennis ball`。
+   每個 `class_label` 值都會對應至 [ImageNet 標籤](https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt)清單中以零為索引的項目。舉例來說，`852` 對應 Playful Pup 網球產品圖片的 `tennis ball`。
 
 ## 儲存預先處理的圖片，以便重複推論
 
@@ -736,7 +738,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
      );
    ```
 
-   查詢會傳回相同的 `uri` 和 `class_label` 預測結果，不會重新讀取或解碼 Cloud Storage 中的來源 PNG 檔案。
+   查詢會傳回相同的 `uri` 和 `class_label` 預測結果，而不會重新讀取或解碼 Cloud Storage 中的來源 PNG 檔案。
 
 ## 清除所用資源
 
@@ -772,7 +774,7 @@ gcloud projects delete PROJECT_ID
    2. 按一下「`bqml_tutorial`」。
    3. 在詳細資料窗格中，按一下「delete 刪除」。
    4. 在「Delete dataset」(刪除資料集) 對話方塊中，按一下「Delete」(刪除)。
-3. 刪除連結：
+3. 刪除連線：
 
    1. 在「Explorer」窗格中展開專案，然後按一下「Connections」(連結)。
    2. 按一下您建立的連線。
@@ -782,7 +784,7 @@ gcloud projects delete PROJECT_ID
 
    1. 在導覽選單中，點選「容量管理」。
    2. 在「Slot reservations」(運算單元預留項目) 表格中，展開 `bqml-tutorial-reservation`。
-   3. 依序點選專案指派項目旁的more\_vert「Actions」(動作)**>「Delete」(刪除)**，然後確認刪除。
+   3. 依序點選專案指派作業旁的more\_vert「Actions」(動作) **>「Delete」(刪除)**，然後確認刪除。
    4. 依序點選 `bqml-tutorial-reservation` 旁的 more\_vert「Actions」(動作) >「Delete」(刪除)，然後確認刪除。
 
 ### bq
@@ -792,7 +794,7 @@ gcloud projects delete PROJECT_ID
    ```
    bq rm --dataset --recursive --force bqml_tutorial
    ```
-2. 刪除連結：
+2. 刪除連線：
 
    ```
    bq rm --connection PROJECT_ID.us.CONNECTION_ID
@@ -833,11 +835,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

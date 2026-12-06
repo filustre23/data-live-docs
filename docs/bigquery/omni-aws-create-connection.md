@@ -86,7 +86,7 @@ BigQuery 中的 Amazon Simple Storage Service (Amazon S3) [連線](https://docs.
    更改下列內容：
 
    * `BUCKET_NAME`：您要讓 BigQuery 存取的 Amazon S3 bucket。
-   * `EXPORT_PERM` (選用)：如要[將資料匯出至 Amazon S3 bucket](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)，則需具備這項額外權限。以 `"s3:PutObject"` 取代
+   * `EXPORT_PERM` (選用)：如要[將資料匯出至 Amazon S3 bucket](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)，則需具備額外權限。以 `"s3:PutObject"` 取代
      + 如要區分匯出存取權控管，建議您使用其他 AWS IAM 角色建立另一個連線，並授予該角色唯寫存取權。如要進一步控管存取權，也可以限制角色只能存取 bucket 的特定路徑。**注意：**如果將 JSON 貼到編輯器後發生錯誤，請使用 JSON 編輯器設定 JSON 文字格式。
 4. 在「Name」(名稱) 欄位中輸入政策名稱，例如 `bq_omni_read_only`。
 5. 點選「建立政策」。
@@ -693,11 +693,11 @@ public class ShareConnection {
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

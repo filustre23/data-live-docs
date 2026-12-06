@@ -17,17 +17,17 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 在資料表結構定義中指定巢狀與重複的資料欄
 
-巢狀和重複資料欄可讓您將相關資料 (例如書籍及其作者) 儲存在單一 BigQuery 資料表中，而不是儲存在您彙整的不同資料表中。BigQuery 處理去正規化資料的效能最佳，因此這些資料欄可協助您維護關係，而不會產生正規化結構定義的效能成本。
+巢狀和重複資料欄可讓您將相關資料 (例如書籍及其作者) 儲存在單一 BigQuery 資料表中，而不是儲存在您彙整的多個資料表中。由於 BigQuery 在處理去正規化資料時效能最佳，因此這些資料欄可協助您維護關係，而不會產生正規化結構定義的效能成本。
 
 本文說明如何在資料表結構定義中定義巢狀和重複資料欄、在其中插入及修改資料，以及決定使用時機。如要瞭解資料表結構定義，請參閱「[指定結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)」。
 
 ## 定義巢狀和重複資料欄
 
-如要建立含有巢狀資料的資料欄，請在結構定義中將資料欄的資料類型設為 `RECORD`。`RECORD` 可在 GoogleSQL 中做為 [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) 類型存取。`STRUCT` 是已排序欄位的容器。
+如要建立含有巢狀資料的資料欄，請在結構定義中將資料欄的資料類型設為 `RECORD`。在 GoogleSQL 中，`RECORD` 可做為 [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) 類型存取。`STRUCT` 是已排序欄位的容器。
 
-如要建立含有重複資料的資料欄，請在結構定義中將資料欄的[模式](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)設為 `REPEATED`。在 GoogleSQL 中，重複欄位可做為 [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type) 類型存取。
+如要建立包含重複資料的資料欄，請在結構定義中將資料欄的[模式](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)設為 `REPEATED`。在 GoogleSQL 中，重複欄位可做為 [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type) 類型存取。
 
-`RECORD` 資料欄可以採用 `REPEATED` 模式，以 `STRUCT` 類型的陣列表示。此外，記錄中的欄位可以重複，以包含 `ARRAY` 的 `STRUCT` 表示。陣列不能直接包含另一個陣列。詳情請參閱「[宣告 `ARRAY` 類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#declaring_an_array_type)」。
+`RECORD` 資料欄可以採用 `REPEATED` 模式，以 `STRUCT` 類型的陣列表示。此外，記錄中的欄位可以重複，以包含 `ARRAY` 的 `STRUCT` 表示。陣列不得直接包含另一個陣列。詳情請參閱「[宣告 `ARRAY` 類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#declaring_an_array_type)」。
 
 ## 限制
 
@@ -147,17 +147,17 @@ JSON 資料檔案會與以下內容類似。請注意，地址資料欄含有值
    * 在「Destination」(目的地) 部分，指定下列欄位：
 
      + 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
-     + 在「Table」(資料表) 中，輸入要建立的資料表名稱。
+     + 在「Table」(資料表) 部分，輸入要建立的資料表名稱。
    * 在「Schema」(結構定義) 部分，按一下 add\_box「Add field」(新增欄位)，然後輸入下列資料表結構定義：
 
-     + 在「Field name」(欄位名稱) 中輸入 `addresses`。
+     + 在「Field name」中輸入 `addresses`。
      + 在「Type」(類型) 部分選取「RECORD」。
      + 在「Mode」(模式) 部分，選擇「REPEATED」。
      + 為巢狀欄位指定下列欄位：
 
        - 在「Field name」(欄位名稱) 欄位中輸入 `status`。
        - 在「Type」(類型) 部分，選擇「STRING」。
-       - 在「模式」部分，將值設為「NULLABLE」。
+       - 在「Mode」(模式) 部分，將值設為「NULLABLE」。
        - 按一下「add\_box 新增欄位」，新增下列欄位：
 
          | 欄位名稱 | 類型 | 模式 |
@@ -172,7 +172,7 @@ JSON 資料檔案會與以下內容類似。請注意，地址資料欄含有值
 
 ### SQL
 
-使用 [`CREATE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)。使用[資料欄](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#column_name_and_column_schema)選項指定結構定義：
+使用 [`CREATE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)。使用 [column](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#column_name_and_column_schema) 選項指定結構定義：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -205,7 +205,7 @@ JSON 資料檔案會與以下內容類似。請注意，地址資料欄含有值
 
 如要在 JSON 結構定義檔案中指定巢狀和重複的 `addresses` 資料欄，請使用文字編輯器建立新檔案。貼上上方的範例結構定義。
 
-建立 JSON 結構定義檔案後，您可以透過 bq 指令列工具提供該檔案。詳情請參閱「[使用 JSON 結構定義檔](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#using_a_json_schema_file)」。
+建立 JSON 結構定義檔案後，您可以透過 bq 指令列工具提供該檔案。詳情請參閱「[使用 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#using_a_json_schema_file)」。
 
 ### Go
 
@@ -424,7 +424,7 @@ print(f"Created table {table.project}.{table.dataset_id}.{table.table_id}.")
 
 ## 在範例的巢狀資料欄中插入資料
 
-使用下列查詢，將巢狀資料記錄插入含有 `RECORD` 資料類型資料欄的資料表。
+使用下列查詢，將巢狀資料記錄插入含有 `RECORD` 已指定類型和格式的欄 的資料表。
 
 **範例 1**
 
@@ -457,7 +457,7 @@ addresses) values ("1","Johnny","Dawn","1969-01-22",[("current","123 First Avenu
 
 ### 查詢巢狀和重複資料欄
 
-如要選取特定位置的 `ARRAY` 值，請使用「陣列下標運算子」。如要存取 `STRUCT` 中的元素，請使用[點運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#field_access_operator)。以下範例會選取 `addresses` 欄位中列出的名字、姓氏和第一個地址：
+如要選取特定位置的 `ARRAY` 值，請使用[陣列下標運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#array_subscript_operator)。如要存取 `STRUCT` 中的元素，請使用[點運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#field_access_operator)。以下範例會選取 `addresses` 欄位中列出的名字、姓氏和第一個地址：
 
 ```
 SELECT
@@ -479,7 +479,7 @@ FROM
 +------------+-----------+------------------+
 ```
 
-如要擷取 `ARRAY` 的所有元素，請使用 [`UNNEST` 運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#unnest_operator)搭配 [`CROSS JOIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#cross_join)。以下範例會選取所有不在紐約的地址，並列出名字、姓氏、地址和州別：
+如要擷取 `ARRAY` 的所有元素，請使用[`UNNEST` 運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#unnest_operator)搭配 [`CROSS JOIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#cross_join)。以下範例會選取所有不在紐約的地址，並列出名字、姓氏、地址和州別：
 
 ```
 SELECT
@@ -513,7 +513,7 @@ WHERE
 
 BigQuery 在資料去標準化時執行效能最佳。其中不保留星狀或雪花狀結構定義等關聯結構定義，改為將資料去標準化並善用巢狀與重複的資料欄。巢狀與重複的資料欄可保留關係，但不會因保留關係 (標準化) 結構定義而影響效能。
 
-舉例來說，用於追蹤圖書館書籍的關聯式資料庫，可能會將所有作者資訊保存在獨立的資料表中。並使用 `author_id` 之類的金鑰來將書籍與作者連結。
+舉例來說，用於追蹤圖書館書籍的關聯式資料庫，可能會將所有作者資訊保存在個別資料表中。並使用 `author_id` 之類的金鑰來將書籍與作者連結。
 
 在 BigQuery 中，您可以保留書籍與作者之間的關係，而不需要建立個別的作者資料表。但您需建立一個作者資料欄，在其中建立巢狀欄位，如作者名字、姓氏、生日等等。如果一本書有多位作者，您可以重複建立巢狀作者資料欄。
 
@@ -528,7 +528,7 @@ BigQuery 在資料去標準化時執行效能最佳。其中不保留星狀或�
 +------------------+------------+-----------+
 ```
 
-您還有以下資料表 `mydataset.authors`，其中包含每位作者 ID 的完整資訊：
+您還有下表 `mydataset.authors`，其中包含每位作者 ID 的完整資訊：
 
 ```
 +-----------+-------------+---------------+
@@ -576,7 +576,7 @@ AS (
 +------------------+-------------------------------+-----------+
 ```
 
-BigQuery 支援從支援物件型結構定義的來源格式 (例如 JSON 檔案、Avro 檔案、Firestore 匯出檔案和 Datastore 匯出檔案) 載入巢狀和重複資料。
+BigQuery 支援從支援物件架構的來源格式載入巢狀和重複資料，例如 JSON 檔案、Avro 檔案、Firestore 匯出檔案和 Datastore 匯出檔案。
 
 ## 簡化資料表中的重複記錄
 
@@ -609,11 +609,11 @@ CREATE OR REPLACE TABLE mydataset.mytable AS (
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-01 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-01 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

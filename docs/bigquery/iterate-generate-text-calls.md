@@ -10,9 +10,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 反覆呼叫 ML.GENERATE\_TEXT，處理配額錯誤 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-BigQuery `bqutil.procedure.bqml_generate_text` 公開儲存程序可讓您疊代批次呼叫 [`ML.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-text?hl=zh-tw)，以便處理大型資料集，而不會超過端點[配額和限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#generative_ai_functions)。即使函式在個別資料列上失敗，BigQuery 查詢工作仍會完成，因此大量要求可能會在輸出資料表中留下 `RESOURCE EXHAUSTED` 個可重試的錯誤。在本教學課程中，您將建立遠端模型並執行預存程序，反覆重試失敗的資料列，直到處理完公開新聞資料集中的所有記錄。
+BigQuery `bqutil.procedure.bqml_generate_text` 公開儲存程序可讓您疊代批次呼叫 [`ML.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-text?hl=zh-tw)，以便處理大型資料集，而不會超過端點[配額和限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#generative_ai_functions)。即使個別資料列的函式失敗，BigQuery 查詢工作仍會完成，因此大量要求可能會在輸出資料表中留下 `RESOURCE EXHAUSTED` 個可重試的錯誤。在本教學課程中，您將建立遠端模型並執行預存程序，反覆重試失敗的資料列，直到處理完公開新聞資料集中的所有記錄。
 
-如要在 GitHub 中查看預存程序的原始碼，請參閱 [`bqml_generate_text.sqlx`](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/definitions/bqml_generate_text.sqlx)。如要進一步瞭解預存程序參數和用法，請參閱 [README 檔案](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/README.md#bqml_generate_text-source_table-string-target_table-string-ml_model-string-prompt_column-string-key_columns-array-options_string-string)。
+如要查看 GitHub 中預存程序的原始碼，請參閱 [`bqml_generate_text.sqlx`](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/definitions/bqml_generate_text.sqlx)。如要進一步瞭解預存程序參數和用法，請參閱 [README 檔案](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/stored_procedures/README.md#bqml_generate_text-source_table-string-target_table-string-ml_model-string-prompt_column-string-key_columns-array-options_string-string)。
 
 ## 目標
 
@@ -104,8 +104,7 @@ BigQuery `bqutil.procedure.bqml_generate_text` 公開儲存程序可讓您疊代
 
 您必須具備下列權限，才能完成本教學課程：
 
-* 建立資料集：
-  `bigquery.datasets.create`
+* 建立資料集：`bigquery.datasets.create`
 * 建立、委派及使用連線：`bigquery.connections.*`
 * 設定預設連線：
   `bigquery.config.*`
@@ -133,14 +132,14 @@ BigQuery `bqutil.procedure.bqml_generate_text` 公開儲存程序可讓您疊代
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -188,7 +187,7 @@ BigQuery `bqutil.procedure.bqml_generate_text` 公開儲存程序可讓您疊代
      OPTIONS (ENDPOINT = 'gemini-3.5-flash-lite');
    ```
 
-   查詢會在幾秒內完成，之後 `generate_text` 模型就會顯示在「Explorer」窗格的 `bqml_tutorial` 資料集中。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會有查詢結果。
+   查詢會在幾秒內完成，之後 `generate_text` 模型會顯示在「Explorer」窗格的 `bqml_tutorial` 資料集中。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此沒有查詢結果。
 
 ## 執行預存程序
 
@@ -212,7 +211,7 @@ BigQuery `bqutil.procedure.bqml_generate_text` 公開儲存程序可讓您疊代
 
    將 `PROJECT_ID` 替換為專案 ID。
 
-   預存程序會建立 `bqml_tutorial.news_generated_text` 資料表，用於存放 `ML.GENERATE_TEXT` 函式的輸出內容。
+   預存程序會建立 `bqml_tutorial.news_generated_text` 資料表，用於儲存 `ML.GENERATE_TEXT` 函式的輸出內容。
 3. 查詢執行完畢後，請確認 `bqml_tutorial.news_generated_text` 資料表中沒有任何資料列含有可重試的錯誤。在查詢編輯器中執行下列陳述式：
 
    ```
@@ -283,7 +282,7 @@ gcloud projects delete PROJECT_ID
 
 ### bq
 
-刪除 `bqml_tutorial` 資料集、遠端模型和輸出表格：
+刪除 `bqml_tutorial` 資料集、遠端模型和輸出資料表：
 
 ```
 bq rm --dataset --recursive bqml_tutorial
@@ -303,11 +302,11 @@ bq rm --dataset --recursive bqml_tutorial
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

@@ -94,7 +94,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
        - [BigQuery Studio 使用者 (`roles/bigquery.studioUser` 角色)](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.studioUser)
        - [工作階段服務帳戶](https://docs.cloud.google.com/dataproc-serverless/docs/concepts/service-account?hl=zh-tw)的[服務帳戶使用者 (roles/iam.serviceAccountUser) 角色](https://docs.cloud.google.com/iam/docs/service-account-permissions?hl=zh-tw#user-role)。這個角色包含模擬服務帳戶所需的 `iam.serviceAccounts.actAs` 權限。
      + 服務帳戶憑證：如要為筆記本工作階段指定服務帳戶憑證，而非使用者憑證，[工作階段服務帳戶](https://docs.cloud.google.com/dataproc-serverless/docs/concepts/service-account?hl=zh-tw)必須具備下列角色：
-       - [Dataproc worker (`roles/dataproc.worker` 角色)](https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc?hl=zh-tw#dataproc.worker)
+       - [Dataproc 工作站 (`roles/dataproc.worker` 角色)](https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc?hl=zh-tw#dataproc.worker)
    * Notebook 執行階段：除非您選取其他執行階段，否則 Notebook 會使用預設的 Gemini Enterprise Agent Platform 執行階段。如要定義自己的執行階段，請在 Google Cloud 控制台的[「Runtimes」(執行階段) 頁面](https://console.cloud.google.com/vertex-ai/colab/runtimes?hl=zh-tw)建立執行階段。**注意**：使用 [NumPy 程式庫](https://numpy.org/)時，請在筆記本執行階段中使用 Spark 3.5 支援的 NumPy 1.26 版。
 
 ## 定價
@@ -110,12 +110,12 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 在 BigQuery Studio 筆記本建立 Spark 工作階段
 
-您可以使用 BigQuery Studio Python 筆記本建立 [Spark Connect](https://spark.apache.org/docs/latest/spark-connect-overview.html) 互動式工作階段。每個 BigQuery Studio 筆記本只能有一個相關聯的有效 Spark 工作階段。
+您可以使用 BigQuery Studio Python 筆記本，建立 [Spark Connect](https://spark.apache.org/docs/latest/spark-connect-overview.html) 互動式工作階段。每個 BigQuery Studio 筆記本只能有一個相關聯的有效 Spark 工作階段。
 
 您可以透過下列方式，在 BigQuery Studio Python 筆記本中建立 Spark 工作階段：
 
 * 在筆記本中設定及建立單一工作階段。
-* 在[**互動式工作階段範本**](https://docs.cloud.google.com/dataproc-serverless/docs/guides/create-serverless-sessions-templates?hl=zh-tw#create-dataproc-serverless-session-template)中設定 Spark 工作階段，然後使用範本在筆記本中設定及建立工作階段。BigQuery 提供`Query using Spark`功能，可協助您開始編寫範本化工作階段的程式碼，如「**範本化 Spark 工作階段**」分頁所述。
+* 在[**互動式工作階段範本**](https://docs.cloud.google.com/dataproc-serverless/docs/guides/create-serverless-sessions-templates?hl=zh-tw#create-dataproc-serverless-session-template)中設定 Spark 工作階段，然後使用範本在筆記本中設定及建立工作階段。BigQuery 提供 `Query using Spark` 功能，可協助您開始編寫範本化工作階段的程式碼，詳情請參閱「**範本化 Spark 工作階段**」分頁。
 
 ### 單一工作階段
 
@@ -143,7 +143,7 @@ spark = (
 
 更改下列內容：
 
-* APP\_NAME：工作階段的名稱 (選填)。
+* APP\_NAME：：工作階段的名稱 (選用)。
 * **選用工作階段設定：**您可以新增 Managed Service for Apache Spark API [`Session`](https://docs.cloud.google.com/dataproc-serverless/docs/reference/rest/v1/projects.locations.sessions?hl=zh-tw#Session) 設定，自訂工作階段。以下舉幾個例子說明：
   + [`RuntimeConfig`](https://docs.cloud.google.com/dataproc-serverless/docs/reference/rest/v1/RuntimeConfig?hl=zh-tw)：
 
@@ -184,9 +184,9 @@ spark = (
 )
 ```
 
-更改下列內容：
+請修改下列項目的值：
 
-* PROJECT\_ID：專案 ID，列在[Google Cloud 控制台資訊主頁](https://console.cloud.google.com/home/dashboard?hl=zh-tw)的「專案資訊」部分。
+* PROJECT\_ID：專案 ID 會列在[Google Cloud 控制台資訊主頁](https://console.cloud.google.com/home/dashboard?hl=zh-tw)的「專案資訊」部分。
 * LOCATION：執行筆記本工作階段的 [Compute Engine 區域](https://docs.cloud.google.com/compute/docs/regions-zones?hl=zh-tw#available)。如未提供，系統會使用建立筆記本的 VM 所在區域。
 * SESSION\_TEMPLATE：現有[互動式工作階段範本](https://docs.cloud.google.com/dataproc-serverless/docs/guides/create-serverless-sessions-templates?hl=zh-tw#create-dataproc-serverless-session-template)的名稱。工作階段設定會從範本取得。範本也必須指定下列設定：
 
@@ -194,7 +194,7 @@ spark = (
   + 筆記本類型：`Spark Connect`
 
     範例：
-* APP\_NAME：工作階段的名稱 (選填)。
+* APP\_NAME：工作階段的名稱 (選用)。
 
 ## 在 BigQuery Studio 筆記本中編寫及執行 PySpark 程式碼
 
@@ -204,17 +204,17 @@ spark = (
 
 **提示：**您可以查看 [Spark SQL API 參考資料](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/index.html)，瞭解 Spark Connect 是否支援某個 API。支援的 API 說明文件會包含「支援 Spark Connect」訊息：
 
-**Spark Connect 筆記本直接寫入**：BigQuery Studio 筆記本中的 Spark 工作階段會預先設定 [Spark BigQuery 連接器](https://docs.cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example?hl=zh-tw)，直接寫入資料。DIRECT 寫入方法會使用 [BigQuery Storage Write API](https://docs.cloud.google.com/bigquery/docs/write-api-grpc?hl=zh-tw)，直接將資料寫入 BigQuery；INDIRECT 寫入方法是 Managed Service for Apache Spark 批次的預設方法，會將資料寫入中繼 Cloud Storage bucket，然後再寫入 BigQuery (如要進一步瞭解 INDIRECT 寫入，請參閱「[在 BigQuery 間讀寫資料](https://docs.cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example?hl=zh-tw#read-and-write-data-from-and-to-bigquery)」)。
+**Spark Connect 筆記本直接寫入**：BigQuery Studio 筆記本中的 Spark 工作階段會預先設定 [Spark BigQuery 連接器](https://docs.cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example?hl=zh-tw)，以直接寫入資料。DIRECT 寫入方法會使用 [BigQuery Storage Write API](https://docs.cloud.google.com/bigquery/docs/write-api-grpc?hl=zh-tw)，直接將資料寫入 BigQuery；INDIRECT 寫入方法是 Managed Service for Apache Spark 批次的預設方法，會將資料寫入中繼 Cloud Storage bucket，然後再寫入 BigQuery (如要進一步瞭解 INDIRECT 寫入，請參閱「[在 BigQuery 間讀寫資料](https://docs.cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example?hl=zh-tw#read-and-write-data-from-and-to-bigquery)」)。
 
-**Managed Service for Apache Spark 專屬 API：**Managed Service for Apache Spark 擴充 `addArtifacts` 方法，簡化了將 `PyPI` 套件動態新增至 Spark 工作階段的程序。您可以使用 [`version-scheme`](https://packaging.python.org/en/latest/specifications/version-specifiers/#examples-of-compliant-version-schemes) 格式指定清單 (類似 `pip install`)，指示 Spark Connect 伺服器在所有叢集節點上安裝套件及其依附元件，讓 UDF 的 worker 能夠使用。
+**Managed Service for Apache Spark 專屬 API：**Managed Service for Apache Spark 擴充 `addArtifacts` 方法，簡化了將 `PyPI` 套件動態新增至 Spark 工作階段的程序。您可以使用 [`version-scheme`](https://packaging.python.org/en/latest/specifications/version-specifiers/#examples-of-compliant-version-schemes) 格式指定清單 (類似於 `pip install`)。這會指示 Spark Connect 伺服器在所有叢集節點上安裝套件及其依附元件，讓 worker 可用於 UDF。
 
-這個範例會在叢集上安裝指定的 `textdistance` 版本和最新相容的 `random2` 程式庫，讓使用 `textdistance` 和 `random2` 的 UDF 在 worker 節點上執行。
+以下範例會在叢集上安裝指定的 `textdistance` 版本和最新相容的 `random2` 程式庫，讓使用 `textdistance` 和 `random2` 的 UDF 在 worker 節點上執行。
 
 ```
 spark.addArtifacts("textdistance==4.6.1", "random2", pypi=True)
 ```
 
-**筆記本程式碼說明：**當您將滑鼠游標懸停在類別或方法名稱上時，BigQuery Studio 筆記本會提供程式碼說明，並在您輸入程式碼時提供程式碼補全說明。
+**Notebook 程式碼說明：**將滑鼠游標懸停在類別或方法名稱上時，BigQuery Studio Notebook 會提供程式碼說明，並在您輸入程式碼時提供程式碼補全說明。
 
 在以下範例中，輸入 `DataprocSparkSession` 並將指標懸停在這個類別名稱上，會顯示程式碼自動完成和說明文件。
 
@@ -255,11 +255,11 @@ word_counts_df.show()
 
 更改下列內容：
 
-* APP\_NAME：工作階段的名稱 (選填)。
+* APP\_NAME：工作階段的名稱 (選用)。
 
 **輸出內容：**
 
-儲存格輸出內容會列出 wordcount 輸出內容的範例。如要在 Google Cloud 控制台查看互動式工作階段詳細資料，請按一下「Interactive Session Detail View」(互動式工作階段詳細資料檢視畫面) 連結。Spark 詳細資料面板隨即開啟，其中提供「Logs」(記錄)、「Executors」(執行程式)、「SQL」和「Jobs」(工作) (包括事件時間軸) 分頁。如要監控 Spark 工作階段，請在工作階段詳細資料頁面，點選「View Spark UI」(查看 Spark UI)。
+儲存格輸出內容會列出 wordcount 輸出內容的範例。如要在 Google Cloud 控制台查看工作階段詳細資料，請按一下「Interactive Session Detail View」(互動式工作階段詳細資料檢視畫面) 連結。Spark 詳細資料面板隨即開啟，其中提供「Logs」(記錄)、「Executors」(執行程式)、「SQL」和「Jobs」(工作) (包括事件時間軸) 分頁。如要監控 Spark 工作階段，請在工作階段詳細資料頁面中，點選「View Spark UI」(查看 Spark UI)。
 
 
 
@@ -296,7 +296,7 @@ only showing top 20 rows
 
 ## 執行 PySpark 程式碼，建立含有 Lakehouse 執行階段目錄中繼資料的 Iceberg 資料表
 
-下列程式碼範例會建立 `sample_iceberg_table`，並將資料表中繼資料儲存在 Lakehouse 執行階段目錄，然後查詢資料表。
+下列程式碼範例會建立 `sample_iceberg_table`，並將資料表的中繼資料儲存在 Lakehouse 執行階段目錄，然後查詢資料表。
 
 ```
 from google.cloud.dataproc_spark_connect import DataprocSparkSession
@@ -344,14 +344,14 @@ df.printSchema()
 
 注意：
 
-* PROJECT\_ID：專案 ID，列在[Google Cloud 控制台資訊主頁](https://console.cloud.google.com/home/dashboard?hl=zh-tw)的「專案資訊」部分。
-* REGION 和 SUBNET\_NAME：指定 [Compute Engine 區域](https://docs.cloud.google.com/compute/docs/regions-zones?hl=zh-tw#available)和工作階段區域中的子網路名稱。Managed Service for Apache Spark 會在指定子網路上啟用 [Private Google Access (PGA)](https://docs.cloud.google.com/vpc/docs/private-google-access?hl=zh-tw)。
+* PROJECT\_ID：專案 ID 會列在[Google Cloud 控制台資訊主頁](https://console.cloud.google.com/home/dashboard?hl=zh-tw)的「專案資訊」部分。
+* REGION 和 SUBNET\_NAME：指定 [Compute Engine 區域](https://docs.cloud.google.com/compute/docs/regions-zones?hl=zh-tw#available)和工作階段區域中的子網路名稱。Managed Service for Apache Spark 會在指定子網路上啟用[私人 Google 存取權 (PGA)](https://docs.cloud.google.com/vpc/docs/private-google-access?hl=zh-tw)。
 * LOCATION：預設的 `BigQuery_metastore_config.location` 和 `spark.sql.catalog.{catalog}.gcp_location` 為 `US`，但您可以選擇任何[支援的 BigQuery 位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#supported_locations)。
 * BUCKET 和 WAREHOUSE\_DIRECTORY：用於 Iceberg 倉儲目錄的 Cloud Storage bucket 和資料夾。
 * CATALOG 和 NAMESPACE：Iceberg 目錄名稱和命名空間會合併，用於識別 Iceberg 資料表 (`catalog.namespace.table_name`)。
-* APP\_NAME：工作階段的名稱 (選填)。
+* APP\_NAME：工作階段的名稱 (選用)。
 
-儲存格輸出內容會列出新增資料欄的 `sample_iceberg_table`，並顯示 Google Cloud 控制台「互動式工作階段詳細資料」頁面的連結。Spark 詳細資料面板隨即開啟，其中提供「Logs」(記錄)、「Executors」(執行程式)、「SQL」和「Jobs」(工作) (包括事件時間軸) 分頁。在工作階段詳細資料頁面中，按一下「View Spark UI」(查看 Spark UI)，即可監控 Spark 工作階段。
+儲存格輸出內容會列出新增資料欄的 `sample_iceberg_table`，並顯示 Google Cloud 控制台中「互動式工作階段詳細資料」頁面的連結。Spark 詳細資料面板隨即開啟，其中提供「Logs」(記錄)、「Executors」(執行器)、「SQL」和「Jobs」(工作) (包括事件時間軸) 分頁。在工作階段詳細資料頁面，按一下「View Spark UI」(查看 Spark UI)，即可監控 Spark 工作階段。
 
 
 
@@ -371,7 +371,7 @@ root
 
 ### 在 BigQuery 查看資料表詳細資料
 
-請按照下列步驟，在 BigQuery 中查看 Iceberg 資料表詳細資料：
+請按照下列步驟，在 BigQuery 查看 Iceberg 資料表詳細資料：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -389,7 +389,7 @@ sdf = spark.createDataFrame(df)
 sdf.show()
 ```
 
-在 Spark `DataFrames` 上執行匯總。
+在 Spark `DataFrames` 執行匯總。
 
 ```
 from pyspark.sql import functions as f
@@ -444,18 +444,18 @@ sdf = spark.read.format('bigquery') \
 
 ## 結束 Spark 工作階段
 
-您可以採取下列任一操作，停止 BigQuery Studio 筆記本中的 Spark Connect 工作階段：
+如要停止 BigQuery Studio 筆記本中的 Spark Connect 工作階段，可以採取下列任一操作：
 
 * 在筆記本儲存格中執行 `spark.stop()`。
 * 終止筆記本中的執行階段：
   1. 按一下執行階段選取器，然後點選「管理工作階段」。
   2. 在「Active sessions」(有效工作階段) 對話方塊中，依序點選「Terminate」(終止) 圖示和「Terminate」(終止)。
 
-## 自動化調度 BigQuery Studio 筆記本程式碼
+## 自動化調度管理 BigQuery Studio 筆記本程式碼
 
-您可以透過下列方式，自動化調度 BigQuery Studio 筆記本程式碼：
+您可以透過下列方式，自動化調度管理 BigQuery Studio 筆記本程式碼：
 
-* 透過 Google Cloud 控制台排定筆記本程式碼執行時間 (適用[筆記本定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#external_services))。
+* 透過 Google Cloud 控制台安排筆記本程式碼執行時間 (適用[筆記本定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#external_services))。
 * 以批次工作負載的形式執行筆記本程式碼 (適用 [Managed Service for Apache Spark 定價](https://cloud.google.com/dataproc-serverless/pricing?hl=zh-tw))。
 
 ### 透過 Google Cloud 控制台安排筆記本程式碼執行時間
@@ -463,7 +463,7 @@ sdf = spark.read.format('bigquery') \
 您可以透過下列方式排定筆記本程式碼的執行時間：
 
 * [安排筆記本執行時間](https://docs.cloud.google.com/bigquery/docs/orchestrate-notebooks?hl=zh-tw)。
-* 如果筆記本執行程式碼是工作流程的一部分，請將筆記本排定為[管道](https://docs.cloud.google.com/bigquery/docs/schedule-pipelines?hl=zh-tw)的一部分。
+* 如果筆記本程式碼執行作業是工作流程的一部分，請將筆記本排定為[管道](https://docs.cloud.google.com/bigquery/docs/schedule-pipelines?hl=zh-tw)的一部分。
 
 ### 以批次工作負載的形式執行筆記本程式碼
 
@@ -471,11 +471,11 @@ sdf = spark.read.format('bigquery') \
 
 1. 在本機終端機或 [Cloud Shell](https://console.cloud.google.com/?cloudshell=true&hl=zh-tw) 中，將筆記本程式碼下載至檔案。
 
-   建議您下載至 Cloud Shell 並在其中操作，因為 Cloud Shell 會預先安裝[文字編輯器和其他工具](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw#tools)，並提供內建的 [Python 支援](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw#language_support)。
+   建議您下載至 Cloud Shell 並在其中作業，因為 Cloud Shell 已預先安裝[文字編輯器和其他工具](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw#tools)，並提供內建的 [Python 支援](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw#language_support)。
    1. 在 Google Cloud 控制台的
-      「[**BigQuery Studio**」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)，開啟
+      [「**BigQuery Studio**」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)，開啟
       「**Explorer**」窗格中的筆記本。
-   2. 如要展開選單列，請按一下 keyboard\_arrow\_down「切換標頭顯示設定」。
+   2. 如要展開選單列，請按一下「keyboard\_arrow\_down 切換標頭顯示設定」。
    3. 依序點選**「檔案」>「下載」**，然後點選**「Download.py」**。
 2. 生成`requirements.txt`。
 
@@ -514,7 +514,7 @@ sdf = spark.read.format('bigquery') \
         ```
    3. 使用簡單的工作階段建立程式碼片段。
 
-      * 精簡前下載的筆記本程式碼範例。
+      * 精簡前的筆記本程式碼範例。
 
         ```
         from google.cloud.dataproc_spark_connect import DataprocSparkSession
@@ -578,7 +578,7 @@ sdf = spark.read.format('bigquery') \
 
 ## 後續步驟
 
-* YouTube 影片示範：[發揮 Apache Spark 與 BigQuery 整合的強大功能](https://www.youtube.com/watch?v=DIZn6Nuur7k&hl=zh-tw)。
+* YouTube 影片示範：[Unleashing the power of Apache Spark integrated with BigQuery](https://www.youtube.com/watch?v=DIZn6Nuur7k&hl=zh-tw)。
 * [搭配使用 Lakehouse 執行階段目錄與 Managed Service for Apache Spark](https://docs.cloud.google.com/lakehouse/docs/configure-lakehouse-catalog-iceberg-1-10?hl=zh-tw)
 * [搭配使用 Lakehouse 執行階段目錄與 Managed Service for Apache Spark](https://docs.cloud.google.com/lakehouse/docs/configure-lakehouse-catalog-iceberg-1-10?hl=zh-tw)
 
@@ -590,11 +590,11 @@ sdf = spark.read.format('bigquery') \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

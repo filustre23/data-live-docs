@@ -10,7 +10,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 匯出 BigQuery ML 模型以進行線上預測 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-**注意：**如果您使用 Vertex AI Model Registry，則不需匯出模型，即可在 Gemini Enterprise Agent Platform 部署模型。如要進一步瞭解登錄檔，請參閱「[在 Model Registry 中管理 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex?hl=zh-tw)」。
+**注意：**如果您使用 Vertex AI Model Registry，則不需匯出模型，即可在 Gemini Enterprise Agent Platform 部署。如要進一步瞭解登錄檔，請參閱「[在 Model Registry 中管理 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex?hl=zh-tw)」。
 
 本教學課程說明如何[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)，然後在 Agent Platform 或本機電腦上部署模型。您將使用 BigQuery 公開資料集中的 [`iris` 資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=iris&%3Bpage=table&hl=zh-tw)，並完成下列三個端對端情境：
 
@@ -83,14 +83,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery&hl=zh-tw)
 2. 啟用 AI Platform Training and Prediction API 和 Compute Engine API (如果尚未啟用)。
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=ml.googleapis.com%2Ccompute_component&hl=zh-tw)
 3. 安裝 [Google Cloud CLI](https://docs.cloud.google.com/sdk/install?hl=zh-tw) 和 [Google Cloud CLI](https://docs.cloud.google.com/sdk/downloads?hl=zh-tw#interactive)。
@@ -107,14 +107,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -176,7 +176,7 @@ bq extract -m bqml_tutorial.iris_model gs://some/gcs/path/iris_model
 
 ### 本機部署和服務
 
-您可以使用 TensorFlow Serving Docker 容器部署匯出的 TensorFlow 模型。您必須安裝 [Docker](https://hub.docker.com/search/?type=edition&offering=community)，才能執行下列步驟。
+您可以使用 TensorFlow Serving Docker 容器部署匯出的 TensorFlow 模型。下列步驟需要安裝 [Docker](https://hub.docker.com/search/?type=edition&offering=community)。
 
 #### 將匯出的模型檔案下載至暫存目錄
 
@@ -215,7 +215,7 @@ curl -d '{"instances": [{"sepal_length":5.0, "sepal_width":2.0, "petal_length":3
 
 ### 線上部署和提供
 
-本節將使用 [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud?hl=zh-tw) 部署匯出的模型，並執行預測。
+本節將使用 [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud?hl=zh-tw) 部署匯出的模型，並對模型執行預測。
 
 如要進一步瞭解如何將模型部署至 Agent Platform，以便進行線上或批次預測，請參閱「[將模型部署至端點](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/deployment?hl=zh-tw)」。
 
@@ -308,7 +308,7 @@ bq query --use_legacy_sql=false \
 
 ### 匯出模型
 
-使用 [bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw)將模型匯出至 Cloud Storage bucket。如要瞭解其他匯出模型的方法，請參閱「[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)」。
+使用 [bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw)將模型匯出至 Cloud Storage bucket。如需其他匯出模型的方法，請參閱「[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)」。
 
 ```
 bq extract --destination_format ML_XGBOOST_BOOSTER -m bqml_tutorial.boosted_tree_iris_model gs://some/gcs/path/boosted_tree_iris_model
@@ -325,7 +325,7 @@ mkdir serving_dir
 gcloud storage cp gs://some/gcs/path/boosted_tree_iris_model serving_dir --recursive
 ```
 
-#### 擷取預測工具
+#### 擷取預測器
 
 ```
 tar -xvf serving_dir/boosted_tree_iris_model/xgboost_predictor-0.1.tar.gz -C serving_dir/boosted_tree_iris_model/
@@ -346,7 +346,7 @@ python main.py '[{"sepal_length":5.0, "sepal_width":2.0, "petal_length":3.5, "pe
 
 本節將使用 [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud?hl=zh-tw) 部署匯出的模型，並執行預測。詳情請參閱「[從自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
 
-**注意：**如要透過 [Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview?hl=zh-tw) Prediction 提供服務，請按照[要求預測](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-predictions?hl=zh-tw)一文中的指示操作，並分別使用下列容器 (視所在區域而定)：
+**注意：**如要透過 [Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview?hl=zh-tw) Prediction 提供服務，請按照[要求預測](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-predictions?hl=zh-tw)一文的指示操作，並根據所在區域使用下列容器：
 1) us-docker.pkg.dev/vertex-ai/bigquery-ml/xgboost-cpu.1-2:latest
 2) europe-docker.pkg.dev/vertex-ai/bigquery-ml/xgboost-cpu.1-2:latest
 3) asia-docker.pkg.dev/vertex-ai/bigquery-ml/xgboost-cpu.1-2:latest
@@ -401,7 +401,7 @@ state: READY
 
 #### 線上預測
 
-如要進一步瞭解如何對已部署的模型執行線上預測，請參閱「[從自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
+如要進一步瞭解如何對已部署的模型執行線上預測，請參閱「[透過自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
 
 1) 建立以換行符號分隔的 JSON 檔案，用於輸入內容。例如，`instances.json` 檔案包含下列內容：
 
@@ -410,7 +410,7 @@ state: READY
 {"sepal_length":5.3, "sepal_width":3.7, "petal_length":1.5, "petal_width":0.2}
 ```
 
-2) 設定預測環境變數：
+2) 設定預測的環境變數：
 
 ```
 INPUT_DATA_FILE="instances.json"
@@ -428,7 +428,7 @@ gcloud ai-platform predict --model $MODEL_NAME --version $VERSION_NAME --json-in
 
 ### 訓練模型
 
-使用 [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create?hl=zh-tw) 陳述式訓練 AutoML 分類器模型，預測鳶尾花類型。AutoML 模型至少需要 1000 列輸入資料。由於 `ml_datasets.iris` 只有 150 列，因此我們將資料複製 10 次。這項訓練工作應會在 **2 小時**內完成。
+使用 [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create?hl=zh-tw) 陳述式訓練 AutoML 分類器模型，預測鳶尾花類型。AutoML 模型至少需要 1000 列輸入資料。由於 `ml_datasets.iris` 只有 150 列，因此我們將資料複製 10 次。這項訓練工作大約需要 **2 小時**才能完成。
 
 ```
 bq query --use_legacy_sql=false \
@@ -443,7 +443,7 @@ bq query --use_legacy_sql=false \
 
 ### 匯出模型
 
-使用 [bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw)將模型匯出至 Cloud Storage bucket。如要瞭解其他匯出模型的方法，請參閱「[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)」。
+使用 [bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw)將模型匯出至 Cloud Storage bucket。如需其他匯出模型的方法，請參閱「[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)」。
 
 ```
 bq extract -m bqml_tutorial.automl_iris_model gs://some/gcs/path/automl_iris_model
@@ -451,7 +451,7 @@ bq extract -m bqml_tutorial.automl_iris_model gs://some/gcs/path/automl_iris_mod
 
 ### 本機部署和服務
 
-如要進一步瞭解如何建構 AutoML 容器，請參閱「[匯出 AutoML 表格模型](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/export/export-model-tabular?hl=zh-tw)」。下列步驟需要安裝 [Docker](https://hub.docker.com/search/?type=edition&offering=community)。
+如要進一步瞭解如何建構 AutoML 容器，請參閱「[匯出 AutoML 表格模型](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/export/export-model-tabular?hl=zh-tw)」。您必須安裝 [Docker](https://hub.docker.com/search/?type=edition&offering=community)，才能執行下列步驟。
 
 #### 將匯出的模型檔案複製到本機目錄
 
@@ -496,7 +496,7 @@ Agent Platform 不支援 AutoML 迴歸器和 AutoML 分類器模型的線上預�
 為避免因為本教學課程所用資源，導致系統向 Google Cloud 帳戶收取費用，請刪除含有相關資源的專案，或者保留專案但刪除個別資源。
 
 * 您可以刪除建立的專案。
-* 或者，您也可以保留專案，並刪除資料集和 Cloud Storage bucket。
+* 您也可以保留專案，並刪除資料集和 Cloud Storage bucket。
 
 ### 停止 Docker 容器
 
@@ -539,7 +539,7 @@ gcloud ai-platform models delete $MODEL_NAME
 
 ### 刪除 Cloud Storage bucket
 
-刪除專案會一併移除專案中的所有 Cloud Storage bucket。如果想重複使用專案，可以刪除在本教學課程中建立的 bucket
+刪除專案後，專案中的所有 Cloud Storage bucket 都會移除。如果想重複使用專案，可以刪除在本教學課程中建立的值區
 
 1. 前往 Google Cloud 控制台的「Cloud Storage bucket」頁面。  
 
@@ -552,7 +552,7 @@ gcloud ai-platform models delete $MODEL_NAME
 
 如要刪除專案，請進行以下操作：
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -579,11 +579,11 @@ gcloud ai-platform models delete $MODEL_NAME
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

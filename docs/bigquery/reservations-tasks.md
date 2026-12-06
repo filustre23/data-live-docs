@@ -183,7 +183,7 @@ resource "google_bigquery_reservation" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -440,7 +440,7 @@ resource "google_bigquery_reservation" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -866,7 +866,7 @@ set-iam-policy`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-re
 
 1. 前往 Google Cloud 控制台的「IAM」(身分與存取權管理) 頁面。
 
-   [前往 IAM](https://console.cloud.google.com/projectselector/iam-admin/iam?supportedpurview=project%2Cfolder%2CorganizationId&hl=zh-tw)
+   [前往「IAM」](https://console.cloud.google.com/projectselector/iam-admin/iam?supportedpurview=project%2Cfolder%2CorganizationId&hl=zh-tw)
 2. 選取專案、資料夾或組織。
 3. 如要將 `bigquery.resourceEditor` 角色授予在預留項目資源上已有角色的主體，請按照下列步驟操作：
 
@@ -972,8 +972,8 @@ bq set-iam-policy --reservation RESOURCE FILE_NAME
 
    * `ADMIN_PROJECT_ID`：擁有預留項目群組資源的[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project) ID。
    * `LOCATION`：預留項目群組的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
-   * `RESERVATION_GROUP_NAME`：預留項目群組
-     的名稱。名稱只能使用小寫英數字元或破折號，開頭須為英文字母，結尾不得為破折號，長度上限為 64 個字元。
+   * `RESERVATION_GROUP_NAME`：：
+     預留項目群組的名稱。名稱只能使用小寫英數字元或破折號，開頭須為英文字母，結尾不得為破折號，長度上限為 64 個字元。
 3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
@@ -1037,7 +1037,7 @@ resource "google_bigquery_reservation_group" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -1114,8 +1114,8 @@ resource "google_bigquery_reservation_group" "default" {
    * `ADMIN_PROJECT_ID`：擁有預留資源的[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project) ID。
    * `LOCATION`：預留項目的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
    * `RESERVATION_NAME`：預留項目的名稱。名稱只能使用小寫英數字元或破折號，開頭須為英文字母，結尾不得為破折號，長度上限為 64 個字元。
-   * `RESERVATION_GROUP_NAME`：預留項目群組
-     的名稱。名稱只能使用小寫英數字元或破折號，開頭須為英文字母，結尾不得為破折號，長度上限為 64 個字元。
+   * `RESERVATION_GROUP_NAME`：：
+     預留項目群組的名稱。名稱只能使用小寫英數字元或破折號，開頭須為英文字母，結尾不得為破折號，長度上限為 64 個字元。
 3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
@@ -1355,11 +1355,11 @@ bq rm \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

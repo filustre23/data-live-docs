@@ -19,7 +19,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您可以使用 BigQuery 中的 [`JSON`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#json_type) 資料類型，分析不一定遵循固定結構定義的半結構化資料。直接將 JSON 資料載入資料表，即可個別處理每個欄位，並編寫符合成本效益的查詢，不必強制執行嚴格的 `STRUCT` 結構定義。
 
-`JSON` 資料類型可讓您使用「讀取時定義結構定義」方法，也就是應用程式擷取資料，然後根據資料結構定義的假設進行查詢。這種方法與 BigQuery 中的 `STRUCT` 類型不同，後者需要固定的結構定義，並強制套用至儲存在 `STRUCT` 類型資料欄中的所有值。
+`JSON` 資料類型可讓您使用「讀取時定義結構定義」方法，也就是應用程式擷取資料，然後根據資料結構定義的假設進行查詢。這與 BigQuery 中的 `STRUCT` 類型不同，後者需要固定的結構定義，並強制套用至儲存在 `STRUCT` 類型資料欄中的所有值。
 
 ## 限制
 
@@ -86,7 +86,7 @@ INSERT INTO mydataset.table1 VALUES
 
 ### 將 `STRING` 類型轉換為 `JSON` 類型
 
-以下範例使用 [`PARSE_JSON`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#parse_json) 函式轉換 JSON 格式的 `STRING` 值。這個範例會將現有資料表中的資料欄轉換為 `JSON` 類型，並將結果儲存至新資料表。
+下列範例使用 [`PARSE_JSON`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#parse_json) 函式轉換 JSON 格式的 `STRING` 值。這個範例會將現有資料表中的資料欄轉換為 `JSON` 類型，並將結果儲存至新資料表。
 
 ```
 CREATE OR REPLACE TABLE mydataset.table_new
@@ -98,11 +98,11 @@ AS (
 );
 ```
 
-本例使用的 [`SAFE` 前置字元](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-reference?hl=zh-tw#safe_prefix)可確保任何轉換錯誤都會以 `NULL` 值傳回。
+本例中使用的 [`SAFE` 前置字元](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-reference?hl=zh-tw#safe_prefix)可確保任何轉換錯誤都會以 `NULL` 值傳回。
 
 ### 將結構化資料轉換為 JSON
 
-以下範例使用 [`JSON_OBJECT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#json_object) 函式，將鍵/值組合轉換為 JSON。
+下列範例使用 [`JSON_OBJECT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#json_object) 函式，將鍵/值組合轉換為 JSON。
 
 ```
 WITH Fruits AS (
@@ -167,7 +167,7 @@ SELECT TO_JSON(STRUCT(1 AS id, [10,20] AS coordinates)) AS pt;
 3,"{""id"": 10, ""name"": ""Alice""}"
 ```
 
-請注意，第二欄包含編碼為字串的 JSON 資料。這包括正確逸出 CSV 格式的引號。在 CSV 格式中，引號會使用雙字元序列 `""` 逸出。
+請注意，第二欄包含編碼為字串的 JSON 資料。這包括正確逸出 CSV 格式的引號。在 CSV 格式中，引號會使用兩個字元序列 `""` 逸出。
 
 如要使用 bq 指令列工具載入這個檔案，請使用 [`bq load`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_load) 指令：
 
@@ -207,7 +207,7 @@ Last modified          Schema         Total Rows   Total Bytes
 
 ### 使用 Storage Write API (gRPC)
 
-您可以使用 [Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw) 擷取 JSON 資料。以下範例使用 Storage Write API (gRPC) [Python 用戶端](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw#python_client)，將資料寫入含有 JSON 資料類型資料欄的資料表。
+您可以使用 [Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw) 擷取 JSON 資料。下列範例使用 Storage Write API (gRPC) [Python 用戶端](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw#python_client)，將資料寫入具有 JSON 資料類型資料欄的資料表。
 
 定義通訊協定緩衝區，用於保存序列化串流資料。JSON 資料會編碼為字串。在下列範例中，`json_col` 欄位包含 JSON 資料。
 
@@ -227,9 +227,9 @@ row.json_col = '"This is a string"' # The double-quoted string is the JSON value
 row.json_col = '10'
 ```
 
-如[程式碼範例](https://docs.cloud.google.com/bigquery/docs/write-api-streaming?hl=zh-tw#at-least-once)所示，將資料列附加至寫入串流。用戶端程式庫會處理序列化為通訊協定緩衝區格式。
+如[程式碼範例](https://docs.cloud.google.com/bigquery/docs/write-api-streaming?hl=zh-tw#at-least-once)所示，將資料列附加至寫入串流。用戶端程式庫會處理通訊協定緩衝區格式的序列化作業。
 
-如果您無法設定傳入 JSON 資料的格式，則必須在程式碼中使用 `json.dumps()` 方法。範例如下：
+如果無法設定傳入 JSON 資料的格式，則必須在程式碼中使用 `json.dumps()` 方法。範例如下：
 
 ```
 import json
@@ -288,7 +288,7 @@ else:
 
 本節說明如何使用 GoogleSQL 從 JSON 擷取值。JSON 區分大小寫，且欄位和值都支援 UTF-8。
 
-本節中的範例使用下列資料表：
+本節範例使用下表：
 
 ```
 CREATE OR REPLACE TABLE mydataset.table1(id INT64, cart JSON);
@@ -311,7 +311,7 @@ INSERT INTO mydataset.table1 VALUES
 
 ### 以 JSON 格式擷取值
 
-在 BigQuery 中，您可以使用[欄位存取運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#field_access_operator)，存取 JSON 運算式中的 `JSON` 類型欄位。以下範例會傳回 `cart` 欄的 `name` 欄位。
+在 BigQuery 中，您可以使用[欄位存取運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#field_access_operator)，存取 JSON 運算式中的欄位。`JSON`以下範例會傳回 `cart` 欄的 `name` 欄位。
 
 ```
 SELECT cart.name
@@ -404,7 +404,7 @@ FROM
 
 `JSON` 資料類型未定義等式和比較運算子。因此，您無法直接在 `GROUP BY` 或 `ORDER BY` 等子句中使用 `JSON` 值。請改用 `JSON_VALUE` 函式，將欄位值擷取為 SQL 字串，詳情請參閱下一節。
 
-### 擷取值做為字串
+### 以字串形式擷取值
 
 [`JSON_VALUE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions?hl=zh-tw#json_value) 函式會擷取純量值，並以 SQL 字串形式傳回。如果 `cart.name` 未指向 JSON 中的純量值，則會傳回 SQL `NULL`。
 
@@ -593,7 +593,7 @@ FROM (SELECT JSON '{"a": null}' AS json);
 +------------+------------+
 ```
 
-**注意：** 這項行為不適用於儲存在 `STRING` 類型中的 JSON 值。傳遞 `STRING` 值時，`JSON_QUERY` 函式會傳回 SQL `NULL` 值，而非 JSON `null` 值。
+**注意：**這項行為不適用於儲存在 `STRING` 類型中的 JSON 值。傳遞 `STRING` 值時，`JSON_QUERY` 函式會傳回 SQL `NULL` 值，而非 JSON `null` 值。
 
 
 
@@ -603,11 +603,11 @@ FROM (SELECT JSON '{"a": null}' AS json);
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-06 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]

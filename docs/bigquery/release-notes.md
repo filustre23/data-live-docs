@@ -5112,4 +5112,4 @@ Google Cloud console user interface](/bigquery/docs/create-machine-learning-mode
 
 Feature
 
-You can now add comments to [notebooks](/bigquery/docs/create-notebooks#create-notebook-console), [data canvases](/bigquery/docs/data-canvas#work-with-data-canvas), [data preparation files](/bigquery/docs/data-prep-get-suggestions#open-data-prep-editor), or [saved queries](/bigquery/docs/work-with-saved-queries#create_saved_queries). You can also reply to existing comments or get a link to them. This fea
+You can now add comments to [notebooks](/bigquery/docs/create-notebooks#create-notebook-console), [data canvases](/bigquery/docs/data-canvas#work-with-data-canvas), [data preparation files](/bigquery/docs/data-prep-get-suggestions#open-data-prep-editor), or [saved queries](/bigquery/docs/work-with-saved-queries#create_saved_queries). You can also reply to e
