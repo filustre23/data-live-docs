@@ -855,6 +855,8 @@ do not belong to a permitted customer.`
 
 如果使用 `SET @@reservation` 陳述式指派查詢在特定預留項目中執行，但使用者或服務帳戶缺少 `bigquery.reservations.use` 權限，就會發生這項錯誤。您可以在 Cloud Logging 或 BigQuery 工作頁面中檢查失敗情形，找出嘗試執行這項作業的主體。
 
+如果您使用 [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc?hl=zh-tw)，且因違反 service perimeter 而無法覆寫預留項目，請確認管理專案與查詢和資料專案位於相同的 perimeter，或在 `bigquery.googleapis.com` 設定輸入和輸出規則，允許所有方法 (`method: '*'`)。詳情請參閱「[覆寫查詢的預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#reservation)」。
+
 ### 其他 `Access Denied` 錯誤
 
 錯誤字串：
@@ -1317,11 +1319,11 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-07 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-07 (世界標準時間)。"],[],[]]

@@ -225,5 +225,5 @@ bigquery.defineFunction(
 
   ['title', 'num_requests'],  // Input column names
 
-  // JSON representation of
+  // JSON representation
 ```

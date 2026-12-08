@@ -27,6 +27,15 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 07, 2026
+
+Security
+
+A Path Traversal vulnerability in Git branch handling was discovered and fixed
+in BigQuery Studio, Colab Enterprise, and Dataform. For more information, see
+the [GCP-2026-092](/bigquery/docs/security-bulletins#gcp-2026-092) security
+bulletin.
+
 ## December 03, 2026
 
 Feature
@@ -5109,7 +5118,3 @@ Feature
 
 You can now create [BigQuery ML models by using the
 Google Cloud console user interface](/bigquery/docs/create-machine-learning-model-console). This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
-
-Feature
-
-You can now add comments to [notebooks](/bigquery/docs/create-notebooks#create-notebook-console), [data canvases](/bigquery/docs/data-canvas#work-with-data-canvas), [data preparation files](/bigquery/docs/data-prep-get-suggestions#open-data-prep-editor), or [saved queries](/bigquery/docs/work-with-saved-queries#create_saved_queries). You can also reply to e

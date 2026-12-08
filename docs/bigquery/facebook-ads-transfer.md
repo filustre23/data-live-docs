@@ -199,5 +199,5 @@ bq mk
 --transfer_config
 --target_dataset=mydataset
 --data_source=facebook_ads
---d
+--display_name=
 ```

@@ -990,4 +990,3 @@ BigQuery 會將 Parquet 資料類型轉換為 BigQuery 資料類型，詳情請�
 | `INT64` | `TIME`，`precision=MICROS` (`TIME_MICROS`) | 時間 |
 | `INT64` | `TIMESTAMP`，`precision=MILLIS` (`TIMESTAMP_MILLIS`) | TIMESTAMP |
 | `INT64` | `TIMESTAMP`，`precision=MICROS` (`TIMESTAMP_MICROS`) | TIMESTAMP |
-|  |

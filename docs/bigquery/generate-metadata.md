@@ -190,22 +190,22 @@ BigQuery 遷移服務會使用這項中繼資料，提高將 SQL 指令碼翻譯
 | `--password` |  | 資料庫連線要使用的密碼。 | 如未指定，遷移擷取工具會使用安全提示要求提供。 |
 | `--port` | 1025 | 資料庫伺服器的通訊埠。 | 否 |
 | `--user` |  | 資料庫連線要使用的使用者名稱。 | 是 |
-| `--query-log-alternates` |  | 僅適用於 `teradata-logs` 連接器。  如要從其他位置擷取查詢記錄，建議您改用 `-Dteradata-logs.query-logs-table` 和 `-Dteradata-logs.sql-logs-table` 旗標。  根據預設，系統會從 `dbc.DBQLogTbl` 和 `dbc.DBQLSQLTbl` 資料表擷取查詢記錄。如果使用 `--assessment` 旗標，系統會從檢視表 `dbc.QryLogV` 和資料表 `dbc.DBQLSQLTbl` 擷取查詢記錄。如需從其他位置擷取查詢記錄，可以使用 `--query-log-alternates` 旗標指定資料表或檢視表的完整名稱。第一個參數會參照 `dbc.DBQLogTbl` 資料表的替代方案，第二個參數則會參照 `dbc.DBQLSQLTbl` 資料表的替代方案。這兩個參數都是必要參數。   如果兩個資料表都有 `DATE` 類型的索引資料欄，可以使用 `-Dteradata-logs.log-date-column` 旗標來提高擷取效能。  範例： `--query-log-alternates historicdb.ArchivedQryLogV,historicdb.ArchivedDBQLSqlTbl` | 否 |
+| `--query-log-alternates` |  | 僅適用於 `teradata-logs` 連接器。  如要從其他位置擷取查詢記錄，建議您改用 `-Dteradata-logs.query-logs-table` 和 `-Dteradata-logs.sql-logs-table` 旗標。  根據預設，系統會從 `dbc.DBQLogTbl` 和 `dbc.DBQLSQLTbl` 資料表擷取查詢記錄。如果使用 `--assessment` 旗標，系統會從檢視表 `dbc.QryLogV` 和資料表 `dbc.DBQLSQLTbl` 擷取查詢記錄。如需從其他位置擷取查詢記錄，可以使用 `--query-log-alternates` 旗標指定資料表或檢視表的完整名稱。第一個參數會參照 `dbc.DBQLogTbl` 資料表的替代項目，第二個參數則會參照 `dbc.DBQLSQLTbl` 資料表的替代項目。這兩個參數都是必要參數。   如果兩個資料表都有 `DATE` 類型的索引資料欄，可以使用 `-Dteradata-logs.log-date-column` 旗標來提高擷取效能。  範例： `--query-log-alternates historicdb.ArchivedQryLogV,historicdb.ArchivedDBQLSqlTbl` | 否 |
 | `-Dteradata.tmode` |  | 連線的交易模式。支援的值如下：   * `ANSI`：ANSI 模式。這是預設模式 (如未指定旗標) * `TERA`：Teradata 交易模式 (BTET) * `DEFAULT`：使用資料庫伺服器上設定的預設交易模式 * `NONE`：未設定連線模式   範例 (Bash)：  `-Dteradata.tmode=TERA`  範例 (Windows PowerShell)：  `"-Dteradata.tmode=TERA"` | 否 |
-| `-Dteradata-logs.log-date-column` |  | 僅適用於 `teradata-logs` 連接器。  如要提高彙整 `-Dteradata-logs.query-logs-table` 和 `-Dteradata-logs.sql-logs-table` 旗標指定資料表的效能，您可以在 `JOIN` 條件中加入 `DATE` 類型的額外資料欄。這個資料欄必須在兩個資料表中定義，且必須是分區主索引的一部分。  範例 (Bash)：  `-Dteradata-logs.log-date-column=ArchiveLogDate`  範例 (Windows PowerShell)：  `"-Dteradata-logs.log-date-column=ArchiveLogDate"` | 否 |
-| `-Dteradata-logs.query-logs-table` |  | 僅適用於 `teradata-logs` 連接器。  根據預設，系統會從 `dbc.DBQLogTbl` 資料表擷取查詢記錄。如果使用 `--assessment` 旗標，系統會從 `dbc.QryLogV` 檢視表擷取查詢記錄。如需從其他位置擷取查詢記錄，可以使用這個旗標指定資料表或檢視表的完整名稱。  請參閱 `-Dteradata-logs.log-date-column` 標記，瞭解如何提升擷取效能。  範例 (Bash)：  `-Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV`  範例 (Windows PowerShell)：  `"-Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV"` | 否 |
-| `-Dteradata-logs.sql-logs-table` |  | 僅適用於 `teradata-logs` 連接器。  根據預設，系統會從 `dbc.DBQLSqlTbl` 資料表擷取含有 SQL 文字的查詢記錄。如需從其他位置擷取，可以使用這個旗標指定資料表或檢視表的完整名稱。  請參閱 `-Dteradata-logs.log-date-column` 旗標，瞭解如何提升擷取效能。  範例 (Bash)：  `-Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl`  範例 (Windows PowerShell)：  `"-Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl"` | 否 |
+| `-Dteradata-logs.log-date-column` |  | 僅適用於 `teradata-logs` 連接器。  如要提升 `-Dteradata-logs.query-logs-table` 和 `-Dteradata-logs.sql-logs-table` 旗標指定資料表的彙整效能，您可以在 `JOIN` 條件中加入 `DATE` 類型的額外資料欄。這個資料欄必須在兩個資料表中定義，且必須是分區主索引的一部分。  範例 (Bash)：  `-Dteradata-logs.log-date-column=ArchiveLogDate`  範例 (Windows PowerShell)：  `"-Dteradata-logs.log-date-column=ArchiveLogDate"` | 否 |
+| `-Dteradata-logs.query-logs-table` |  | 僅適用於 `teradata-logs` 連接器。  根據預設，系統會從 `dbc.DBQLogTbl` 資料表擷取查詢記錄。如果使用 `--assessment` 旗標，系統會從檢視表 `dbc.QryLogV` 擷取查詢記錄。如需從其他位置擷取查詢記錄，可以使用這個旗標指定資料表或檢視表的完整名稱。  請參閱 `-Dteradata-logs.log-date-column` 標記，瞭解如何提升擷取效能。  範例 (Bash)：  `-Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV`  範例 (Windows PowerShell)：  `"-Dteradata-logs.query-logs-table=historicdb.ArchivedQryLogV"` | 否 |
+| `-Dteradata-logs.sql-logs-table` |  | 僅適用於 `teradata-logs` 連接器。  根據預設，系統會從 `dbc.DBQLSqlTbl` 資料表擷取含有 SQL 文字的查詢記錄。如需從其他位置擷取，可以使用這個旗標指定資料表或檢視表的完整名稱。  請參閱 `-Dteradata-logs.log-date-column` 標記，瞭解如何提升擷取效能。  範例 (Bash)：  `-Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl`  範例 (Windows PowerShell)：  `"-Dteradata-logs.sql-logs-table=historicdb.ArchivedDBQLSqlTbl"` | 否 |
 | `-Dteradata-logs.utility-logs-table` |  | 僅適用於 `teradata-logs` 連接器。  根據預設，公用程式記錄檔會從 `dbc.DBQLUtilityTbl` 資料表擷取。如需從其他位置擷取公用程式記錄，可以使用 `-Dteradata-logs.utility-logs-table` 旗標指定資料表的完整名稱。  範例 (Bash)：  `-Dteradata-logs.utility-logs-table=historicdb.ArchivedUtilityLogs`  範例 (Windows PowerShell)：  `"-Dteradata-logs.utility-logs-table=historicdb.ArchivedUtilityLogs"` | 否 |
 | `-Dteradata-logs.res-usage-scpu-table` |  | 僅適用於 `teradata-logs` 連接器。  根據預設，SCPU 資源用量記錄會從 `dbc.ResUsageScpu` 資料表擷取。如需從其他位置擷取這些資料，可以使用 `-Dteradata-logs.res-usage-scpu-table` 旗標指定資料表的完整名稱。  範例 (Bash)：  `-Dteradata-logs.res-usage-scpu-table=historicdb.ArchivedResUsageScpu`  範例 (Windows PowerShell)：  `"-Dteradata-logs.res-usage-scpu-table=historicdb.ArchivedResUsageScpu"` | 否 |
 | `-Dteradata-logs.res-usage-spma-table` |  | 僅適用於 `teradata-logs` 連接器。  根據預設，SPMA 資源用量記錄會從 `dbc.ResUsageSpma` 資料表擷取。如需從其他位置擷取這些記錄，可以使用 `-Dteradata-logs.res-usage-spma-table` 旗標指定資料表的完整名稱。  範例 (Bash)：  `-Dteradata-logs.res-usage-spma-table=historicdb.ArchivedResUsageSpma`  範例 (Windows PowerShell)：  `"-Dteradata-logs.res-usage-spma-table=historicdb.ArchivedResUsageSpma"` | 否 |
 | `--query-log-start` |  | 要擷取的查詢記錄開始時間 (含此時間)。會截斷小時以後的資料。這個旗標僅適用於 **teradata-logs** 連接器。  範例：`--query-log-start "2023-01-01 14:00:00"` | 否 |
 | `--query-log-end` |  | 要擷取的查詢記錄結束時間 (不含)。會截斷小時以後的資料。這個旗標僅適用於 **teradata-logs** 連接器。  範例：`--query-log-end "2023-01-15 22:00:00"` | 否 |
 | `-Dteradata.metadata.tablesizev.max-rows` |  | 僅適用於 `teradata` 連接器。  限制從檢視表 `TableSizeV` 擷取的資料列數量。資料列會依 `DatabaseName`、`AccountName` 和 `TableName` 資料欄分組，然後依永久空間大小 (運算式 `SUM(CurrentPerm)`) 遞減排序。接著，系統會擷取指定數量的資料列。  範例 (Bash)：  `-Dteradata.metadata.tablesizev.max-rows=100000`  範例 (Windows PowerShell)：  `"-Dteradata.metadata.tablesizev.max-rows=100000"` | 否 |
-| `-Dteradata.metadata.diskspacev.max-rows` |  | 僅適用於 `teradata` 連接器。  限制從檢視表 `DiskSpaceV` 擷取的資料列數量。資料列會依永久空間大小 (`CurrentPerm` 欄) 遞減排序，然後擷取指定數量的資料列。  範例 (Bash)：  `-Dteradata.metadata.diskspacev.max-rows=100000`  範例 (Windows PowerShell)：  `"-Dteradata.metadata.diskspacev.max-rows=100000"` | 否 |
+| `-Dteradata.metadata.diskspacev.max-rows` |  | 僅適用於 `teradata` 連接器。  限制從檢視表 `DiskSpaceV` 擷取的資料列數量。系統會依永久空間大小 (`CurrentPerm` 欄) 遞減排序資料列，然後擷取指定數量的資料列。  範例 (Bash)：  `-Dteradata.metadata.diskspacev.max-rows=100000`  範例 (Windows PowerShell)：  `"-Dteradata.metadata.diskspacev.max-rows=100000"` | 否 |
 | `-Dteradata.metadata.databasesv.users.max-rows` |  | 僅適用於 `teradata` 連接器。  限制從檢視表 `DatabasesV` 擷取代表使用者 (`DBKind='U'`) 的資料列數量。資料列會依「`PermSpace`」欄遞減排序，然後系統會擷取指定數量的資料列。  範例 (Bash)：  `-Dteradata.metadata.databasesv.users.max-rows=100000`  範例 (Windows PowerShell)：  `"-Dteradata.metadata.databasesv.users.max-rows=100000"` | 否 |
 | `-Dteradata.metadata.databasesv.dbs.max-rows` |  | 僅適用於 `teradata` 連接器。  限制從檢視表 `DatabasesV` 擷取的資料庫 (`DBKind='D'`) 資料列數量。資料列會依「`PermSpace`」欄遞減排序，然後系統會擷取指定數量的資料列。  範例 (Bash)：  `-Dteradata.metadata.databasesv.dbs.max-rows=100000`  範例 (Windows PowerShell)：  `"-Dteradata.metadata.databasesv.dbs.max-rows=100000"` | 否 |
-| `-Dteradata.metadata.max-text-length` |  | 僅適用於 `teradata` 連接器。  從 `TableTextV` 檢視表擷取資料時，文字欄的最大長度。如果文字長度超過定義的限制，就會分割成多列。允許的範圍：5000 至 32000 (含)。  範例 (Bash)：  `-Dteradata.metadata.max-text-length=10000`  範例 (Windows PowerShell)：  `"-Dteradata.metadata.max-text-length=10000"` | 否 |
-| `-Dteradata-logs.max-sql-length` |  | 僅適用於 `teradata-logs` 連接器。  `DBQLSqlTbl.SqlTextInfo` 欄的最大長度。 如果查詢文字長度超過定義的限制，系統會將其分割成多個資料列。允許的範圍：5000 到 31000 (含)。  範例 (Bash)：  `-Dteradata-logs.max-sql-length=10000`  範例 (Windows PowerShell)：  `"-Dteradata-logs.max-sql-length=10000"` | 否 |
+| `-Dteradata.metadata.max-text-length` |  | 僅適用於 `teradata` 連接器。  從 `TableTextV` 檢視表擷取資料時，文字欄的最大長度。如果文字長度超過定義的限制，就會分割成多列。允許的範圍：5000 到 32000 (含)。  範例 (Bash)：  `-Dteradata.metadata.max-text-length=10000`  範例 (Windows PowerShell)：  `"-Dteradata.metadata.max-text-length=10000"` | 否 |
+| `-Dteradata-logs.max-sql-length` |  | 僅適用於 `teradata-logs` 連接器。  `DBQLSqlTbl.SqlTextInfo` 欄的長度上限。 如果查詢文字超過定義的長度上限，就會分割成多個資料列。允許的範圍：5000 到 31000 (含)。  範例 (Bash)：  `-Dteradata-logs.max-sql-length=10000`  範例 (Windows PowerShell)：  `"-Dteradata-logs.max-sql-length=10000"` | 否 |
 
 #### 範例
 
@@ -287,18 +287,18 @@ gcloud alpha bq migration query-logs extract \
 
 在本地模式 (`--run-mode=local`) 下，`bqms` 元件會在首次使用時自動下載 Amazon Redshift JDBC 驅動程式 (`redshift-jdbc42`)，用於使用者名稱和密碼驗證。如要使用 AWS IAM 進行驗證，或在離線環境中覆寫驅動程式，請[下載 Amazon Redshift JDBC 驅動程式](https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-download-driver.html)，並使用 `--driver` 指定路徑。AWS IAM 驗證也需要 AWS SDK 隨附的 Amazon Redshift JDBC 驅動程式。
 
-下表說明使用遷移擷取器工具擷取 Amazon Redshift 中繼資料和查詢記錄時，常用的旗標。如要瞭解所有支援的旗標，請參閱「[全域旗標](#global_flags)」。
+下表說明使用遷移擷取器工具擷取 Amazon Redshift 中繼資料和查詢記錄時，常用的旗標。如要瞭解所有支援的旗標，請參閱[全域旗標](#global_flags)。
 
 | **名稱** | **預設值** | **說明** | **必要** |
 | --- | --- | --- | --- |
-| `--assessment` |  | 在產生資料庫記錄或擷取中繼資料時，開啟評估模式。 用於擷取中繼資料時，這項工具會產生 BigQuery 遷移作業評估所需的中繼資料統計資料。用於擷取查詢記錄時，這項工具會產生查詢指標統計資料，供 BigQuery 遷移評估作業使用。 | 在評估模式下執行時為必要，翻譯時則非必要。 |
+| `--assessment` |  | 在產生資料庫記錄或擷取中繼資料時，開啟評估模式。 用於擷取中繼資料時，這項工具會產生 BigQuery 遷移作業評估所需的中繼資料統計資料。用於擷取查詢記錄時，會產生 BigQuery 遷移作業評估的查詢指標統計資料。 | 在評估模式下執行時為必要，翻譯時則非必要。 |
 | `--connector` |  | 要使用的連接器名稱，在本例中，`redshift` 代表中繼資料，`redshift-raw-logs` 則代表查詢記錄。 | 是 |
 | `--database` | 如未指定，Amazon Redshift 會使用 `--user` 值做為預設資料庫名稱。 | 要連線的資料庫名稱。 | 否 |
 | `--driver` | 在本機模式下首次使用時會自動下載 (`redshift-jdbc42`，用於使用者名稱和密碼驗證)。 | 這個連線要使用的驅動程式 JAR 檔案絕對或相對路徑，會覆寫自動下載的驅動程式。您可以指定多個驅動程式 JAR 檔案，並以半形逗號分隔。如要進行 AWS IAM 驗證，則必須填寫這個欄位，且須使用 AWS SDK 隨附的 Amazon Redshift JDBC 驅動程式。 | 在本機模式下，使用者名稱和密碼驗證不需要這項資訊。AWS IAM 驗證的必要資訊。 |
 | `--host` | localhost | 資料庫伺服器的主機名稱或 IP 位址。 | 否 |
 | `--iam-accesskeyid` |  | 用於驗證的 AWS IAM 存取金鑰 ID。存取金鑰是一串字元，例如 `AKIAIOSFODNN7EXAMPLE`。  與 `--iam-secretaccesskey` 旗標搭配使用。指定 `--iam-profile` 或 `--password` 旗標時，請勿使用這個旗標。 | 不一定要明確指定，但您必須透過下列其中一種方法提供驗證資訊：   * 這個旗標應與 `--iam-secretaccesskey` 旗標搭配使用。 * 使用 `--iam-profile` 旗標。 * 搭配使用 `--password` 旗標和 `--user` 旗標。 |
 | `--iam-profile` |  | 用於驗證的 AWS IAM 設定檔。您可以檢查 `$HOME/.aws/credentials` 檔案或執行 `aws configure list-profiles`，擷取要使用的設定檔值。  請勿將這個旗標與 `--iam-accesskeyid`、`--iam-secretaccesskey` 或 `--password` 旗標搭配使用。 | 不一定要明確指定，但您必須透過下列其中一種方法提供驗證資訊：   * 使用這個旗標。 * 搭配使用 `--iam-accesskeyid` 旗標和 `--iam-secretaccesskey` 旗標。 * 搭配使用 `--password` 旗標和 `--user` 旗標。 |
-| `--iam-secretaccesskey` |  | 用於驗證的 AWS IAM 密鑰存取金鑰。私密存取金鑰是一串字元，例如 `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`。  與 `--iam-accesskeyid` 旗標搭配使用。請勿搭配使用這個旗標與 `--iam-profile` 或 `--password` 旗標。 | 不一定要明確指定，但您必須透過下列其中一種方法提供驗證資訊：   * 這個旗標應與 `--iam-accesskeyid` 旗標搭配使用。 * 使用 `--iam-profile` 旗標。 * 搭配使用 `--password` 旗標和 `--user` 旗標。 |
+| `--iam-secretaccesskey` |  | 用於驗證的 AWS IAM 密鑰存取金鑰。私密存取金鑰是一串字元，類似 `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`。  與 `--iam-accesskeyid` 旗標搭配使用。請勿將這個旗標與 `--iam-profile` 或 `--password` 旗標搭配使用。 | 不一定要明確指定，但您必須透過下列其中一種方法提供驗證資訊：   * 這個旗標應與 `--iam-accesskeyid` 旗標搭配使用。 * 使用 `--iam-profile` 旗標。 * 搭配使用 `--password` 旗標和 `--user` 旗標。 |
 | `--password` |  | 資料庫連線要使用的密碼。 請勿將這個旗標與 `--iam-accesskeyid`、`--iam-secretaccesskey` 或 `--iam-profile` 旗標搭配使用。 | 不一定要明確指定，但您必須透過下列其中一種方法提供驗證資訊：   * 這個旗標應與 `--user` 旗標搭配使用。 * 搭配使用 `--iam-accesskeyid` 旗標和 `--iam-secretaccesskey` 旗標。 * 使用 `--password` 旗標。 |
 | `--port` | 5439 | 資料庫伺服器的通訊埠。 | 否 |
 | `--user` |  | 資料庫連線要使用的使用者名稱。 | 是 |
@@ -444,7 +444,7 @@ gcloud alpha bq migration metadata extract \
     --port PORT
 ```
 
-如要使用 Kerberos 驗證，請以具備 Hive metastore 讀取權限的使用者身分登入，並產生 Kerberos 票證。接著，使用下列指令在本機模式 (`--run-mode=local`) 下產生中繼資料 ZIP 檔案：
+如要使用 Kerberos 驗證，請以具備 Hive metastore 讀取的權限的使用者身分登入，並產生 Kerberos 票證。接著，使用下列指令在本機模式 (`--run-mode=local`) 下產生中繼資料 ZIP 檔案：
 
 ```
 JAVA_OPTS="-Djavax.security.auth.useSubjectCredsOnly=false" \
@@ -707,7 +707,7 @@ gcloud alpha bq migration metadata extract \
 
 #### 範例
 
-下列範例說明如何使用連線的 Oracle 服務，為指定主機上的 Oracle 資料庫擷取中繼資料：
+以下範例說明如何使用 Oracle 服務進行連線，擷取指定主機上 Oracle 資料庫的中繼資料：
 
 ```
 gcloud alpha bq migration metadata extract \
@@ -726,7 +726,7 @@ gcloud alpha bq migration metadata extract \
 
 | **名稱** | **預設值** | **說明** | **必要** |
 | --- | --- | --- | --- |
-| `--assessment` |  | 在產生資料庫記錄或擷取中繼資料時，開啟評估模式。遷移擷取器工具用於擷取中繼資料時，會產生 BigQuery 遷移作業評估所需的中繼資料統計資料。用於查詢記錄時，這項工具會擷取額外資料欄，以便進行 BigQuery 遷移評估。 | 僅供評估。 |
+| `--assessment` |  | 在產生資料庫記錄或擷取中繼資料時，開啟評估模式。遷移擷取器工具用於擷取中繼資料時，會產生 BigQuery 遷移作業評估所需的中繼資料統計資料。用於查詢記錄時，這項工具會擷取額外資料欄，以便進行 BigQuery 遷移作業評估。 | 僅供評估。 |
 | `--connector` |  | 要使用的連接器名稱，在本例中為 `snowflake`。 | 是 |
 | `--database` |  | 列出要擷取的資料庫名稱，並以半形逗號分隔。  評估模式不允許使用這個旗標。 | 僅用於翻譯。 |
 | `--host` | localhost | 資料庫伺服器的主機名稱或 IP 位址。 | 否 |
@@ -819,7 +819,7 @@ gcloud alpha bq migration metadata extract \
 遷移擷取器工具會從 Snowflake `INFORMATION_SCHEMA` 讀取中繼資料。不過，從 `INFORMATION_SCHEMA` 擷取的資料量有限。如果您執行遷移擷取工具並收到 `SnowflakeSQLException:
 Information schema query returned too much data` 錯誤，請務必採取下列步驟，改為從 `SNOWFLAKE.ACCOUNT_USAGE` 結構定義讀取中繼資料：
 
-1. 在 Snowflake 網頁介面中，開啟「Shares」(共用) 選項。
+1. 在 Snowflake 網頁介面中開啟「Shares」(共用) 選項。
 2. 從 `SNOWFLAKE.ACCOUNT_USAGE` 共用區建立資料庫：
 
    ```
@@ -1162,7 +1162,11 @@ set JAVA_OPTS=-Djavax.net.ssl.trustStore="JKS_FILE_LOCATION" -Djavax.net.ssl.tru
 
 ## 後續步驟
 
-遷移擷取器工具將輸出封存檔寫入 Cloud Storage (或本機路徑) 後，您可以使用封存檔[翻譯 SQL 查詢](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator?hl=zh-tw)或[執行遷移評估](https://docs.cloud.google.com/bigquery/docs/migration-assessment?hl=zh-tw)。
+遷移擷取器工具將輸出封存檔寫入 Cloud Storage 或本機路徑後，您可以使用封存檔執行下列任一工作：
+
+* [建立結構定義對應，並翻譯中繼資料](https://docs.cloud.google.com/bigquery/docs/migration/schema-mapping?hl=zh-tw)
+* [使用批次 SQL 翻譯器遷移程式碼](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator?hl=zh-tw)
+* [執行遷移作業評估](https://docs.cloud.google.com/bigquery/docs/migration-assessment?hl=zh-tw)
 
 
 
@@ -1172,11 +1176,11 @@ set JAVA_OPTS=-Djavax.net.ssl.trustStore="JKS_FILE_LOCATION" -Djavax.net.ssl.tru
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-07 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-07 (世界標準時間)。"],[],[]]

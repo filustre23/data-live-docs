@@ -315,4 +315,4 @@ ML.GENERATE_EMBEDDING(
   + If you use the `gemini-embedding-2` model,
     you can also specify a `STRUCT` column that contains a
     combination of `STRING`, `ARRAY<STRING>`, `ObjectRef`,
-    and `ARRAY<ObjectRef>` values.
+    and

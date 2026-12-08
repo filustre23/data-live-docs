@@ -99,3 +99,6 @@ V2 options customizing different types of data transfer schedule. This field sup
 ### TimeBasedSchedule
 
 Options customizing the time based transfer schedule. Options are migrated from the original ScheduleOptions message.
+
+| JSON |
+| --- |

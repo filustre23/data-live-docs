@@ -17,34 +17,34 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 自動預先處理特徵
 
-BigQuery ML 會在訓練期間使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create?hl=zh-tw)，自動執行前處理作業。自動前處理包含[遺漏值插補](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing?hl=zh-tw#imputation)和[特徵轉換](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing?hl=zh-tw#feature-transform)。
+BigQuery ML 自動特徵預先處理功能會在建立模型期間準備輸入資料，因此您不必手動進行特徵工程，即可訓練機器學習模型。使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create?hl=zh-tw)訓練支援的模型時，BigQuery ML 會插補遺漏值，並套用預設轉換，例如數值標準化、類別編碼和時間戳記元件擷取。
 
-如要瞭解 BigQuery ML 的特徵前處理支援功能，請參閱「[特徵前處理總覽](https://docs.cloud.google.com/bigquery/docs/preprocess-overview?hl=zh-tw)」。
+如需手動和自訂預先處理選項，請參閱「[手動預先處理特徵](https://docs.cloud.google.com/bigquery/docs/manual-preprocessing?hl=zh-tw)」。
 
 ## 遺漏資料插補
 
-在統計學中，插補法是指以替代值取代遺漏資料的一種機制。當您使用 BigQuery ML 訓練模型時，系統會將 `NULL` 值視為遺漏資料。當您透過 BigQuery ML 預測結果時，如果 BigQuery ML 發現 `NULL` 值或從未出現的值，結果中就可能會出現遺漏值。BigQuery ML 會根據資料欄中的資料類型，以不同方式處理遺漏資料。
+在統計學中，插補法是指以替代值取代遺漏資料的一種機制。在 BigQuery ML 中訓練模型時，`NULL` 值會視為遺漏資料。在 BigQuery ML 中預測結果時，如果 BigQuery ML 遇到 `NULL` 值或先前未出現的值，就可能發生值遺漏的情況。BigQuery ML 會根據資料欄中的資料類型，以不同方式處理遺漏的資料。
 
-| 資料欄類型 | 插補方法 |
+| 欄類型 | 插補方法 |
 | --- | --- |
-| 數字 | 在訓練和預測中，數值資料欄的 `NULL` 值會替換為原始輸入資料中的特徵欄所計算出的平均值。 |
-| one-hot/multi-hot 編碼 | 在訓練和預測中，編碼資料欄的 `NULL` 值會對應至新增至資料的額外類別。在預測期間，如果有之前沒出現過的資料，系統指派的權重值會是 0。 |
-| `TIMESTAMP` | `TIMESTAMP` 資料欄混用經過標準化和 one-hot 編碼資料欄的插補方法。針對產生的 Unix 時間資料欄，BigQuery ML 會將值替換為原始資料欄的平均 Unix 時間。針對其他產生的值，BigQuery ML 會為每個擷取的特徵指派相應的 `NULL` 類別。 |
-| `STRUCT` | 在訓練和預測期間，系統會根據 `STRUCT` 的類型，推斷每個欄位的值。 |
+| 數字 | 在訓練和預測期間，數值欄中的 `NULL` 值會替換為指定資料欄的平均值，該值是根據原始輸入資料中的特徵欄計算得出。 |
+| One-hot/Multi-hot 編碼 | 在訓練和預測中，編碼資料欄中的 `NULL` 值會對應至新增至資料的其他類別。在預測期間，系統會為先前未出現的資料指派權重 0。 |
+| `TIMESTAMP` | `TIMESTAMP` 欄會混合使用標準化和 one-hot 編碼欄的插補方法。對於產生的 Unix 時間資料欄，BigQuery ML 會將值替換為原始資料欄的平均 Unix 時間。至於其他生成的值，BigQuery ML 會將其指派給每個擷取特徵的相應 `NULL` 類別。 |
+| `STRUCT` | 在訓練和預測中，系統會根據 `STRUCT` 的類型，推算每個欄位的值。 |
 
 ## 特徵轉換
 
-根據預設，BigQuery ML 會將輸入特徵轉換成下列格式：
+根據預設，BigQuery ML 會按照下列方式轉換輸入特徵：
 
 | 輸入資料類型 | 轉換方法 | 說明 |
 | --- | --- | --- |
-| [`INT64`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#integer_types)  [`NUMERIC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#numeric_type)  [`BIGNUMERIC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#bignumeric_type)  [`FLOAT64`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#floating_point_types) | [標準化](https://en.wikipedia.org/wiki/Feature_scaling#Standardization) | 對於大多數模型，BigQuery ML 會將數值資料欄標準化，並將零值的資料欄置中後再傳送至訓練。但有例外情況，即提升樹狀結構和隨機森林模型，這兩種模型不會進行任何標準化，而 k-means 模型則會根據 `STANDARDIZE_FEATURES` 選項，決定是否要標準化數值特徵。 |
-| [`BOOL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#boolean_type)  [`STRING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#string_type)  [`BYTES`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#bytes_type)  [`DATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#date_type)  [`DATETIME`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#datetime_type)  [`TIME`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#time_type) | [經過 one-hot 編碼](https://developers.google.com/machine-learning/glossary/?hl=zh-tw#one-hot_encoding) | 針對 `TIMESTAMP` 以外的所有非數值、非陣列資料欄，BigQuery ML 會對所有模型執行 one-hot 編碼轉換，但提升樹狀結構和隨機森林模型除外。這種轉換方式會為資料欄中的每個不重複值產生一個獨立特徵。標籤編碼轉換作業會用於訓練提升樹狀結構和隨機森林模型，將每個不重複值轉換為數值。 |
-| [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type) | 經過 multi-hot 編碼 | 針對所有非數值 `ARRAY` 資料欄，BigQuery ML 會執行 multi-hot 編碼轉換。這種轉換方式會為 `ARRAY` 中的每個不重複元素產生一個獨立特徵。 |
-| [`TIMESTAMP`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#timestamp_type) | 時間戳記轉換 | 當線性或邏輯迴歸模型遇到 `TIMESTAMP` 資料欄時，會從 `TIMESTAMP` 擷取一組元件，並對擷取的元件執行標準化和 one-hot 編碼。針對 Unix 紀元時間 (秒) 元件，BigQuery ML 會使用標準化。所有其他元件則使用 one-hot 編碼。   詳情請參閱下列[時間戳記特徵轉換表](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing?hl=zh-tw#timestamp-transform)。 |
-| [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) | 結構擴充 | 當 BigQuery ML 遇到 `STRUCT` 資料欄時，會展開 `STRUCT` 內的欄位，建立單一資料欄。這項功能需要為 `STRUCT` 的所有欄位命名。不允許巢狀結構的 `STRUCT`。展開後的資料欄名稱格式為 `{struct_name}_{field_name}`。 |
-| 第 [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type) 列，共 [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) 列 | 沒有轉換 |  |
-| 第 [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type) 列，共 [`NUMERIC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#numeric_types) 列 | 沒有轉換 |  |
+| [`INT64`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#integer_types)  [`NUMERIC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#numeric_type)  [`BIGNUMERIC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#bignumeric_type)  [`FLOAT64`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#floating_point_types) | [標準化](https://en.wikipedia.org/wiki/Feature_scaling#Standardization) | 對於大多數模型，BigQuery ML 會先將數值資料欄標準化並置中於零，再傳入訓練。例外狀況包括：不進行標準化的梯度提升樹和隨機森林模型，以及由 `STANDARDIZE_FEATURES` 選項控制是否將數值特徵標準化的 k-means 模型。 |
+| [`BOOL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#boolean_type)  [`STRING`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#string_type)  [`BYTES`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#bytes_type)  [`DATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#date_type)  [`DATETIME`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#datetime_type)  [`TIME`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#time_type) | [one-hot 編碼](https://developers.google.com/machine-learning/glossary/?hl=zh-tw#one-hot_encoding) | 對於 `TIMESTAMP` 以外的所有非數值、非陣列資料欄，BigQuery ML 會對漸層提升樹和隨機森林模型以外的所有模型執行 one-hot 編碼轉換。這項轉換會為資料欄中的每個不重複值產生個別特徵。標籤編碼轉換會套用至訓練增強樹和隨機森林模型，將每個不重複的值轉換為數值。 |
+| [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type) | 多熱編碼 | 針對所有非數值 `ARRAY` 欄，BigQuery ML 會執行多熱編碼轉換。這項轉換會為 `ARRAY` 中的每個不重複元素產生個別特徵。 |
+| [`TIMESTAMP`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#timestamp_type) | 時間戳記轉換 | 當線性或邏輯迴歸模型遇到 `TIMESTAMP` 資料欄時，會從 `TIMESTAMP` 擷取一組元件，並對擷取的元件執行標準化和 one-hot 編碼。對於 Unix 紀元時間 (以秒為單位) 元件，BigQuery ML 會使用標準化。所有其他元件則使用 one-hot 編碼。   詳情請參閱下方的[時間戳記特徵轉換表](https://docs.cloud.google.com/bigquery/docs/auto-preprocessing?hl=zh-tw#timestamp-transform)。 |
+| [`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) | 結構體展開 | 當 BigQuery ML 遇到 `STRUCT` 資料欄時，會展開 `STRUCT` 內的欄位，建立單一資料欄。`STRUCT` 的所有欄位都必須命名。不允許巢狀 `STRUCT`。展開後的資料欄名稱格式為 `{struct_name}_{field_name}`。 |
+| [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type)/[`STRUCT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#struct_type) | 不轉換 |  |
+| [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type)/[`NUMERIC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#numeric_types) | 不轉換 |  |
 
 ### `TIMESTAMP` 特徵轉換
 
@@ -52,7 +52,7 @@ BigQuery ML 會在訓練期間使用 [`CREATE MODEL` 陳述式](https://docs.clo
 
 | `TIMESTAMP` 元件 | `processed_input` 筆結果 | 轉換方法 |
 | --- | --- | --- |
-| 以秒為單位的 Unix Epoch 紀元時間 | `[COLUMN_NAME]` | 標準化 |
+| Unix 紀元時間 (以秒為單位) | `[COLUMN_NAME]` | 標準化 |
 | 當月第幾日 | `_TS_DOM_[COLUMN_NAME]` | one-hot 編碼 |
 | 星期幾 | `_TS_DOW_[COLUMN_NAME]` | one-hot 編碼 |
 | 月份 | `_TS_MOY_[COLUMN_NAME]` | one-hot 編碼 |
@@ -63,7 +63,7 @@ BigQuery ML 會在訓練期間使用 [`CREATE MODEL` 陳述式](https://docs.clo
 
 ## 類別特徵編碼
 
-如要為經過單熱編碼的特徵指定其他預設編碼方法，請使用模型選項 `CATEGORY_ENCODING_METHOD`。對於廣義線性模型 (GLM) 模型，您可以將 `CATEGORY_ENCODING_METHOD` 設為下列其中一個值：
+對於[採用 one-hot 編碼](#one_hot_encoding)的特徵，您可以使用模型選項 `CATEGORY_ENCODING_METHOD` 指定其他預設編碼方法。如果是廣義線性模型 (GLM)，您可以將 `CATEGORY_ENCODING_METHOD` 設為下列其中一個值：
 
 * [`ONE_HOT_ENCODING`](#one_hot_encoding)
 * [`DUMMY_ENCODING`](#dummy_encoding)
@@ -72,9 +72,9 @@ BigQuery ML 會在訓練期間使用 [`CREATE MODEL` 陳述式](https://docs.clo
 
 ### one-hot 編碼
 
-One-hot 編碼會將特徵的每個類別對應至各自的二進位特徵，其中 `0` 代表特徵不存在，`1` 代表特徵存在 (稱為*虛擬變數*)。這項對應會建立 `N` 個新的特徵資料欄，其中 `N` 是訓練資料表中特徵的不重複類別數量。
+One-hot 編碼會將特徵所屬的每個類別對應至其專屬的二進位特徵，其中 `0` 代表特徵不存在，`1` 代表特徵存在 (稱為「虛擬變數」)。這項對應會建立 `N` 個新的特徵欄，其中 `N` 是訓練表格中特徵的不重複類別數量。
 
-舉例來說，假設訓練資料表有名為 `fruit` 的特徵資料欄，且包含 `Apple`、`Banana` 和 `Cranberry` 類別，如下所示：
+舉例來說，假設訓練資料表有一個名為 `fruit` 的特徵欄，其中包含 `Apple`、`Banana` 和 `Cranberry` 類別，如下所示：
 
 | 列 | 水果 |
 | --- | --- |
@@ -82,7 +82,7 @@ One-hot 編碼會將特徵的每個類別對應至各自的二進位特徵，其
 | 2 | 香蕉黃 |
 | 3 | 蔓越莓 |
 
-在此情況下，`CATEGORY_ENCODING_METHOD='ONE_HOT_ENCODING'` 選項會將資料表轉換為下列內部表示法：
+在這種情況下，`CATEGORY_ENCODING_METHOD='ONE_HOT_ENCODING'` 選項會將資料表轉換為下列內部表示法：
 
 | 列 | fruit\_Apple | fruit\_Banana | fruit\_Cranberry |
 | --- | --- | --- | --- |
@@ -90,11 +90,11 @@ One-hot 編碼會將特徵的每個類別對應至各自的二進位特徵，其
 | 2 | 0 | 1 | 0 |
 | 3 | 0 | 0 | 1 |
 
-[線性迴歸和邏輯迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)以及[提升樹狀結構](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)模型支援 one-hot 編碼。
+[線性迴歸和邏輯迴歸](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)以及[梯度提升決策樹](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)模型支援 one-hot 編碼。
 
 ### 虛擬編碼
 
-[虛擬編碼](https://en.wikiversity.org/wiki/Dummy_variable_(statistics))與 one-hot 編碼類似，都是將類別特徵轉換為一組預留位置變數。虛擬編碼會使用 `N-1` 預留位置變數，而不是 `N` 預留位置變數，代表某項功能的 `N` 類別。舉例來說，如果您將 `CATEGORY_ENCODING_METHOD` 設為 `'DUMMY_ENCODING'`，用於前一個熱編碼範例中顯示的相同 `fruit` 特徵資料欄，則資料表會轉換為下列內部表示法：
+[虛擬編碼](https://en.wikiversity.org/wiki/Dummy_variable_(statistics))與 one-hot 編碼類似，會將類別特徵轉換為一組預留位置變數。虛擬編碼會使用 `N-1` 個預留位置變數，而非 `N` 個預留位置變數，來代表特徵的 `N` 個類別。舉例來說，如果將上述 one-hot 編碼範例中相同 `fruit` 特徵欄的 `CATEGORY_ENCODING_METHOD` 設為 `'DUMMY_ENCODING'`，資料表就會轉換為下列內部表示法：
 
 | 列 | fruit\_Apple | fruit\_Banana |
 | --- | --- | --- |
@@ -102,45 +102,45 @@ One-hot 編碼會將特徵的每個類別對應至各自的二進位特徵，其
 | 2 | 0 | 1 |
 | 3 | 0 | 0 |
 
-系統會捨棄訓練資料集中出現次數最多的類別。如果多個類別的出現次數最多，系統會從該組類別中隨機捨棄一個。
+訓練資料集中出現次數最多的類別會遭到捨棄。如果有多個類別的出現次數最多，系統會隨機捨棄該組合中的一個類別。
 
-最終權重集 ([`ML.WEIGHTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-weights?hl=zh-tw)) 仍會包含已捨棄的類別，但其權重一律為 `0.0`。對於 [`ML.ADVANCED_WEIGHTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-advanced-weights?hl=zh-tw)，已捨棄變數的標準誤差和 p 值為 `NaN`。
+[`ML.WEIGHTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-weights?hl=zh-tw) 的最終權重組合仍包含捨棄的類別，但其權重一律為 `0.0`。對於 [`ML.ADVANCED_WEIGHTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-advanced-weights?hl=zh-tw)，捨棄變數的標準錯誤和 p 值為 `NaN`。
 
-如果對最初使用 `'DUMMY_ENCODING'` 訓練的模型使用 `warm_start`，系統會從第一次訓練執行中捨棄相同的預留位置變數。模型無法在訓練期間變更編碼方法。
+如果對最初使用 `'DUMMY_ENCODING'` 訓練的模型使用 `warm_start`，系統會從第一次訓練執行作業中捨棄相同的預留位置變數。模型無法在訓練執行期間變更編碼方法。
 
 [線性迴歸和邏輯迴歸模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)支援虛擬編碼。
 
 ### 標籤編碼
 
-標籤編碼會將類別特徵的值轉換為 `INT64` 值 (以 `[0, <number of categories>]` 為單位)。
+標籤編碼會將類別特徵的值轉換為 `[0, <number of categories>]` 中的 `INT64` 值。
 
-舉例來說，假設您有下列書籍資料集：
+舉例來說，假設您有以下書籍資料集：
 
 | 標題 | 類型 |
 | --- | --- |
-| 書籍 1 | 奇幻 |
-| 書籍 2 | 烹飪 |
-| 書籍 3 | 記錄 |
+| Book 1 | 奇幻 |
+| Book 2 | 烹飪 |
+| Book 3 | 記錄 |
 | Book 4 | 烹飪 |
 
-編碼後的標籤值可能如下所示：
+標籤編碼值可能如下所示：
 
-| 標題 | 類型 (文字) | 類型 (數字) |
+| 標題 | Genre (text) | 類型 (數字) |
 | --- | --- | --- |
-| 書籍 1 | 奇幻 | 1 |
-| 書籍 2 | 烹飪 | 2 |
-| 書籍 3 | 記錄 | 3 |
+| Book 1 | 奇幻 | 1 |
+| Book 2 | 烹飪 | 2 |
+| Book 3 | 記錄 | 3 |
 | Book 4 | 烹飪 | 2 |
 
-編碼字彙會依字母順序排序。不在詞彙中的 `NULL` 值和類別會編碼為 `0`。
+編碼詞彙會依字母順序排序。`NULL` 值和不在詞彙中的類別會編碼為 `0`。
 
-[升級樹狀結構模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)支援標籤編碼。
+[梯度提升決策樹模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)支援標籤編碼。
 
 ### 目標編碼
 
-目標編碼會將類別特徵值替換為分類模型的目標機率，或是迴歸模型的目標期望值。
+目標編碼會將類別特徵值替換為分類模型的目標機率，或迴歸模型的目標期望值。
 
-經過目標編碼的特徵可能類似下列範例：
+經過目標編碼的特徵可能與以下範例類似：
 
 ```
 # Classification model
@@ -163,11 +163,11 @@ One-hot 編碼會將特徵的每個類別對應至各自的二進位特徵，其
 +------------------------+----------------------+
 ```
 
-目標編碼適用於[提升樹狀結構模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)。
+[梯度提升決策樹模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-boosted-tree?hl=zh-tw)支援目標編碼。
 
 ## 後續步驟
 
-如要進一步瞭解支援自動特徵前處理的模型的支援 SQL 陳述式和函式，請參閱下列文件：
+如要進一步瞭解支援自動特徵預先處理的模型，以及支援的 SQL 陳述式和函式，請參閱下列文件：
 
 * [機器學習模型的端對端使用者歷程](https://docs.cloud.google.com/bigquery/docs/e2e-journey?hl=zh-tw)
 * [時間序列預測模型的端對端使用者歷程](https://docs.cloud.google.com/bigquery/docs/e2e-journey-forecast?hl=zh-tw)
@@ -180,11 +180,11 @@ One-hot 編碼會將特徵的每個類別對應至各自的二進位特徵，其
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-07 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-07 (世界標準時間)。"],[],[]]

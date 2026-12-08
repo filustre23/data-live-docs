@@ -327,4 +327,4 @@ SELECT SESSION_USER() as user;
 
 Send feedback
 
-Except as otherwise noted, the content of this page is licensed under the
+Except as otherwise noted, the content of this page is licensed under the [Creative Commons Attribution 4.0 Licens](https://creativecommons.org/licenses/by/4.0/)

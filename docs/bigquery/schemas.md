@@ -822,5 +822,5 @@ with open(schema_path, "r", encoding="utf-8") as schema_file:
     schema_contents = schema_file.read()
 
 # View table properties
-print(
+print
 ```
