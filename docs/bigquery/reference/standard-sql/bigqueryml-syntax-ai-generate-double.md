@@ -344,4 +344,5 @@ To use Provisioned Throughput,
 [calculate your Provisioned Throughput requirements](/vertex-ai/generative-ai/docs/provisioned-throughput/measure-provisioned-throughput)
 and then
 [purchase Provisioned Throughput](/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput)
-quota before running the `AI.GENERATE_DOUBLE` function.
+quota before running the `AI.GENERATE_DOUBLE` function. When you purchase
+Provisioned Throughput, do the

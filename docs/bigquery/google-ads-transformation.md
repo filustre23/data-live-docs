@@ -553,3 +553,5 @@ BigQuery views:
     VideoStats\_customer\_id  
     Video\_customer\_id  
     VideoNonClickStats\_customer\_id
+
+AdWords report (depreca

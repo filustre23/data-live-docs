@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 遮蓋資料欄資料
 
-本文說明如何實作資料遮蓋，選擇性遮蓋機密資料。只要實作資料遮蓋，就能為不同使用者群組提供不同層級的瀏覽權限。如需一般資訊，請參閱「[資料遮蓋簡介](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro?hl=zh-tw)」。
+在 BigQuery 中，您可以將資料政策附加至資料表資料欄，選擇性遮蓋機密資料欄值。透過 Google Cloud 控制台或 BigQuery Data Policy API 設定遮蓋規則，即可控管不同使用者群組的資料欄瀏覽權限，不必變更資料表結構定義或查詢邏輯。詳情請參閱「[資料遮蓋簡介](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro?hl=zh-tw)」。
 
 如要實作資料遮蓋，請在資料欄中新增資料政策。如要為資料欄新增資料遮蓋政策，請完成下列步驟：
 

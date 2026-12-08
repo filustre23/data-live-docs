@@ -41,7 +41,7 @@ MetricFlow definitions are annotations on your dbt models and columns. Hex suppo
 
 Hex recommends converting your dbt semantic manifest through Apache Ossie and syncing the result to a Hex semantic project with Context Sync. This path supports both dbt Semantic Layer formats.
 
-To get started, review [Sync semantic models with dbt Metricflow](/docs/connect-to-data/semantic-models/semantic-model-sync/dbt-metricflow).
+To get started, review [Sync semantic models with dbt MetricFlow](/docs/connect-to-data/semantic-models/semantic-model-sync/dbt-metricflow).
 
 ##### Convert directly (legacy integration)[​](#convert-directly-legacy-integration "Direct link to Convert directly (legacy integration)")
 

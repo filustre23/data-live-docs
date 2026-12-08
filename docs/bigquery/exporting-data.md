@@ -961,5 +961,3 @@ extract_job.result()  # Waits for job to complete.
    ```
 
    更改下列內容：
-
-   * BUCKET：Clo

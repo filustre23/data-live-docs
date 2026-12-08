@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用資料欄層級存取控管機制限制存取權
 
-本頁說明如何使用 BigQuery 資料欄層級存取控管機制，限制存取資料欄層級的 BigQuery 資料。如要瞭解資料欄層級存取控管的一般資訊，請參閱「[BigQuery 資料欄層級存取控管簡介](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw)」。
+BigQuery 的資料欄層級存取控管功能可讓您直接在資料表資料欄設定政策標記，限制機密資料的存取權。您可以使用 Google Cloud 控制台、bq 指令列工具或 BigQuery API，在建立新資料表或更新現有資料表時套用政策標記。詳情請參閱「[BigQuery 資料欄層級存取控管簡介](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw)」。
 
 本頁的操作說明會同時使用 BigQuery 和 Data Catalog。
 
@@ -211,7 +211,7 @@ BigQuery 資料政策管理員、BigQuery 管理員和 BigQuery 資料擁有者�
 
 1. 前往 Google Cloud 控制台的「Policy tag taxonomies」(政策標記分類) 頁面。
 
-   [前往「Policy tag taxonomies」(政策標記分類)](https://console.cloud.google.com/bigquery/security/secure/policy-tags?hl=zh-tw)
+   [前往政策標記分類](https://console.cloud.google.com/bigquery/security/secure/policy-tags?hl=zh-tw)
 2. 按一下包含相關政策標記的分類名稱。
 3. 選取一或多個政策標記。
 4. 如果「資訊面板」處於隱藏狀態，請按一下「顯示資訊面板」。

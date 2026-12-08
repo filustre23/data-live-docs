@@ -796,6 +796,20 @@ print(f"Job {query_job.job_id} executed in reservation {query_job.reservation_id
 
 **注意：**查詢可以使用在其他專案中宣告的預留項目。不過，查詢和預留項目必須位於相同的組織和位置。
 
+#### VPC Service Controls 注意事項
+
+覆寫查詢的預留項目時，BigQuery 會執行 [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc?hl=zh-tw) 檢查，確認預留項目的[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)是否具備 `bigquery.reservations.use` 權限。這項檢查使用的是 BigQuery API (`bigquery.googleapis.com`)，而非 BigQuery Reservation API (`bigqueryreservation.googleapis.com`)。
+
+如果查詢使用標準專案、資料夾、組織或主體指派作業，或是指派作業為 `none`，BigQuery 就不會對管理專案執行 VPC Service Controls 檢查。
+
+如果您使用 VPC Service Controls 保護`bigquery.googleapis.com`，則在覆寫查詢的預留項目時，須符合下列規定：
+
+* 如果查詢專案、查詢存取的任何資料專案，以及管理專案都位於同一個 service perimeter，則這些專案之間不需要額外的[輸入或輸出規則](https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules?hl=zh-tw)。
+* 如果呼叫端網路、查詢專案或資料專案位於不含管理專案的 service perimeter 內，請在該 perimeter 設定輸出規則，允許向外連至 `bigquery.googleapis.com`，並指定管理專案。
+* 如果管理專案位於 service perimeter 內，請為該 perimeter 外部的呼叫端設定輸入規則，以便存取管理專案上的 `bigquery.googleapis.com`。如果查詢專案或資料專案位於該 perimeter 之外，請在管理專案的 perimeter 上設定輸出規則，允許向外存取 `bigquery.googleapis.com`，並指定這些專案。
+
+由於 `bigquery.reservations.use` 權限未列在「[支援的服務方法限制](https://docs.cloud.google.com/vpc-service-controls/docs/supported-method-restrictions?hl=zh-tw)」中，因此以 `operations` 為基礎、指定管理專案的輸入和輸出規則，必須允許 `bigquery.googleapis.com` 服務的所有方法 (`method: '*'`)。或者，您也可以在[輸入和輸出規則中使用 IAM 角色](https://docs.cloud.google.com/vpc-service-controls/docs/configure-iam-roles?hl=zh-tw) (`roles:`)，並搭配預先定義或組織層級的自訂角色，其中包含 `bigquery.reservations.use` 權限，但須遵守[限制](https://docs.cloud.google.com/vpc-service-controls/docs/configure-iam-roles?hl=zh-tw#limitations)。管理專案 perimeter 的輸出規則會指定查詢或資料專案，並評估這些專案的查詢和資料權限，例如 `bigquery.jobs.create` 和 `bigquery.tables.getData`，您可以限制這些權限，而不允許所有方法。
+
 ### 將運算單元指派給 BigQuery ML 工作負載
 
 下列各節提供 BigQuery ML 模型的預留項目指派需求相關資訊。如要建立這些預留項目指派作業，請按照「[將組織指派給預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#assign-organization)」或「[將專案或資料夾指派給預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#assign_my_prod_project_to_prod_reservation)」中的程序操作。
@@ -1053,11 +1067,11 @@ bq rm \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-08 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-08 (世界標準時間)。"],[],[]]

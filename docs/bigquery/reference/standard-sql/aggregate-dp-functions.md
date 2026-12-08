@@ -284,5 +284,4 @@ noise, see [Remove noise](/bigquery/docs/reference/standard-sql/query-syntax#eli
 ```
 WITH DIFFERENTIAL_PRIVACY ...
   PERCENTILE_CONT(
-    exp
 ```
