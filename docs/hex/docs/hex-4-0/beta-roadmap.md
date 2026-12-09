@@ -53,6 +53,11 @@ You can also open this list in Hex from the **Help** menu in any 4.0 project.
 
 * Shipped
 
+  App view statsSee how many people view a published app, and who viewed it recently.
+
+  Dec 8
+* Shipped
+
   App file downloadsDownload PDFs, PPTX files, and CSVs from a published app.
 
   Dec 8

@@ -132,6 +132,8 @@ With EFS, Anthropic Human Review is always off, so your organization is responsi
 
 Decide who on your team reviews Safety Cases. To learn how Safety Cases reach your team, see [Get Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases#prepare).
 
+If your organization has both a [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) arrangement and a Business Associate Agreement (BAA) with Anthropic, you have one more step. Each time you turn on EFS for a workspace, the Claude Console shows a required checkbox about protected health information.
+
 <Steps>
   <Step title="Select Enterprise Frontier Safeguards">
     To select the **Enterprise Frontier Safeguards** card as you create a workspace, first read the rest of this part. Then, create the workspace on the [Workspaces](https://platform.claude.com/settings/workspaces) page and select **Enterprise Frontier Safeguards**, your storage, and your key if you use one. Then, go to [Check your setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#check-your-setup).

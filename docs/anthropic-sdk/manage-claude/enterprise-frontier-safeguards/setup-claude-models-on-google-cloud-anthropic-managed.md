@@ -114,6 +114,8 @@ Cloud Audit Logs doesn’t record some changes that you make on the Data retenti
 
 To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the **Enterprise Frontier Safeguards** card and your storage, add your own key if you use one, and save once.
 
+If your organization has both a [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) arrangement and a Business Associate Agreement (BAA) with Anthropic, you have one more step. Each time you turn on EFS for a workspace, the Claude Console shows a required checkbox about protected health information.
+
 <Steps>
   <Step title="Create a workspace">
     Create a new workspace for EFS on the [Workspaces](https://platform.claude.com/settings/workspaces) page, even if you already have workspaces. The Default Workspace can’t use EFS.

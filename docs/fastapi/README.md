@@ -14,10 +14,10 @@ Mirrored from <https://fastapi.tiangolo.com/>. Do not edit by hand — regenerat
 - advanced/behind-a-proxy
 - advanced/custom-response
 - advanced/dataclasses
-- advanced/events
 - advanced/generate-clients
 - advanced/index
 - advanced/json-base64-bytes
+- advanced/lifespan
 - advanced/middleware
 - advanced/openapi-callbacks
 - advanced/openapi-webhooks
@@ -37,7 +37,7 @@ Mirrored from <https://fastapi.tiangolo.com/>. Do not edit by hand — regenerat
 - advanced/sub-applications
 - advanced/templates
 - advanced/testing-dependencies
-- advanced/testing-events
+- advanced/testing-lifespan
 - advanced/testing-websockets
 - advanced/using-request-directly
 - advanced/websockets

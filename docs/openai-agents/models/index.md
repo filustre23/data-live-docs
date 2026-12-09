@@ -78,6 +78,8 @@ For most OpenAI-only apps, the recommended path is to use string model names wit
 
 When an [`Agent`][agents.agent.Agent] does not specify a model, the Agents SDK uses [`gpt-5.6-luna`](https://developers.openai.com/api/docs/models/gpt-5.6-luna) with `reasoning.effort="none"` and `verbosity="low"` by default for cost-sensitive, high-volume agent workflows. Applications that need frontier capability can explicitly set `model="gpt-6.2-sol"` and choose `model_settings` that are appropriate for the workload.
 
+If you used a saved OpenAI prompt to select a model or configure its settings, set `Agent.model` and `Agent.model_settings` explicitly. Build the instructions and run input in your application code. See [Migrating from saved prompts](../agents.md#prompt-templates).
+
 If you want to switch to another model like `gpt-6.2-sol`, there are two ways to configure your agents.
 
 ### Default model
@@ -153,11 +155,9 @@ When using `context="all_turns"`, preserve the conversation through `previous_re
 
 If an agent includes [`ComputerTool`][agents.tool.ComputerTool], the effective model on the actual Responses request determines which computer-tool payload the SDK sends. When the agent does not set `model`, normal SDK model-selection precedence applies. The built-in SDK default, currently [`gpt-5.6-luna`](https://developers.openai.com/api/docs/models/gpt-5.6-luna), supports the GA built-in `computer` tool. If `OPENAI_DEFAULT_MODEL` or `RunConfig.model` overrides that default, select a model that supports computer use. Set `model` on the agent when you want to choose a different capability and cost profile for the computer-use workload; for example, `model="gpt-6.2-sol"` selects GPT-6.2 Sol. Explicit `computer-use-preview` requests keep the older `computer_use_preview` payload.
 
-Prompt-managed calls are the main exception. If a prompt template specifies the model and the SDK omits `model` from the request, the SDK defaults to the preview-compatible computer payload so it does not guess which model the prompt pins. To keep the GA path in that flow, either make a supported GA model such as `model="gpt-6.2-sol"` explicit on the request or force the GA selector with `ModelSettings(tool_choice="computer")` or `ModelSettings(tool_choice="computer_use")`.
-
 With a registered [`ComputerTool`][agents.tool.ComputerTool], `tool_choice="computer"`, `"computer_use"`, and `"computer_use_preview"` are normalized to the built-in selector that matches the effective request model. If no `ComputerTool` is registered, those strings continue to behave like ordinary function names.
 
-Preview-compatible requests must serialize `environment` and display dimensions up front, so prompt-managed flows that use a [`ComputerProvider`][agents.tool.ComputerProvider] factory should either pass a concrete `Computer` or `AsyncComputer` instance or force the GA selector before sending the request. See [Tools](../tools.md#computertool-and-the-responses-computer-tool) for the full migration details.
+See [Tools](../tools.md#computertool-and-the-responses-computer-tool) for details on computer tool payloads and provider factories.
 
 #### Non-GPT-5 models
 
@@ -680,7 +680,7 @@ When you start a Chat Completions run, omit `conversation_id` and `previous_resp
 
 To [keep history across runs](../running_agents.md#choose-a-memory-strategy), use a session or pass `result.to_input_list()` with the next user message. If you redact data in `call_model_input_filter`, check earlier items each time the runner includes them.
 
-The OpenAI Chat Completions adapter warns when it ignores an explicit conversation ID, response ID, or reusable prompt. It also warns when it replaces a tool result that has no text. Set `strict_feature_validation=True` to raise an error in these cases. With `auto_previous_response_id=True` alone, a fresh run has no response ID to validate.
+The OpenAI Chat Completions adapter warns when it ignores an explicit conversation ID, response ID, or legacy `prompt` configuration. It also warns when it replaces a tool result that has no text. Set `strict_feature_validation=True` to raise an error in these cases. With `auto_previous_response_id=True` alone, a fresh run has no response ID to validate.
 
 ```python
 from agents import Agent, OpenAIProvider, RunConfig, Runner
@@ -703,6 +703,8 @@ If you use [`MultiProvider`][agents.MultiProvider], pass `openai_strict_feature_
 The OpenAI Chat Completions API can return audio output, but [`OpenAIChatCompletionsModel`][agents.models.openai_chatcompletions.OpenAIChatCompletionsModel] does not currently convert audio output into Agents SDK run items. If a non-streaming message or streaming delta contains audio output, the adapter raises `AgentsException("Audio is not currently supported")` instead of returning a partial or empty result. Use [Realtime agents](../realtime/guide.md) or [Voice agents](../voice/quickstart.md) for SDK-managed audio workflows.
 
 If a streaming or non-streaming Chat Completions response ends with `finish_reason="length"` before producing assistant text, a tool call, or a refusal, the adapter raises [`ModelBehaviorError`][agents.exceptions.ModelBehaviorError]. The SDK treats this empty result as token- or reasoning-budget exhaustion, not as a content-policy refusal, so model-refusal handlers do not run for it.
+
+Some providers return `finish_reason="content_filter:<reason>"` with no text, refusal, or tool calls. To recognize these responses as refusals, set `recognize_extended_content_filter=True` on `OpenAIChatCompletionsModel`. This also handles a bare `content_filter` with a missing message and applies to streaming, including buffered streams. By default, the adapter synthesizes a refusal only for a bare `content_filter` with an empty message or an empty stream.
 
 To wait for the full arguments before the SDK emits any function calls, set `buffer_streamed_tool_calls=True`. The SDK then emits the calls when the Chat Completions stream ends.
 

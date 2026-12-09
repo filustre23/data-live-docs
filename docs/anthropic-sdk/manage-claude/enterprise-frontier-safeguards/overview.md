@@ -17,6 +17,33 @@ Use EFS when you want Claude’s most capable models but need to keep your Seale
 
 <Frame>
   ![EFS, Anthropic managed, and Legacy ZDR compared. Enterprise Data Controls covers review and the key on Anthropic managed.](https://platform.claude.com/docs/images/efs-how-it-works-enterprise-data-controls.svg)
+
+  * The three cards
+    * Enterprise Frontier Safeguards
+      * ZDR
+    * Anthropic managed
+      * Default
+    * Legacy ZDR
+  * How the cards differ
+    * Models
+      * Claude's most capable models
+      * Claude's most capable models
+      * Limited model and capability access
+    * Checked by
+      * Automated safety monitoring, run by Anthropic
+      * Automated safety monitoring, run by Anthropic
+      * No automated safety monitoring
+    * Sealed Safety Data Stored in
+      * Your bucket In your cloud account
+      * Anthropic-managed storage
+      * Not retained
+    * Who reviews Safety Cases
+      * Your team
+      * Enterprise Data Controls
+      * A small, specialized team at Anthropic or your team
+    * Encrypted using
+      * Your key (Recommended) or Anthropic-managed key
+      * Anthropic-managed key or your key
 </Frame>
 
 Anthropic doesn’t charge for EFS, and EFS doesn’t change model behavior, API pricing, or rate limits. Your cloud provider bills you for that storage as usual, including reads, writes, and data egress.

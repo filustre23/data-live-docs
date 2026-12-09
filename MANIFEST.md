@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-09T04:55+00:00_
+_Generated 2026-12-09T14:58+00:00_
 
-**9 sources, 4966 topics total**
+**9 sources, 4990 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1005 topics_
+_1029 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -218,6 +218,12 @@ _1005 topics_
 - `anthropic-sdk/api/beta/organization/claude_tag`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles/list`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/plugins`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/plugins/retrieve`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/plugins/update`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/repositories`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/repositories/retrieve`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/repositories/update`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles/retrieve`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles/targets`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles/targets/create`
@@ -238,6 +244,23 @@ _1005 topics_
 - `anthropic-sdk/api/beta/organization/compliance_settings`
 - `anthropic-sdk/api/beta/organization/compliance_settings/retrieve`
 - `anthropic-sdk/api/beta/organization/compliance_settings/update`
+- `anthropic-sdk/api/beta/organization/connector_request_blocks`
+- `anthropic-sdk/api/beta/organization/connector_request_blocks/delete`
+- `anthropic-sdk/api/beta/organization/connector_request_blocks/list`
+- `anthropic-sdk/api/beta/organization/connector_request_blocks/retrieve`
+- `anthropic-sdk/api/beta/organization/connector_request_blocks/set`
+- `anthropic-sdk/api/beta/organization/connector_requests`
+- `anthropic-sdk/api/beta/organization/connector_requests/approve`
+- `anthropic-sdk/api/beta/organization/connector_requests/deny`
+- `anthropic-sdk/api/beta/organization/connector_requests/list`
+- `anthropic-sdk/api/beta/organization/connector_requests/requesters`
+- `anthropic-sdk/api/beta/organization/connector_requests/requesters/list`
+- `anthropic-sdk/api/beta/organization/connector_requests/retrieve`
+- `anthropic-sdk/api/beta/organization/connectors`
+- `anthropic-sdk/api/beta/organization/connectors/list`
+- `anthropic-sdk/api/beta/organization/connectors/rbac_roles`
+- `anthropic-sdk/api/beta/organization/connectors/rbac_roles/list`
+- `anthropic-sdk/api/beta/organization/connectors/retrieve`
 - `anthropic-sdk/api/beta/organization/cost_report`
 - `anthropic-sdk/api/beta/organization/cost_report/retrieve`
 - `anthropic-sdk/api/beta/organization/external_keys`
@@ -893,6 +916,7 @@ _1005 topics_
 - `anthropic-sdk/manage-claude/user-profiles`
 - `anthropic-sdk/manage-claude/user-profiles-verification-portal`
 - `anthropic-sdk/manage-claude/user-profiles/attribute-requests`
+- `anthropic-sdk/manage-claude/user-profiles/check-eligibility`
 - `anthropic-sdk/manage-claude/user-profiles/how-user-profiles-work`
 - `anthropic-sdk/manage-claude/user-profiles/manage-profiles`
 - `anthropic-sdk/manage-claude/user-profiles/platforms`
@@ -3962,10 +3986,10 @@ _159 topics_
 - `fastapi/advanced/behind-a-proxy`
 - `fastapi/advanced/custom-response`
 - `fastapi/advanced/dataclasses`
-- `fastapi/advanced/events`
 - `fastapi/advanced/generate-clients`
 - `fastapi/advanced/index`
 - `fastapi/advanced/json-base64-bytes`
+- `fastapi/advanced/lifespan`
 - `fastapi/advanced/middleware`
 - `fastapi/advanced/openapi-callbacks`
 - `fastapi/advanced/openapi-webhooks`
@@ -3985,7 +4009,7 @@ _159 topics_
 - `fastapi/advanced/sub-applications`
 - `fastapi/advanced/templates`
 - `fastapi/advanced/testing-dependencies`
-- `fastapi/advanced/testing-events`
+- `fastapi/advanced/testing-lifespan`
 - `fastapi/advanced/testing-websockets`
 - `fastapi/advanced/using-request-directly`
 - `fastapi/advanced/websockets`

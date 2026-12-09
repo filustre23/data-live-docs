@@ -1,2461 +1,2461 @@
 {
-  "duration_s": 206.2,
+  "duration_s": 194.02,
   "failed_count": 0,
   "failed_pages": [],
-  "fetched_at": "2026-12-08T22:58:06.662393+00:00",
+  "fetched_at": "2026-12-09T09:00:42.949179+00:00",
   "file_count": 409,
   "files": {
     "changelog.md": {
       "bytes": 256,
-      "fetched_at": "2026-12-08T22:54:41.493879+00:00",
+      "fetched_at": "2026-12-09T08:57:29.716150+00:00",
       "sha256": "4575c450477deaf43f96779ce3d6d813666570c834ecf4e3781a23c2d2788f3b",
       "source_url": "https://learn.hex.tech/changelog"
     },
     "changelog/2020-12-17.md": {
       "bytes": 269,
-      "fetched_at": "2026-12-08T22:54:41.989157+00:00",
+      "fetched_at": "2026-12-09T08:57:30.182581+00:00",
       "sha256": "9b33995f92c411a780e4a1ecc19bf2379da2943ca08e9b254a9d1c7240466386",
       "source_url": "https://learn.hex.tech/changelog/2020-12-17"
     },
     "changelog/2021-01-08.md": {
       "bytes": 263,
-      "fetched_at": "2026-12-08T22:54:42.499123+00:00",
+      "fetched_at": "2026-12-09T08:57:30.745154+00:00",
       "sha256": "723ae50477984c7e4e76000269ea9b65e67ad01a7403b2868cb73f7c7fed35c3",
       "source_url": "https://learn.hex.tech/changelog/2021-01-08"
     },
     "changelog/2021-02-05.md": {
       "bytes": 228,
-      "fetched_at": "2026-12-08T22:54:43.006689+00:00",
+      "fetched_at": "2026-12-09T08:57:31.214898+00:00",
       "sha256": "c968d7a7b6a9b318d63a25af6eaaa363348999e186bdb990c1b6bfd099d77773",
       "source_url": "https://learn.hex.tech/changelog/2021-02-05"
     },
     "changelog/2021-02-17.md": {
       "bytes": 186,
-      "fetched_at": "2026-12-08T22:54:43.504258+00:00",
+      "fetched_at": "2026-12-09T08:57:31.689038+00:00",
       "sha256": "5ef2f7a0c9655583c57005123a82c309c4b544f33570ab4fc6fd67142ef43312",
       "source_url": "https://learn.hex.tech/changelog/2021-02-17"
     },
     "changelog/2021-03-08.md": {
       "bytes": 181,
-      "fetched_at": "2026-12-08T22:54:44.013076+00:00",
+      "fetched_at": "2026-12-09T08:57:32.172985+00:00",
       "sha256": "dd069a0428a276ce75cf3d9a5b85fb04050ea2f89aff360082d3c0cddc8007c4",
       "source_url": "https://learn.hex.tech/changelog/2021-03-08"
     },
     "changelog/2021-03-29.md": {
       "bytes": 185,
-      "fetched_at": "2026-12-08T22:54:44.533817+00:00",
+      "fetched_at": "2026-12-09T08:57:32.644589+00:00",
       "sha256": "4a7b42b3c95eac8caf2fdc9a915cae28ae8643734b3d2a02083f0e1664d70654",
       "source_url": "https://learn.hex.tech/changelog/2021-03-29"
     },
     "changelog/2021-04-12.md": {
       "bytes": 179,
-      "fetched_at": "2026-12-08T22:54:45.069114+00:00",
+      "fetched_at": "2026-12-09T08:57:33.180880+00:00",
       "sha256": "efe895bd4d9f3c837f605d95b58b0ac77ba2b29f9bfe3ecaf493ba396c142f51",
       "source_url": "https://learn.hex.tech/changelog/2021-04-12"
     },
     "changelog/2021-04-26.md": {
       "bytes": 208,
-      "fetched_at": "2026-12-08T22:54:45.576617+00:00",
+      "fetched_at": "2026-12-09T08:57:33.652036+00:00",
       "sha256": "4c15678e249ed88cf67e9031182c95cd016f648b2e8d7f7784c7320b3e555a3c",
       "source_url": "https://learn.hex.tech/changelog/2021-04-26"
     },
     "changelog/2021-05-06.md": {
       "bytes": 218,
-      "fetched_at": "2026-12-08T22:54:46.082524+00:00",
+      "fetched_at": "2026-12-09T08:57:34.120155+00:00",
       "sha256": "4710ded77ce6373f823dba24596be9522676fc4967e03f3c58b281bba2965cf9",
       "source_url": "https://learn.hex.tech/changelog/2021-05-06"
     },
     "changelog/2021-05-18.md": {
       "bytes": 234,
-      "fetched_at": "2026-12-08T22:54:46.597602+00:00",
+      "fetched_at": "2026-12-09T08:57:34.591554+00:00",
       "sha256": "bae7d05cdf005a1d3e52aa3ff7456bdaa51ab102b65a70cdbe00c327c2b56153",
       "source_url": "https://learn.hex.tech/changelog/2021-05-18"
     },
     "changelog/2021-06-15.md": {
       "bytes": 381,
-      "fetched_at": "2026-12-08T22:54:47.102371+00:00",
+      "fetched_at": "2026-12-09T08:57:35.070644+00:00",
       "sha256": "348cf9b48307daf2053711948dc7e03d7e62f7a92e872c7ed3649c54430f989f",
       "source_url": "https://learn.hex.tech/changelog/2021-06-15"
     },
     "changelog/2021-07-12.md": {
       "bytes": 369,
-      "fetched_at": "2026-12-08T22:54:47.618270+00:00",
+      "fetched_at": "2026-12-09T08:57:35.545411+00:00",
       "sha256": "08c93a9d212c9a4c8d1b5dea1b4349e00ba8ecb9c5803bedfd62a5a822decd60",
       "source_url": "https://learn.hex.tech/changelog/2021-07-12"
     },
     "changelog/2021-08-05.md": {
       "bytes": 290,
-      "fetched_at": "2026-12-08T22:54:48.157940+00:00",
+      "fetched_at": "2026-12-09T08:57:36.033285+00:00",
       "sha256": "82cdf818f762f54c2ec66ff5d7c81604d24a8fc07f2ab6664969c316b8ead334",
       "source_url": "https://learn.hex.tech/changelog/2021-08-05"
     },
     "changelog/2021-08-18.md": {
       "bytes": 169,
-      "fetched_at": "2026-12-08T22:54:48.666086+00:00",
+      "fetched_at": "2026-12-09T08:57:36.530218+00:00",
       "sha256": "19e79edd0c448d38334b361a80430397acc19dbc15a9f534d40062513880d221",
       "source_url": "https://learn.hex.tech/changelog/2021-08-18"
     },
     "changelog/2021-08-31.md": {
       "bytes": 182,
-      "fetched_at": "2026-12-08T22:54:49.160705+00:00",
+      "fetched_at": "2026-12-09T08:57:37.006928+00:00",
       "sha256": "d4bf408822ced1caca6b96c3336253863753a4917e8834b919acd54c1b59563d",
       "source_url": "https://learn.hex.tech/changelog/2021-08-31"
     },
     "changelog/2021-09-02.md": {
       "bytes": 277,
-      "fetched_at": "2026-12-08T22:54:49.666666+00:00",
+      "fetched_at": "2026-12-09T08:57:37.477192+00:00",
       "sha256": "8fe64f8361a7d2496f342bee1ad195998a8a579854521c8ae72706444273fab8",
       "source_url": "https://learn.hex.tech/changelog/2021-09-02"
     },
     "changelog/2021-10-06.md": {
       "bytes": 245,
-      "fetched_at": "2026-12-08T22:54:50.164929+00:00",
+      "fetched_at": "2026-12-09T08:57:37.942006+00:00",
       "sha256": "72257e8e007c037e100e278d66e32a251df3c4884ea7cfa95af903a493b74c2d",
       "source_url": "https://learn.hex.tech/changelog/2021-10-06"
     },
     "changelog/2021-10-20.md": {
       "bytes": 373,
-      "fetched_at": "2026-12-08T22:54:50.660794+00:00",
+      "fetched_at": "2026-12-09T08:57:38.421784+00:00",
       "sha256": "833bc1a8b6f66b9309699cf5a68c36466b0ded72044321406b35fc9660761b5a",
       "source_url": "https://learn.hex.tech/changelog/2021-10-20"
     },
     "changelog/2021-11-09.md": {
       "bytes": 401,
-      "fetched_at": "2026-12-08T22:54:51.158670+00:00",
+      "fetched_at": "2026-12-09T08:57:38.886166+00:00",
       "sha256": "ca2d4d7a899da5f667a6c62364689f1cf20282569dac49f812dda5b52ffaa573",
       "source_url": "https://learn.hex.tech/changelog/2021-11-09"
     },
     "changelog/2021-11-23.md": {
       "bytes": 295,
-      "fetched_at": "2026-12-08T22:54:51.664383+00:00",
+      "fetched_at": "2026-12-09T08:57:39.390112+00:00",
       "sha256": "5954ed2fdf6287f79c1b9a22d6999449903ba0f506990a52a04d0b6c9ac3082e",
       "source_url": "https://learn.hex.tech/changelog/2021-11-23"
     },
     "changelog/2021-12-16.md": {
       "bytes": 336,
-      "fetched_at": "2026-12-08T22:54:52.170450+00:00",
+      "fetched_at": "2026-12-09T08:57:39.856804+00:00",
       "sha256": "a16873a9591476bcc17c1e285684446c5d2294f5d7857d96fe9bdbe278162c3e",
       "source_url": "https://learn.hex.tech/changelog/2021-12-16"
     },
     "changelog/2022-01-18.md": {
       "bytes": 322,
-      "fetched_at": "2026-12-08T22:54:52.689686+00:00",
+      "fetched_at": "2026-12-09T08:57:40.343466+00:00",
       "sha256": "f4ab0ef8e73b7039440f366b88f3e522c904b96032581f725ce01b747c4df1f5",
       "source_url": "https://learn.hex.tech/changelog/2022-01-18"
     },
     "changelog/2022-02-10.md": {
       "bytes": 303,
-      "fetched_at": "2026-12-08T22:54:53.221870+00:00",
+      "fetched_at": "2026-12-09T08:57:40.878413+00:00",
       "sha256": "fccf2da49c143d6151cfa9d0a4317da9b27c0a350d0fb3e90886aff9035f0011",
       "source_url": "https://learn.hex.tech/changelog/2022-02-10"
     },
     "changelog/2022-03-01.md": {
       "bytes": 424,
-      "fetched_at": "2026-12-08T22:54:53.725130+00:00",
+      "fetched_at": "2026-12-09T08:57:41.357840+00:00",
       "sha256": "b68b9640b3d818d7b22aeeab6d3a04d982bc999e0bc12e1ffc6857210c68fea3",
       "source_url": "https://learn.hex.tech/changelog/2022-03-01"
     },
     "changelog/2022-03-16.md": {
       "bytes": 370,
-      "fetched_at": "2026-12-08T22:54:54.201301+00:00",
+      "fetched_at": "2026-12-09T08:57:41.834894+00:00",
       "sha256": "2cf6e0189b194a0b01f3baa435801865198f8849b08e9139609b765ca773433c",
       "source_url": "https://learn.hex.tech/changelog/2022-03-16"
     },
     "changelog/2022-04-07.md": {
       "bytes": 293,
-      "fetched_at": "2026-12-08T22:54:54.714452+00:00",
+      "fetched_at": "2026-12-09T08:57:42.298506+00:00",
       "sha256": "0a0bda8217d4b9735014baab3b5302760946e786f701f4871b98cf8cb83bf8d9",
       "source_url": "https://learn.hex.tech/changelog/2022-04-07"
     },
     "changelog/2022-04-21.md": {
       "bytes": 448,
-      "fetched_at": "2026-12-08T22:54:55.223881+00:00",
+      "fetched_at": "2026-12-09T08:57:42.755581+00:00",
       "sha256": "e40c6e94a25649b516e48092c5734a58c85d1818802907e1f418307ac88c7130",
       "source_url": "https://learn.hex.tech/changelog/2022-04-21"
     },
     "changelog/2022-05-05.md": {
       "bytes": 256,
-      "fetched_at": "2026-12-08T22:54:55.747337+00:00",
+      "fetched_at": "2026-12-09T08:57:43.217448+00:00",
       "sha256": "678ec20feadf9600681d7bc93650b455f5bdd9f23d3ea3d30f61c00090e56aa4",
       "source_url": "https://learn.hex.tech/changelog/2022-05-05"
     },
     "changelog/2022-05-19.md": {
       "bytes": 371,
-      "fetched_at": "2026-12-08T22:54:56.248321+00:00",
+      "fetched_at": "2026-12-09T08:57:43.688665+00:00",
       "sha256": "06bf153bca660440fa62b4f1fa63a69e7e564eca8fd5769a37a718fef662a1b7",
       "source_url": "https://learn.hex.tech/changelog/2022-05-19"
     },
     "changelog/2022-06-09.md": {
       "bytes": 247,
-      "fetched_at": "2026-12-08T22:54:56.757861+00:00",
+      "fetched_at": "2026-12-09T08:57:44.168734+00:00",
       "sha256": "8a063629c394b7ccebfb653820311e77bc0d40a680eeb898a2e7b21a2f5a0a2f",
       "source_url": "https://learn.hex.tech/changelog/2022-06-09"
     },
     "changelog/2022-06-23.md": {
       "bytes": 215,
-      "fetched_at": "2026-12-08T22:54:57.253087+00:00",
+      "fetched_at": "2026-12-09T08:57:44.622030+00:00",
       "sha256": "0c390351d7b41859e9be61e5932a2ad7a23960c93a37dc63103c701609da6347",
       "source_url": "https://learn.hex.tech/changelog/2022-06-23"
     },
     "changelog/2022-07-14.md": {
       "bytes": 262,
-      "fetched_at": "2026-12-08T22:54:57.757658+00:00",
+      "fetched_at": "2026-12-09T08:57:45.083313+00:00",
       "sha256": "8a32dfbebfe89d2e070d26c1e4e89d8c3098caf3b2a669948bf5e03f7fa28321",
       "source_url": "https://learn.hex.tech/changelog/2022-07-14"
     },
     "changelog/2022-07-28.md": {
       "bytes": 223,
-      "fetched_at": "2026-12-08T22:54:58.254186+00:00",
+      "fetched_at": "2026-12-09T08:57:45.554694+00:00",
       "sha256": "655672c26e6d5cf3ad4368c27afc1e1eaf8108d8d7dce75c53f00f4ff7be9f49",
       "source_url": "https://learn.hex.tech/changelog/2022-07-28"
     },
     "changelog/2022-08-11.md": {
       "bytes": 423,
-      "fetched_at": "2026-12-08T22:54:58.766073+00:00",
+      "fetched_at": "2026-12-09T08:57:46.018344+00:00",
       "sha256": "bc27bf6cd67a1f76511b50032be4a8aca63be0e2ef2ec6d4256d7580e8a8eb0e",
       "source_url": "https://learn.hex.tech/changelog/2022-08-11"
     },
     "changelog/2022-09-01.md": {
       "bytes": 289,
-      "fetched_at": "2026-12-08T22:54:59.273054+00:00",
+      "fetched_at": "2026-12-09T08:57:46.486325+00:00",
       "sha256": "6d0004ee30d3fc6f56075de11e7bb296b789f579dd2d226fdd121a49924679b0",
       "source_url": "https://learn.hex.tech/changelog/2022-09-01"
     },
     "changelog/2022-09-22.md": {
       "bytes": 385,
-      "fetched_at": "2026-12-08T22:54:59.775571+00:00",
+      "fetched_at": "2026-12-09T08:57:46.959212+00:00",
       "sha256": "cd95c8733321c78e27b38bb1d58fff796209fc53718dc767c0d5ab7bca7da154",
       "source_url": "https://learn.hex.tech/changelog/2022-09-22"
     },
     "changelog/2022-10-19.md": {
       "bytes": 174,
-      "fetched_at": "2026-12-08T22:55:00.292781+00:00",
+      "fetched_at": "2026-12-09T08:57:47.399386+00:00",
       "sha256": "20b79e41f57e37142a8aebb105015a92a205a324b4b28d835f33ba6c85e31945",
       "source_url": "https://learn.hex.tech/changelog/2022-10-19"
     },
     "changelog/2022-11-08.md": {
       "bytes": 268,
-      "fetched_at": "2026-12-08T22:55:00.755459+00:00",
+      "fetched_at": "2026-12-09T08:57:47.863362+00:00",
       "sha256": "d604358362b204ab5fbb33d1274243129d8928420e3f3a4fc6a4341d628c4581",
       "source_url": "https://learn.hex.tech/changelog/2022-11-08"
     },
     "changelog/2022-12-15.md": {
       "bytes": 217,
-      "fetched_at": "2026-12-08T22:55:01.251293+00:00",
+      "fetched_at": "2026-12-09T08:57:48.349706+00:00",
       "sha256": "10350afd4c9d74c3381687130e11e0ca5f772ace54bcd57d53b251afe463aa4a",
       "source_url": "https://learn.hex.tech/changelog/2022-12-15"
     },
     "changelog/2023-01-04.md": {
       "bytes": 279,
-      "fetched_at": "2026-12-08T22:55:01.759220+00:00",
+      "fetched_at": "2026-12-09T08:57:48.825462+00:00",
       "sha256": "4f2d75e4515964aa7bc83ee0aac405607ee026b06068486e75a169bc3c75e8d1",
       "source_url": "https://learn.hex.tech/changelog/2023-01-04"
     },
     "changelog/2023-02-02.md": {
       "bytes": 203,
-      "fetched_at": "2026-12-08T22:55:02.266476+00:00",
+      "fetched_at": "2026-12-09T08:57:49.316232+00:00",
       "sha256": "36fd3d19fc4c601d29ebe73cdebaafc97aed2e7778ad9bfc6829fa9204d133fe",
       "source_url": "https://learn.hex.tech/changelog/2023-02-02"
     },
     "changelog/2023-02-16.md": {
       "bytes": 607,
-      "fetched_at": "2026-12-08T22:55:02.871640+00:00",
+      "fetched_at": "2026-12-09T08:57:49.775998+00:00",
       "sha256": "baccf5274af135a9d0d7e6ddb7fbd45a0f60aa82ffd74266196f2700e599a41e",
       "source_url": "https://learn.hex.tech/changelog/2023-02-16"
     },
     "changelog/2023-02-24.md": {
       "bytes": 148,
-      "fetched_at": "2026-12-08T22:55:03.374584+00:00",
+      "fetched_at": "2026-12-09T08:57:50.250633+00:00",
       "sha256": "24eb126b2077da47bd611d517eb27d9dfd1e919eda1431bc673dc1fb8e28c29b",
       "source_url": "https://learn.hex.tech/changelog/2023-02-24"
     },
     "changelog/2023-03-09.md": {
       "bytes": 339,
-      "fetched_at": "2026-12-08T22:55:03.880737+00:00",
+      "fetched_at": "2026-12-09T08:57:50.735855+00:00",
       "sha256": "1dd06b27d40ea0bb8aac1e52c61b6c9e518f698a6ad4a43ecbb09b3e1e8f5e93",
       "source_url": "https://learn.hex.tech/changelog/2023-03-09"
     },
     "changelog/2023-03-30.md": {
       "bytes": 198,
-      "fetched_at": "2026-12-08T22:55:04.382778+00:00",
+      "fetched_at": "2026-12-09T08:57:51.178150+00:00",
       "sha256": "24a97e27ee14cf9754d44f7854bc01cc365bb2e597a13a208159f3a3daaca434",
       "source_url": "https://learn.hex.tech/changelog/2023-03-30"
     },
     "changelog/2023-05-04.md": {
       "bytes": 307,
-      "fetched_at": "2026-12-08T22:55:04.837973+00:00",
+      "fetched_at": "2026-12-09T08:57:51.655643+00:00",
       "sha256": "602d93ee45a9b1e7e24a78743c1a1d4b7211236e8fa3096a25916f26670b4097",
       "source_url": "https://learn.hex.tech/changelog/2023-05-04"
     },
     "changelog/2023-05-25.md": {
       "bytes": 404,
-      "fetched_at": "2026-12-08T22:55:05.302904+00:00",
+      "fetched_at": "2026-12-09T08:57:52.117563+00:00",
       "sha256": "04e0688b2df560a0e743bafa5ab0cd992814634ea629dea5acf08df4aa5fa650",
       "source_url": "https://learn.hex.tech/changelog/2023-05-25"
     },
     "changelog/2023-06-08.md": {
       "bytes": 506,
-      "fetched_at": "2026-12-08T22:55:05.817942+00:00",
+      "fetched_at": "2026-12-09T08:57:52.596995+00:00",
       "sha256": "83c129ebb1d58f15841c64979243a1275fd24e2a50da97091f3ee01568cd4bba",
       "source_url": "https://learn.hex.tech/changelog/2023-06-08"
     },
     "changelog/2023-06-22.md": {
       "bytes": 332,
-      "fetched_at": "2026-12-08T22:55:06.329859+00:00",
+      "fetched_at": "2026-12-09T08:57:53.039867+00:00",
       "sha256": "3ba3cada416de8d57285371933726b13a5a5fb498210bba0a164949bf1e8e856",
       "source_url": "https://learn.hex.tech/changelog/2023-06-22"
     },
     "changelog/2023-07-28.md": {
       "bytes": 373,
-      "fetched_at": "2026-12-08T22:55:06.843526+00:00",
+      "fetched_at": "2026-12-09T08:57:53.508332+00:00",
       "sha256": "dd87436ea2d730499e2bcffa37ef9905fc6da71031f20525759f1df735a75e2c",
       "source_url": "https://learn.hex.tech/changelog/2023-07-28"
     },
     "changelog/2023-08-17.md": {
       "bytes": 298,
-      "fetched_at": "2026-12-08T22:55:07.343258+00:00",
+      "fetched_at": "2026-12-09T08:57:53.984949+00:00",
       "sha256": "f34fb7835d78d73486dbc46c8883d9e8646273b38f13a2d5364ca514276dae25",
       "source_url": "https://learn.hex.tech/changelog/2023-08-17"
     },
     "changelog/2023-09-07.md": {
       "bytes": 419,
-      "fetched_at": "2026-12-08T22:55:07.843343+00:00",
+      "fetched_at": "2026-12-09T08:57:54.452282+00:00",
       "sha256": "fb7fecc11ff3643ded7750c2c87c5efe572c62201de7fab2e8cdc4b10924d785",
       "source_url": "https://learn.hex.tech/changelog/2023-09-07"
     },
     "changelog/2023-10-05.md": {
       "bytes": 649,
-      "fetched_at": "2026-12-08T22:55:08.341955+00:00",
+      "fetched_at": "2026-12-09T08:57:54.900459+00:00",
       "sha256": "2027d363e8a78c2cca2c57fd6c1f52acf256cd470ff36b6e1f9639af43744098",
       "source_url": "https://learn.hex.tech/changelog/2023-10-05"
     },
     "changelog/2023-10-26.md": {
       "bytes": 252,
-      "fetched_at": "2026-12-08T22:55:08.861767+00:00",
+      "fetched_at": "2026-12-09T08:57:55.345598+00:00",
       "sha256": "20f853a9e81972b34a08ac61014c6ae3afd4aa6f27a9384f5841676d8cc38822",
       "source_url": "https://learn.hex.tech/changelog/2023-10-26"
     },
     "changelog/2023-11-09.md": {
       "bytes": 400,
-      "fetched_at": "2026-12-08T22:55:09.364793+00:00",
+      "fetched_at": "2026-12-09T08:57:55.791816+00:00",
       "sha256": "bd6ecd008a6d69e9a03199bf59a94f24aae51120e5ca19125399f29ba56c2ecf",
       "source_url": "https://learn.hex.tech/changelog/2023-11-09"
     },
     "changelog/2023-11-30.md": {
       "bytes": 320,
-      "fetched_at": "2026-12-08T22:55:09.878807+00:00",
+      "fetched_at": "2026-12-09T08:57:56.279104+00:00",
       "sha256": "34d9110e67f100eda378173fc4fbc9fc942ee0343022e386e1852e1abddd2c48",
       "source_url": "https://learn.hex.tech/changelog/2023-11-30"
     },
     "changelog/2024-02-01.md": {
       "bytes": 229,
-      "fetched_at": "2026-12-08T22:55:10.393944+00:00",
+      "fetched_at": "2026-12-09T08:57:56.735175+00:00",
       "sha256": "932febdb0eee6a283a792d717c5b57019a18fe90a0526e749eb0ca95a3b6b403",
       "source_url": "https://learn.hex.tech/changelog/2024-02-01"
     },
     "changelog/2024-02-20.md": {
       "bytes": 235,
-      "fetched_at": "2026-12-08T22:55:10.903303+00:00",
+      "fetched_at": "2026-12-09T08:57:57.208747+00:00",
       "sha256": "fe1cdf46dba26ac10a7d0c388f8612d98fc6fd9c0190d115dae6ac7c79976230",
       "source_url": "https://learn.hex.tech/changelog/2024-02-20"
     },
     "changelog/2024-03-21.md": {
       "bytes": 271,
-      "fetched_at": "2026-12-08T22:55:11.430970+00:00",
+      "fetched_at": "2026-12-09T08:57:57.681243+00:00",
       "sha256": "a9de23f56f7acc0db36344740b0aca8499acdeaa5c23ea5cebdfad2a256b4e02",
       "source_url": "https://learn.hex.tech/changelog/2024-03-21"
     },
     "changelog/2024-04-03.md": {
       "bytes": 204,
-      "fetched_at": "2026-12-08T22:55:11.936280+00:00",
+      "fetched_at": "2026-12-09T08:57:58.146739+00:00",
       "sha256": "0b010656f653a96b8c82f22d42018cc1f4130099f0e70c90f6bc9bfda7ab6ef5",
       "source_url": "https://learn.hex.tech/changelog/2024-04-03"
     },
     "changelog/2024-04-30.md": {
       "bytes": 268,
-      "fetched_at": "2026-12-08T22:55:12.430682+00:00",
+      "fetched_at": "2026-12-09T08:57:58.625002+00:00",
       "sha256": "1e3db7deeb6425d0863cf40a1ee31bb3ffa8b98891397bd0d10b092bc2b74798",
       "source_url": "https://learn.hex.tech/changelog/2024-04-30"
     },
     "changelog/2024-05-29.md": {
       "bytes": 290,
-      "fetched_at": "2026-12-08T22:55:12.999340+00:00",
+      "fetched_at": "2026-12-09T08:57:59.106872+00:00",
       "sha256": "3a5400d0e8c959224f3a74c0cf4aa675014f135e512ff3f2b5360980a9f98822",
       "source_url": "https://learn.hex.tech/changelog/2024-05-29"
     },
     "changelog/2024-06-26.md": {
       "bytes": 332,
-      "fetched_at": "2026-12-08T22:55:13.525130+00:00",
+      "fetched_at": "2026-12-09T08:57:59.568719+00:00",
       "sha256": "f74a5001e547f08aa324e4854fd866b85dab7e463b60e2acb6494e076ab4fdcc",
       "source_url": "https://learn.hex.tech/changelog/2024-06-26"
     },
     "changelog/2024-07-31.md": {
       "bytes": 414,
-      "fetched_at": "2026-12-08T22:55:14.030659+00:00",
+      "fetched_at": "2026-12-09T08:58:00.049937+00:00",
       "sha256": "b314f2449ff8050ee4c88f978766d900a5f4a9b129add5b052067bef91f31190",
       "source_url": "https://learn.hex.tech/changelog/2024-07-31"
     },
     "changelog/2024-09-26.md": {
       "bytes": 380,
-      "fetched_at": "2026-12-08T22:55:14.543642+00:00",
+      "fetched_at": "2026-12-09T08:58:00.549220+00:00",
       "sha256": "aa12b0268418d0031266b6b5269c17f11d64276b3e0d108c642a2aff90a289dd",
       "source_url": "https://learn.hex.tech/changelog/2024-09-26"
     },
     "changelog/2024-10-18.md": {
       "bytes": 424,
-      "fetched_at": "2026-12-08T22:55:15.064850+00:00",
+      "fetched_at": "2026-12-09T08:58:01.020987+00:00",
       "sha256": "93608dec3bda45a46c6b6a26a9765b0cf16916c61e5c1931d26e8a6b2e6fb7ed",
       "source_url": "https://learn.hex.tech/changelog/2024-10-18"
     },
     "changelog/2024-10-30.md": {
       "bytes": 411,
-      "fetched_at": "2026-12-08T22:55:15.569215+00:00",
+      "fetched_at": "2026-12-09T08:58:01.490975+00:00",
       "sha256": "45018159c8174c2521cb65857354c52fab28d4802a827d6f6a14e4d3ffd6d3d6",
       "source_url": "https://learn.hex.tech/changelog/2024-10-30"
     },
     "changelog/2024-11-20.md": {
       "bytes": 302,
-      "fetched_at": "2026-12-08T22:55:16.081536+00:00",
+      "fetched_at": "2026-12-09T08:58:01.930150+00:00",
       "sha256": "701663eb67ac73a44499a1bb1f5b6b9a97ed924cfdd3abf162879d032851d207",
       "source_url": "https://learn.hex.tech/changelog/2024-11-20"
     },
     "changelog/2024-12-12.md": {
       "bytes": 491,
-      "fetched_at": "2026-12-08T22:55:16.595575+00:00",
+      "fetched_at": "2026-12-09T08:58:02.401793+00:00",
       "sha256": "4c4f97ffa2c9193aa0fdd7c54adc2dbbf94b398cd11ebc95a193f3e4360a5a78",
       "source_url": "https://learn.hex.tech/changelog/2024-12-12"
     },
     "changelog/2025-01-23.md": {
       "bytes": 250,
-      "fetched_at": "2026-12-08T22:55:17.053925+00:00",
+      "fetched_at": "2026-12-09T08:58:02.854904+00:00",
       "sha256": "9fd6aa0c2ff7763a38513cf641e4f3c112e58e64a41802d87c808da9d729b452",
       "source_url": "https://learn.hex.tech/changelog/2025-01-23"
     },
     "changelog/2025-03-05.md": {
       "bytes": 204,
-      "fetched_at": "2026-12-08T22:55:17.515732+00:00",
+      "fetched_at": "2026-12-09T08:58:03.318719+00:00",
       "sha256": "22a3754b3de5a3574510a4c5aff3fe3b43d26503e4f071dd7d45bc03be998288",
       "source_url": "https://learn.hex.tech/changelog/2025-03-05"
     },
     "changelog/2025-03-19.md": {
       "bytes": 414,
-      "fetched_at": "2026-12-08T22:55:17.982186+00:00",
+      "fetched_at": "2026-12-09T08:58:03.798039+00:00",
       "sha256": "2240a9a8bea21ea51f506c7f352fb2bcc4d4256d94fed55c906f6c6f22916a5f",
       "source_url": "https://learn.hex.tech/changelog/2025-03-19"
     },
     "changelog/2025-04-09.md": {
       "bytes": 202,
-      "fetched_at": "2026-12-08T22:55:18.440271+00:00",
+      "fetched_at": "2026-12-09T08:58:04.362119+00:00",
       "sha256": "cebfeafdb4e97f7ef60ed47d495be0b2c385682e3ee3774041712013c84677aa",
       "source_url": "https://learn.hex.tech/changelog/2025-04-09"
     },
     "changelog/2025-04-23.md": {
       "bytes": 419,
-      "fetched_at": "2026-12-08T22:55:18.909535+00:00",
+      "fetched_at": "2026-12-09T08:58:04.802035+00:00",
       "sha256": "6851aaf1fc9679891b65886618fc03a0313844bd1926a04d56c1b7d5568600df",
       "source_url": "https://learn.hex.tech/changelog/2025-04-23"
     },
     "changelog/2025-05-07.md": {
       "bytes": 382,
-      "fetched_at": "2026-12-08T22:55:19.378789+00:00",
+      "fetched_at": "2026-12-09T08:58:05.280423+00:00",
       "sha256": "8fc232937c89dfb07d9797ffbd2fd0e01dfe334cbe307830cccfa9c32d83d528",
       "source_url": "https://learn.hex.tech/changelog/2025-05-07"
     },
     "changelog/2025-05-29.md": {
       "bytes": 352,
-      "fetched_at": "2026-12-08T22:55:19.850887+00:00",
+      "fetched_at": "2026-12-09T08:58:05.743634+00:00",
       "sha256": "c2c7fbb0db10b8cf2711e561112203d3e9762786b880eb078b07f955fb931d26",
       "source_url": "https://learn.hex.tech/changelog/2025-05-29"
     },
     "changelog/2025-06-03.md": {
       "bytes": 194,
-      "fetched_at": "2026-12-08T22:55:20.313429+00:00",
+      "fetched_at": "2026-12-09T08:58:06.193147+00:00",
       "sha256": "f6b7d000697956f59dcbe51d0683482d6fb22c3291961452157308ce50f33c2c",
       "source_url": "https://learn.hex.tech/changelog/2025-06-03"
     },
     "changelog/2025-06-25.md": {
       "bytes": 403,
-      "fetched_at": "2026-12-08T22:55:20.772610+00:00",
+      "fetched_at": "2026-12-09T08:58:06.669131+00:00",
       "sha256": "fe65d8ca856b9b19824fd9658a7da0beedf138d6e3cf0b8907a81754bda7b613",
       "source_url": "https://learn.hex.tech/changelog/2025-06-25"
     },
     "changelog/2025-07-23.md": {
       "bytes": 307,
-      "fetched_at": "2026-12-08T22:55:21.243422+00:00",
+      "fetched_at": "2026-12-09T08:58:07.133898+00:00",
       "sha256": "675d9d9fcfb87a2b218de05ae5e7e77dbca437cb74512deb413e89156bde7216",
       "source_url": "https://learn.hex.tech/changelog/2025-07-23"
     },
     "changelog/2025-08-20.md": {
       "bytes": 259,
-      "fetched_at": "2026-12-08T22:55:21.709627+00:00",
+      "fetched_at": "2026-12-09T08:58:07.579167+00:00",
       "sha256": "51b04758bdea96b87f619939eacbd5cbce5899394375e47abbd19541add0b808",
       "source_url": "https://learn.hex.tech/changelog/2025-08-20"
     },
     "changelog/2025-08-27.md": {
       "bytes": 142,
-      "fetched_at": "2026-12-08T22:55:22.188572+00:00",
+      "fetched_at": "2026-12-09T08:58:08.031650+00:00",
       "sha256": "1505aa9b91cebf58da3ea365d76ea9783090a2ab803e559b6dde6698f154d7f0",
       "source_url": "https://learn.hex.tech/changelog/2025-08-27"
     },
     "changelog/2025-10-01.md": {
       "bytes": 180,
-      "fetched_at": "2026-12-08T22:55:22.656657+00:00",
+      "fetched_at": "2026-12-09T08:58:08.515954+00:00",
       "sha256": "967923d44c2fbaf0a69c8dccee5c96c19c281fd14ddfb17117baf7f193b9cdad",
       "source_url": "https://learn.hex.tech/changelog/2025-10-01"
     },
     "changelog/2025-10-15.md": {
       "bytes": 382,
-      "fetched_at": "2026-12-08T22:55:23.127091+00:00",
+      "fetched_at": "2026-12-09T08:58:09.003485+00:00",
       "sha256": "5ea0b076556922728db0802cb1bf5253e6ace6f4cfa1259ca3547ded80246c1e",
       "source_url": "https://learn.hex.tech/changelog/2025-10-15"
     },
     "changelog/2025-10-29.md": {
       "bytes": 154,
-      "fetched_at": "2026-12-08T22:55:23.622698+00:00",
+      "fetched_at": "2026-12-09T08:58:09.453539+00:00",
       "sha256": "36d316389d3a47bb7dab42315d821f3fef470ed6a172ab487b80c3b11fe0093a",
       "source_url": "https://learn.hex.tech/changelog/2025-10-29"
     },
     "changelog/2025-11-12.md": {
       "bytes": 237,
-      "fetched_at": "2026-12-08T22:55:24.093274+00:00",
+      "fetched_at": "2026-12-09T08:58:09.916977+00:00",
       "sha256": "7ac41ee351875d6a499a393421b4929dd69ca42f0a1fecb8699f2e402e32d868",
       "source_url": "https://learn.hex.tech/changelog/2025-11-12"
     },
     "changelog/2025-11-19.md": {
       "bytes": 332,
-      "fetched_at": "2026-12-08T22:55:24.603768+00:00",
+      "fetched_at": "2026-12-09T08:58:10.384152+00:00",
       "sha256": "ff367ba3e8facba873442e03855d8017c15a21bb3b715e6ae2071185d0bb54fb",
       "source_url": "https://learn.hex.tech/changelog/2025-11-19"
     },
     "changelog/2025-12-16.md": {
       "bytes": 139,
-      "fetched_at": "2026-12-08T22:55:25.065545+00:00",
+      "fetched_at": "2026-12-09T08:58:10.844992+00:00",
       "sha256": "01a9f7f7564f59bcdea10658b4f7034a3550a6fbefc9028ff87ac278fa039850",
       "source_url": "https://learn.hex.tech/changelog/2025-12-16"
     },
     "changelog/2026-01-21.md": {
       "bytes": 305,
-      "fetched_at": "2026-12-08T22:55:25.522568+00:00",
+      "fetched_at": "2026-12-09T08:58:11.315675+00:00",
       "sha256": "9fa3a03132ae2c6325abc6245db81dc252453b21f6ea22184193fbf6a588a3fd",
       "source_url": "https://learn.hex.tech/changelog/2026-01-21"
     },
     "changelog/2026-01-28.md": {
       "bytes": 243,
-      "fetched_at": "2026-12-08T22:55:25.981589+00:00",
+      "fetched_at": "2026-12-09T08:58:11.760117+00:00",
       "sha256": "bb3c998aa08d76016066bd5773c3e8a638729e6e645109702abbbf51dbfbf078",
       "source_url": "https://learn.hex.tech/changelog/2026-01-28"
     },
     "changelog/2026-03-03.md": {
       "bytes": 404,
-      "fetched_at": "2026-12-08T22:55:26.439656+00:00",
+      "fetched_at": "2026-12-09T08:58:12.202017+00:00",
       "sha256": "176fe92bc3f516f9c61cfdc316085e5f81cf21a79d2face4f73cc0542aba3e53",
       "source_url": "https://learn.hex.tech/changelog/2026-03-03"
     },
     "changelog/2026-03-11.md": {
       "bytes": 238,
-      "fetched_at": "2026-12-08T22:55:26.897407+00:00",
+      "fetched_at": "2026-12-09T08:58:12.681124+00:00",
       "sha256": "8303810665f3c11e3082562c0600e5d3d61de63341a6c5b0638c5610b8e2ed8f",
       "source_url": "https://learn.hex.tech/changelog/2026-03-11"
     },
     "changelog/2026-03-12.md": {
       "bytes": 321,
-      "fetched_at": "2026-12-08T22:55:27.354807+00:00",
+      "fetched_at": "2026-12-09T08:58:13.145985+00:00",
       "sha256": "9eb008803b899e66411cf4409af3b66cfc1327124ed4b26ae12414c41eddb715",
       "source_url": "https://learn.hex.tech/changelog/2026-03-12"
     },
     "changelog/2026-03-24.md": {
       "bytes": 397,
-      "fetched_at": "2026-12-08T22:55:27.818965+00:00",
+      "fetched_at": "2026-12-09T08:58:13.590662+00:00",
       "sha256": "3c98ed0692bebc05db6be79705bb372839599fb7881aed020fba05d76f02a07c",
       "source_url": "https://learn.hex.tech/changelog/2026-03-24"
     },
     "changelog/2026-04-07.md": {
       "bytes": 169,
-      "fetched_at": "2026-12-08T22:55:28.282950+00:00",
+      "fetched_at": "2026-12-09T08:58:14.037137+00:00",
       "sha256": "414267d479e31879619e87ce43c69b7fafdd3a06c45efc3098efbd2dcbb531f8",
       "source_url": "https://learn.hex.tech/changelog/2026-04-07"
     },
     "changelog/2026-04-14.md": {
       "bytes": 398,
-      "fetched_at": "2026-12-08T22:55:28.769248+00:00",
+      "fetched_at": "2026-12-09T08:58:14.499922+00:00",
       "sha256": "79d442237505eacd198cfd3d84a3a2254529358c738f536fd9fae175c5a2290c",
       "source_url": "https://learn.hex.tech/changelog/2026-04-14"
     },
     "changelog/2026-04-23.md": {
       "bytes": 346,
-      "fetched_at": "2026-12-08T22:55:29.225726+00:00",
+      "fetched_at": "2026-12-09T08:58:14.998890+00:00",
       "sha256": "da2f32bbb7ae4203e3cdacc969d67a0e01037524d49f8033571a3fbd80db7576",
       "source_url": "https://learn.hex.tech/changelog/2026-04-23"
     },
     "changelog/2026-04-30.md": {
       "bytes": 229,
-      "fetched_at": "2026-12-08T22:55:29.694254+00:00",
+      "fetched_at": "2026-12-09T08:58:15.473410+00:00",
       "sha256": "4efa85a57564a34cdcf7613eaec7176e65ec0bde7729c7fb660c57b5abe6d607",
       "source_url": "https://learn.hex.tech/changelog/2026-04-30"
     },
     "changelog/2026-05-12.md": {
       "bytes": 255,
-      "fetched_at": "2026-12-08T22:55:30.169162+00:00",
+      "fetched_at": "2026-12-09T08:58:15.937948+00:00",
       "sha256": "7c121185d2bc77dbfd1404d3214b959a48ae7e5367925e3d45d36a70bf42ae42",
       "source_url": "https://learn.hex.tech/changelog/2026-05-12"
     },
     "changelog/2026-05-14.md": {
       "bytes": 135,
-      "fetched_at": "2026-12-08T22:55:30.678254+00:00",
+      "fetched_at": "2026-12-09T08:58:16.405431+00:00",
       "sha256": "91f604b6926d82da826d14243d1ddd9e29d2b30da4f72a82ced42af29b4abc6f",
       "source_url": "https://learn.hex.tech/changelog/2026-05-14"
     },
     "changelog/2026-05-21.md": {
       "bytes": 146,
-      "fetched_at": "2026-12-08T22:55:31.133289+00:00",
+      "fetched_at": "2026-12-09T08:58:16.879001+00:00",
       "sha256": "4b074cfb33faf06f744bb0a27f1cd859d54e0cd148a4e59a1c508c2c456258f9",
       "source_url": "https://learn.hex.tech/changelog/2026-05-21"
     },
     "changelog/2026-05-28.md": {
       "bytes": 186,
-      "fetched_at": "2026-12-08T22:55:31.598380+00:00",
+      "fetched_at": "2026-12-09T08:58:17.355067+00:00",
       "sha256": "fcb41ffd6b2b89db127a4d8be6980df3e861b0294fd1ba8fcd9255bf0f7a7730",
       "source_url": "https://learn.hex.tech/changelog/2026-05-28"
     },
     "changelog/2026-06-02.md": {
       "bytes": 195,
-      "fetched_at": "2026-12-08T22:55:32.052244+00:00",
+      "fetched_at": "2026-12-09T08:58:17.831701+00:00",
       "sha256": "7d4e7b6271872c1f2352e0546cbc6055e0b9ef71282841de99f16a5aae9137b7",
       "source_url": "https://learn.hex.tech/changelog/2026-06-02"
     },
     "changelog/2026-06-11.md": {
       "bytes": 232,
-      "fetched_at": "2026-12-08T22:55:32.527237+00:00",
+      "fetched_at": "2026-12-09T08:58:18.306345+00:00",
       "sha256": "96119f219cd6fc07d599693337103d09b1f8bb989287ebfc94236d9c9957f517",
       "source_url": "https://learn.hex.tech/changelog/2026-06-11"
     },
     "changelog/2026-06-16.md": {
       "bytes": 199,
-      "fetched_at": "2026-12-08T22:55:32.982939+00:00",
+      "fetched_at": "2026-12-09T08:58:18.793701+00:00",
       "sha256": "c86b3c0ad55aeecb83d60d94d26700a634389a9282be7840c43253632c222f07",
       "source_url": "https://learn.hex.tech/changelog/2026-06-16"
     },
     "changelog/2026-06-25.md": {
       "bytes": 267,
-      "fetched_at": "2026-12-08T22:55:33.453467+00:00",
+      "fetched_at": "2026-12-09T08:58:19.245764+00:00",
       "sha256": "036bf2daf5f11cbefbf7f977fa094942c16fb205097d4873c5eab170428776c5",
       "source_url": "https://learn.hex.tech/changelog/2026-06-25"
     },
     "changelog/2026-07-08.md": {
       "bytes": 309,
-      "fetched_at": "2026-12-08T22:55:33.912538+00:00",
+      "fetched_at": "2026-12-09T08:58:19.716735+00:00",
       "sha256": "c9204e3fa28d56de9662f344c07611d4ee8dd96fa66907e92fe11472e4a2854d",
       "source_url": "https://learn.hex.tech/changelog/2026-07-08"
     },
     "changelog/2026-07-14.md": {
       "bytes": 449,
-      "fetched_at": "2026-12-08T22:55:34.397263+00:00",
+      "fetched_at": "2026-12-09T08:58:20.201282+00:00",
       "sha256": "1338b3fed163078e423b78e66cc6a45674c6ebc3f8a19aa7c926d4b59fa8de2b",
       "source_url": "https://learn.hex.tech/changelog/2026-07-14"
     },
     "changelog/2026-07-21.md": {
       "bytes": 300,
-      "fetched_at": "2026-12-08T22:55:34.857934+00:00",
+      "fetched_at": "2026-12-09T08:58:20.667803+00:00",
       "sha256": "1a36709966747f820a987e6d497cc903bcbca47d75844bd654bdb8ae5d54a7e5",
       "source_url": "https://learn.hex.tech/changelog/2026-07-21"
     },
     "changelog/2026-07-30.md": {
       "bytes": 286,
-      "fetched_at": "2026-12-08T22:55:35.323441+00:00",
+      "fetched_at": "2026-12-09T08:58:21.145266+00:00",
       "sha256": "ca93a40c417a1d82179129f19c4876117fe6205cfd8fb4a329b676eedadbf6b2",
       "source_url": "https://learn.hex.tech/changelog/2026-07-30"
     },
     "changelog/2026-08-04.md": {
       "bytes": 172,
-      "fetched_at": "2026-12-08T22:55:35.785465+00:00",
+      "fetched_at": "2026-12-09T08:58:21.600910+00:00",
       "sha256": "9d1fb2d5efb8dcf03afc5b28581b3f3813eef37822c288ff2c4e8b321728fc26",
       "source_url": "https://learn.hex.tech/changelog/2026-08-04"
     },
     "changelog/2026-08-10.md": {
       "bytes": 279,
-      "fetched_at": "2026-12-08T22:55:36.244414+00:00",
+      "fetched_at": "2026-12-09T08:58:22.084093+00:00",
       "sha256": "7c57d67e46145891d5ddb65f944c98aa316bbee6a985af41308efec25dd5f764",
       "source_url": "https://learn.hex.tech/changelog/2026-08-10"
     },
     "changelog/2026-08-11.md": {
       "bytes": 307,
-      "fetched_at": "2026-12-08T22:55:36.709604+00:00",
+      "fetched_at": "2026-12-09T08:58:22.538793+00:00",
       "sha256": "4ed86b4bed1f85cd9615d03f0bc899f356b72faad0caf47a4f4a60f6dc3363b0",
       "source_url": "https://learn.hex.tech/changelog/2026-08-11"
     },
     "changelog/2026-08-18.md": {
       "bytes": 161,
-      "fetched_at": "2026-12-08T22:55:37.166710+00:00",
+      "fetched_at": "2026-12-09T08:58:22.980528+00:00",
       "sha256": "3df51d7f782aaf333c3e698d000323947e6a6ff91848537a628de065fe2646d5",
       "source_url": "https://learn.hex.tech/changelog/2026-08-18"
     },
     "changelog/2026-08-27.md": {
       "bytes": 288,
-      "fetched_at": "2026-12-08T22:55:37.619457+00:00",
+      "fetched_at": "2026-12-09T08:58:23.454105+00:00",
       "sha256": "2b4a66208cc73febb8939746c54b9b9087111226e0fb97a9aa156ec9ddaf2083",
       "source_url": "https://learn.hex.tech/changelog/2026-08-27"
     },
     "changelog/2026-09-10.md": {
       "bytes": 473,
-      "fetched_at": "2026-12-08T22:55:38.079059+00:00",
+      "fetched_at": "2026-12-09T08:58:23.911721+00:00",
       "sha256": "7012789d6577a7f8d0bcc25c508d4ca3d02977462fe58b9c8b5994f699b73330",
       "source_url": "https://learn.hex.tech/changelog/2026-09-10"
     },
     "changelog/2026-09-15.md": {
       "bytes": 352,
-      "fetched_at": "2026-12-08T22:55:38.541650+00:00",
+      "fetched_at": "2026-12-09T08:58:24.362659+00:00",
       "sha256": "c285030d0dcee4f731f72a761700ce60554984c75f2b010e71c3f06c6316a385",
       "source_url": "https://learn.hex.tech/changelog/2026-09-15"
     },
     "changelog/2026-09-22.md": {
       "bytes": 318,
-      "fetched_at": "2026-12-08T22:55:39.016381+00:00",
+      "fetched_at": "2026-12-09T08:58:24.825512+00:00",
       "sha256": "58aad22ade3b99e140029ad5b8c16cbfd1444c4598bac579ee3a2fa2c03bb770",
       "source_url": "https://learn.hex.tech/changelog/2026-09-22"
     },
     "changelog/2026-09-29.md": {
       "bytes": 247,
-      "fetched_at": "2026-12-08T22:55:39.522075+00:00",
+      "fetched_at": "2026-12-09T08:58:25.269223+00:00",
       "sha256": "0df19a98e37b92158392c12e53c39396bfb60b516e0e380fc97e39dfe56ab75e",
       "source_url": "https://learn.hex.tech/changelog/2026-09-29"
     },
     "changelog/2026-10-22.md": {
       "bytes": 292,
-      "fetched_at": "2026-12-08T22:55:39.979244+00:00",
+      "fetched_at": "2026-12-09T08:58:25.737565+00:00",
       "sha256": "c61bf2125cb63bedfccd72e054b413144a7731fa22af4a1e26682475dfb10025",
       "source_url": "https://learn.hex.tech/changelog/2026-10-22"
     },
     "changelog/2026-10-30.md": {
       "bytes": 217,
-      "fetched_at": "2026-12-08T22:55:40.440973+00:00",
+      "fetched_at": "2026-12-09T08:58:26.224968+00:00",
       "sha256": "45f7196973a3e5dcd41d96dcfebbcd8a059a0e562c9145ba2981b3d7c5e2863e",
       "source_url": "https://learn.hex.tech/changelog/2026-10-30"
     },
     "changelog/2026-11-10.md": {
       "bytes": 388,
-      "fetched_at": "2026-12-08T22:55:40.910562+00:00",
+      "fetched_at": "2026-12-09T08:58:26.684729+00:00",
       "sha256": "f6d5b2b82b1aba14724205448eb5b5630af2c55d0531f624f616ff1b5e3532a0",
       "source_url": "https://learn.hex.tech/changelog/2026-11-10"
     },
     "changelog/2026-11-19.md": {
       "bytes": 349,
-      "fetched_at": "2026-12-08T22:55:41.374102+00:00",
+      "fetched_at": "2026-12-09T08:58:27.140321+00:00",
       "sha256": "10cd2ae2d32a4eb2de90368ed75977f6e2b790447d14c9b8b4f7c301a4e7372e",
       "source_url": "https://learn.hex.tech/changelog/2026-11-19"
     },
     "changelog/2026-11-24.md": {
       "bytes": 322,
-      "fetched_at": "2026-12-08T22:55:41.885122+00:00",
+      "fetched_at": "2026-12-09T08:58:27.581196+00:00",
       "sha256": "cd149c59978d1120d5c24c9d8a9cb4c7a6b43f5d7d38a759b6c8283d6c14094d",
       "source_url": "https://learn.hex.tech/changelog/2026-11-24"
     },
     "changelog/2026-12-08.md": {
       "bytes": 256,
-      "fetched_at": "2026-12-08T22:55:42.339959+00:00",
+      "fetched_at": "2026-12-09T08:58:28.054700+00:00",
       "sha256": "4575c450477deaf43f96779ce3d6d813666570c834ecf4e3781a23c2d2788f3b",
       "source_url": "https://learn.hex.tech/changelog/2026-12-08"
     },
     "changelog/archive.md": {
       "bytes": 11066,
-      "fetched_at": "2026-12-08T22:55:42.833048+00:00",
+      "fetched_at": "2026-12-09T08:58:28.519307+00:00",
       "sha256": "061c4883e0e3620a8d32d4f363839e653aa8fb793606ca004e7943e8f5deb43f",
       "source_url": "https://learn.hex.tech/changelog/archive"
     },
     "changelog/page/10.md": {
       "bytes": 250,
-      "fetched_at": "2026-12-08T22:55:43.389460+00:00",
+      "fetched_at": "2026-12-09T08:58:29.041962+00:00",
       "sha256": "9fd6aa0c2ff7763a38513cf641e4f3c112e58e64a41802d87c808da9d729b452",
       "source_url": "https://learn.hex.tech/changelog/page/10"
     },
     "changelog/page/11.md": {
       "bytes": 414,
-      "fetched_at": "2026-12-08T22:55:43.890562+00:00",
+      "fetched_at": "2026-12-09T08:58:29.532115+00:00",
       "sha256": "b314f2449ff8050ee4c88f978766d900a5f4a9b129add5b052067bef91f31190",
       "source_url": "https://learn.hex.tech/changelog/page/11"
     },
     "changelog/page/12.md": {
       "bytes": 234,
-      "fetched_at": "2026-12-08T22:55:44.447693+00:00",
+      "fetched_at": "2026-12-09T08:58:30.020839+00:00",
       "sha256": "b2131ae725d07960f90786512666107c663934aed26ee180606a6a8eb1bde3ac",
       "source_url": "https://learn.hex.tech/changelog/page/12"
     },
     "changelog/page/13.md": {
       "bytes": 419,
-      "fetched_at": "2026-12-08T22:55:44.989398+00:00",
+      "fetched_at": "2026-12-09T08:58:30.490554+00:00",
       "sha256": "fb7fecc11ff3643ded7750c2c87c5efe572c62201de7fab2e8cdc4b10924d785",
       "source_url": "https://learn.hex.tech/changelog/page/13"
     },
     "changelog/page/14.md": {
       "bytes": 307,
-      "fetched_at": "2026-12-08T22:55:45.530131+00:00",
+      "fetched_at": "2026-12-09T08:58:30.975761+00:00",
       "sha256": "602d93ee45a9b1e7e24a78743c1a1d4b7211236e8fa3096a25916f26670b4097",
       "source_url": "https://learn.hex.tech/changelog/page/14"
     },
     "changelog/page/15.md": {
       "bytes": 279,
-      "fetched_at": "2026-12-08T22:55:46.076113+00:00",
+      "fetched_at": "2026-12-09T08:58:31.462877+00:00",
       "sha256": "4f2d75e4515964aa7bc83ee0aac405607ee026b06068486e75a169bc3c75e8d1",
       "source_url": "https://learn.hex.tech/changelog/page/15"
     },
     "changelog/page/16.md": {
       "bytes": 423,
-      "fetched_at": "2026-12-08T22:55:46.619601+00:00",
+      "fetched_at": "2026-12-09T08:58:31.940092+00:00",
       "sha256": "bc27bf6cd67a1f76511b50032be4a8aca63be0e2ef2ec6d4256d7580e8a8eb0e",
       "source_url": "https://learn.hex.tech/changelog/page/16"
     },
     "changelog/page/17.md": {
       "bytes": 256,
-      "fetched_at": "2026-12-08T22:55:47.189301+00:00",
+      "fetched_at": "2026-12-09T08:58:32.438333+00:00",
       "sha256": "678ec20feadf9600681d7bc93650b455f5bdd9f23d3ea3d30f61c00090e56aa4",
       "source_url": "https://learn.hex.tech/changelog/page/17"
     },
     "changelog/page/18.md": {
       "bytes": 322,
-      "fetched_at": "2026-12-08T22:55:47.704332+00:00",
+      "fetched_at": "2026-12-09T08:58:32.949676+00:00",
       "sha256": "f4ab0ef8e73b7039440f366b88f3e522c904b96032581f725ce01b747c4df1f5",
       "source_url": "https://learn.hex.tech/changelog/page/18"
     },
     "changelog/page/19.md": {
       "bytes": 277,
-      "fetched_at": "2026-12-08T22:55:48.238131+00:00",
+      "fetched_at": "2026-12-09T08:58:33.435701+00:00",
       "sha256": "8fe64f8361a7d2496f342bee1ad195998a8a579854521c8ae72706444273fab8",
       "source_url": "https://learn.hex.tech/changelog/page/19"
     },
     "changelog/page/2.md": {
       "bytes": 247,
-      "fetched_at": "2026-12-08T22:55:48.780278+00:00",
+      "fetched_at": "2026-12-09T08:58:33.900520+00:00",
       "sha256": "0df19a98e37b92158392c12e53c39396bfb60b516e0e380fc97e39dfe56ab75e",
       "source_url": "https://learn.hex.tech/changelog/page/2"
     },
     "changelog/page/20.md": {
       "bytes": 234,
-      "fetched_at": "2026-12-08T22:55:49.346058+00:00",
+      "fetched_at": "2026-12-09T08:58:34.396159+00:00",
       "sha256": "bae7d05cdf005a1d3e52aa3ff7456bdaa51ab102b65a70cdbe00c327c2b56153",
       "source_url": "https://learn.hex.tech/changelog/page/20"
     },
     "changelog/page/21.md": {
       "bytes": 186,
-      "fetched_at": "2026-12-08T22:55:49.879914+00:00",
+      "fetched_at": "2026-12-09T08:58:34.861353+00:00",
       "sha256": "5ef2f7a0c9655583c57005123a82c309c4b544f33570ab4fc6fd67142ef43312",
       "source_url": "https://learn.hex.tech/changelog/page/21"
     },
     "changelog/page/3.md": {
       "bytes": 307,
-      "fetched_at": "2026-12-08T22:55:50.430251+00:00",
+      "fetched_at": "2026-12-09T08:58:35.349803+00:00",
       "sha256": "4ed86b4bed1f85cd9615d03f0bc899f356b72faad0caf47a4f4a60f6dc3363b0",
       "source_url": "https://learn.hex.tech/changelog/page/3"
     },
     "changelog/page/4.md": {
       "bytes": 309,
-      "fetched_at": "2026-12-08T22:55:50.967741+00:00",
+      "fetched_at": "2026-12-09T08:58:35.814228+00:00",
       "sha256": "c9204e3fa28d56de9662f344c07611d4ee8dd96fa66907e92fe11472e4a2854d",
       "source_url": "https://learn.hex.tech/changelog/page/4"
     },
     "changelog/page/5.md": {
       "bytes": 146,
-      "fetched_at": "2026-12-08T22:55:51.504975+00:00",
+      "fetched_at": "2026-12-09T08:58:36.289819+00:00",
       "sha256": "4b074cfb33faf06f744bb0a27f1cd859d54e0cd148a4e59a1c508c2c456258f9",
       "source_url": "https://learn.hex.tech/changelog/page/5"
     },
     "changelog/page/6.md": {
       "bytes": 169,
-      "fetched_at": "2026-12-08T22:55:52.036935+00:00",
+      "fetched_at": "2026-12-09T08:58:36.757115+00:00",
       "sha256": "414267d479e31879619e87ce43c69b7fafdd3a06c45efc3098efbd2dcbb531f8",
       "source_url": "https://learn.hex.tech/changelog/page/6"
     },
     "changelog/page/7.md": {
       "bytes": 305,
-      "fetched_at": "2026-12-08T22:55:52.581384+00:00",
+      "fetched_at": "2026-12-09T08:58:37.250917+00:00",
       "sha256": "9fa3a03132ae2c6325abc6245db81dc252453b21f6ea22184193fbf6a588a3fd",
       "source_url": "https://learn.hex.tech/changelog/page/7"
     },
     "changelog/page/8.md": {
       "bytes": 180,
-      "fetched_at": "2026-12-08T22:55:53.138252+00:00",
+      "fetched_at": "2026-12-09T08:58:37.776412+00:00",
       "sha256": "967923d44c2fbaf0a69c8dccee5c96c19c281fd14ddfb17117baf7f193b9cdad",
       "source_url": "https://learn.hex.tech/changelog/page/8"
     },
     "changelog/page/9.md": {
       "bytes": 352,
-      "fetched_at": "2026-12-08T22:55:53.695529+00:00",
+      "fetched_at": "2026-12-09T08:58:38.244184+00:00",
       "sha256": "c2c7fbb0db10b8cf2711e561112203d3e9762786b880eb078b07f955fb931d26",
       "source_url": "https://learn.hex.tech/changelog/page/9"
     },
     "docs.md": {
       "bytes": 6457,
-      "fetched_at": "2026-12-08T22:55:54.184726+00:00",
+      "fetched_at": "2026-12-09T08:58:38.706761+00:00",
       "sha256": "2daafff7274b7c0c622644fafd5247b9a2d1ebb2ec23a0715154a00519eb74c6",
       "source_url": "https://learn.hex.tech/docs"
     },
     "docs/administration/billing-faq.md": {
       "bytes": 15228,
-      "fetched_at": "2026-12-08T22:55:54.724280+00:00",
+      "fetched_at": "2026-12-09T08:58:39.178018+00:00",
       "sha256": "d50109b4c80f54463b5d99a155bafc6d9f689e3ad58f11f62206ca07034262cc",
       "source_url": "https://learn.hex.tech/docs/administration/billing-faq"
     },
     "docs/administration/credits.md": {
       "bytes": 11803,
-      "fetched_at": "2026-12-08T22:55:55.225372+00:00",
+      "fetched_at": "2026-12-09T08:58:39.653772+00:00",
       "sha256": "cb304d67458ec80af6b56302b3af8f907d8e0fdd55c070f64ed426768e1ca68a",
       "source_url": "https://learn.hex.tech/docs/administration/credits"
     },
     "docs/administration/sso.md": {
       "bytes": 10269,
-      "fetched_at": "2026-12-08T22:55:55.751394+00:00",
+      "fetched_at": "2026-12-09T08:58:40.144265+00:00",
       "sha256": "c3d1462fb88f80d4c9a45a3eb65df6589c4359af10c25a4fafe5cc2c72e1ab05",
       "source_url": "https://learn.hex.tech/docs/administration/sso"
     },
     "docs/administration/user-settings.md": {
       "bytes": 3119,
-      "fetched_at": "2026-12-08T22:55:56.230075+00:00",
+      "fetched_at": "2026-12-09T08:58:40.600548+00:00",
       "sha256": "2ed5a4f26403b7ab14a478e03884403267ff5466b53fd15c9af83f3d857116df",
       "source_url": "https://learn.hex.tech/docs/administration/user-settings"
     },
     "docs/administration/workspace_settings/audit-logs/audit-logs-overview.md": {
       "bytes": 2398,
-      "fetched_at": "2026-12-08T22:55:56.697581+00:00",
+      "fetched_at": "2026-12-09T08:58:41.044848+00:00",
       "sha256": "366a286df8f6c947479d0ed667bfd4d458a050c1d2235e94998ea2ffcb80774f",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/audit-logs/audit-logs-overview"
     },
     "docs/administration/workspace_settings/audit-logs/audit-logs-reference.md": {
       "bytes": 40087,
-      "fetched_at": "2026-12-08T22:55:57.373908+00:00",
+      "fetched_at": "2026-12-09T08:58:41.617749+00:00",
       "sha256": "2e5808a47125eac381329a86911016b466cd327ce967b30c8108affde7264358",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/audit-logs/audit-logs-reference"
     },
     "docs/administration/workspace_settings/compute.md": {
       "bytes": 4316,
-      "fetched_at": "2026-12-08T22:55:57.845530+00:00",
+      "fetched_at": "2026-12-09T08:58:42.072643+00:00",
       "sha256": "810a63b3d4a7554740201c2db7979e31b00f1d43e85945b885bd7bd14a6478cc",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/compute"
     },
     "docs/administration/workspace_settings/custom-images.md": {
       "bytes": 18378,
-      "fetched_at": "2026-12-08T22:55:58.395353+00:00",
+      "fetched_at": "2026-12-09T08:58:42.585830+00:00",
       "sha256": "9f66631cf4660754d78e3525792fcd5d678810d2301981f5cb6c59977e39d3b9",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/custom-images"
     },
     "docs/administration/workspace_settings/data-retention.md": {
       "bytes": 3171,
-      "fetched_at": "2026-12-08T22:55:58.884793+00:00",
+      "fetched_at": "2026-12-09T08:58:43.040748+00:00",
       "sha256": "091cb1dfcec635191ea45cdd6951a4d33b18211e5e422d171cad61e662d531c9",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/data-retention"
     },
     "docs/administration/workspace_settings/directory-sync.md": {
       "bytes": 8464,
-      "fetched_at": "2026-12-08T22:55:59.363597+00:00",
+      "fetched_at": "2026-12-09T08:58:43.490103+00:00",
       "sha256": "053d641bab124f2b179d3cc25a2e2ce025cfad87b7b0702209db2b1bc0a2843a",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/directory-sync"
     },
     "docs/administration/workspace_settings/enable-ai-and-agents.md": {
       "bytes": 1231,
-      "fetched_at": "2026-12-08T22:55:59.838691+00:00",
+      "fetched_at": "2026-12-09T08:58:43.934243+00:00",
       "sha256": "9b0522e6dc571e01b2631ea42dc9f4d1870aa4e938f9a95b7ad292a879e4b65e",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/enable-ai-and-agents"
     },
     "docs/administration/workspace_settings/overview.md": {
       "bytes": 10034,
-      "fetched_at": "2026-12-08T22:56:00.339269+00:00",
+      "fetched_at": "2026-12-09T08:58:44.406824+00:00",
       "sha256": "f777fda34d8b0d5563e707571b9ed1122d3c72eaa317589b0e54e8224c5ec64a",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/overview"
     },
     "docs/administration/workspace_settings/workspace-assets.md": {
       "bytes": 16555,
-      "fetched_at": "2026-12-08T22:56:00.844938+00:00",
+      "fetched_at": "2026-12-09T08:58:44.881475+00:00",
       "sha256": "5457eba5e2d110530c5b4950007c73fd7df6ee446eb25859fec4ed6fe9d2a282",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/workspace-assets"
     },
     "docs/administration/workspace_settings/workspace-custom-styling.md": {
       "bytes": 8010,
-      "fetched_at": "2026-12-08T22:56:01.353021+00:00",
+      "fetched_at": "2026-12-09T08:58:45.374955+00:00",
       "sha256": "2903c4c6d3fa9310c288e53c2ad7ce58d658f85dc737cd104057d44b8e8250d3",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/workspace-custom-styling"
     },
     "docs/administration/workspace_settings/workspace-scheduled-runs.md": {
       "bytes": 1951,
-      "fetched_at": "2026-12-08T22:56:01.851445+00:00",
+      "fetched_at": "2026-12-09T08:58:45.830552+00:00",
       "sha256": "0e64dec6e02ba571bdfb069af0720b6fad2a0a47496297605ab4f67e0f24561f",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/workspace-scheduled-runs"
     },
     "docs/administration/workspace_settings/workspace-security.md": {
       "bytes": 11327,
-      "fetched_at": "2026-12-08T22:56:02.341893+00:00",
+      "fetched_at": "2026-12-09T08:58:46.308641+00:00",
       "sha256": "cc54756f4f1155353e43dfedf17fae19fea41c10b6acd8801821aa2830c20856",
       "source_url": "https://learn.hex.tech/docs/administration/workspace_settings/workspace-security"
     },
     "docs/agent-management.md": {
       "bytes": 1033,
-      "fetched_at": "2026-12-08T22:56:02.805627+00:00",
+      "fetched_at": "2026-12-09T08:58:46.763975+00:00",
       "sha256": "bb7b7633f41ed726f83070bee9f7dbefab7a62fa8ef7827f64b5f0cbe22e8782",
       "source_url": "https://learn.hex.tech/docs/agent-management"
     },
     "docs/agent-management/agent-personalization.md": {
       "bytes": 1998,
-      "fetched_at": "2026-12-08T22:56:03.313377+00:00",
+      "fetched_at": "2026-12-09T08:58:47.253478+00:00",
       "sha256": "db2ac545253f55eef1641393ad959d58a396572b6994b70b517f0649658281e1",
       "source_url": "https://learn.hex.tech/docs/agent-management/agent-personalization"
     },
     "docs/agent-management/context-consultant.md": {
       "bytes": 10420,
-      "fetched_at": "2026-12-08T22:56:03.799421+00:00",
+      "fetched_at": "2026-12-09T08:58:47.798887+00:00",
       "sha256": "3bf2167c51ed69f6baa69610f45c811b40c71488e2e7f2e768dbe5216d5de679",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-consultant"
     },
     "docs/agent-management/context-management.md": {
       "bytes": 1389,
-      "fetched_at": "2026-12-08T22:56:04.272833+00:00",
+      "fetched_at": "2026-12-09T08:58:48.252844+00:00",
       "sha256": "705ee86ce866fab36d8018576b90632e3fcb2ef4853e35add167fc93a871be04",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-management"
     },
     "docs/agent-management/context-management/context-sync.md": {
       "bytes": 12122,
-      "fetched_at": "2026-12-08T22:56:04.788698+00:00",
+      "fetched_at": "2026-12-09T08:58:48.730592+00:00",
       "sha256": "fe3e083fefca6fa6ac75b26c571276b0e0a7dbafa28dfcce513bb7ebf23d2c9f",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-management/context-sync"
     },
     "docs/agent-management/context-management/endorsements-in-context-studio.md": {
       "bytes": 1847,
-      "fetched_at": "2026-12-08T22:56:05.271490+00:00",
+      "fetched_at": "2026-12-09T08:58:49.196141+00:00",
       "sha256": "6f6101a53b9ddf91fa7a41dc2c401478c804654db228b950020b05cc3ca74dee",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-management/endorsements-in-context-studio"
     },
     "docs/agent-management/context-management/guides.md": {
       "bytes": 7057,
-      "fetched_at": "2026-12-08T22:56:05.751869+00:00",
+      "fetched_at": "2026-12-09T08:58:49.653689+00:00",
       "sha256": "3c8155070065c376bb0beeb394524d4b125c5267c7886e13a22243814e92aa74",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-management/guides"
     },
     "docs/agent-management/context-management/models.md": {
       "bytes": 1030,
-      "fetched_at": "2026-12-08T22:56:06.217883+00:00",
+      "fetched_at": "2026-12-09T08:58:50.106239+00:00",
       "sha256": "a41956f55a300b3aad9c295604deef36257610a19eaedc41018e84b80b1aff7b",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-management/models"
     },
     "docs/agent-management/context-management/reference-repositories.md": {
       "bytes": 2650,
-      "fetched_at": "2026-12-08T22:56:06.732766+00:00",
+      "fetched_at": "2026-12-09T08:58:50.563682+00:00",
       "sha256": "895689f68dc79fe11f16b7e5bd2dcc6d0f80a1025e1a55d98acfbce9b60c936a",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-management/reference-repositories"
     },
     "docs/agent-management/context-studio.md": {
       "bytes": 3710,
-      "fetched_at": "2026-12-08T22:56:07.268044+00:00",
+      "fetched_at": "2026-12-09T08:58:51.029928+00:00",
       "sha256": "5b22bf7e47fa2060ad8350e99d9db7659bec0e9f88861eded84badf671ad0de9",
       "source_url": "https://learn.hex.tech/docs/agent-management/context-studio"
     },
     "docs/agent-management/evals.md": {
       "bytes": 42586,
-      "fetched_at": "2026-12-08T22:56:07.902973+00:00",
+      "fetched_at": "2026-12-09T08:58:51.594093+00:00",
       "sha256": "73a99eeea7913892f5083fa18e7945aabd360733e387e7879beabb150b902745",
       "source_url": "https://learn.hex.tech/docs/agent-management/evals"
     },
     "docs/agent-management/governed-mode.md": {
       "bytes": 7142,
-      "fetched_at": "2026-12-08T22:56:08.392749+00:00",
+      "fetched_at": "2026-12-09T08:58:52.064470+00:00",
       "sha256": "dcfad6f0ab4d8578bf51c02ef6f1d6b69d35f80126588bfdeaeb6a12c46088af",
       "source_url": "https://learn.hex.tech/docs/agent-management/governed-mode"
     },
     "docs/agent-management/observability.md": {
       "bytes": 7250,
-      "fetched_at": "2026-12-08T22:56:08.879515+00:00",
+      "fetched_at": "2026-12-09T08:58:52.553176+00:00",
       "sha256": "272d71669c1aba37c5764982c985abc62df4c57691fb45b0e25f0e6d44755b9e",
       "source_url": "https://learn.hex.tech/docs/agent-management/observability"
     },
     "docs/agent-management/suggestions.md": {
       "bytes": 8682,
-      "fetched_at": "2026-12-08T22:56:09.390973+00:00",
+      "fetched_at": "2026-12-09T08:58:53.022830+00:00",
       "sha256": "37988f87f8225740f485c36fe00d9d73247575fbc8591d6cbcd3e3e52624d60f",
       "source_url": "https://learn.hex.tech/docs/agent-management/suggestions"
     },
     "docs/api-integrations.md": {
       "bytes": 875,
-      "fetched_at": "2026-12-08T22:56:09.853024+00:00",
+      "fetched_at": "2026-12-09T08:58:53.480388+00:00",
       "sha256": "bb6e5cce02a22b3c5e887013d70623c1eb0cb8eeec9a0584c9ce6f3e6577467e",
       "source_url": "https://learn.hex.tech/docs/api-integrations"
     },
     "docs/api-integrations/api/overview.md": {
       "bytes": 32132,
-      "fetched_at": "2026-12-08T22:56:10.640270+00:00",
+      "fetched_at": "2026-12-09T08:58:54.116186+00:00",
       "sha256": "2b27bb6cb65ef4f99e56ec2b1042ea3328a8c403856bdd56911a612473848ee5",
       "source_url": "https://learn.hex.tech/docs/api-integrations/api/overview"
     },
     "docs/api-integrations/api/reference.md": {
       "bytes": 48072,
-      "fetched_at": "2026-12-08T22:56:12.197594+00:00",
+      "fetched_at": "2026-12-09T08:58:55.254628+00:00",
       "sha256": "2baa6c7230c1e315b4b1110d18aec0e08c60774ec28cc06b73202846f12c69c0",
       "source_url": "https://learn.hex.tech/docs/api-integrations/api/reference"
     },
     "docs/api-integrations/cli.md": {
       "bytes": 8636,
-      "fetched_at": "2026-12-08T22:56:12.735552+00:00",
+      "fetched_at": "2026-12-09T08:58:55.727686+00:00",
       "sha256": "75f5f0e5c49ea193bd6c45f91f22781c7d734df29cc7cff369530139a459bbe1",
       "source_url": "https://learn.hex.tech/docs/api-integrations/cli"
     },
     "docs/api-integrations/external-apps.md": {
       "bytes": 7457,
-      "fetched_at": "2026-12-08T22:56:13.239036+00:00",
+      "fetched_at": "2026-12-09T08:58:56.181267+00:00",
       "sha256": "4ce64d0f83af45dfbb5f819e69ae5f5ce011323538d8317c4a1069c30d48960c",
       "source_url": "https://learn.hex.tech/docs/api-integrations/external-apps"
     },
     "docs/api-integrations/hex-agent-data-connection-access.md": {
       "bytes": 4502,
-      "fetched_at": "2026-12-08T22:56:13.721041+00:00",
+      "fetched_at": "2026-12-09T08:58:56.634699+00:00",
       "sha256": "8a1e8df5bc5109a2c6508b2c2ac487d2da20fa05dd19c4cd93b5411b6fffae42",
       "source_url": "https://learn.hex.tech/docs/api-integrations/hex-agent-data-connection-access"
     },
     "docs/api-integrations/mcp-server.md": {
       "bytes": 35698,
-      "fetched_at": "2026-12-08T22:56:14.308678+00:00",
+      "fetched_at": "2026-12-09T08:58:57.160232+00:00",
       "sha256": "6c8e3e251e6e77d0ee22bc7416cb7669be6da0965b1a074b45cbdb17fddee44c",
       "source_url": "https://learn.hex.tech/docs/api-integrations/mcp-server"
     },
     "docs/api-integrations/slack.md": {
       "bytes": 2666,
-      "fetched_at": "2026-12-08T22:56:14.775466+00:00",
+      "fetched_at": "2026-12-09T08:58:57.612162+00:00",
       "sha256": "8fd398338825dbef4e44878b2300bccb216f937f3a0914dd474a3bde3a5b2d4d",
       "source_url": "https://learn.hex.tech/docs/api-integrations/slack"
     },
     "docs/category/audit-logs.md": {
       "bytes": 320,
-      "fetched_at": "2026-12-08T22:56:15.246413+00:00",
+      "fetched_at": "2026-12-09T08:58:58.059881+00:00",
       "sha256": "fca21e506a84e924cd8beae8e6534ed4c044ae3b713dbb049fb2a55076343e52",
       "source_url": "https://learn.hex.tech/docs/category/audit-logs"
     },
     "docs/category/data-cells.md": {
       "bytes": 310,
-      "fetched_at": "2026-12-08T22:56:15.705773+00:00",
+      "fetched_at": "2026-12-09T08:58:58.504983+00:00",
       "sha256": "4916c40cca1363f8247127d896f64cbc52e9a11e42ed5f288dcb58fb26ae764e",
       "source_url": "https://learn.hex.tech/docs/category/data-cells"
     },
     "docs/category/data-connections.md": {
       "bytes": 1824,
-      "fetched_at": "2026-12-08T22:56:16.186518+00:00",
+      "fetched_at": "2026-12-09T08:58:58.949598+00:00",
       "sha256": "1d674c51dbdc9bba1cc3aea143f76edc705aead02074f842fb18069a1d3455ee",
       "source_url": "https://learn.hex.tech/docs/category/data-connections"
     },
     "docs/category/environment-configuration.md": {
       "bytes": 862,
-      "fetched_at": "2026-12-08T22:56:16.711086+00:00",
+      "fetched_at": "2026-12-09T08:58:59.405795+00:00",
       "sha256": "f6daf6f591f5d4eca6b056de7e11c5cdfc7597bd711e6e0d4f8cc1b603f24997",
       "source_url": "https://learn.hex.tech/docs/category/environment-configuration"
     },
     "docs/category/input-cells.md": {
       "bytes": 1590,
-      "fetched_at": "2026-12-08T22:56:17.258813+00:00",
+      "fetched_at": "2026-12-09T08:58:59.911855+00:00",
       "sha256": "83b852c6cb3ba5c5ffd31460e4181aff651195ece3a4c707b4d594949a43b35f",
       "source_url": "https://learn.hex.tech/docs/category/input-cells"
     },
     "docs/category/project-execution.md": {
       "bytes": 780,
-      "fetched_at": "2026-12-08T22:56:17.727564+00:00",
+      "fetched_at": "2026-12-09T08:59:00.361162+00:00",
       "sha256": "a352a9ebd26fd059c50827f9cfc730944557182d550ef5e08e6eacf454aaf452",
       "source_url": "https://learn.hex.tech/docs/category/project-execution"
     },
     "docs/category/setup-guides.md": {
       "bytes": 3642,
-      "fetched_at": "2026-12-08T22:56:18.212904+00:00",
+      "fetched_at": "2026-12-09T08:59:00.815310+00:00",
       "sha256": "b1a44b79551f8ece196548d20b88f263bf4421a5ee7bc903e80ba8f75b12a157",
       "source_url": "https://learn.hex.tech/docs/category/setup-guides"
     },
     "docs/category/sql-cells.md": {
       "bytes": 546,
-      "fetched_at": "2026-12-08T22:56:18.678572+00:00",
+      "fetched_at": "2026-12-09T08:59:01.261420+00:00",
       "sha256": "21faab2290444641b0797f6e14fa8bb99380d9690a34a35af0b55118dd5d66a9",
       "source_url": "https://learn.hex.tech/docs/category/sql-cells"
     },
     "docs/category/transform-cells.md": {
       "bytes": 410,
-      "fetched_at": "2026-12-08T22:56:19.157475+00:00",
+      "fetched_at": "2026-12-09T08:59:01.706246+00:00",
       "sha256": "174a113242c025b1ee97dff0b89e62441d8f9638376e20aaab48a260ea7e5bfe",
       "source_url": "https://learn.hex.tech/docs/category/transform-cells"
     },
     "docs/category/visualization-cells.md": {
       "bytes": 748,
-      "fetched_at": "2026-12-08T22:56:19.638985+00:00",
+      "fetched_at": "2026-12-09T08:59:02.152329+00:00",
       "sha256": "c726d01fab6e43e9baf2c7dacc630e135c741bfeeef5a838d9708a9a3feb582e",
       "source_url": "https://learn.hex.tech/docs/category/visualization-cells"
     },
     "docs/category/workspace-settings.md": {
       "bytes": 1926,
-      "fetched_at": "2026-12-08T22:56:20.146498+00:00",
+      "fetched_at": "2026-12-09T08:59:02.602294+00:00",
       "sha256": "b5a12479092bc113aa8d446e5569cfd022182b23c77519366b245283cc13f95c",
       "source_url": "https://learn.hex.tech/docs/category/workspace-settings"
     },
     "docs/collaborate/comments.md": {
       "bytes": 3160,
-      "fetched_at": "2026-12-08T22:56:20.611859+00:00",
+      "fetched_at": "2026-12-09T08:59:03.062446+00:00",
       "sha256": "98202b034e87c54f0ce2f353ddba781b250a4a1775eaf7d25e80629f9255c5e9",
       "source_url": "https://learn.hex.tech/docs/collaborate/comments"
     },
     "docs/collaborate/real-time-collaboration.md": {
       "bytes": 1002,
-      "fetched_at": "2026-12-08T22:56:21.092168+00:00",
+      "fetched_at": "2026-12-09T08:59:03.510980+00:00",
       "sha256": "d93f862f7bc258cbf9bf698e21216831ccda64795bb5bb968acb1e17076d8802",
       "source_url": "https://learn.hex.tech/docs/collaborate/real-time-collaboration"
     },
     "docs/collaborate/reviews.md": {
       "bytes": 8019,
-      "fetched_at": "2026-12-08T22:56:21.585562+00:00",
+      "fetched_at": "2026-12-09T08:59:03.974166+00:00",
       "sha256": "8f6b012da662ce7bf136d0d884165eccd333b3836bef0fb20f0243b44d0816f6",
       "source_url": "https://learn.hex.tech/docs/collaborate/reviews"
     },
     "docs/collaborate/sharing-and-permissions/project-sharing.md": {
       "bytes": 15188,
-      "fetched_at": "2026-12-08T22:56:22.086549+00:00",
+      "fetched_at": "2026-12-09T08:59:04.449381+00:00",
       "sha256": "6ff422609d62efd90c82f4b1cb65c270463cee5bd610314881ab91b5b629f9f0",
       "source_url": "https://learn.hex.tech/docs/collaborate/sharing-and-permissions/project-sharing"
     },
     "docs/collaborate/sharing-and-permissions/roles.md": {
       "bytes": 7713,
-      "fetched_at": "2026-12-08T22:56:22.599252+00:00",
+      "fetched_at": "2026-12-09T08:59:04.923507+00:00",
       "sha256": "6cd974ed0f27d0d1a29816a59b9e2a75c3df76f3d53660b404fd36ead365e260",
       "source_url": "https://learn.hex.tech/docs/collaborate/sharing-and-permissions/roles"
     },
     "docs/collaborate/sharing-and-permissions/sharing-permissions.md": {
       "bytes": 10169,
-      "fetched_at": "2026-12-08T22:56:23.152504+00:00",
+      "fetched_at": "2026-12-09T08:59:05.405582+00:00",
       "sha256": "f6851bdc30fe1c2d02a50d250facdafa7c6e1bf92e9c128a50d0048dbe521402",
       "source_url": "https://learn.hex.tech/docs/collaborate/sharing-and-permissions/sharing-permissions"
     },
     "docs/connect-to-data.md": {
       "bytes": 793,
-      "fetched_at": "2026-12-08T22:56:23.629194+00:00",
+      "fetched_at": "2026-12-09T08:59:05.870993+00:00",
       "sha256": "0d46d061142047a8e4f86a7d23bdf1e878afbe1544b68b754de638ba08b9aa9e",
       "source_url": "https://learn.hex.tech/docs/connect-to-data"
     },
     "docs/connect-to-data/cloud-storage-integrations.md": {
       "bytes": 9704,
-      "fetched_at": "2026-12-08T22:56:24.188356+00:00",
+      "fetched_at": "2026-12-09T08:59:06.343161+00:00",
       "sha256": "f2df8af29b6aa3a74b7b28b340e23451230afd0bc757bc5c517223e37f948e4d",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/cloud-storage-integrations"
     },
     "docs/connect-to-data/data-connections/allow-connections-from-hex-ip-addresses.md": {
       "bytes": 1274,
-      "fetched_at": "2026-12-08T22:56:24.669488+00:00",
+      "fetched_at": "2026-12-09T08:59:06.798018+00:00",
       "sha256": "b13200be85ebf105c92243a6b26f39428beff6f2c07a51655df935274a4d2708",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/allow-connections-from-hex-ip-addresses"
     },
     "docs/connect-to-data/data-connections/bigquery-dataframes.md": {
       "bytes": 3455,
-      "fetched_at": "2026-12-08T22:56:25.140541+00:00",
+      "fetched_at": "2026-12-09T08:59:07.248279+00:00",
       "sha256": "85c092300e25b4e2af1050d42128f818ca5ecf6ff09ac4a0a1282d7b2b84d434",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/bigquery-dataframes"
     },
     "docs/connect-to-data/data-connections/clickhouse-chdb.md": {
       "bytes": 3013,
-      "fetched_at": "2026-12-08T22:56:25.626171+00:00",
+      "fetched_at": "2026-12-09T08:59:07.731161+00:00",
       "sha256": "80ee2b3fced93bf2f25bade5fb13d987c7787697e48416c060fb09f147771268",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/clickhouse-chdb"
     },
     "docs/connect-to-data/data-connections/connect-via-ssh.md": {
       "bytes": 4582,
-      "fetched_at": "2026-12-08T22:56:26.101327+00:00",
+      "fetched_at": "2026-12-09T08:59:08.186879+00:00",
       "sha256": "6bea753943ba3dc57c5f47ab1f4b0e99b5ffc04eb84bf1b1084828915f0ec559",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/connect-via-ssh"
     },
     "docs/connect-to-data/data-connections/dbt-integration.md": {
       "bytes": 11349,
-      "fetched_at": "2026-12-08T22:56:26.612637+00:00",
+      "fetched_at": "2026-12-09T08:59:08.653588+00:00",
       "sha256": "4a19f5d33c7a3615e588df1fcc4e52a70052037d94066e63dc4e8f3537e6a5ec",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/dbt-integration"
     },
     "docs/connect-to-data/data-connections/introduction.md": {
       "bytes": 19360,
-      "fetched_at": "2026-12-08T22:56:27.131120+00:00",
+      "fetched_at": "2026-12-09T08:59:09.168150+00:00",
       "sha256": "abd587bf24e6fd2a8ea32c7e5008bec9f8439a5724f9f49c24ed188fe71e4a29",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/introduction"
     },
     "docs/connect-to-data/data-connections/oauth-data-connections.md": {
       "bytes": 23039,
-      "fetched_at": "2026-12-08T22:56:27.672579+00:00",
+      "fetched_at": "2026-12-09T08:59:09.681456+00:00",
       "sha256": "518c9e792abad6ba54e996dc8644369e107e857422e70062f3fa6e9f4eebb085",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/oauth-data-connections"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-alloydb.md": {
       "bytes": 3672,
-      "fetched_at": "2026-12-08T22:56:28.144285+00:00",
+      "fetched_at": "2026-12-09T08:59:10.152197+00:00",
       "sha256": "56e79e47b89f81c948745a59542a7e0f47c7135187a8ee1f409f6e4a73917048",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-alloydb"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-amazon-athena.md": {
       "bytes": 7366,
-      "fetched_at": "2026-12-08T22:56:28.641107+00:00",
+      "fetched_at": "2026-12-09T08:59:10.629131+00:00",
       "sha256": "8e897102ec769be8b6b955ca64e5c2c6ac598cb8fc0df4485766014d5b695bed",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-amazon-athena"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-amazon-rds.md": {
       "bytes": 5291,
-      "fetched_at": "2026-12-08T22:56:29.122595+00:00",
+      "fetched_at": "2026-12-09T08:59:11.089920+00:00",
       "sha256": "b3887465451052e3294c8c25915bea970f1063745d6c3630464e516cac3f84d8",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-amazon-rds"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-amazon-redshift.md": {
       "bytes": 5352,
-      "fetched_at": "2026-12-08T22:56:29.600951+00:00",
+      "fetched_at": "2026-12-09T08:59:11.573776+00:00",
       "sha256": "0989ec6988319c2f394e14f54743400d7a147a8399eb33a06acdaf647a962ad0",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-amazon-redshift"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-bigquery.md": {
       "bytes": 7757,
-      "fetched_at": "2026-12-08T22:56:30.088243+00:00",
+      "fetched_at": "2026-12-09T08:59:12.043744+00:00",
       "sha256": "2ffccd9c675f52b825a35ed22b022df682eba6ba525092f56dca630626894380",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-bigquery"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-clickhouse.md": {
       "bytes": 3409,
-      "fetched_at": "2026-12-08T22:56:30.575279+00:00",
+      "fetched_at": "2026-12-09T08:59:12.495778+00:00",
       "sha256": "79db41797be037ca5fca5b5309b81736a6abe5fecd210931de0c8da87b855596",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-clickhouse"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-cloudsql.md": {
       "bytes": 3538,
-      "fetched_at": "2026-12-08T22:56:31.090967+00:00",
+      "fetched_at": "2026-12-09T08:59:12.943259+00:00",
       "sha256": "bc0a11ac7197c5a41e9029ae8dc04c93208997164edff8a691adbe578a075005",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-cloudsql"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-databricks.md": {
       "bytes": 6472,
-      "fetched_at": "2026-12-08T22:56:31.573524+00:00",
+      "fetched_at": "2026-12-09T08:59:13.404119+00:00",
       "sha256": "9dd26a1a2e6739542dffa696d1b33501647c236c619a52c19b4f9667d1614c17",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-databricks"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-mariadb.md": {
       "bytes": 297,
-      "fetched_at": "2026-12-08T22:56:32.046345+00:00",
+      "fetched_at": "2026-12-09T08:59:13.853860+00:00",
       "sha256": "3737d5e14566d35ca5fcda505dc97b7f2c9633e8e1a1ee74ebaba159ad7c2326",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-mariadb"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-microsoft-sql-server.md": {
       "bytes": 3774,
-      "fetched_at": "2026-12-08T22:56:32.522539+00:00",
+      "fetched_at": "2026-12-09T08:59:14.313532+00:00",
       "sha256": "3e3a539aecc5967566531f06baf5020a3128d5022750284c9bd3db2ae2e6e900",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-microsoft-sql-server"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-motherduck.md": {
       "bytes": 3377,
-      "fetched_at": "2026-12-08T22:56:33.001043+00:00",
+      "fetched_at": "2026-12-09T08:59:14.790778+00:00",
       "sha256": "271ee5aeda413a538a1955f500204752338c1a0eaf99fecf2a687097bd833cb4",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-motherduck"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-mysql.md": {
       "bytes": 2991,
-      "fetched_at": "2026-12-08T22:56:33.484448+00:00",
+      "fetched_at": "2026-12-09T08:59:15.244867+00:00",
       "sha256": "e30a242f1e12d7f29180ace339bcc15e689a6bd2b51618791d3be5b5d3e9c01d",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-mysql"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-postgres.md": {
       "bytes": 3328,
-      "fetched_at": "2026-12-08T22:56:33.959278+00:00",
+      "fetched_at": "2026-12-09T08:59:15.699847+00:00",
       "sha256": "12d6e3e3a09483b87d74f00b2fa53fb3c88a78631cc253b0e21bf58124ecc324",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-postgres"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-presto.md": {
       "bytes": 412,
-      "fetched_at": "2026-12-08T22:56:34.469637+00:00",
+      "fetched_at": "2026-12-09T08:59:16.152255+00:00",
       "sha256": "94c6d8a921036624b2cf14212b03b668b2bdf66100035e8e17d8a084618fe6c1",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-presto"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-snowflake.md": {
       "bytes": 13258,
-      "fetched_at": "2026-12-08T22:56:35.023982+00:00",
+      "fetched_at": "2026-12-09T08:59:16.676413+00:00",
       "sha256": "f8884579b7c5f5d4aa25bd45d14b9525119fa845a9d5f4b033f40392bf7a6332",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-snowflake"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-starburst.md": {
       "bytes": 414,
-      "fetched_at": "2026-12-08T22:56:35.537634+00:00",
+      "fetched_at": "2026-12-09T08:59:17.126469+00:00",
       "sha256": "37ca0def60b87406717f52cbd28d730e60323927a9b54d0d197d88ad95b8f123",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-starburst"
     },
     "docs/connect-to-data/data-connections/setup-guides/connect-to-trino.md": {
       "bytes": 3585,
-      "fetched_at": "2026-12-08T22:56:36.016945+00:00",
+      "fetched_at": "2026-12-09T08:59:17.581922+00:00",
       "sha256": "72dab10720e366ba6d52cb80c3c7a2d17b95e72e8868487e943ca63adc72fc19",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/setup-guides/connect-to-trino"
     },
     "docs/connect-to-data/data-connections/snowpark.md": {
       "bytes": 4807,
-      "fetched_at": "2026-12-08T22:56:36.495654+00:00",
+      "fetched_at": "2026-12-09T08:59:18.046625+00:00",
       "sha256": "3e4909060ddd465afb92ac73032f8abb4e08845bd3e3384170eca8b494a38e79",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/data-connections/snowpark"
     },
     "docs/connect-to-data/import-data-via-api.md": {
       "bytes": 1790,
-      "fetched_at": "2026-12-08T22:56:37.015235+00:00",
+      "fetched_at": "2026-12-09T08:59:18.589227+00:00",
       "sha256": "9d6de54cfa4e19e31c7dcd2fd816e892e95e474e783f826a2ebef03dfd5e85e4",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/import-data-via-api"
     },
     "docs/connect-to-data/integrations/dbt.md": {
       "bytes": 6319,
-      "fetched_at": "2026-12-08T22:56:37.495623+00:00",
+      "fetched_at": "2026-12-09T08:59:19.044806+00:00",
       "sha256": "18f75c1e9e5f1cbf8f12b52b6874f98ae03dfe26ffd2654ad6dbae80bbdbf1bc",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/integrations/dbt"
     },
     "docs/connect-to-data/semantic-models/intro-to-semantic-models.md": {
       "bytes": 2076,
-      "fetched_at": "2026-12-08T22:56:38.019805+00:00",
+      "fetched_at": "2026-12-09T08:59:19.514397+00:00",
       "sha256": "82d6128aa40e4f300ffe299783e33cc6a96f5a26a4e72ca86d4d2fdede0cf4ee",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/intro-to-semantic-models"
     },
     "docs/connect-to-data/semantic-models/semantic-authoring/modeling-specification.md": {
       "bytes": 24131,
-      "fetched_at": "2026-12-08T22:56:38.776373+00:00",
+      "fetched_at": "2026-12-09T08:59:20.160198+00:00",
       "sha256": "961e924ee53da1f8e497ffeb910f08c6e2ed5182d6d7d0a00b9f49b9c888dae0",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-authoring/modeling-specification"
     },
     "docs/connect-to-data/semantic-models/semantic-authoring/semantic-authoring-overview.md": {
       "bytes": 7011,
-      "fetched_at": "2026-12-08T22:56:39.270963+00:00",
+      "fetched_at": "2026-12-09T08:59:20.644442+00:00",
       "sha256": "095fbf3dbb9e503bea856e80126a60a988a044ecb20c307df73b615bba96bd40",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-authoring/semantic-authoring-overview"
     },
     "docs/connect-to-data/semantic-models/semantic-model-sync/cube.md": {
       "bytes": 1655,
-      "fetched_at": "2026-12-08T22:56:39.741347+00:00",
+      "fetched_at": "2026-12-09T08:59:21.121559+00:00",
       "sha256": "fc9243d41254c32db9d1d70da7fd89188e09d4a109763da6e4f0eda5cc13883d",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-model-sync/cube"
     },
     "docs/connect-to-data/semantic-models/semantic-model-sync/dbt-metricflow.md": {
       "bytes": 10216,
-      "fetched_at": "2026-12-08T22:56:40.310194+00:00",
+      "fetched_at": "2026-12-09T08:59:21.611364+00:00",
       "sha256": "009bba5c7872b70fbd058495b5aac6dedf45d2244f01d8d7c8eca7c0db257619",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-model-sync/dbt-metricflow"
     },
     "docs/connect-to-data/semantic-models/semantic-model-sync/intro.md": {
       "bytes": 11533,
-      "fetched_at": "2026-12-08T22:56:41.011123+00:00",
+      "fetched_at": "2026-12-09T08:59:22.126205+00:00",
       "sha256": "87277c510a368a3cad2f31a68ecc8c8d6082d7910e3746f373b2ec93fa35f50a",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-model-sync/intro"
     },
     "docs/connect-to-data/semantic-models/semantic-model-sync/ossie.md": {
       "bytes": 9481,
-      "fetched_at": "2026-12-08T22:56:41.541040+00:00",
+      "fetched_at": "2026-12-09T08:59:22.651165+00:00",
       "sha256": "a4bff0f9b9d0f39d5fd69299f4b9950bd440722625d4f860b8807e73bcb5e0b0",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-model-sync/ossie"
     },
     "docs/connect-to-data/semantic-models/semantic-model-sync/snowflake-semantic-views.md": {
       "bytes": 3835,
-      "fetched_at": "2026-12-08T22:56:42.015271+00:00",
+      "fetched_at": "2026-12-09T08:59:23.103013+00:00",
       "sha256": "0a613f3fd818c300417da077e7ee89e3bb94b897ca2b6aa863359e71277f2b8b",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-model-sync/snowflake-semantic-views"
     },
     "docs/connect-to-data/semantic-models/semantic-model-sync/unity-catalog-metric-views.md": {
       "bytes": 3319,
-      "fetched_at": "2026-12-08T22:56:42.520240+00:00",
+      "fetched_at": "2026-12-09T08:59:23.563088+00:00",
       "sha256": "029474cf82f1e1508285c8fcbe2c6f2670af346f1e6c56c8ac658313d2eaba2a",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-model-sync/unity-catalog-metric-views"
     },
     "docs/connect-to-data/semantic-models/viewing-and-using-semantic-models.md": {
       "bytes": 1830,
-      "fetched_at": "2026-12-08T22:56:43.061694+00:00",
+      "fetched_at": "2026-12-09T08:59:24.013273+00:00",
       "sha256": "6a1b56924313a64bd7fcf86c83e597c637594860c82e76969b6fbd21bda17a27",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/viewing-and-using-semantic-models"
     },
     "docs/connect-to-data/upload-files.md": {
       "bytes": 3891,
-      "fetched_at": "2026-12-08T22:56:43.534960+00:00",
+      "fetched_at": "2026-12-09T08:59:24.457771+00:00",
       "sha256": "3d5608268300dca1a2f49f762e140f7243678ab5283a00155c0af5e25dd9b844",
       "source_url": "https://learn.hex.tech/docs/connect-to-data/upload-files"
     },
     "docs/explore-data.md": {
       "bytes": 965,
-      "fetched_at": "2026-12-08T22:56:44.006292+00:00",
+      "fetched_at": "2026-12-09T08:59:24.931747+00:00",
       "sha256": "95e78fcd233374a4d148704422ae20c8ef658b4134a16359f1023c3b9424e916",
       "source_url": "https://learn.hex.tech/docs/explore-data"
     },
     "docs/explore-data/cells/calculations.md": {
       "bytes": 24226,
-      "fetched_at": "2026-12-08T22:56:44.625567+00:00",
+      "fetched_at": "2026-12-09T08:59:25.468870+00:00",
       "sha256": "b9adc30d14a8e6b58fb60a27e23c04f97c798d8f76aef98ed0acc86c4b012031",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/calculations"
     },
     "docs/explore-data/cells/code-typeahead.md": {
       "bytes": 2225,
-      "fetched_at": "2026-12-08T22:56:45.098328+00:00",
+      "fetched_at": "2026-12-09T08:59:25.928349+00:00",
       "sha256": "00efa7bd4ef5e4107edbcbd16cc0685c4b979be2827f030d4aebe34397e3cff8",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/code-typeahead"
     },
     "docs/explore-data/cells/data-cells/dbt-metrics-cells.md": {
       "bytes": 2864,
-      "fetched_at": "2026-12-08T22:56:45.575759+00:00",
+      "fetched_at": "2026-12-09T08:59:26.379336+00:00",
       "sha256": "ed4fbf76fffeea18bd430fa114274e176955351fb7f73298ee4821aad32f748d",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/data-cells/dbt-metrics-cells"
     },
     "docs/explore-data/cells/data-cells/writeback-cells.md": {
       "bytes": 4848,
-      "fetched_at": "2026-12-08T22:56:46.102079+00:00",
+      "fetched_at": "2026-12-09T08:59:26.857099+00:00",
       "sha256": "fba481a7b9d736656db3a4d16e1558a0ebad4c4b4f534c0d8640bf2ec43353d2",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/data-cells/writeback-cells"
     },
     "docs/explore-data/cells/input-cells/dropdown-inputs.md": {
       "bytes": 1850,
-      "fetched_at": "2026-12-08T22:56:46.586412+00:00",
+      "fetched_at": "2026-12-09T08:59:27.480480+00:00",
       "sha256": "c689c5ca641275cdebfe072745b8eb1148ed6182f3bdfa55383aef755234e966",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/input-cells/dropdown-inputs"
     },
     "docs/explore-data/cells/input-cells/file-upload-inputs.md": {
       "bytes": 3200,
-      "fetched_at": "2026-12-08T22:56:47.064897+00:00",
+      "fetched_at": "2026-12-09T08:59:27.938122+00:00",
       "sha256": "9d93ebffd3b2f94fcd77b27aaad3b4e408cdfe9a5cfe5594a117adf11d8138fd",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/input-cells/file-upload-inputs"
     },
     "docs/explore-data/cells/input-cells/input-cells-introduction.md": {
       "bytes": 4281,
-      "fetched_at": "2026-12-08T22:56:47.540965+00:00",
+      "fetched_at": "2026-12-09T08:59:28.404040+00:00",
       "sha256": "1e76990bfbebf0fe929b261585d06d8d043fd2fa9eda4f9067ee11b602ac09f6",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/input-cells/input-cells-introduction"
     },
     "docs/explore-data/cells/input-cells/multiselect-inputs.md": {
       "bytes": 1920,
-      "fetched_at": "2026-12-08T22:56:48.017776+00:00",
+      "fetched_at": "2026-12-09T08:59:28.870878+00:00",
       "sha256": "0722ce833e18cc886befbe564769cd8cc9cb6283a29c551f3190f343f74fa95f",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/input-cells/multiselect-inputs"
     },
     "docs/explore-data/cells/input-cells/run-button.md": {
       "bytes": 3423,
-      "fetched_at": "2026-12-08T22:56:48.491303+00:00",
+      "fetched_at": "2026-12-09T08:59:29.342160+00:00",
       "sha256": "f12adf48a34a4e51ec70243eea53570e853ced8c7ccb661f746a264617980461",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/input-cells/run-button"
     },
     "docs/explore-data/cells/input-cells/table-inputs.md": {
       "bytes": 1794,
-      "fetched_at": "2026-12-08T22:56:48.965168+00:00",
+      "fetched_at": "2026-12-09T08:59:29.794239+00:00",
       "sha256": "d11d5da11fec185616695af2f621fd7dc05921fe7757fb6235aac1852b122b70",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/input-cells/table-inputs"
     },
     "docs/explore-data/cells/input-cells/text-number-slider-and-date-inputs.md": {
       "bytes": 2020,
-      "fetched_at": "2026-12-08T22:56:49.444578+00:00",
+      "fetched_at": "2026-12-09T08:59:30.250023+00:00",
       "sha256": "d8473aa23629cc81a8d89e738548ec190d352f255d55f4541cc66686a8cddcf7",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/input-cells/text-number-slider-and-date-inputs"
     },
     "docs/explore-data/cells/python-cells.md": {
       "bytes": 3070,
-      "fetched_at": "2026-12-08T22:56:49.915301+00:00",
+      "fetched_at": "2026-12-09T08:59:30.698767+00:00",
       "sha256": "34fa1ab00211c7f858d8348fe8a1e4edb62a953f17271aecf5b45d1b071f9732",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/python-cells"
     },
     "docs/explore-data/cells/sql-cells/query-caching.md": {
       "bytes": 7341,
-      "fetched_at": "2026-12-08T22:56:50.400876+00:00",
+      "fetched_at": "2026-12-09T08:59:31.162381+00:00",
       "sha256": "11794d05c1de65760140f13c24028bade32085ece0c034a1c739e084013122fb",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/sql-cells/query-caching"
     },
     "docs/explore-data/cells/sql-cells/sql-cells-introduction.md": {
       "bytes": 28322,
-      "fetched_at": "2026-12-08T22:56:50.948664+00:00",
+      "fetched_at": "2026-12-09T08:59:31.664478+00:00",
       "sha256": "df58451a9c4373341abf48bce68aeb48fa145728efefd30e53292ac99eb16248",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/sql-cells/sql-cells-introduction"
     },
     "docs/explore-data/cells/sql-cells/sql-formatting.md": {
       "bytes": 2157,
-      "fetched_at": "2026-12-08T22:56:51.427107+00:00",
+      "fetched_at": "2026-12-09T08:59:32.117759+00:00",
       "sha256": "98a0c53573a94a8104153d60275fb504d06620a1564242895363c0bd718b88f8",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/sql-cells/sql-formatting"
     },
     "docs/explore-data/cells/text-cells.md": {
       "bytes": 7139,
-      "fetched_at": "2026-12-08T22:56:51.937058+00:00",
+      "fetched_at": "2026-12-09T08:59:32.589419+00:00",
       "sha256": "ec174b3a8d6b7cfd12daa27756f668fcd86a06fcf7877903a636f637d1e47d28",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/text-cells"
     },
     "docs/explore-data/cells/transform-cells/filter-cells.md": {
       "bytes": 3857,
-      "fetched_at": "2026-12-08T22:56:52.406752+00:00",
+      "fetched_at": "2026-12-09T08:59:33.051059+00:00",
       "sha256": "e836230a730f48651a6948d62a23f223ceccaabaa778462ca2625da4282d09da",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/transform-cells/filter-cells"
     },
     "docs/explore-data/cells/transform-cells/pivot-cells.md": {
       "bytes": 6359,
-      "fetched_at": "2026-12-08T22:56:52.899749+00:00",
+      "fetched_at": "2026-12-09T08:59:33.511828+00:00",
       "sha256": "e27fd6c3386f90b82bc327e4ea668991febf65570f677cd6a504ce3ed17065bf",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/transform-cells/pivot-cells"
     },
     "docs/explore-data/cells/using-jinja.md": {
       "bytes": 4541,
-      "fetched_at": "2026-12-08T22:56:53.384759+00:00",
+      "fetched_at": "2026-12-09T08:59:33.968407+00:00",
       "sha256": "f9ac55f999ac5f7f1035781bb1cc950275e174057e189484b3d0b44a3a6b7111",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/using-jinja"
     },
     "docs/explore-data/cells/visualization-cells/chart-cells.md": {
       "bytes": 28595,
-      "fetched_at": "2026-12-08T22:56:53.971917+00:00",
+      "fetched_at": "2026-12-09T08:59:34.468537+00:00",
       "sha256": "47ffd18d5db10124d1593a68ce572edcb174df0b229174220a35e27e32bc632c",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/visualization-cells/chart-cells"
     },
     "docs/explore-data/cells/visualization-cells/map-cells.md": {
       "bytes": 15952,
-      "fetched_at": "2026-12-08T22:56:54.473745+00:00",
+      "fetched_at": "2026-12-09T08:59:34.940646+00:00",
       "sha256": "338960ef2ff5224d486b1e137ff06e24ec7f45c0ceb17fbac6dfe07550e6b927",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/visualization-cells/map-cells"
     },
     "docs/explore-data/cells/visualization-cells/single-value-cells.md": {
       "bytes": 2724,
-      "fetched_at": "2026-12-08T22:56:54.942726+00:00",
+      "fetched_at": "2026-12-09T08:59:35.394055+00:00",
       "sha256": "2640d2d627f42f3bae256f1a0aec783459dbaf32630af8c4c32e5309053da1bb",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/visualization-cells/single-value-cells"
     },
     "docs/explore-data/cells/visualization-cells/table-display-cells.md": {
       "bytes": 10969,
-      "fetched_at": "2026-12-08T22:56:55.437060+00:00",
+      "fetched_at": "2026-12-09T08:59:35.878620+00:00",
       "sha256": "a9f0393ef8190f3f6ca63b73ece79cdae6bb70a2c79d530518d66514a3f1b59a",
       "source_url": "https://learn.hex.tech/docs/explore-data/cells/visualization-cells/table-display-cells"
     },
     "docs/explore-data/chat-with-app.md": {
       "bytes": 5638,
-      "fetched_at": "2026-12-08T22:56:55.915524+00:00",
+      "fetched_at": "2026-12-09T08:59:36.334862+00:00",
       "sha256": "6d86459fae268f268fea047da88ddd8cd2edfc5bc662f8995be169406577055d",
       "source_url": "https://learn.hex.tech/docs/explore-data/chat-with-app"
     },
     "docs/explore-data/components.md": {
       "bytes": 10277,
-      "fetched_at": "2026-12-08T22:56:56.489426+00:00",
+      "fetched_at": "2026-12-09T08:59:36.788518+00:00",
       "sha256": "abaa734f13672ecf7cd939f70428e97e8a8040029178a82a77fade8c33a3fd41",
       "source_url": "https://learn.hex.tech/docs/explore-data/components"
     },
     "docs/explore-data/data-browser.md": {
       "bytes": 9364,
-      "fetched_at": "2026-12-08T22:56:56.976714+00:00",
+      "fetched_at": "2026-12-09T08:59:37.252038+00:00",
       "sha256": "7ff7e629d6171c09d9f88fbc09a370e974cd3966070338df25d4f7e8e4aebe79",
       "source_url": "https://learn.hex.tech/docs/explore-data/data-browser"
     },
     "docs/explore-data/notebook-view/develop-your-notebook.md": {
       "bytes": 10636,
-      "fetched_at": "2026-12-08T22:56:57.501306+00:00",
+      "fetched_at": "2026-12-09T08:59:37.726743+00:00",
       "sha256": "3a72880418432bc3ae853f5e98077e1b5d37f8699125cfdc20cc6eae09d3813f",
       "source_url": "https://learn.hex.tech/docs/explore-data/notebook-view/develop-your-notebook"
     },
     "docs/explore-data/notebook-view/keyboard-shortcuts.md": {
       "bytes": 4688,
-      "fetched_at": "2026-12-08T22:56:57.992311+00:00",
+      "fetched_at": "2026-12-09T08:59:38.209972+00:00",
       "sha256": "95122f02186bb37211496558ff6763149f8793ba5bb7fb6ddd1ed9daaa6ce7f1",
       "source_url": "https://learn.hex.tech/docs/explore-data/notebook-view/keyboard-shortcuts"
     },
     "docs/explore-data/notebook-view/notebook-agent.md": {
       "bytes": 14551,
-      "fetched_at": "2026-12-08T22:56:58.490271+00:00",
+      "fetched_at": "2026-12-09T08:59:38.692595+00:00",
       "sha256": "00553d4c11a41cb3130dd8b90f1d6d6613fe324800126f4f6bdb76c72e36acb7",
       "source_url": "https://learn.hex.tech/docs/explore-data/notebook-view/notebook-agent"
     },
     "docs/explore-data/notebook-view/sections.md": {
       "bytes": 2269,
-      "fetched_at": "2026-12-08T22:56:58.963119+00:00",
+      "fetched_at": "2026-12-09T08:59:39.145147+00:00",
       "sha256": "4464dcb3a884f8d83446e32e9e8ad11210a41b67656ef7111d737af59cd3227f",
       "source_url": "https://learn.hex.tech/docs/explore-data/notebook-view/sections"
     },
     "docs/explore-data/projects/create-and-manage-projects.md": {
       "bytes": 8302,
-      "fetched_at": "2026-12-08T22:56:59.460468+00:00",
+      "fetched_at": "2026-12-09T08:59:39.603374+00:00",
       "sha256": "d23918a450979bd08d36825151acaadb4cbab9e1dc96346c254c435e423816ee",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/create-and-manage-projects"
     },
     "docs/explore-data/projects/environment-configuration/environment-views.md": {
       "bytes": 12411,
-      "fetched_at": "2026-12-08T22:56:59.974314+00:00",
+      "fetched_at": "2026-12-09T08:59:40.070880+00:00",
       "sha256": "d09ca3639f289a2cacf5d08b464edb94d094f5c6981e5b78606bbd9f8f45655d",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/environment-configuration/environment-views"
     },
     "docs/explore-data/projects/environment-configuration/files.md": {
       "bytes": 7444,
-      "fetched_at": "2026-12-08T22:57:00.490688+00:00",
+      "fetched_at": "2026-12-09T08:59:40.530244+00:00",
       "sha256": "6002f174b63e41e8620f61df6cfa058afe490d70b227c5a90dacdf1c381958c9",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/environment-configuration/files"
     },
     "docs/explore-data/projects/environment-configuration/project-kernels.md": {
       "bytes": 6222,
-      "fetched_at": "2026-12-08T22:57:00.969551+00:00",
+      "fetched_at": "2026-12-09T08:59:40.984126+00:00",
       "sha256": "08ac7bb067b4dd19bdea275a6ff192c079ed737451e7941f7510156fb78f64e7",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/environment-configuration/project-kernels"
     },
     "docs/explore-data/projects/environment-configuration/sending-emails.md": {
       "bytes": 1522,
-      "fetched_at": "2026-12-08T22:57:01.442945+00:00",
+      "fetched_at": "2026-12-09T08:59:41.439503+00:00",
       "sha256": "c451a0c1e864642e5e0fba141b157e03c94ab1e19cfa21ce018b7e293b91ad8e",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/environment-configuration/sending-emails"
     },
     "docs/explore-data/projects/environment-configuration/using-packages.md": {
       "bytes": 7076,
-      "fetched_at": "2026-12-08T22:57:01.948300+00:00",
+      "fetched_at": "2026-12-09T08:59:41.900964+00:00",
       "sha256": "0519e0809350b770b9c501d86eac651e4a0023e8d13a59ba49ec4f53dafb870c",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/environment-configuration/using-packages"
     },
     "docs/explore-data/projects/git-export.md": {
       "bytes": 8248,
-      "fetched_at": "2026-12-08T22:57:02.499419+00:00",
+      "fetched_at": "2026-12-09T08:59:42.422829+00:00",
       "sha256": "9d611d40f467b21bdaee1d8ee3bd44a1a84e72f031c9ed2a34945468e78771d5",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/git-export"
     },
     "docs/explore-data/projects/history-and-versions.md": {
       "bytes": 1930,
-      "fetched_at": "2026-12-08T22:57:02.964243+00:00",
+      "fetched_at": "2026-12-09T08:59:42.869671+00:00",
       "sha256": "91422110b2d423d3979601972dffe746e633babd8e946c35273b9f046e0890f3",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/history-and-versions"
     },
     "docs/explore-data/projects/import-export.md": {
       "bytes": 4431,
-      "fetched_at": "2026-12-08T22:57:03.437451+00:00",
+      "fetched_at": "2026-12-09T08:59:43.322405+00:00",
       "sha256": "12fa2b85290600d4f96d1be0b1b933effcd8b6e7eb757af8016aa129d4e29322",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/import-export"
     },
     "docs/explore-data/projects/project-execution/execution-model.md": {
       "bytes": 4270,
-      "fetched_at": "2026-12-08T22:57:03.935538+00:00",
+      "fetched_at": "2026-12-09T08:59:43.781085+00:00",
       "sha256": "731495b1b187ebdc16b163a30580d79d5d7018605219bd4affc200681d3e90d5",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/project-execution/execution-model"
     },
     "docs/explore-data/projects/project-execution/graph-view.md": {
       "bytes": 1565,
-      "fetched_at": "2026-12-08T22:57:04.420844+00:00",
+      "fetched_at": "2026-12-09T08:59:44.236294+00:00",
       "sha256": "9774a2ca5af622c0ed7ec296b7d420261809a8a017db17ea906ff963fa7716c8",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/project-execution/graph-view"
     },
     "docs/explore-data/projects/project-execution/run-modes-and-cell-staleness.md": {
       "bytes": 1296,
-      "fetched_at": "2026-12-08T22:57:04.896902+00:00",
+      "fetched_at": "2026-12-09T08:59:44.690428+00:00",
       "sha256": "50179606c1926fdf6b72847e813132f45aa9c578860a79626ccf988d979975ba",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/project-execution/run-modes-and-cell-staleness"
     },
     "docs/explore-data/projects/project-execution/run-stats.md": {
       "bytes": 2660,
-      "fetched_at": "2026-12-08T22:57:05.380550+00:00",
+      "fetched_at": "2026-12-09T08:59:45.146109+00:00",
       "sha256": "1de0787979ede98fd4506b0f649634c3dc31a22adf22bc83983726f964b4ba0f",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/project-execution/run-stats"
     },
     "docs/explore-data/projects/projects-introduction.md": {
       "bytes": 11234,
-      "fetched_at": "2026-12-08T22:57:05.937678+00:00",
+      "fetched_at": "2026-12-09T08:59:45.629323+00:00",
       "sha256": "e84391876b7e16c70c23f7be4d4cc7f8d899e1624842e94b8fabb2c363646bda",
       "source_url": "https://learn.hex.tech/docs/explore-data/projects/projects-introduction"
     },
     "docs/explore-data/tasks.md": {
       "bytes": 10009,
-      "fetched_at": "2026-12-08T22:57:06.421289+00:00",
+      "fetched_at": "2026-12-09T08:59:46.083225+00:00",
       "sha256": "03da7a2a53e74fd668497fb16212bfb5e4deabac15903921bbd9af10a4c56dd9",
       "source_url": "https://learn.hex.tech/docs/explore-data/tasks"
     },
     "docs/explore-data/threads.md": {
       "bytes": 21180,
-      "fetched_at": "2026-12-08T22:57:06.980152+00:00",
+      "fetched_at": "2026-12-09T08:59:46.545254+00:00",
       "sha256": "1d86baa2bb0d62d5d7f8ffda3871f807154220a4cc35c54c76877d2ceb34c2b7",
       "source_url": "https://learn.hex.tech/docs/explore-data/threads"
     },
     "docs/find-and-organize-content.md": {
       "bytes": 998,
-      "fetched_at": "2026-12-08T22:57:07.443550+00:00",
+      "fetched_at": "2026-12-09T08:59:46.991752+00:00",
       "sha256": "5c6e30ba0bd4e5a4d3b2b8cd3e7987f071590abe60c859433156db9060a80f15",
       "source_url": "https://learn.hex.tech/docs/find-and-organize-content"
     },
     "docs/getting-started.md": {
       "bytes": 1184,
-      "fetched_at": "2026-12-08T22:57:07.913055+00:00",
+      "fetched_at": "2026-12-09T08:59:47.437397+00:00",
       "sha256": "bc84aa0b94fc845f07a1d5d3b4cbfe0ae19b223b91ee3177da22a146d1c7d47e",
       "source_url": "https://learn.hex.tech/docs/getting-started"
     },
     "docs/getting-started/ai-overview.md": {
       "bytes": 6052,
-      "fetched_at": "2026-12-08T22:57:08.393541+00:00",
+      "fetched_at": "2026-12-09T08:59:47.904822+00:00",
       "sha256": "7436e49611780aa3922f1317b8130efefa0f4507b6e7612c7e74f11b42fda74d",
       "source_url": "https://learn.hex.tech/docs/getting-started/ai-overview"
     },
     "docs/getting-started/connect-your-data.md": {
       "bytes": 1072,
-      "fetched_at": "2026-12-08T22:57:08.867710+00:00",
+      "fetched_at": "2026-12-09T08:59:48.350281+00:00",
       "sha256": "3367ccfc4008dae51eda02962ecd1025a01fa50cca432f05ff93f8e2d86c610d",
       "source_url": "https://learn.hex.tech/docs/getting-started/connect-your-data"
     },
     "docs/getting-started/create-your-first-project.md": {
       "bytes": 1730,
-      "fetched_at": "2026-12-08T22:57:09.338405+00:00",
+      "fetched_at": "2026-12-09T08:59:48.827774+00:00",
       "sha256": "5978acb381ab162913a5b07ff6008f9eb81604a5c18bbe1d3019c03ef8bd1a49",
       "source_url": "https://learn.hex.tech/docs/getting-started/create-your-first-project"
     },
     "docs/getting-started/develop-your-notebook.md": {
       "bytes": 3854,
-      "fetched_at": "2026-12-08T22:57:09.818917+00:00",
+      "fetched_at": "2026-12-09T08:59:49.275383+00:00",
       "sha256": "c20b3591b519992f765da54f353644cafb2f1e193dda08f52a4c33b230f37dd7",
       "source_url": "https://learn.hex.tech/docs/getting-started/develop-your-notebook"
     },
     "docs/getting-started/get-help-from-hex-support.md": {
       "bytes": 7146,
-      "fetched_at": "2026-12-08T22:57:10.299084+00:00",
+      "fetched_at": "2026-12-09T08:59:49.742218+00:00",
       "sha256": "917398edeeb35bf6755b2cad080cc1524f46ebd11d269344dd716b36172567fb",
       "source_url": "https://learn.hex.tech/docs/getting-started/get-help-from-hex-support"
     },
     "docs/getting-started/share-your-work.md": {
       "bytes": 2954,
-      "fetched_at": "2026-12-08T22:57:10.776308+00:00",
+      "fetched_at": "2026-12-09T08:59:50.194822+00:00",
       "sha256": "216161fc4e56d4e480402aeacd8bf233cb21dca8e90bf0a3bb6262426b5a9b27",
       "source_url": "https://learn.hex.tech/docs/getting-started/share-your-work"
     },
     "docs/hex-4-0.md": {
       "bytes": 351,
-      "fetched_at": "2026-12-08T22:57:11.242341+00:00",
+      "fetched_at": "2026-12-09T08:59:50.637996+00:00",
       "sha256": "e16072fe39bdcecdca334877d0244335cd4053cafc12bac09fb211068664c339",
       "source_url": "https://learn.hex.tech/docs/hex-4-0"
     },
     "docs/hex-4-0/beta-roadmap.md": {
-      "bytes": 2710,
-      "fetched_at": "2026-12-08T22:57:11.729246+00:00",
-      "sha256": "7848c8dc38ac4df2c9babec5c177b1de33319ebb071b3f7c8987791f6a65efd5",
+      "bytes": 2816,
+      "fetched_at": "2026-12-09T08:59:51.098022+00:00",
+      "sha256": "730aa63acba751731aca404087e41ba27d9e9aa187bad42cfcef383d1d1474ea",
       "source_url": "https://learn.hex.tech/docs/hex-4-0/beta-roadmap"
     },
     "docs/hex-4-0/knowledge-engine.md": {
       "bytes": 13131,
-      "fetched_at": "2026-12-08T22:57:12.220998+00:00",
+      "fetched_at": "2026-12-09T08:59:51.578666+00:00",
       "sha256": "2eb4fe38421407825e22eb2540e3bb9109f8dd44bac1576e7556597056d2bfa6",
       "source_url": "https://learn.hex.tech/docs/hex-4-0/knowledge-engine"
     },
     "docs/hex-4-0/semantic-models-in-hex-4-0.md": {
       "bytes": 11772,
-      "fetched_at": "2026-12-08T22:57:12.774621+00:00",
+      "fetched_at": "2026-12-09T08:59:52.085355+00:00",
       "sha256": "7b780202c911b8f842c088c840a412f716a7da50e0a8b0b8dea3446a5838f845",
       "source_url": "https://learn.hex.tech/docs/hex-4-0/semantic-models-in-hex-4-0"
     },
     "docs/hex-4-0/what-is-hex-4-0.md": {
       "bytes": 11834,
-      "fetched_at": "2026-12-08T22:57:13.273964+00:00",
+      "fetched_at": "2026-12-09T08:59:52.579246+00:00",
       "sha256": "6d806633b8d34258ece892c3a95495e9a200e56e7792edf99a3bb500add2c913",
       "source_url": "https://learn.hex.tech/docs/hex-4-0/what-is-hex-4-0"
     },
     "docs/legal.md": {
       "bytes": 163,
-      "fetched_at": "2026-12-08T22:57:13.750703+00:00",
+      "fetched_at": "2026-12-09T08:59:53.039233+00:00",
       "sha256": "6c172db2658efef0f46e8ec1a6468346187119d17ac1d09f49429dd278045e53",
       "source_url": "https://learn.hex.tech/docs/legal"
     },
     "docs/legal/aup.md": {
       "bytes": 13365,
-      "fetched_at": "2026-12-08T22:57:14.223009+00:00",
+      "fetched_at": "2026-12-09T08:59:53.499960+00:00",
       "sha256": "56b6f4055ce215b6c0b8747c7f4eeb4f108f53c5683e2d9dcd4cb817c81ab6aa",
       "source_url": "https://learn.hex.tech/docs/legal/aup"
     },
     "docs/legal/dpa.md": {
       "bytes": 57979,
-      "fetched_at": "2026-12-08T22:57:14.738322+00:00",
+      "fetched_at": "2026-12-09T08:59:53.993671+00:00",
       "sha256": "af376198d0a54bd237a369a479fbef63b57c7581315d0844d3966358744e6a04",
       "source_url": "https://learn.hex.tech/docs/legal/dpa"
     },
     "docs/legal/hex-service-agreement-2024-05-13.md": {
       "bytes": 48088,
-      "fetched_at": "2026-12-08T22:57:15.829013+00:00",
+      "fetched_at": "2026-12-09T08:59:54.923163+00:00",
       "sha256": "407052e59e8a02506f9eec2c25df145a8d1018289e8d723a9a61bb27d5a62949",
       "source_url": "https://learn.hex.tech/docs/legal/hex-service-agreement-2024-05-13"
     },
     "docs/legal/hex-service-agreement-2025-02-25.md": {
       "bytes": 54112,
-      "fetched_at": "2026-12-08T22:57:16.384841+00:00",
+      "fetched_at": "2026-12-09T08:59:55.392099+00:00",
       "sha256": "eae6bcca0b8742d9b35289c7bab15fb8c2bd1ec612f886542fe9cdbc28683093",
       "source_url": "https://learn.hex.tech/docs/legal/hex-service-agreement-2025-02-25"
     },
     "docs/legal/hex-service-agreement.md": {
       "bytes": 59493,
-      "fetched_at": "2026-12-08T22:57:15.339734+00:00",
+      "fetched_at": "2026-12-09T08:59:54.459288+00:00",
       "sha256": "0fca2a494872242e7ec3303d333806e494971ec0cad41f4ee99fc5f31a8f7189",
       "source_url": "https://learn.hex.tech/docs/legal/hex-service-agreement"
     },
     "docs/legal/privacy.md": {
       "bytes": 25043,
-      "fetched_at": "2026-12-08T22:57:16.866513+00:00",
+      "fetched_at": "2026-12-09T08:59:55.865861+00:00",
       "sha256": "0eea41d2d42f2268827e3886971ea9dac8cde0d6aa6cab820c4e541452a3329a",
       "source_url": "https://learn.hex.tech/docs/legal/privacy"
     },
     "docs/legal/security-addendum.md": {
       "bytes": 20123,
-      "fetched_at": "2026-12-08T22:57:17.362494+00:00",
+      "fetched_at": "2026-12-09T08:59:56.334595+00:00",
       "sha256": "b9f11856f7c2e3f18fbc87a7a92fdff60714a1f55eb085acbd2b2f95dbff1534",
       "source_url": "https://learn.hex.tech/docs/legal/security-addendum"
     },
     "docs/legal/subprocessors.md": {
       "bytes": 4296,
-      "fetched_at": "2026-12-08T22:57:17.849227+00:00",
+      "fetched_at": "2026-12-09T08:59:56.779245+00:00",
       "sha256": "7c9962713cf6210c5a1a299d80319c77471cff3af88aede10ffb36a3f3eb8dd9",
       "source_url": "https://learn.hex.tech/docs/legal/subprocessors"
     },
     "docs/legal/supplier-security-addendum.md": {
       "bytes": 16898,
-      "fetched_at": "2026-12-08T22:57:18.330929+00:00",
+      "fetched_at": "2026-12-09T08:59:57.249416+00:00",
       "sha256": "13c89d1c8697493df07843cc54ceffae0c59bcf791c0649d551f2db8594b465a",
       "source_url": "https://learn.hex.tech/docs/legal/supplier-security-addendum"
     },
     "docs/legal/terms-and-conditions-2020-03-27.md": {
       "bytes": 40945,
-      "fetched_at": "2026-12-08T22:57:19.325300+00:00",
+      "fetched_at": "2026-12-09T08:59:58.176094+00:00",
       "sha256": "14c93f99f05283f5c31d0e96d3fd0d1b3b9c2ba412c39c4bf5fcc9e4e2371c2e",
       "source_url": "https://learn.hex.tech/docs/legal/terms-and-conditions-2020-03-27"
     },
     "docs/legal/terms-and-conditions.md": {
       "bytes": 935,
-      "fetched_at": "2026-12-08T22:57:18.829748+00:00",
+      "fetched_at": "2026-12-09T08:59:57.710587+00:00",
       "sha256": "6a2951b43e4949f15f8555bc72981a464d48e907b109a4c33d65eae40a298e98",
       "source_url": "https://learn.hex.tech/docs/legal/terms-and-conditions"
     },
     "docs/legal/tos.md": {
       "bytes": 52631,
-      "fetched_at": "2026-12-08T22:57:19.823119+00:00",
+      "fetched_at": "2026-12-09T08:59:58.642096+00:00",
       "sha256": "952116a0432907dd5b96d02062a8d40b1f6d31d0414ae96e7778dec57f932c07",
       "source_url": "https://learn.hex.tech/docs/legal/tos"
     },
     "docs/legal/website-terms-of-use.md": {
       "bytes": 30948,
-      "fetched_at": "2026-12-08T22:57:20.304345+00:00",
+      "fetched_at": "2026-12-09T08:59:59.103911+00:00",
       "sha256": "dfc26ddb3206d39fea973276a455f7b934200e7b37644fe3f5e7f390088bcfda",
       "source_url": "https://learn.hex.tech/docs/legal/website-terms-of-use"
     },
     "docs/migrate-to-hex.md": {
       "bytes": 2110,
-      "fetched_at": "2026-12-08T22:57:20.782359+00:00",
+      "fetched_at": "2026-12-09T08:59:59.554716+00:00",
       "sha256": "ec3b8d84daa899d88129c47af4383b6ce6a6550611eef531a623dac0efed99a9",
       "source_url": "https://learn.hex.tech/docs/migrate-to-hex"
     },
     "docs/migrate-to-hex/migrate-from-looker.md": {
       "bytes": 9421,
-      "fetched_at": "2026-12-08T22:57:21.305770+00:00",
+      "fetched_at": "2026-12-09T09:00:00.030473+00:00",
       "sha256": "a3659180f868769e8269773a725c540bdd045088f1eff0a75d81cd7096784642",
       "source_url": "https://learn.hex.tech/docs/migrate-to-hex/migrate-from-looker"
     },
     "docs/migrate-to-hex/migrate-from-tableau.md": {
       "bytes": 8043,
-      "fetched_at": "2026-12-08T22:57:21.791995+00:00",
+      "fetched_at": "2026-12-09T09:00:00.501596+00:00",
       "sha256": "f4a58803054d35f644fb93d280976d86bb7caa4087b1973d847b9c34b93f7d64",
       "source_url": "https://learn.hex.tech/docs/migrate-to-hex/migrate-from-tableau"
     },
     "docs/organize-content/archive.md": {
       "bytes": 4621,
-      "fetched_at": "2026-12-08T22:57:22.275677+00:00",
+      "fetched_at": "2026-12-09T09:00:00.957524+00:00",
       "sha256": "2f83d09625a4c55c03fb9a31c83bc7761c2c8be3859ad8c963c2f453445c88ea",
       "source_url": "https://learn.hex.tech/docs/organize-content/archive"
     },
     "docs/organize-content/collections.md": {
       "bytes": 7161,
-      "fetched_at": "2026-12-08T22:57:22.756919+00:00",
+      "fetched_at": "2026-12-09T09:00:01.415949+00:00",
       "sha256": "ec8a14c1c19f149ba3c274007d4ae3cf4d53cc898bb6b400b80524569bf18644",
       "source_url": "https://learn.hex.tech/docs/organize-content/collections"
     },
     "docs/organize-content/collections/migrate-a-collection-to-a-folder.md": {
       "bytes": 10893,
-      "fetched_at": "2026-12-08T22:57:23.252340+00:00",
+      "fetched_at": "2026-12-09T09:00:01.880091+00:00",
       "sha256": "706bb98cb872c89e0892641b1e8cb60e2080de2b518b60a2f429f209752c3da2",
       "source_url": "https://learn.hex.tech/docs/organize-content/collections/migrate-a-collection-to-a-folder"
     },
     "docs/organize-content/folders.md": {
       "bytes": 8032,
-      "fetched_at": "2026-12-08T22:57:23.759811+00:00",
+      "fetched_at": "2026-12-09T09:00:02.398360+00:00",
       "sha256": "5879a3f7917f8b4c0d2459439246b5c9ebdad65f2b356196334bdc84400cedfd",
       "source_url": "https://learn.hex.tech/docs/organize-content/folders"
     },
     "docs/organize-content/organize-projects.md": {
       "bytes": 3313,
-      "fetched_at": "2026-12-08T22:57:24.250165+00:00",
+      "fetched_at": "2026-12-09T09:00:02.870707+00:00",
       "sha256": "e06e794f101281b56474c1cc7227ab1ef2025a72b9869826cca9e258abfc3c99",
       "source_url": "https://learn.hex.tech/docs/organize-content/organize-projects"
     },
     "docs/organize-content/project-owners.md": {
       "bytes": 1737,
-      "fetched_at": "2026-12-08T22:57:24.731920+00:00",
+      "fetched_at": "2026-12-09T09:00:03.327628+00:00",
       "sha256": "afc190284b34cbc4b2328e679d8f8c5a423fffeeefb0ec5124204fef5fba078b",
       "source_url": "https://learn.hex.tech/docs/organize-content/project-owners"
     },
     "docs/organize-content/statuses-categories.md": {
       "bytes": 8077,
-      "fetched_at": "2026-12-08T22:57:25.211157+00:00",
+      "fetched_at": "2026-12-09T09:00:03.786817+00:00",
       "sha256": "83f2c60d3396e0d176d0d4e9928cc8e7b6c20224a0f6344532c339ba0e143420",
       "source_url": "https://learn.hex.tech/docs/organize-content/statuses-categories"
     },
     "docs/organize-content/workspace-search.md": {
       "bytes": 2470,
-      "fetched_at": "2026-12-08T22:57:25.693133+00:00",
+      "fetched_at": "2026-12-09T09:00:04.244125+00:00",
       "sha256": "d752976a96b47c13620b9d7a04194b80cb2d8dd53d7ae3f93c2a4a4a12ccc44e",
       "source_url": "https://learn.hex.tech/docs/organize-content/workspace-search"
     },
     "docs/settings-and-administration.md": {
       "bytes": 674,
-      "fetched_at": "2026-12-08T22:57:26.167761+00:00",
+      "fetched_at": "2026-12-09T09:00:04.773684+00:00",
       "sha256": "a81d9a2f4b11a1540e6692e042d0ab8739d9f2b5795d4c08744aa17d760cb59e",
       "source_url": "https://learn.hex.tech/docs/settings-and-administration"
     },
     "docs/share-and-collaborate.md": {
       "bytes": 687,
-      "fetched_at": "2026-12-08T22:57:26.638873+00:00",
+      "fetched_at": "2026-12-09T09:00:05.259704+00:00",
       "sha256": "ebcae3e29163b0e2218fa4faf18b1cdcc42588a0279ae64aadd65a01c116ed73",
       "source_url": "https://learn.hex.tech/docs/share-and-collaborate"
     },
     "docs/share-insights.md": {
       "bytes": 643,
-      "fetched_at": "2026-12-08T22:57:27.107895+00:00",
+      "fetched_at": "2026-12-09T09:00:05.720063+00:00",
       "sha256": "827c5431f2740828c983de508995b38599528b045dbda3b2de8ba57d2f95a4b6",
       "source_url": "https://learn.hex.tech/docs/share-insights"
     },
     "docs/share-insights/app-notifications.md": {
       "bytes": 8375,
-      "fetched_at": "2026-12-08T22:57:27.610671+00:00",
+      "fetched_at": "2026-12-09T09:00:06.221251+00:00",
       "sha256": "29ac52ffc91e4e65e114441ea2e80c6cfac71f573e8b593f962a65871007e89a",
       "source_url": "https://learn.hex.tech/docs/share-insights/app-notifications"
     },
     "docs/share-insights/apps/app-builder.md": {
       "bytes": 9300,
-      "fetched_at": "2026-12-08T22:57:28.105998+00:00",
+      "fetched_at": "2026-12-09T09:00:06.678343+00:00",
       "sha256": "577c5eeee843451503d9c8cbeb0fee9dbaf0a267fd21b496bc704d8febeadcce",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/app-builder"
     },
     "docs/share-insights/apps/app-run-settings.md": {
       "bytes": 7618,
-      "fetched_at": "2026-12-08T22:57:28.634292+00:00",
+      "fetched_at": "2026-12-09T09:00:07.142898+00:00",
       "sha256": "a00d7b6d835cef618506e4ab61daf43aa63540da73af6904d89707bcf50617f4",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/app-run-settings"
     },
     "docs/share-insights/apps/app-view-stats.md": {
       "bytes": 1185,
-      "fetched_at": "2026-12-08T22:57:29.102508+00:00",
+      "fetched_at": "2026-12-09T09:00:07.587552+00:00",
       "sha256": "5873b8c1034403ad1fcdb4832938abcb6e90957174fce78ac0e34ff4d8d3cc0f",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/app-view-stats"
     },
     "docs/share-insights/apps/apps-introduction.md": {
       "bytes": 2966,
-      "fetched_at": "2026-12-08T22:57:29.574255+00:00",
+      "fetched_at": "2026-12-09T09:00:08.038509+00:00",
       "sha256": "2b6af1955e1cc511d404f7530e4416188a90525324200abb723d850039e2da4f",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/apps-introduction"
     },
     "docs/share-insights/apps/debug-apps.md": {
       "bytes": 1441,
-      "fetched_at": "2026-12-08T22:57:30.042402+00:00",
+      "fetched_at": "2026-12-09T09:00:08.519626+00:00",
       "sha256": "d83e313ff19a58d07cd07334940aca30231372be88fd787db7476671112ed7f9",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/debug-apps"
     },
     "docs/share-insights/apps/export-as-pdf.md": {
       "bytes": 1552,
-      "fetched_at": "2026-12-08T22:57:30.510800+00:00",
+      "fetched_at": "2026-12-09T09:00:08.967684+00:00",
       "sha256": "e42241470792e384e0e853f183c0cc2f4dd25818506b646dcc7a4ef47a4fa500",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/export-as-pdf"
     },
     "docs/share-insights/apps/generative-apps.md": {
       "bytes": 19227,
-      "fetched_at": "2026-12-08T22:57:31.016364+00:00",
+      "fetched_at": "2026-12-09T09:00:09.442083+00:00",
       "sha256": "ccc749bb8f661c0445edec73eb860da9d852a776d1503d16b6fc94990a490ddc",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/generative-apps"
     },
     "docs/share-insights/apps/package-specific-rendering-details.md": {
       "bytes": 1427,
-      "fetched_at": "2026-12-08T22:57:31.483734+00:00",
+      "fetched_at": "2026-12-09T09:00:09.889136+00:00",
       "sha256": "7ac4cfefe1ec013bc1a0df9be7f568b4a4b10076a7ff450a08807f0bae1c8a0d",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/package-specific-rendering-details"
     },
     "docs/share-insights/apps/project-filters.md": {
       "bytes": 3331,
-      "fetched_at": "2026-12-08T22:57:31.972677+00:00",
+      "fetched_at": "2026-12-09T09:00:10.385108+00:00",
       "sha256": "9c4e08e5bdd1a77d6cd359d54790624f4d99544834da5f81c77391a67b278356",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/project-filters"
     },
     "docs/share-insights/apps/publish-and-share-apps.md": {
       "bytes": 10767,
-      "fetched_at": "2026-12-08T22:57:32.483977+00:00",
+      "fetched_at": "2026-12-09T09:00:10.899151+00:00",
       "sha256": "67e713c1da7d768b8412eef91345dd08660dbc05168a76d8abe8fcd94b4a60f0",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/publish-and-share-apps"
     },
     "docs/share-insights/apps/running-apps.md": {
       "bytes": 8373,
-      "fetched_at": "2026-12-08T22:57:32.982259+00:00",
+      "fetched_at": "2026-12-09T09:00:11.361319+00:00",
       "sha256": "6525e0ebb651f0136c98448ecbadea608e35d6199f539716f606b1b398c8e50a",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/running-apps"
     },
     "docs/share-insights/apps/saved-views.md": {
       "bytes": 4448,
-      "fetched_at": "2026-12-08T22:57:33.470177+00:00",
+      "fetched_at": "2026-12-09T09:00:11.816646+00:00",
       "sha256": "05b48ed31b552eb4d7caa8bda3ca5b0984839621b798ffb692816f9b87b3e428",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/saved-views"
     },
     "docs/share-insights/apps/snapshots.md": {
       "bytes": 1960,
-      "fetched_at": "2026-12-08T22:57:33.943419+00:00",
+      "fetched_at": "2026-12-09T09:00:12.274120+00:00",
       "sha256": "55e9d4b17066815d1825c1cf1df5c5e6b053ad5e886abb883ef14eaa25779c8e",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/snapshots"
     },
     "docs/share-insights/apps/tv-mode.md": {
       "bytes": 1712,
-      "fetched_at": "2026-12-08T22:57:34.411969+00:00",
+      "fetched_at": "2026-12-09T09:00:12.725753+00:00",
       "sha256": "d46a09131f16ce4ac5e04f044370abe0bcba8bf6f6f77dafd2a60686b8ddd642",
       "source_url": "https://learn.hex.tech/docs/share-insights/apps/tv-mode"
     },
     "docs/share-insights/embedding/embedding-introduction.md": {
       "bytes": 2371,
-      "fetched_at": "2026-12-08T22:57:34.884647+00:00",
+      "fetched_at": "2026-12-09T09:00:13.174580+00:00",
       "sha256": "cfefa5b0cf22380bc3e14592453c353b11bb2cf40e738473b1f80e2a54b491ea",
       "source_url": "https://learn.hex.tech/docs/share-insights/embedding/embedding-introduction"
     },
     "docs/share-insights/embedding/public-and-private-embedding.md": {
       "bytes": 6076,
-      "fetched_at": "2026-12-08T22:57:35.376515+00:00",
+      "fetched_at": "2026-12-09T09:00:13.630524+00:00",
       "sha256": "da9ae3ee0cc7452a1531e1bb0fee6503cbb1ef57568427ca9bbc3bb3245bc3cd",
       "source_url": "https://learn.hex.tech/docs/share-insights/embedding/public-and-private-embedding"
     },
     "docs/share-insights/embedding/signed-embedding.md": {
       "bytes": 23161,
-      "fetched_at": "2026-12-08T22:57:36.144187+00:00",
+      "fetched_at": "2026-12-09T09:00:14.141169+00:00",
       "sha256": "f34eb6f15d551f09d9dc498031498acd2a46325ec39846abdbc447da523b3110",
       "source_url": "https://learn.hex.tech/docs/share-insights/embedding/signed-embedding"
     },
     "docs/share-insights/explore.md": {
       "bytes": 20973,
-      "fetched_at": "2026-12-08T22:57:36.646961+00:00",
+      "fetched_at": "2026-12-09T09:00:14.640058+00:00",
       "sha256": "328920c46eb65d908ad9d9321c19ce49c836ef2af450d06484ef76eb06435b10",
       "source_url": "https://learn.hex.tech/docs/share-insights/explore"
     },
     "docs/share-insights/hex-agent-in-slack.md": {
       "bytes": 7483,
-      "fetched_at": "2026-12-08T22:57:37.189422+00:00",
+      "fetched_at": "2026-12-09T09:00:15.164263+00:00",
       "sha256": "16d00049225b12dc2425b22f2babb1406b28aabdf263e56fbc1330990a46af10",
       "source_url": "https://learn.hex.tech/docs/share-insights/hex-agent-in-slack"
     },
     "docs/share-insights/scheduled-runs.md": {
       "bytes": 10299,
-      "fetched_at": "2026-12-08T22:57:37.682038+00:00",
+      "fetched_at": "2026-12-09T09:00:15.637524+00:00",
       "sha256": "b57a657262a2a7bf66f5c03d0ccdbdc13e6bddc15601b300a017f184b26a176f",
       "source_url": "https://learn.hex.tech/docs/share-insights/scheduled-runs"
     },
     "docs/trust.md": {
       "bytes": 211,
-      "fetched_at": "2026-12-08T22:57:38.185959+00:00",
+      "fetched_at": "2026-12-09T09:00:16.132445+00:00",
       "sha256": "8c45449a7cfb158e5b3d1fd37ae3c95af32044c4ecbac2e6e1dca0c51ea10d6a",
       "source_url": "https://learn.hex.tech/docs/trust"
     },
     "docs/trust/ai-data-privacy.md": {
       "bytes": 16063,
-      "fetched_at": "2026-12-08T22:57:38.771474+00:00",
+      "fetched_at": "2026-12-09T09:00:16.634957+00:00",
       "sha256": "b101e6962640f38b3201c851619515f1a837a649fa4a346e70fed49e99121445",
       "source_url": "https://learn.hex.tech/docs/trust/ai-data-privacy"
     },
     "docs/trust/data-privacy-and-usage-faq.md": {
       "bytes": 13534,
-      "fetched_at": "2026-12-08T22:57:39.264891+00:00",
+      "fetched_at": "2026-12-09T09:00:17.164854+00:00",
       "sha256": "22f65a5b9617f9b17f407391e54867496c337779417bb63633b2beeb482881dc",
       "source_url": "https://learn.hex.tech/docs/trust/data-privacy-and-usage-faq"
     },
     "index.md": {
       "bytes": 6457,
-      "fetched_at": "2026-12-08T22:54:40.998551+00:00",
+      "fetched_at": "2026-12-09T08:57:29.243293+00:00",
       "sha256": "2daafff7274b7c0c622644fafd5247b9a2d1ebb2ec23a0715154a00519eb74c6",
       "source_url": "https://learn.hex.tech/"
     },
     "search.md": {
       "bytes": 100,
-      "fetched_at": "2026-12-08T22:57:39.780085+00:00",
+      "fetched_at": "2026-12-09T09:00:17.614307+00:00",
       "sha256": "3876d26623ce468092833c54d97e5391473ab4713961fb6d3f607105dd2874b6",
       "source_url": "https://learn.hex.tech/search"
     },
     "tutorials.md": {
       "bytes": 2174,
-      "fetched_at": "2026-12-08T22:57:40.263349+00:00",
+      "fetched_at": "2026-12-09T09:00:18.068283+00:00",
       "sha256": "80891dedb32a8d676d24637d58496ff2b348c075cc2f471847cdb3bccea35463",
       "source_url": "https://learn.hex.tech/tutorials"
     },
     "tutorials/admin-portal/admin-api-user-groups.md": {
       "bytes": 10800,
-      "fetched_at": "2026-12-08T22:57:40.877339+00:00",
+      "fetched_at": "2026-12-09T09:00:18.633219+00:00",
       "sha256": "5e85adca6d1eb5dc39c13b3e7e97a645cd279c427b7ee67f51fe706599d9eab9",
       "source_url": "https://learn.hex.tech/tutorials/admin-portal/admin-api-user-groups"
     },
     "tutorials/admin-portal/hex-at-org.md": {
       "bytes": 819,
-      "fetched_at": "2026-12-08T22:57:41.337603+00:00",
+      "fetched_at": "2026-12-09T09:00:19.079991+00:00",
       "sha256": "8a93cb2d5059287bb41b1ba35c567977b6eaa02129d013d2ca570ce1326e9785",
       "source_url": "https://learn.hex.tech/tutorials/admin-portal/hex-at-org"
     },
     "tutorials/admin-portal/workspace-setup.md": {
       "bytes": 11938,
-      "fetched_at": "2026-12-08T22:57:41.822987+00:00",
+      "fetched_at": "2026-12-09T09:00:19.543938+00:00",
       "sha256": "5e5f52015ab2bef09fce5514570dadd6da06f117e634eee21c6b2c30d8b06acb",
       "source_url": "https://learn.hex.tech/tutorials/admin-portal/workspace-setup"
     },
     "tutorials/admin-resource-portal.md": {
       "bytes": 436,
-      "fetched_at": "2026-12-08T22:57:42.288389+00:00",
+      "fetched_at": "2026-12-09T09:00:19.993189+00:00",
       "sha256": "29c64ec9a805143fe759c4bc3d4221a572bfbdc8ee74f2f3d1b4219f2cdad907",
       "source_url": "https://learn.hex.tech/tutorials/admin-resource-portal"
     },
     "tutorials/ai-best-practices.md": {
       "bytes": 1656,
-      "fetched_at": "2026-12-08T22:57:42.756985+00:00",
+      "fetched_at": "2026-12-09T09:00:20.448847+00:00",
       "sha256": "4af7a8ac29215fde73a9488bb0d7550645d19c8ad4aae200389e24ec1d93f062",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices"
     },
     "tutorials/ai-best-practices/generative-app-examples.md": {
       "bytes": 3322,
-      "fetched_at": "2026-12-08T22:57:43.237725+00:00",
+      "fetched_at": "2026-12-09T09:00:20.916992+00:00",
       "sha256": "26d80caa8e91f2e7d832ce7d300bcc53c0c98009047eb0f3086f9c4c8e1949ca",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/generative-app-examples"
     },
     "tutorials/ai-best-practices/model-picker-best-practices.md": {
       "bytes": 8319,
-      "fetched_at": "2026-12-08T22:57:43.716716+00:00",
+      "fetched_at": "2026-12-09T09:00:21.371534+00:00",
       "sha256": "a13e7bf97b8f43902f9247c1da0e2f48d544f42b863e7527bbef7a3b51e097f5",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/model-picker-best-practices"
     },
     "tutorials/ai-best-practices/notebook-agent-best-practices.md": {
       "bytes": 15645,
-      "fetched_at": "2026-12-08T22:57:44.251934+00:00",
+      "fetched_at": "2026-12-09T09:00:21.837758+00:00",
       "sha256": "51c9d2df641264b48dd204b2a1fc175918d9175fb6f3f671991d19a622d7f8ff",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/notebook-agent-best-practices"
     },
     "tutorials/ai-best-practices/optimizing-data-connections-for-agents.md": {
       "bytes": 10473,
-      "fetched_at": "2026-12-08T22:57:44.728051+00:00",
+      "fetched_at": "2026-12-09T09:00:22.300562+00:00",
       "sha256": "5c2e7f892b2e29c06712ee41e8ff21d1d88eee98514ae76c1b9335d8a14a21ab",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/optimizing-data-connections-for-agents"
     },
     "tutorials/ai-best-practices/setup-for-ai-agents.md": {
       "bytes": 8020,
-      "fetched_at": "2026-12-08T22:57:45.203082+00:00",
+      "fetched_at": "2026-12-09T09:00:22.755197+00:00",
       "sha256": "e0424cc8758735a5141bcb9c75a09a60d1abc3df997f222f2cdd1d49150ccaad",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/setup-for-ai-agents"
     },
     "tutorials/ai-best-practices/tasks-cookbook.md": {
       "bytes": 13923,
-      "fetched_at": "2026-12-08T22:57:45.697066+00:00",
+      "fetched_at": "2026-12-09T09:00:23.213924+00:00",
       "sha256": "5a5c45de70b66ac52b7ef47f180cb2b1a36fc509b639baa38b8fe77d446b6a10",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/tasks-cookbook"
     },
     "tutorials/ai-best-practices/threads-best-practices.md": {
       "bytes": 13766,
-      "fetched_at": "2026-12-08T22:57:46.178990+00:00",
+      "fetched_at": "2026-12-09T09:00:23.714121+00:00",
       "sha256": "e2ec94c1c13fa04caf248321ae365c639f3b22bb57678e846f8e3f95cc95b729",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/threads-best-practices"
     },
     "tutorials/ai-best-practices/workspace-context-best-practices.md": {
       "bytes": 37993,
-      "fetched_at": "2026-12-08T22:57:46.895295+00:00",
+      "fetched_at": "2026-12-09T09:00:24.318212+00:00",
       "sha256": "e42eae210ec6e37e19f1526497df1bd49ad3cff606937dfade405e6a8aa3ac12",
       "source_url": "https://learn.hex.tech/tutorials/ai-best-practices/workspace-context-best-practices"
     },
     "tutorials/category/hex-foundations.md": {
       "bytes": 6811,
-      "fetched_at": "2026-12-08T22:57:47.405354+00:00",
+      "fetched_at": "2026-12-09T09:00:24.790645+00:00",
       "sha256": "670e0085b19d39e9f190a1b821765489e1ad5df903c33474b0c9b1ed495f7378",
       "source_url": "https://learn.hex.tech/tutorials/category/hex-foundations"
     },
     "tutorials/connect-to-data.md": {
       "bytes": 1397,
-      "fetched_at": "2026-12-08T22:57:47.870281+00:00",
+      "fetched_at": "2026-12-09T09:00:25.241998+00:00",
       "sha256": "8b0f19647298c280666707b8b64e6dcc6658fe38937811f7b4e832e45db60113",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data"
     },
     "tutorials/connect-to-data/connect-to-gcs.md": {
       "bytes": 4599,
-      "fetched_at": "2026-12-08T22:57:48.364268+00:00",
+      "fetched_at": "2026-12-09T09:00:25.718314+00:00",
       "sha256": "48c1d425b1d99cd0c3d91628c90c28b0b0014d5ec07a9b0ae13705980286b9b0",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/connect-to-gcs"
     },
     "tutorials/connect-to-data/connect-to-google-sheets.md": {
       "bytes": 7568,
-      "fetched_at": "2026-12-08T22:57:48.881246+00:00",
+      "fetched_at": "2026-12-09T09:00:26.196363+00:00",
       "sha256": "1bac1673db8073b9ea79566775656a7fb035a5690cd413f6a5d4eacfd71ad4e5",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/connect-to-google-sheets"
     },
     "tutorials/connect-to-data/connect-to-s3.md": {
       "bytes": 5673,
-      "fetched_at": "2026-12-08T22:57:49.433902+00:00",
+      "fetched_at": "2026-12-09T09:00:26.687453+00:00",
       "sha256": "533c8efe65562b62d92f7cbb7944c5890557d780c4267901b399dce8cd512e62",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/connect-to-s3"
     },
     "tutorials/connect-to-data/get-your-data.md": {
       "bytes": 3624,
-      "fetched_at": "2026-12-08T22:57:49.901559+00:00",
+      "fetched_at": "2026-12-09T09:00:27.176209+00:00",
       "sha256": "08adc5e4b99d200469b16a0730f29efeb17e7dbe43bd1bd4b5061d5ab300094f",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/get-your-data"
     },
     "tutorials/connect-to-data/merging-data-sources.md": {
       "bytes": 3608,
-      "fetched_at": "2026-12-08T22:57:50.368645+00:00",
+      "fetched_at": "2026-12-09T09:00:27.627223+00:00",
       "sha256": "a8e72c6d350738697b2ab33d1525979075050cb3fc435a6b0982da0f83bfeab8",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/merging-data-sources"
     },
     "tutorials/connect-to-data/parameterize-sql.md": {
       "bytes": 6619,
-      "fetched_at": "2026-12-08T22:57:50.864240+00:00",
+      "fetched_at": "2026-12-09T09:00:28.094435+00:00",
       "sha256": "ebdb40dc25ea2df0135320fbcc627736045fa56c4871a57a0f4718635d8c7816",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/parameterize-sql"
     },
     "tutorials/connect-to-data/read-and-write-to-your-database.md": {
       "bytes": 7481,
-      "fetched_at": "2026-12-08T22:57:51.428151+00:00",
+      "fetched_at": "2026-12-09T09:00:28.561306+00:00",
       "sha256": "ad4d8a65ea6ca21a6bbc4822a7f139912aa425a9fed961addcc7f785c25a4b5a",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/read-and-write-to-your-database"
     },
     "tutorials/connect-to-data/use-writeback-cells.md": {
       "bytes": 6927,
-      "fetched_at": "2026-12-08T22:57:51.920008+00:00",
+      "fetched_at": "2026-12-09T09:00:29.036774+00:00",
       "sha256": "893d8630f4cf90910afaed152636d8efbdcef9807ff6cae30e617caaea765587",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/use-writeback-cells"
     },
     "tutorials/connect-to-data/using-the-hextoolkit.md": {
       "bytes": 8425,
-      "fetched_at": "2026-12-08T22:57:52.406170+00:00",
+      "fetched_at": "2026-12-09T09:00:29.508137+00:00",
       "sha256": "a801eb48d48af27b8868cef91798d375e9415195450939d25b1dc894fb7d5540",
       "source_url": "https://learn.hex.tech/tutorials/connect-to-data/using-the-hextoolkit"
     },
     "tutorials/develop-notebooks.md": {
       "bytes": 1216,
-      "fetched_at": "2026-12-08T22:57:52.869738+00:00",
+      "fetched_at": "2026-12-09T09:00:29.964042+00:00",
       "sha256": "80e5ac8d9eb402cafc38852b0e54f9b20244c4dd0824b46e57188446d0432404",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks"
     },
     "tutorials/develop-notebooks/create-basic-matplotlib-plots.md": {
       "bytes": 13919,
-      "fetched_at": "2026-12-08T22:57:53.580597+00:00",
+      "fetched_at": "2026-12-09T09:00:30.584769+00:00",
       "sha256": "6628e36bb63f2a488ef5e197d4f6851174881c3c86783f1b5f7d814d2ef6fde1",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks/create-basic-matplotlib-plots"
     },
     "tutorials/develop-notebooks/dynamic-apps-using-hex-user-email.md": {
       "bytes": 4354,
-      "fetched_at": "2026-12-08T22:57:54.060979+00:00",
+      "fetched_at": "2026-12-09T09:00:31.037465+00:00",
       "sha256": "a2f1fbc37caadbc10a4aa765fc56adf67f11a436818163dc997fe90067e37ec7",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks/dynamic-apps-using-hex-user-email"
     },
     "tutorials/develop-notebooks/flowing-between-python-and-sql.md": {
       "bytes": 4104,
-      "fetched_at": "2026-12-08T22:57:54.612686+00:00",
+      "fetched_at": "2026-12-09T09:00:31.529314+00:00",
       "sha256": "ce3466514806121fd3c0ac940874628d82b767ebe880714387ed6469fc779e9d",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks/flowing-between-python-and-sql"
     },
     "tutorials/develop-notebooks/heavy-python-compute-quick-apps.md": {
       "bytes": 6842,
-      "fetched_at": "2026-12-08T22:57:55.190847+00:00",
+      "fetched_at": "2026-12-09T09:00:32.035138+00:00",
       "sha256": "ccd408be457aa8db60a63ff3ed013c7991dc60a98b481d54b4d31c523836010e",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks/heavy-python-compute-quick-apps"
     },
     "tutorials/develop-notebooks/memory-management-in-hex.md": {
       "bytes": 7139,
-      "fetched_at": "2026-12-08T22:57:55.668652+00:00",
+      "fetched_at": "2026-12-09T09:00:32.488272+00:00",
       "sha256": "09815c542ab413e42536e2d15d6ab3827ff9c31547bab53a5ff3f7b6260d7fb9",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks/memory-management-in-hex"
     },
     "tutorials/develop-notebooks/project-execution-guide.md": {
       "bytes": 12317,
-      "fetched_at": "2026-12-08T22:57:56.170529+00:00",
+      "fetched_at": "2026-12-09T09:00:32.944163+00:00",
       "sha256": "2235d901112f4bb4ec0dc80c7a820a106387d54e6228d15ee1726ba050442128",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks/project-execution-guide"
     },
     "tutorials/develop-notebooks/sql-query-caching.md": {
       "bytes": 6715,
-      "fetched_at": "2026-12-08T22:57:56.656330+00:00",
+      "fetched_at": "2026-12-09T09:00:33.413031+00:00",
       "sha256": "6467cc8f50ac08441ec85c61bc6ebd6d735fa4efe5d8c5bf62d787a24b5b275d",
       "source_url": "https://learn.hex.tech/tutorials/develop-notebooks/sql-query-caching"
     },
     "tutorials/quickstart.md": {
       "bytes": 526,
-      "fetched_at": "2026-12-08T22:57:57.131773+00:00",
+      "fetched_at": "2026-12-09T09:00:33.858101+00:00",
       "sha256": "665d3c2d360314e97f1b0246b498e2289fcb7aa017f1dbc83b63ec2c3bdee1e2",
       "source_url": "https://learn.hex.tech/tutorials/quickstart"
     },
     "tutorials/quickstart/admin-101.md": {
       "bytes": 10279,
-      "fetched_at": "2026-12-08T22:57:57.634058+00:00",
+      "fetched_at": "2026-12-09T09:00:34.348105+00:00",
       "sha256": "5a333532a710480d313dd1ef50fca4508b1d3032345f073cfab5341a00035cff",
       "source_url": "https://learn.hex.tech/tutorials/quickstart/admin-101"
     },
     "tutorials/quickstart/hex-advanced.md": {
       "bytes": 9511,
-      "fetched_at": "2026-12-08T22:57:58.111541+00:00",
+      "fetched_at": "2026-12-09T09:00:34.806894+00:00",
       "sha256": "389c6bf59dd78bd7c301bb512a1491c9aff07206298cf0fbec5cfa8dfebe3624",
       "source_url": "https://learn.hex.tech/tutorials/quickstart/hex-advanced"
     },
     "tutorials/quickstart/hex-basics.md": {
       "bytes": 10300,
-      "fetched_at": "2026-12-08T22:57:58.595625+00:00",
+      "fetched_at": "2026-12-09T09:00:35.274271+00:00",
       "sha256": "f5c335f38ed4f6edf956427fba3ae11b0b99b255d83ce247629aa7443ca03f8d",
       "source_url": "https://learn.hex.tech/tutorials/quickstart/hex-basics"
     },
     "tutorials/quickstart/working-with-hex-from-anywhere.md": {
       "bytes": 9541,
-      "fetched_at": "2026-12-08T22:57:59.079162+00:00",
+      "fetched_at": "2026-12-09T09:00:35.739996+00:00",
       "sha256": "5e5980f2e43c2badfb01f5d4935b43775aa8b36e973e9f87c87a1c30fd27851c",
       "source_url": "https://learn.hex.tech/tutorials/quickstart/working-with-hex-from-anywhere"
     },
     "tutorials/video-library.md": {
       "bytes": 88,
-      "fetched_at": "2026-12-08T22:57:59.547256+00:00",
+      "fetched_at": "2026-12-09T09:00:36.183546+00:00",
       "sha256": "e4eed10227867dc63d19833ba4531967bb1253c267210d170503abd4d01c6732",
       "source_url": "https://learn.hex.tech/tutorials/video-library"
     },
     "tutorials/video-library/hex-foundations/adding-context.md": {
       "bytes": 757,
-      "fetched_at": "2026-12-08T22:58:00.082080+00:00",
+      "fetched_at": "2026-12-09T09:00:36.670859+00:00",
       "sha256": "e852262de124e4130eeb7bf2ca0aa4db73c48697d183fd7cdb62a87ecf6df27a",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/adding-context"
     },
     "tutorials/video-library/hex-foundations/apps-publishing.md": {
       "bytes": 999,
-      "fetched_at": "2026-12-08T22:58:00.544601+00:00",
+      "fetched_at": "2026-12-09T09:00:37.122751+00:00",
       "sha256": "d9079748b707a0d3ab7e88250cb493af2abf6bba866eae66a924b2e18930f578",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/apps-publishing"
     },
     "tutorials/video-library/hex-foundations/course-overview.md": {
       "bytes": 487,
-      "fetched_at": "2026-12-08T22:58:01.012778+00:00",
+      "fetched_at": "2026-12-09T09:00:37.569520+00:00",
       "sha256": "cdfe7b02e87deaa12b8a273398f79b796be8f09ab97e2b146011e54c59d540c5",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/course-overview"
     },
     "tutorials/video-library/hex-foundations/geospatial-data.md": {
       "bytes": 962,
-      "fetched_at": "2026-12-08T22:58:01.574400+00:00",
+      "fetched_at": "2026-12-09T09:00:38.016915+00:00",
       "sha256": "39681c51366d5ff01f48f924c67f6237876abed452bb0dc4a4625daee4444700",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/geospatial-data"
     },
     "tutorials/video-library/hex-foundations/getting-data-into-hex.md": {
       "bytes": 1041,
-      "fetched_at": "2026-12-08T22:58:02.044724+00:00",
+      "fetched_at": "2026-12-09T09:00:38.464692+00:00",
       "sha256": "29b213dec18e4c924cd1d8e0de5821d2d2a38e10c90771d9b2ae6ef673f3b7be",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/getting-data-into-hex"
     },
     "tutorials/video-library/hex-foundations/how-projects-get-executed.md": {
       "bytes": 1003,
-      "fetched_at": "2026-12-08T22:58:02.513698+00:00",
+      "fetched_at": "2026-12-09T09:00:38.950688+00:00",
       "sha256": "c23d7f0648d345fb9eb586489d4497e4555fdf5686204553d03cdf337e26d4cc",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/how-projects-get-executed"
     },
     "tutorials/video-library/hex-foundations/input-parameters.md": {
       "bytes": 934,
-      "fetched_at": "2026-12-08T22:58:02.977228+00:00",
+      "fetched_at": "2026-12-09T09:00:39.396458+00:00",
       "sha256": "f662c537e0da4b8d987dfbae0e9702e0aff051ccdf2bf1b2c208fe7ad0c4bdb7",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/input-parameters"
     },
     "tutorials/video-library/hex-foundations/jinja.md": {
       "bytes": 773,
-      "fetched_at": "2026-12-08T22:58:03.444689+00:00",
+      "fetched_at": "2026-12-09T09:00:39.833637+00:00",
       "sha256": "9a8346a6e8b0cc39451ec5cd1d9caa7bb8246b3f39bb26ca8db8245e4d3cc9d8",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/jinja"
     },
     "tutorials/video-library/hex-foundations/navigating-the-ui.md": {
       "bytes": 956,
-      "fetched_at": "2026-12-08T22:58:03.906663+00:00",
+      "fetched_at": "2026-12-09T09:00:40.298047+00:00",
       "sha256": "f5ecef2bfd9a7793cf9868dec42ddc397c0df195332da5b0b48c6ca5bf7629b9",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/navigating-the-ui"
     },
     "tutorials/video-library/hex-foundations/no-code.md": {
       "bytes": 922,
-      "fetched_at": "2026-12-08T22:58:04.382788+00:00",
+      "fetched_at": "2026-12-09T09:00:40.757913+00:00",
       "sha256": "d4365dbb8f787a3255c903ac3e63f6af6db469e7d2485c6b134e6f9e63eed1e5",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/no-code"
     },
     "tutorials/video-library/hex-foundations/polyglot-workflows.md": {
       "bytes": 634,
-      "fetched_at": "2026-12-08T22:58:04.845427+00:00",
+      "fetched_at": "2026-12-09T09:00:41.201852+00:00",
       "sha256": "571e3a64c76d97f5b9202f6a2ad315ad9dc6c36370f9f95149ad285f6d7b062c",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/polyglot-workflows"
     },
     "tutorials/video-library/hex-foundations/visualizing-data.md": {
       "bytes": 942,
-      "fetched_at": "2026-12-08T22:58:05.313062+00:00",
+      "fetched_at": "2026-12-09T09:00:41.661020+00:00",
       "sha256": "db2e5ea6038361677aaada9bf133105d121f9da8d077027c1de401dc4d8fdfef",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/visualizing-data"
     },
     "tutorials/video-library/hex-foundations/writing-python-code-in-hex.md": {
       "bytes": 707,
-      "fetched_at": "2026-12-08T22:58:05.790719+00:00",
+      "fetched_at": "2026-12-09T09:00:42.109924+00:00",
       "sha256": "40a34b0874446afb223d4f294fe1062a049a5957f619a784b91160f061eb1915",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/writing-python-code-in-hex"
     },
     "tutorials/video-library/hex-foundations/writing-sql-in-hex.md": {
       "bytes": 944,
-      "fetched_at": "2026-12-08T22:58:06.262092+00:00",
+      "fetched_at": "2026-12-09T09:00:42.548842+00:00",
       "sha256": "772bfafdbd5d39bfcc9c59a8c46d2b75f112e7456c42eb394c4ca5c4eb837f38",
       "source_url": "https://learn.hex.tech/tutorials/video-library/hex-foundations/writing-sql-in-hex"
     }
