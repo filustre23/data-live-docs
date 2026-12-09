@@ -840,5 +840,5 @@ func queryWithArrayParams(w io.Writer, projectID string) error {
 	if err != nil {
 		return err
 	}
-	status, err := job.
+	status, err :=
 ```

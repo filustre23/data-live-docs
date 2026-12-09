@@ -124,7 +124,7 @@ or more supertypes, including itself, which defines its set of supertypes.
 | `STRUCT` | `STRUCT` with the same field position types. |
 | `ARRAY` | `ARRAY` with the same element types. |
 | `GEOGRAPHY` | `GEOGRAPHY` |
-| `GRAPH_ELEMENT` | `GRAPH_ELEMENT`. Graph element `a` is a supertype of graph element `b`if the following are true:  * Graph elements `a` and `b` belong to the same   property graph. * Graph element `a` and `b` are the same   element kind. * Graph element `a`'s property type list is a   compatible superset of graph element `b`'s   property type list. This means that properties with the same name   must also have the same type. |
+| `GRAPH_ELEMENT` | `GRAPH_ELEMENT`. Graph element `a` is a supertype of graph element `b` if the following are true:  * Graph elements `a` and `b` belong to the same   property graph. * Graph element `a` and `b` are the same   element kind. * Graph element `a`'s property type list is a   compatible superset of graph element `b`'s   property type list. This means that properties with the same name   must also have the same type. |
 | `GRAPH_PATH` | `GRAPH_PATH`. Graph path `a` is a supertype of graph path `b` if the following are true:  * The node type for `a` is a   supertype of the node type for `b`. * The edge type for `a` is a supertype of the edge type   for `b`. |
 | `RANGE` | `RANGE` with the same subtype. |
 
@@ -203,11 +203,11 @@ Send feedback
 
 Except as otherwise noted, the content of this page is licensed under the [Creative Commons Attribution 4.0 License](https://creativecommons.org/licenses/by/4.0/), and code samples are licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). For details, see the [Google Developers Site Policies](https://developers.google.com/site-policies). Java is a registered trademark of Oracle and/or its affiliates.
 
-Last updated 2026-12-04 UTC.
+Last updated 2026-12-08 UTC.
 
 
 
 
 Need to tell us more?
 
-[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-04 UTC."],[],[]]
+[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-08 UTC."],[],[]]

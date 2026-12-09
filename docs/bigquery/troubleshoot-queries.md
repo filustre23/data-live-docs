@@ -855,7 +855,7 @@ do not belong to a permitted customer.`
 
 如果使用 `SET @@reservation` 陳述式指派查詢在特定預留項目中執行，但使用者或服務帳戶缺少 `bigquery.reservations.use` 權限，就會發生這項錯誤。您可以在 Cloud Logging 或 BigQuery 工作頁面中檢查失敗情形，找出嘗試執行這項作業的主體。
 
-如果您使用 [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc?hl=zh-tw)，且因違反 service perimeter 而無法覆寫預留項目，請確認管理專案與查詢和資料專案位於相同的 perimeter，或在 `bigquery.googleapis.com` 設定輸入和輸出規則，允許所有方法 (`method: '*'`)。詳情請參閱「[覆寫查詢的預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#reservation)」。
+如果您使用 [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc?hl=zh-tw)，且因違反 service perimeter 而無法覆寫預留項目，請確認管理專案與查詢和資料專案位於相同的 perimeter。否則，對於指定管理專案的輸入和輸出規則，請在以 `operations` 為基礎的規則中，允許 `bigquery.googleapis.com` 服務的所有方法 (`method: '*'`)，或在[輸入和輸出規則中使用 IAM 角色](https://docs.cloud.google.com/vpc-service-controls/docs/configure-iam-roles?hl=zh-tw) (`roles:`)，並使用包含 `bigquery.reservations.use` 權限的角色 (須遵守記載的[限制](https://docs.cloud.google.com/vpc-service-controls/docs/configure-iam-roles?hl=zh-tw#limitations))。`roles:` 允許指定角色在所有服務 (不限於 `bigquery.googleapis.com`) 中使用所有支援的權限，且 `bigquery.reservations.use` 沒有最小預先定義角色，因此如需最小權限，請使用僅含 `bigquery.reservations.use` 的組織層級自訂角色。管理專案 perimeter 的輸出規則，可指定查詢或資料專案，限制查詢和資料權限，而不允許所有方法。詳情請參閱「[VPC Service Controls 考量事項](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#reservation-override-vpc-sc)」。
 
 ### 其他 `Access Denied` 錯誤
 
@@ -1319,11 +1319,11 @@ tcpdump -s 0 -w debug.pcap -K -n host bigquery.googleapis.com
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-07 (世界標準時間)。
+上次更新時間：2026-12-09 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-07 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-09 (世界標準時間)。"],[],[]]

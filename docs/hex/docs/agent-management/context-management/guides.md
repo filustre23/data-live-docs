@@ -102,7 +102,11 @@ You can @-mention projects in guides. When a guide is retrieved, the agent can u
 
 The Context Workbench provides tools to manage your library of workspace guides. Admins and Managers can edit existing files and add new ones. The workbench supports multi-player workflows, allowing multiple team members to collaborate on context improvements at the same time.
 
-Once you've made your edits, click **Test and Publish**. In the Changes view, you can double-check a diff of every edit that has been made. Use the Threads tab to test specific questions and validate how your changes will affect agent responses before publishing them live. This allows you to iterate and immediately verify that agent behavior improves with each edit. Once you're satisfied with the preview, you can publish your changes to your workspace.
+Once you've made your edits, select **Test and Publish**. In the **Changes** view, you can double-check a diff of every edit that has been made. You can then use **Test Threads** to create sample threads and see how the agent responds given your changes. Based on those responses, you can continue to iterate and verify that agent behavior improves with each edit.
+
+You can also use **Evals** to select an [eval suite](/docs/agent-management/evals) and run it against the preview. This can help you understand how your changes have affected performance and accuracy, while helping you catch any potential regressions.
+
+Once you're satisfied with the preview, you can publish your changes to your workspace.
 
 ### History[​](#history "Direct link to History")
 

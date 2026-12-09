@@ -19,7 +19,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使用合約](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」)、建立運算單元集區 (稱為「[預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」)，以及將專案、資料夾和組織指派給這些預留項目。
 
-本文說明如何為組織、資料夾、專案和個別主體建立、尋找、移動及刪除預留項目指派作業。此外，也會說明如何執行工作，例如設定專案上限和排定政策覆寫。詳情請參閱「[瞭解預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw)」。
+本文說明如何建立、尋找、更新、移動及刪除組織、資料夾、專案和個別主體的預留項目指派作業。此外，本實驗室也會說明如何使用[條件式指派和優先順序](#conditional-assignments)轉送工作，以及如何設定專案上限和排程政策覆寫。如需概念詳細資料，請參閱「[瞭解預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw)」。
 
 ## 建立預留項目指派作業
 
@@ -29,14 +29,14 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 
 ### 指派邏輯和條件
 
-專案會使用資源階層中最明確的單一預留項目。BigQuery 會使用下列評估邏輯來選取正確的預留項目：
+工作啟動時，BigQuery 會使用下列評估順序，從資源階層中相符的指派項目選取預留項目，除非工作明確指定[工作層級預留項目覆寫](#reservation)：
 
-1. **資源階層優先順序：**BigQuery 會根據被指派者的資源上層結構 (專案 > 資料夾 > 組織) 評估指派作業。資料夾和組織指派作業不適用於[標準版](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)預留項目。
-2. **使用 `principal` 屬性指派使用者專屬項目：**BigQuery 預留項目指派支援選用的 `principal` 屬性，管理員可根據執行工作的服務帳戶或使用者身分，將查詢轉送至特定預留項目。在特定受指派者資源中，主體相符的指派作業優先順序高於未設定主體的一般指派作業。
+1. **指派優先順序和條件 ([預先發布版](https://docs.cloud.google.com/products?hl=zh-tw#product-launch-stages))：**每項指派作業都有一個數字 `precedence`，且可包含選用的 `condition` 運算式，用於依標籤或工作 ID 比對工作。在專案、上層資料夾和組織的所有相符指派項目中，BigQuery 會套用 `precedence` 值最高的指派項目，無論資源階層層級為何。詳情請參閱「[條件式指派和優先順序](#conditional-assignments)」。
+2. **資源階層優先順序：**如果相符指派作業的優先順序相同，BigQuery 會根據指派作業在資源階層中的位置 (專案 > 資料夾 > 組織) 評估指派作業。[Standard 版本](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)預留項目僅支援專案層級指派作業。
+3. **使用 `principal` 屬性指派使用者專屬作業：**
+   BigQuery 預留項目指派作業支援選用的 `principal` 屬性，管理員可根據執行工作的服務帳戶或使用者身分，將查詢轉送至特定預留項目。如果資源的指派作業具有相同的優先順序值，則條件式指派作業的優先順序高於無條件指派作業，而具有相符 `principal` 的指派作業優先順序高於沒有 `principal` 的指派作業。
 
    每個專案的使用者專屬指派項目數量預設上限為 100 個。如需變更預設限制的協助，請與 [bigquery-wlm-feedback@google.com](mailto:bigquery-wlm-feedback@google.com) 聯絡。
-
-   **提示：**如要確保特定使用者能正確轉送，不受專案層級的一般指派影響，請在該專案層級建立另一個使用者專屬指派。
 
 如要為預留項目建立指派作業，預留項目必須至少符合下列其中一項條件：
 
@@ -475,7 +475,7 @@ resource "google_bigquery_reservation_assignment" "default" {
 3. 如果沒有任何指派項目與該層級的主體相符，請檢查是否有不含主體的一般指派項目。
 4. 如果找不到指派項目，請移至階層中的下一個層級。
 
-不含主體的專案層級指派作業，會覆寫含有主體的資料夾層級指派作業。
+根據預設，不含主體的專案層級指派作業，優先順序高於含有主體的資料夾層級指派作業。如要讓資料夾層級或組織層級指派作業的優先順序高於專案層級指派作業，請為資料夾層級或組織層級指派作業指派較高的[優先順序](#routing-and-precedence)值。
 
 #### 支援的主體格式
 
@@ -837,6 +837,370 @@ print(f"Job {query_job.job_id} executed in reservation {query_job.reservation_id
 
 如果 BigQuery ML 模型不是外部模型或矩陣分解模型，您可以建立使用 `QUERY` 工作類型的預留項目指派，將預留運算單元指派給使用這些服務的查詢。如果找不到工作類型為 `QUERY` 的預留項目指派作業，查詢工作會採用[隨選計價模式](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。
 
+## 條件式指派和優先順序
+
+**預覽**
+
+這項功能適用《[服務專屬條款](https://docs.cloud.google.com/terms/service-terms?hl=zh-tw#1)》中「一般服務條款」一節的《正式發布前產品條款》。正式發布前功能是依「原樣」提供，支援服務可能受限。
+詳情請參閱[推出階段說明](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
+
+**注意：**如要取得支援或針對這項功能提供意見回饋，請傳送電子郵件至 [bigquery-wlm-feedback@google.com](mailto:bigquery-wlm-feedback@google.com)。
+
+BigQuery 預留項目指派作業可讓您使用*條件*和*優先順序*轉送工作：
+
+**條件**
+:   使用以[一般運算語言 (CEL)](https://cel.dev/?hl=zh-tw) 編寫的簡短布林運算式，根據[標籤](https://docs.cloud.google.com/bigquery/docs/labels-intro?hl=zh-tw)或工作 ID 比對工作。
+
+**優先順序**
+:   指派數字優先順序 (預設為 `0`)，以便在多項規則符合同一工作時，控制要套用哪項指派。
+
+當多個團隊、管道或商業智慧 (BI) 工具共用單一 Google Cloud 專案時，您可以使用條件式指派和優先順序集中轉送工作負載，不必分割專案或修改用戶端程式碼。您可以比對透過 bq 指令列工具、SQL、BigQuery API 或其他用戶端工具設定的工作標籤和工作 ID。
+
+常見用途包括：
+
+* 將正式環境管道工作轉送至專屬預留項目，並將臨時查詢轉送至單一專案中的共用預留項目。
+* 比對工作 ID 前置字串 (例如 Airflow DAG 與 BigQuery Studio 查詢)，將批次工作負載與互動式查詢區隔開來。
+* 針對已加上標籤的工作負載，強制執行組織層級或資料夾層級的轉送作業，而非專案層級的預設指派作業。
+* 將選取的批次或補充工作傳送至[隨選定價](https://docs.cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)，同時將其他專案工作負載保留在預留運算單元。
+
+### 轉送和優先順序的運作方式
+
+BigQuery 工作啟動時，BigQuery 會依序評估下列條件，選取預留項目：
+
+* **工作層級覆寫：**如果工作指定明確的[預留項目覆寫](#reservation)，BigQuery 會將工作轉送至該預留項目。
+* **最高優先順序：**在專案、資料夾和組織的所有相符指派項目中，BigQuery 會套用 `precedence` 值最高的指派項目。
+* **資源階層：**如果有多個相符指派作業具有相同的 `precedence` 值，BigQuery 會套用資源階層中與工作最接近的指派作業 (專案優先於資料夾，資料夾優先於組織)。
+* **明確性：**如果相同階層層級的相符指派項目具有相同的 `precedence` 值，條件式指派項目的優先順序會高於無條件指派項目，而與特定 `principal` 相符的指派項目優先順序會高於一般指派項目。
+
+**提示：**請將預設的全部接收指派項目優先順序設為 `0`，並以 `10` 或 `100` 為增量單位 (例如 `10`、`20` 或 `100`) 為條件規則編號，這樣日後就能插入新規則，不必重新編號現有規則。負數 (例如 `-10`) 也適用於低優先順序的備用規則。如果條件式規則和無條件的使用者專屬規則具有相同的優先順序值，則條件式規則優先；如果您希望使用者專屬規則優先套用，請為其指派較高的優先順序值。
+
+#### 將所選工作轉為隨選計費
+
+您可以為 [`none` 指派作業](#assign-project-to-none) (適用於 `QUERY` 工作) 設定條件和優先順序，將相符的工作轉送至隨選計費，而非預留運算單元：
+
+* 由於系統會先評估優先順序，再評估專案、資料夾和組織階層，因此優先順序為 `0` 的專案層級 `none` 指派作業，不會覆寫優先順序為正數 (例如 `50`) 的相符資料夾或組織規則。如要優先處理 `none` 指派作業，請設定較高的優先順序 (例如 `60`)。
+* 您無法就地更新 `none` 指派作業。如要變更 `none` 指派作業的條件或優先順序，請刪除並重新建立。
+
+### 編寫條件運算式
+
+條件運算式會使用[一般運算語言 (CEL)](https://cel.dev/?hl=zh-tw) 的布林子集，根據標籤和工作 ID 比對工作。
+
+#### 支援的欄位
+
+您可以在條件運算式中參照下列欄位：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `job.labels` | 附加至 BigQuery 工作的鍵/值[標籤](https://docs.cloud.google.com/bigquery/docs/adding-labels?hl=zh-tw) (使用 SQL `SET @@query_label`、bq 指令列工具中的 `--label`，或工作設定 API)。BigQuery 中的標籤鍵和值為小寫字串。 |
+| `job.id` | 簡短的 BigQuery 工作 ID，不含任何專案或位置前置字元。 |
+
+#### 支援的運算子和字串函式
+
+下表列出條件運算式支援的運算子和字串函式：
+
+| 作業 | 語法 | 範例 |
+| --- | --- | --- |
+| 等於或不等於 | `==`、`!=` | `job.labels['env'] == 'prod'` |
+| 標籤鍵已存在 | `'key' in job.labels`、`has(job.labels.key)` | `'env' in job.labels && job.labels['env'] == 'prod'` |
+| 前置或後置字串相符 | `startsWith(...)`、`endsWith(...)` | `job.id.startsWith('airflow_etl_')` |
+| 子字串比對 | `contains(...)` | `job.id.contains('_backfill_')` |
+| 規則運算式 (RE2) | `matches(...)` | `job.id.matches('^dbt_(prod|staging)_.*')` |
+| 布林邏輯 | `&&`、`||`、`!`、`()` | `job.labels['team'] == 'fin' && !job.id.contains('adhoc')` |
+
+#### 條件範例
+
+下表提供常見轉送情境的條件運算式範例：
+
+| 目標 | 條件運算式 |
+| --- | --- |
+| 比對單一標籤值 | `job.labels['env'] == 'prod'` |
+| 符合兩個標籤值之一 | `'env' in job.labels && (job.labels['env'] == 'prod' || job.labels['env'] == 'staging')` |
+| 比對具有特定標籤鍵的任何工作 | `'cost_center' in job.labels` |
+| 比對未加上標籤或非正式環境工作 | `!('env' in job.labels) || job.labels['env'] != 'prod'` |
+| 比對互動式 BigQuery Studio 查詢 | `job.id.startsWith('bquxjob_')` |
+| 比對 BigQuery 排定查詢 | `job.id.startsWith('scheduled_query_')` |
+| 合併標籤和工作 ID 前置字串 | `job.labels['pipeline'] == 'nightly' && job.id.startsWith('airflow_')` |
+
+#### 條件運算式規範
+
+建立或更新指派作業時，BigQuery 會驗證每個條件運算式：
+
+* **運算式應保持簡單，且為布林值：**每個條件都必須評估為 `true` 或 `false`，使用常值字串標籤鍵 (例如 `job.labels['env']`)，且僅參照 `job.labels` 和 `job.id`。不支援迴圈和理解巨集 (例如 `all` 和 `exists`) 以及 Resource Manager 標記。如果設定 `title` 或 `description` 條件，`expression` 不得留空。
+* **使用 `!=` 或 `!` 時，檢查標籤是否存在：**如果工作沒有 `env` 標籤，`job.labels['env'] != 'prod'` 會評估為 `false` (不相符)，而不是 `true`，因為 BigQuery 會將缺少的索引鍵查詢視為不相符，而不是失敗的工作。
+  + 如要比對缺少 `env` 或 不是 `prod` 的工作，請輸入：
+    `!('env' in job.labels) || job.labels['env'] != 'prod'`
+  + 如要比對 `env` 標籤設為 `prod` 以外任何值的任務，請寫入：`'env' in job.labels && job.labels['env'] != 'prod'`
+* **省略 `job.id` 的專案和位置前置字元：**工具和記錄通常會顯示完整的工作 ID，例如 `my-project:US.my_job_id`，但在條件中，`job.id` 只會保留 `my_job_id`。除非用戶端或自動化調度管理工具設定自訂工作 ID 或前置字串，否則 BigQuery 會為 `job.id` 產生隨機 UUID。
+
+### 必要的角色
+
+如要取得建立、更新、列出或刪除條件式指派作業所需的權限，請要求管理員針對[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)和指派對象 (用於建立、更新和刪除作業)，授予您 [BigQuery 資源編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.resourceEditor) (`roles/bigquery.resourceEditor`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+
+這個預先定義的角色具備建立、更新、列出或刪除條件式指派作業所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
+
+#### 所需權限
+
+您必須具備下列權限，才能建立、更新、列出或刪除條件式指派項目：
+
+* `bigquery.reservationAssignments.create`
+* `bigquery.reservationAssignments.update`
+* `bigquery.reservationAssignments.list`
+* `bigquery.reservationAssignments.delete`
+
+您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
+
+如要進一步瞭解 BigQuery 的 IAM 角色，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
+
+### 建立、更新及管理條件式指派
+
+選取下列任一選項，即可建立、更新、列出或刪除條件式指派項目：
+
+### SQL
+
+您可以使用 [`CREATE ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_assignment_statement)、`ALTER ASSIGNMENT` 和 [`DROP ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#drop_assignment_statement) DDL 陳述式，建立、更新及刪除條件式指派。以 JSON 值形式傳遞條件 (例如使用 `JSON_OBJECT`)。
+
+* **建立條件式指派：**
+
+  ```
+  CREATE ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
+  OPTIONS (
+    assignee = 'projects/PROJECT_ID',
+    job_type = 'QUERY',
+    precedence = 20,
+    condition = JSON_OBJECT(
+      'expression', "job.labels['env'] == 'prod' && job.id.startsWith('airflow_')",
+      'title', 'Prod Airflow Queries',
+      'description', 'Routes production Airflow queries to the ETL reservation'
+    )
+  );
+  ```
+* **更新指派項目：**
+
+  ```
+  ALTER ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
+  SET OPTIONS (
+    precedence = 30,
+    condition = JSON_OBJECT(
+      'expression', "job.labels['env'] == 'prod'",
+      'title', 'All Prod Queries'
+    )
+  );
+  ```
+* **清除條件：**
+
+  ```
+  ALTER ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`
+  SET OPTIONS (
+    condition = NULL
+  );
+  ```
+* **刪除作業：**
+
+  ```
+  DROP ASSIGNMENT `ADMIN_PROJECT_ID.region-LOCATION.RESERVATION_NAME.ASSIGNMENT_ID`;
+  ```
+
+更改下列內容：
+
+* `ADMIN_PROJECT_ID`：擁有預留項目的[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project) ID。
+* `LOCATION`：預留項目的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
+* `RESERVATION_NAME`：預留項目名稱。
+* `ASSIGNMENT_ID`：作業 ID。
+* `PROJECT_ID`：指派給
+  預留項目的專案 ID。
+
+### bq
+
+條件式指派旗標需要 [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install?hl=zh-tw) `581.0.0` 以上版本 (請使用 `gcloud version` 檢查版本)。您可以個別指定條件欄位 (`--condition_expression`、`--condition_title`、`--condition_description`)，也可以使用 `--condition` 傳遞單一 JSON 字串。`--condition` 無法與個別條件旗標合併使用。
+
+* **建立條件式指派：**
+
+  ```
+  bq mk \
+    --project_id=ADMIN_PROJECT_ID \
+    --location=LOCATION \
+    --reservation_assignment \
+    --reservation_id=RESERVATION_NAME \
+    --job_type=QUERY \
+    --assignee_type=PROJECT \
+    --assignee_id=PROJECT_ID \
+    --precedence=20 \
+    --condition_expression="job.labels['env'] == 'prod' && job.id.startsWith('airflow_')" \
+    --condition_title="Prod Airflow Queries" \
+    --condition_description="Routes production Airflow queries to the ETL reservation"
+  ```
+* **更新指派項目：**
+
+  ```
+  bq update \
+    --reservation_assignment \
+    --precedence=30 \
+    --condition_expression="job.labels['env'] == 'prod'" \
+    --condition_title="All Prod Queries" \
+    ADMIN_PROJECT_ID:LOCATION.RESERVATION_NAME.ASSIGNMENT_ID
+  ```
+* **清除條件：**
+
+  ```
+  bq update \
+    --reservation_assignment \
+    --condition="" \
+    ADMIN_PROJECT_ID:LOCATION.RESERVATION_NAME.ASSIGNMENT_ID
+  ```
+* **列出或刪除指派作業：**
+
+  ```
+  bq ls \
+    --reservation_assignment \
+    --project_id=ADMIN_PROJECT_ID \
+    --location=LOCATION \
+    --format=prettyjson
+
+  bq rm \
+    --project_id=ADMIN_PROJECT_ID \
+    --location=LOCATION \
+    --reservation_assignment RESERVATION_NAME.ASSIGNMENT_ID
+  ```
+
+更改下列內容：
+
+* `ADMIN_PROJECT_ID`：擁有預留項目的[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project) ID。
+* `LOCATION`：預留項目的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
+* `RESERVATION_NAME`：預留項目名稱。
+* `PROJECT_ID`：指派給
+  預留項目的專案 ID。
+* `ASSIGNMENT_ID`：作業 ID。
+
+### API
+
+使用 [BigQuery Reservation API](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments?hl=zh-tw) 建立、更新及搜尋條件式指派項目：
+
+* **建立條件式指派：**使用 [`assignments.create`](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/create?hl=zh-tw) 方法：
+
+  ```
+  curl -X POST \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    -H "Content-Type: application/json" \
+    "https://bigqueryreservation.googleapis.com/v1/projects/ADMIN_PROJECT_ID/locations/LOCATION/reservations/RESERVATION_NAME/assignments" \
+    -d '{
+      "assignee": "projects/PROJECT_ID",
+      "jobType": "QUERY",
+      "precedence": "20",
+      "condition": {
+        "expression": "job.labels[\"env\"] == \"prod\"",
+        "title": "Prod Queries",
+        "description": "Routes env:prod queries to the ETL reservation"
+      }
+    }'
+  ```
+* **更新指派作業：**使用 [`assignments.patch`](https://docs.cloud.google.com/bigquery/docs/reference/reservations/rest/v1/projects.locations.reservations.assignments/patch?hl=zh-tw) 方法更新 `precedence` 和 `condition`：
+
+  ```
+  curl -X PATCH \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    -H "Content-Type: application/json" \
+    "https://bigqueryreservation.googleapis.com/v1/projects/ADMIN_PROJECT_ID/locations/LOCATION/reservations/RESERVATION_NAME/assignments/ASSIGNMENT_ID?updateMask=precedence,condition" \
+    -d '{
+      "precedence": "50",
+      "condition": {
+        "expression": "job.labels[\"env\"] == \"prod\" && job.labels[\"tier\"] == \"gold\"",
+        "title": "Gold Prod Queries"
+      }
+    }'
+  ```
+
+  如要清除條件，並再次將指派作業設為無條件，請傳送含有 `?updateMask=condition` 和空白 JSON 主體 (`-d '{}'`) 的 `PATCH` 要求，並省略 `condition` 欄位。
+* **列出資源階層中的指派項目：**列出適用於專案的所有指派項目，包括資料夾和組織：
+
+  ```
+  curl -X GET \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    "https://bigqueryreservation.googleapis.com/v1/projects/ADMIN_PROJECT_ID/locations/LOCATION:searchAllAssignments?query=assignee%3Dprojects%2FPROJECT_ID"
+  ```
+
+更改下列內容：
+
+* `ADMIN_PROJECT_ID`：擁有預留項目的[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project) ID。
+* `LOCATION`：預留項目的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
+* `RESERVATION_NAME`：預留項目名稱。
+* `PROJECT_ID`：指派給
+  預留項目的專案 ID。
+* `ASSIGNMENT_ID`：作業 ID。
+
+### 確認執行工作的預留項目
+
+使用標籤或自訂工作 ID 執行測試查詢，然後確認執行查詢的預留項目：
+
+```
+bq query \
+  --use_legacy_sql=false \
+  --location=LOCATION \
+  --label=env:prod \
+  --job_id="airflow_smoke_test_$(date +%s)" \
+  'SELECT 1'
+```
+
+您可以在下列三個位置確認指派的預留項目：
+
+* **Google Cloud 控制台：**
+  + 在**「BigQuery」>「Studio」**中，開啟**「個人記錄」**或
+    **「專案記錄」**，點選工作，然後
+    在**「查詢工作詳細資料」**窗格中查看**「預留項目」**欄位。
+  + 在**「BigQuery」>「Administration」(管理)>
+    「Jobs explorer」(工作探索工具)** 中，查看工作資料表中的**「Reservation ID」(預留項目 ID)** 欄，
+    或點選工作，然後查看
+    **「Job information」(工作資訊)** 分頁中的**「Reservation」(預留項目)** 欄位。
+* **bq 指令列工具：**執行 `bq show --format=prettyjson -j PROJECT_ID:LOCATION.JOB_ID` 並查看 `statistics.reservation_id`。
+* **[`INFORMATION_SCHEMA.JOBS`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)：**
+
+  ```
+  SELECT
+    creation_time,
+    job_id,
+    job_type,
+    reservation_id,
+    labels
+  FROM
+    `PROJECT_ID`.`region-LOCATION`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+  WHERE
+    creation_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR)
+  ORDER BY
+    creation_time DESC
+  LIMIT 20;
+  ```
+
+更改下列內容：
+
+* `PROJECT_ID`：執行工作的專案 ID。
+* `LOCATION`：工作執行的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
+* `JOB_ID`：工作的簡短 ID。
+
+### Surface 支援與限制
+
+預先發布版期間，條件式指派和優先順序支援部分介面，且須遵守預設限制和版本規定。
+
+#### Surface 支援
+
+下表匯總預先發布版期間支援的介面：
+
+| 平台 | 預先發布版功能狀態 | 附註 |
+| --- | --- | --- |
+| SQL DDL | 支援 | 使用 `CREATE ASSIGNMENT`、`ALTER ASSIGNMENT` 和 `DROP ASSIGNMENT` 建立、更新、清除及捨棄條件式或優先指派項目。 |
+| bq 指令列工具 (`581.0.0` 以上版本) | 支援 | 建立、更新、列出及刪除條件式或優先指派項目。 |
+| BigQuery Reservation API (`v1`) | 支援 | 建立、列出、在階層中搜尋、移動、更新及刪除指派作業，並設定條件和優先順序。 |
+| Google Cloud 控制台 | 非預先發布版 | 在預先發布版期間，請使用 SQL DDL、bq 指令列工具或 BigQuery Reservation API。 |
+| 工作記錄 (`INFORMATION_SCHEMA.JOBS`) | 支援 | 顯示每項已完成或執行中工作的已解析預留項目和標籤。 |
+| 作業檢視畫面 ([`INFORMATION_SCHEMA.ASSIGNMENTS`](https://docs.cloud.google.com/bigquery/docs/information-schema-assignments?hl=zh-tw)) | 非預先發布版 | 在預先發布版中，指派或指派變更檢視畫面不會顯示條件和優先順序欄。使用 `bq ls` 或 BigQuery Reservation API 檢查規則定義。 |
+| Terraform | 非預先發布版 | 在預先發布版期間，請使用 SQL DDL、bq 指令列工具或 BigQuery Reservation API。 |
+
+#### 條件式指派作業的限制
+
+* **每位被指派者最多可有 100 項條件式指派：**根據預設，每個專案、資料夾或組織在每個位置最多可有 100 項條件式指派。
+* **同一被指派者不得有重複條件：**如果兩個指派作業的被指派者、工作類型和主體範圍相同，則不得有完全相同的條件運算式。
+* **最多 2 分鐘才會生效：**建立、更新、移動或刪除指派作業後，最多可能需要約 2 分鐘，才會套用至該位置的新工作。
+* **支援的版本和預留項目：**適用於所有 BigQuery 區域和多區域，以及 Enterprise 和 Enterprise Plus 版本和固定費率承諾使用合約。不適用於 Standard 版本、延遲最佳化預留項目，或設定了個別指派項目排程政策的指派項目。
+* **系統管理的背景工作：**BigQuery 內部維護工作 (例如自動重新整理 materialized view、異動資料擷取、重新整理搜尋索引，以及中繼資料索引) 不會帶有使用者工作標籤或自訂工作 ID。請將這些工作負載的無條件指派範圍設為工作類型，而非條件。
+
 ## 查看預留項目指派作業
 
 ### 所需權限
@@ -939,6 +1303,8 @@ bq show \
 --reservation_assignment`。此外，您也可以查詢 `INFORMATION_SCHEMA.JOBS` 檢視表，確認執行特定工作的預留項目。使用 `bq show --reservation_assignment` 指令時，您可以加入選用的 `--principal` 旗標，篩選特定使用者指派項目。
 
 ## 更新預留項目指派作業
+
+如要更新預留項目指派作業，可以將其移至其他預留項目，或修改其[優先順序或條件運算式](#manage-conditional-assignments) ([預先發布版](https://docs.cloud.google.com/products?hl=zh-tw#product-launch-stages))。
 
 ### 將指派項目移至其他預留項目
 

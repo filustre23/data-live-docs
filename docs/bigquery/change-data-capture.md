@@ -275,6 +275,8 @@ BigQuery 會使用 `_CHANGE_SEQUENCE_NUMBER`，將兩個以上的 `_CHANGE_SEQUE
 
 如果表格使用自訂排序，則一律應提供 `_CHANGE_SEQUENCE_NUMBER` 值。如果寫入要求未指定 `_CHANGE_SEQUENCE_NUMBER` 值，導致資料列混合了有和沒有 `_CHANGE_SEQUENCE_NUMBER` 值的情況，則會導致排序無法預測。
 
+**警告：**指定 `_CHANGE_SEQUENCE_NUMBER` 虛擬資料欄會啟用預設的 48 小時保留緩衝區，適用於資料表的所有串流寫入作業，以協調序列優先順序，並防止不按順序寫入。這個保留緩衝區可能會大幅增加背景合併工作掃描的資料量，並提高 BigQuery 運算費用 (隨選計費)。詳情請參閱「[刪除資料的注意事項](#deleted_data_considerations)」和「[預估 BigQuery CDC 擷取費用](#estimate-costs)」。
+
 ## 設定 BigQuery 預留項目，用於 CDC 擷取作業
 
 您可以使用 [BigQuery 預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw)，分配 CDC 資料列修改作業專用的 BigQuery 運算資源。預留項目可讓您設定執行這些作業的費用上限。如果工作流程經常對大型資料表執行 CDC 作業，這種做法特別實用，否則每次執行作業時，都會處理大量位元組，導致隨選費用高昂。
@@ -321,11 +323,12 @@ ORDER BY
 
 將 `REGION` 替換為專案所在的[區域名稱](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。例如：`us`。
 
-## 刪除資料的注意事項
+## 已刪除資料的注意事項
 
 * BigQuery CDC 擷取作業會使用 BigQuery 運算資源。如果 CDC 作業設為使用[隨選計費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)，系統會定期使用內部 BigQuery 資源執行 CDC 作業。如果 CDC 作業設有 `BACKGROUND` 或 `BACKGROUND_CHANGE_DATA_CAPTURE` 預留項目，則會改為受限於所設預留項目的資源可用性。如果設定的預留項目中沒有足夠的可用資源，處理 CDC 作業 (包括刪除) 的時間可能會比預期長。
 * 只有在 `upsert_stream_apply_watermark` 時間戳記超過 Storage Write API (gRPC) 串流作業的時間戳記時，系統才會套用 CDC `DELETE` 作業。如要進一步瞭解 `upsert_stream_apply_watermark` 時間戳記，請參閱「[監控資料表 upsert 作業進度](#monitor_table_upsert_operation_progress)」。
-* 為了套用不按順序抵達的 CDC `DELETE` 作業，BigQuery 會保留兩天的刪除保留時間。在標準[Google Cloud 資料刪除程序](https://docs.cloud.google.com/docs/security/deletion?hl=zh-tw)開始前，系統會在這段期間內儲存資料表`DELETE`作業。在刪除保留期間內，`DELETE` 作業會按照標準 [BigQuery 儲存空間定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#storage)計費。
+* 為套用不按順序抵達的 CDC `DELETE` 作業，並在使用 `_CHANGE_SEQUENCE_NUMBER` 時協調序列優先順序，BigQuery 會預設保留 48 小時 (兩天) 的資料。在標準[Google Cloud 資料刪除程序](https://docs.cloud.google.com/docs/security/deletion?hl=zh-tw)開始前，所有透過 `_CHANGE_SEQUENCE_NUMBER` 串流的資料列修改 (包括 `UPSERT` 和 `DELETE` 作業) 都會保留在這個緩衝區中。在這個保留期間內，串流作業會採用標準 [BigQuery 儲存空間定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#storage)。
+* 如果管道能保證嚴格的事件排序，且不會在較短的時間內產生不按順序的寫入作業，您可以與 [Cloud Customer Care](https://cloud.google.com/support?hl=zh-tw) 聯絡，要求縮短刪除保留時間。保留期覆寫設定僅適用於專案層級。如果將時間範圍從預設的 48 小時縮短 (例如 6 小時)，就能降低背景合併作業的費用。不過，如果縮短或移除保留期，BigQuery 可偵測順序不符變更的時間範圍就會縮短，而順序不符的 `DELETE` 作業可能會導致資料不一致。
 
 ## 限制
 
@@ -366,6 +369,8 @@ BigQuery CDC 擷取工作分為三類：
 
 只有查詢工作會使用 [BigQuery 分割](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw)。背景套用工作和執行階段合併工作無法使用分區，因為套用最近串流的資料列修改時，無法保證最近串流的 upsert 會套用至哪個資料表分區。換句話說，在背景套用工作和執行階段合併工作期間，系統會讀取完整的基準資料表。基於相同原因，只有查詢工作能受益於 [BigQuery 叢集](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)資料欄的篩選器。瞭解執行 CDC 作業時讀取的資料量，有助於估算總費用。
 
+使用 `_CHANGE_SEQUENCE_NUMBER` 會啟用 48 小時的保留緩衝區，保留所有串流變更 (`UPSERT` 和 `DELETE` 作業)，以協調序列優先順序。除了讀取基準資料表外，套用工作還必須掃描額外 48 小時的保留緩衝區資料，才能解析序列排序。與沒有 `_CHANGE_SEQUENCE_NUMBER` 的資料表相比，掃描這個額外的保留緩衝區會增加計費的隨選位元組數，尤其是經常更新的資料表。此外，設定資料表分區或分群，並不會減少掃描的資料量，也不會提升刪除保留協調期間的效能。
+
 如果從資料表基準讀取的資料量很高，建議使用 BigQuery [容量定價模式](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)，這種模式不會根據處理的資料量計費。
 
 ### BigQuery CDC 擷取成本最佳做法
@@ -373,7 +378,9 @@ BigQuery CDC 擷取工作分為三類：
 除了[一般 BigQuery 成本最佳做法](https://docs.cloud.google.com/bigquery/docs/best-practices-costs?hl=zh-tw)之外，您也可以使用下列技術，盡可能降低 BigQuery CDC 擷取作業的成本：
 
 * 除非必要，否則請避免將資料表的 `max_staleness` 選項設為極低的值。`max_staleness` 值可能會增加背景套用工作和執行階段合併工作的發生次數，這些工作的費用較高，且速度比查詢工作慢。如需詳細指南，請參閱「[建議的表格 `max_staleness` 值](#recommended-max-staleness)」。
-* 建議[設定 BigQuery 預留項目，以便與 CDC 資料表搭配使用](#configure-bigquery-reservation)。否則，背景套用工作和執行階段合併工作會採用隨選計價模式，由於資料處理量較多，費用可能較高。詳情請參閱 [BigQuery 預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw)，並按照[如何調整及監控 `BACKGROUND` 預留項目](#size-reservation)的指引，搭配 BigQuery CDC 擷取功能使用。
+* 建議[設定 BigQuery 預留項目，以便與 CDC 資料表搭配使用](#configure-bigquery-reservation)。將 `BACKGROUND` 或 `BACKGROUND_CHANGE_DATA_CAPTURE` 工作類型指派給預留運算單元，可將背景套用工作的計費方式從隨選位元組計費，改為可預測的運算單元容量模式，藉此控管成本。對於使用 `_CHANGE_SEQUENCE_NUMBER` 的資料表，這項預留策略尤其重要，因為背景合併作業也會掃描 48 小時保留緩衝區。詳情請參閱 [BigQuery 預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw)，並按照[如何調整及監控 `BACKGROUND` 預留項目](#size-reservation)的指引，搭配 BigQuery CDC 擷取功能使用。
+* 如果管道能保證嚴格的事件排序，且不會在較短的時間內產生不按順序的寫入作業，您可以與 [Cloud Customer Care](https://cloud.google.com/support?hl=zh-tw) 聯絡，要求縮短刪除保留時間。保留期覆寫設定僅適用於專案層級。如果將時間範圍從預設的 48 小時縮短 (例如 6 小時)，就能降低背景合併作業的費用。不過，如果縮短或移除保留期，BigQuery 可偵測順序不符變更的時間範圍就會縮短，而順序不符的 `DELETE` 作業可能會導致資料不一致。
+* 請勿依賴分區或分群來降低刪除保留成本，因為這兩種技術都不會改變刪除保留掃描行為。
 
 ## 後續步驟
 
@@ -389,11 +396,11 @@ BigQuery CDC 擷取工作分為三類：
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-08 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-08 (世界標準時間)。"],[],[]]

@@ -37,14 +37,22 @@ BigQuery 對 materialized view 的管理作業包括：
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備必要權限，可執行本文件中的各項工作。執行工作所需的權限 (如有) 會列在工作的「必要權限」部分。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限：
+
+* **變更 materialized view**：`bigquery.tables.get` 和 `bigquery.tables.update`
+* **列出 materialized view**：`bigquery.tables.list`
+* **取得 materialized view 中繼資料**：`bigquery.tables.get`、`bigquery.tables.list`、`bigquery.routines.get` 和 `bigquery.routines.list`
+* **刪除 materialized view**：`bigquery.tables.delete`
+* **手動重新整理 materialized view**：`bigquery.tables.getData`、`bigquery.tables.update` 和 `bigquery.tables.updateData`
+
+包含這些權限的預先定義 IAM 角色，會列在每項工作的「必要權限」部分。
 
 ## 修改 materialized view
 
 您可以使用 Google Cloud 控制台或 bq 指令列工具，透過資料定義語言 (DDL) 搭配 `ALTER MATERIALIZED
 VIEW` 和 `SET OPTIONS` 來修改 materialized view。如需 materialized view 選項清單，請參閱 [`materialized_view_set_options_list`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#materialized_view_set_options_list)。
 
-以下範例將 `enable_refresh` 設為 `true`。請視用途需要調整。
+以下陳述式範例將 `enable_refresh` 設為 `true`。視需要調整。
 
 ### 所需權限
 
@@ -56,7 +64,7 @@ VIEW` 和 `SET OPTIONS` 來修改 materialized view。如需 materialized view �
 * `bigquery.dataOwner`
 * `bigquery.admin`
 
-如要進一步瞭解 BigQuery Identity and Access Management (IAM)，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
+如要進一步瞭解 BigQuery IAM，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
 ### SQL
 
@@ -68,16 +76,16 @@ VIEW` 和 `SET OPTIONS` 來修改 materialized view。如需 materialized view �
 2. 在查詢編輯器中輸入下列陳述式：
 
    ```
-   ALTER MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+   ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
    SET OPTIONS (enable_refresh = true);
    ```
 
    替換下列內容：
 
-   * `PROJECT`：：materialized view 所在
-     專案的名稱
-   * `DATASET`：包含 materialized view 的資料集名稱
-   * `MATERIALIZED_VIEW`：要變更的 materialized view 名稱
+   * `PROJECT_ID`：materialized view
+     所在專案的 ID
+   * `DATASET_ID`：包含 materialized view 的資料集名稱
+   * `MATERIALIZED_VIEW_NAME`：要變更的 materialized view 名稱
 3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
@@ -89,9 +97,16 @@ VIEW` 和 `SET OPTIONS` 來修改 materialized view。如需 materialized view �
 ```
 bq update \
 --enable_refresh=true \
---refresh_interval_ms= \
-PROJECT.DATASET.MATERIALIZED_VIEW
+--refresh_interval_ms=REFRESH_INTERVAL_MS \
+PROJECT_ID:DATASET_ID.MATERIALIZED_VIEW_NAME
 ```
+
+更改下列內容：
+
+* `REFRESH_INTERVAL_MS`：重新整理間隔 (以毫秒為單位)，例如 `3600000` (60 分鐘)。
+* `PROJECT_ID`：materialized view 所在專案的 ID。
+* `DATASET_ID`：包含 materialized view 的資料集名稱。
+* `MATERIALIZED_VIEW_NAME`：要變更的 materialized view 名稱。
 
 ### Java
 
@@ -160,7 +175,7 @@ public class UpdateMaterializedView {
 * `roles/bigquery.dataEditor`
 * `roles/bigquery.admin`
 
-如要進一步瞭解 IAM 中的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
+如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
 列出 materialized view 的程序與列出資料表的程序相同。如要列出資料集中的 materialized view，請按照下列步驟操作：
 
@@ -170,20 +185,21 @@ public class UpdateMaterializedView {
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 2. 在「Explorer」窗格中展開專案，依序點選「Datasets」(資料集) 和資料集。
-3. 依序點選**「總覽」>「表格」**。捲動清單，查看資料集中的資料表。資料表、檢視表和 materialized view 是由「Type」(類型) 欄中的不同值識別。materialized view 副本的值與 materialized view 相同。
+3. 依序點選**「總覽」>「表格」**。捲動清單，查看資料集中的資料表。資料表、檢視表和 materialized view 是以「Type」(類型) 欄中的不同值來識別。
+   materialized view 副本的值與 materialized view 相同。
 
 ### bq
 
-請發出 `bq ls` 指令。`--format` 旗標可用來控制輸出內容。如要列出預設專案以外的 materialized view，請按照下列格式將專案 ID 新增至資料集：`project_id:dataset`。
+請發出 `bq ls` 指令。使用 `--format` 旗標控制輸出內容。如要列出預設專案以外的 materialized view，請按照下列格式將專案 ID 新增至資料集：`PROJECT_ID:DATASET_ID`。
 
 ```
-bq ls --format=pretty project_id:dataset
+bq ls --format=pretty PROJECT_ID:DATASET_ID
 ```
 
-其中：
+更改下列內容：
 
-* project\_id 是您的專案 ID。
-* dataset 是資料集名稱。
+* `PROJECT_ID`：您的專案 ID。如果省略 `PROJECT_ID` 和冒號，指令會使用預設專案。
+* `DATASET_ID`：資料集名稱。
 
 執行指令時，`Type` 欄位會顯示資料表類型。例如：
 
@@ -194,20 +210,6 @@ bq ls --format=pretty project_id:dataset
 | mytable                 | TABLE              | department:shipping  |                   |
 | mymatview               | MATERIALIZED_VIEW  |                      |                   |
 +-------------------------+--------------------+----------------------+-------------------+
-```
-
-範例：
-
-輸入下列指令，列出預設專案中資料集 `mydataset` 的 materialized view。
-
-```
-bq ls --format=pretty mydataset
-```
-
-輸入下列指令，列出 `myotherproject` 中資料集 `mydataset` 的 materialized view。
-
-```
-bq ls --format=pretty myotherproject:mydataset
 ```
 
 ### API
@@ -286,7 +288,7 @@ for table in tables:
 
 ### 所需權限
 
-如要查詢 materialized view 的相關資訊，您必須具備下列 Identity and Access Management (IAM) 權限：
+如要查詢 materialized view 的相關資訊，您必須具備下列 IAM 權限：
 
 * `bigquery.tables.get`
 * `bigquery.tables.list`
@@ -301,7 +303,7 @@ for table in tables:
 
 如要進一步瞭解 BigQuery 權限，請參閱「[使用 IAM 控管存取權](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
-如要取得 materialized view 的相關資訊，包括任何依附的 [materialized view 副本](https://docs.cloud.google.com/bigquery/docs/load-data-using-cross-cloud-transfer?hl=zh-tw#materialized_view_replicas)，請按照下列步驟操作：
+如要取得 materialized view 的資訊，包括任何依附的 [materialized view 副本](https://docs.cloud.google.com/bigquery/docs/load-data-using-cross-cloud-transfer?hl=zh-tw#materialized_view_replicas)：
 
 ### SQL
 
@@ -319,8 +321,8 @@ for table in tables:
 
    替換下列內容：
 
-   * `PROJECT_ID`：：
-     含有 materialized view 的專案名稱
+   * `PROJECT_ID`：materialized view
+     所在專案的 ID
    * `DATASET_ID`：包含 materialized view 的資料集名稱
 3. 按一下「play\_circle 執行」。
 
@@ -331,22 +333,17 @@ for table in tables:
 使用 [`bq show`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_show) 指令：
 
 ```
-bq show --project=project_id --format=prettyjson dataset.materialized_view
+bq show \
+    --project=PROJECT_ID \
+    --format=prettyjson \
+    DATASET_ID.MATERIALIZED_VIEW_NAME
 ```
 
 更改下列內容：
 
-* project\_id：專案 ID。只有在需要取得預設專案以外的 materialized view 資訊時，才需要加入這個旗標。
-* dataset：包含 materialized view 的資料集名稱。
-* materialized\_view：要查詢資訊的 materialized view 名稱。
-
-範例：
-
-輸入下列指令，顯示 `myproject` 專案中 `report_views` 資料集內 materialized view `my_mv` 的相關資訊。
-
-```
-bq show --project=myproject --format=prettyjson report_views.my_mv
-```
+* `PROJECT_ID`：專案 ID。只有在取得預設專案以外的 materialized view 資訊時，才需要加入這個旗標。
+* `DATASET_ID`：包含 materialized view 的資料集名稱。
+* `MATERIALIZED_VIEW_NAME`：要查詢資訊的 materialized view 名稱。
 
 ### API
 
@@ -370,7 +367,7 @@ bq show --project=myproject --format=prettyjson report_views.my_mv
 * `bigquery.dataOwner`
 * `bigquery.admin`
 
-如要進一步瞭解 BigQuery Identity and Access Management (IAM)，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
+如要進一步瞭解 BigQuery IAM，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
 ### SQL
 
@@ -382,22 +379,32 @@ bq show --project=myproject --format=prettyjson report_views.my_mv
 2. 在查詢編輯器中輸入下列陳述式：
 
    ```
-   DROP MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW;
+   DROP MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME;
    ```
 
    替換下列內容：
 
-   * `PROJECT`：：materialized view 所在
-     專案的名稱
-   * `DATASET`：包含 materialized view 的資料集名稱
-   * `MATERIALIZED_VIEW`：要刪除的 materialized view 名稱
+   * `PROJECT_ID`：materialized view
+     所在專案的 ID
+   * `DATASET_ID`：包含 materialized view 的資料集名稱
+   * `MATERIALIZED_VIEW_NAME`：要刪除的 materialized view 名稱
 3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
 ### bq
 
-使用 [`bq rm` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_rm)刪除 materialized view。
+使用 [`bq rm` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_rm)刪除 materialized view：
+
+```
+bq rm -t -f PROJECT_ID:DATASET_ID.MATERIALIZED_VIEW_NAME
+```
+
+更改下列內容：
+
+* `PROJECT_ID`：materialized view 所在專案的 ID。
+* `DATASET_ID`：包含 materialized view 的資料集名稱。
+* `MATERIALIZED_VIEW_NAME`：要刪除的 materialized view 名稱。
 
 ### API
 
@@ -450,7 +457,7 @@ public class DeleteMaterializedView {
 }
 ```
 
-**注意：**如果未先刪除 materialized view，就刪除其基礎資料表，則任何重新整理或查詢 materialized view 的作業都會失敗。如果決定重新建立基礎資料表，則必須一併重新建立 materialized view。
+**注意：**如果未先刪除 materialized view，就刪除其基礎資料表，則任何重新整理或查詢 materialized view 的作業都會失敗。如果您決定重新建立基礎資料表，則也必須重新建立 materialized view。
 
 ## 重新整理 materialized view
 
@@ -465,7 +472,7 @@ public class DeleteMaterializedView {
 * [設定自動重新整理](#automatic-refresh)
 * [手動重新整理 materialized view](#manual-refresh)
 
-**注意：**如果未先刪除 materialized view 就刪除基礎資料表，materialized view 的重新整理作業會失敗。如要重新建立基礎資料表，也必須重新建立 materialized view。
+**注意：**如果未先刪除 materialized view 就刪除基礎資料表，materialized view 的重新整理作業會失敗。如要重新建立基礎資料表，您也必須重新建立 materialized view。
 
 ### 自動重新整理
 
@@ -480,7 +487,7 @@ public class DeleteMaterializedView {
 如要在建立 materialized view 時關閉自動重新整理功能，請將 `enable_refresh` 設為 `false`。
 
 ```
-CREATE MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+CREATE MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 PARTITION BY RANGE_BUCKET(column_name, buckets)
 OPTIONS (enable_refresh = false)
 AS SELECT ...
@@ -489,11 +496,11 @@ AS SELECT ...
 如果是現有的 materialized view，您可以使用 `ALTER MATERIALIZED VIEW` 修改 `enable_refresh` 值。
 
 ```
-ALTER MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 SET OPTIONS (enable_refresh = true);
 ```
 
-**注意：**啟用自動重新整理功能後，系統會立即自動重新整理具體化檢視表。
+**注意：**啟用自動重新整理功能後，系統會立即自動重新整理 materialized view。
 
 #### 設定展示頻率上限
 
@@ -504,15 +511,15 @@ SET OPTIONS (enable_refresh = true);
 如要在建立 materialized view 時設定展示頻率上限，請在 DDL 中將 `refresh_interval_minutes` (或在 API 和 bq 指令列工具中將 `refresh_interval_ms`) 設為所需的值。
 
 ```
-CREATE MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+CREATE MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 OPTIONS (enable_refresh = true, refresh_interval_minutes = 60)
 AS SELECT ...
 ```
 
-同樣地，您也可以在修改 materialized view 時設定展示頻率上限。這個範例假設您已啟用自動重新整理，只想變更展示頻率上限：
+同樣地，您也可以在修改 materialized view 時設定展示頻率上限。這個範例假設您已啟用自動重新整理，且只想變更展示頻率上限：
 
 ```
-ALTER MATERIALIZED VIEW PROJECT.DATASET.MATERIALIZED_VIEW
+ALTER MATERIALIZED VIEW PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME
 SET OPTIONS (refresh_interval_minutes = 60);
 ```
 
@@ -520,13 +527,13 @@ SET OPTIONS (refresh_interval_minutes = 60);
 
 您隨時可以手動重新整理 materialized view，且不受展示頻率上限限制。
 
-#### 盡可能提供最佳服務
+#### 背景排程和運算單元數量
 
-系統會盡可能自動重新整理。BigQuery 會在基礎資料表變更後的 5 分鐘內嘗試啟動重新整理作業 (如果上次重新整理作業是在 30 分鐘前完成)，但不保證重新整理作業會在該時間啟動，也不保證何時完成。
+自動重新整理功能會使用可用的背景容量，以非同步方式執行。BigQuery 會在基礎資料表變更後的 5 分鐘內嘗試啟動重新整理作業 (如果上次重新整理作業是在 30 分鐘前完成)，但不保證重新整理作業會在該時間啟動，也不保證何時完成。
 
 **注意：**查詢 materialized view 會反映基礎資料表的最新狀態，但如果 view 最近未重新整理，查詢費用或延遲時間可能會高於預期。
 
-自動重新整理的處理方式與優先順序為「batch」的查詢類似。如果 materialized view 的專案目前沒有運算資源，重新整理作業就會延遲。如果專案包含許多檢視表，且重新整理作業的成本很高，則每個檢視表可能會比基礎資料表明顯落後。
+自動重新整理的處理方式與[批次](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#batch)優先順序的查詢類似。如果 materialized view 的專案當時沒有可用運算資源，重新整理作業就會延遲。如果專案包含許多需要耗費大量資源重新整理的檢視表，每個檢視表可能會比基礎資料表明顯落後。如要在 Enterprise 或 Enterprise Plus 中隔離背景重新整理工作負載，可以將專案指派給`BACKGROUND`預留項目指派作業。標準預留項目不支援自動或手動重新整理 materialized view。詳情請參閱「[BigQuery 版本支援和背景重新整理容量](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw#editions_support)」。
 
 ### 手動重新整理
 
@@ -536,25 +543,33 @@ SET OPTIONS (refresh_interval_minutes = 60);
 
 如要手動重新整理 materialized view，您必須具備 `bigquery.tables.getData`、`bigquery.tables.update` 和 `bigquery.tables.updateData` IAM 權限。
 
-下列各項預先定義的 IAM 角色都包含手動重新整理 materialized view 所需的權限：
+下列各項預先定義的 IAM 角色，都包含手動重新整理 materialized view 所需的權限：
 
 * `bigquery.dataEditor`
 * `bigquery.dataOwner`
 * `bigquery.admin`
 
-如要進一步瞭解 BigQuery Identity and Access Management (IAM)，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
+如要進一步瞭解 BigQuery IAM，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
 如要更新 materialized view 中的資料，請呼叫 [`BQ.REFRESH_MATERIALIZED_VIEW`](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_materialized_view) 系統程序。呼叫這個程序時，BigQuery 會找出基礎資料表中的變更，並將這些變更套用至 materialized view。要執行的查詢 `BQ.REFRESH_MATERIALIZED_VIEW` 會在重新整理完成時結束。
 
 ```
-CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT.DATASET.MATERIALIZED_VIEW');
+CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME');
 ```
 
 **注意：**請勿一次執行多項重新整理作業。如果同時對同一個 materialized view 執行多項重新整理作業，則只有第一項完成的重新整理作業會成功。
 
 ## 監控 materialized view
 
-您可以使用 BigQuery API，取得 materialized view 和 materialized view 重新整理工作的相關資訊。詳情請參閱「[監控 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor?hl=zh-tw)」。
+您可以查詢 `INFORMATION_SCHEMA` 檢視表、Cloud Logging 和 BigQuery API，監控 materialized view 重新整理工作、設定失敗快訊，以及稽核智慧微調查詢重寫。詳情請參閱「[監控 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor?hl=zh-tw)」。
+
+## 後續步驟
+
+* [materialized view 簡介](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw)
+* [建立 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=zh-tw)
+* [使用 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-use?hl=zh-tw)
+* [監控 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-monitor?hl=zh-tw)
+* [疑難排解 materialized view 問題](https://docs.cloud.google.com/bigquery/docs/materialized-views-troubleshoot?hl=zh-tw)
 
 
 
@@ -564,11 +579,11 @@ CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT.DATASET.MATERIALIZED_VIEW');
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-06 (世界標準時間)。
+上次更新時間：2026-12-08 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-08 (世界標準時間)。"],[],[]]

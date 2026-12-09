@@ -428,4 +428,4 @@ The following audit logs are associated with methods belonging to
   + `bigquery.jobs.create - ADMIN_WRITE`
 * **Method is a long-running or streaming operation**:
   No.
-* **Filter for this method**: `protoPayload.methodName`
+* **Filter for this method**: `protoPayload.methodName="jobservice.cancel"`

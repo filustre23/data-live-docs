@@ -12,7 +12,7 @@ This page provides an overview of all GoogleSQL for BigQuery
 data types, including information about their value
 domains. For
 information on data type literals and constructors, see
-[Lexical Structure and Syntax](/bigquery/docs/reference/standard-sql/lexical#literals).
+[Lexical structure and syntax](/bigquery/docs/reference/standard-sql/lexical#literals).
 
 ## Data type list
 
@@ -38,13 +38,12 @@ information on data type literals and constructors, see
 
 ## Data type properties
 
-When storing and querying data, it's helpful to keep the following data type
-properties in mind:
+When you store and query data, the following properties apply to data types.
 
 ### Nullable data types
 
-For nullable data types, `NULL` is a valid value. Currently, all existing
-data types are nullable. Conditions apply for
+All data types are nullable, which means that `NULL` is a valid
+value. Conditions apply for
 [arrays](#array_nulls).
 
 ### Orderable data types
@@ -150,6 +149,10 @@ Notes:
 * Equality comparisons for structs are supported field by field, in
   field order. Field names are ignored. Less than and greater than comparisons
   aren't supported.
+* Equality comparisons for graph elements are supported. Less than and
+  greater than comparisons aren't supported.
+* Equality comparisons for graph paths are supported. Less than and
+  greater than comparisons aren't supported.
 * To compare geography values, use [ST\_Equals](/bigquery/docs/reference/standard-sql/geography_functions#st_equals).
 * When comparing ranges, the lower bounds are compared. If the lower bounds are
   equal, the upper bounds are compared, instead.
@@ -159,7 +162,7 @@ Notes:
   + If two bounds that are being compared are `NULL`, the comparison is `TRUE`.
   + An `UNBOUNDED` bound is treated as a `NULL` bound.
 * All types that support comparisons can be used in a `JOIN` condition.
-  See [JOIN Types](/bigquery/docs/reference/standard-sql/query-syntax#join_types) for an explanation of join conditions.
+  For more information about join conditions, see [Join operation](/bigquery/docs/reference/standard-sql/query-syntax#join_types).
 
 ### Collatable data types
 
@@ -359,10 +362,4 @@ ARRAY<T>
 
 Array types are declared using the angle brackets (`<` and `>`). The type
 of the elements of an array can be arbitrarily complex with the exception that
-an array can't directly contain another array.
-
-**Examples**
-
-| Type declaration | Meaning |
-| --- | --- |
-|  |
+an array

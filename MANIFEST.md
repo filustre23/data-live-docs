@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-08T15:19+00:00_
+_Generated 2026-12-09T04:55+00:00_
 
-**9 sources, 4959 topics total**
+**9 sources, 4966 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_999 topics_
+_1005 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -457,6 +457,10 @@ _999 topics_
 - `anthropic-sdk/api/beta/user_profiles/create`
 - `anthropic-sdk/api/beta/user_profiles/create_enrollment_url`
 - `anthropic-sdk/api/beta/user_profiles/delete`
+- `anthropic-sdk/api/beta/user_profiles/eligibility_lists`
+- `anthropic-sdk/api/beta/user_profiles/eligibility_lists/download`
+- `anthropic-sdk/api/beta/user_profiles/eligibility_lists/list`
+- `anthropic-sdk/api/beta/user_profiles/eligibility_lists/retrieve`
 - `anthropic-sdk/api/beta/user_profiles/list`
 - `anthropic-sdk/api/beta/user_profiles/providers`
 - `anthropic-sdk/api/beta/user_profiles/providers/google`
@@ -903,6 +907,7 @@ _999 topics_
 - `anthropic-sdk/manage-claude/wif-reference`
 - `anthropic-sdk/manage-claude/workload-identity-federation`
 - `anthropic-sdk/manage-claude/workspaces`
+- `anthropic-sdk/managed-agents/accept-workload-authorization-grants`
 - `anthropic-sdk/managed-agents/agent-setup`
 - `anthropic-sdk/managed-agents/amazon-bedrock`
 - `anthropic-sdk/managed-agents/budgets`
@@ -958,6 +963,7 @@ _999 topics_
 - `anthropic-sdk/managed-agents/vaults`
 - `anthropic-sdk/managed-agents/webhooks`
 - `anthropic-sdk/managed-agents/workflow-runs`
+- `anthropic-sdk/managed-agents/workload-authorization-grants`
 - `anthropic-sdk/models/fable-5-1/overview`
 - `anthropic-sdk/models/fable-5-2/migration-guide`
 - `anthropic-sdk/models/fable-5-2/overview`
@@ -2963,7 +2969,6 @@ _1185 topics_
 - `dbt-core/docs/dbt-apis/project-state`
 - `dbt-core/docs/dbt-apis/rate-limits`
 - `dbt-core/docs/dbt-apis/schema-discovery-about`
-- `dbt-core/docs/dbt-apis/service-principals`
 - `dbt-core/docs/dbt-apis/service-tokens`
 - `dbt-core/docs/dbt-apis/sl-api-overview`
 - `dbt-core/docs/dbt-apis/sl-graphql`
@@ -2981,6 +2986,7 @@ _1185 topics_
 - `dbt-core/docs/dbt-versions/about-versions`
 - `dbt-core/docs/dbt-versions/compatible-track-changelog`
 - `dbt-core/docs/dbt-versions/dbt-platform-release-notes-gen`
+- `dbt-core/docs/dbt-versions/dbt-upgrade/00-upgrading-to-v2.1`
 - `dbt-core/docs/dbt-versions/dbt-upgrade/01-upgrading-to-v2`
 - `dbt-core/docs/dbt-versions/dbt-upgrade/02-upgrading-to-v1.13`
 - `dbt-core/docs/dbt-versions/dbt-upgrade/03-upgrading-to-v1.12`
@@ -4110,7 +4116,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_408 topics_
+_409 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4236,6 +4242,7 @@ _408 topics_
 - `hex/changelog/2026-11-10`
 - `hex/changelog/2026-11-19`
 - `hex/changelog/2026-11-24`
+- `hex/changelog/2026-12-08`
 - `hex/changelog/archive`
 - `hex/changelog/page/10`
 - `hex/changelog/page/11`

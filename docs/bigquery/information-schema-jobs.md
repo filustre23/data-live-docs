@@ -104,4 +104,6 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `external_service_costs` | `RECORD` | 查詢工作的外部服務費用資訊陣列。 |
 | `ml_statistics.model_type` | `STRING` | 如果工作是 BigQuery ML 模型建立查詢，這個欄位會指定要建立的[模型類型](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models?hl=zh-tw#ModelType)。如果是其他工作，這個值會是 `NULL`。 |
 
-查詢 `INFORMATION_SCHEMA.JOBS` 以找出查詢工作的摘要費用時，請排除 `SCRIPT` 陳述式類型，否則某些值可能會重複計算。`SCRIPT` 列包含這項工作執行時，所有子工作
+查詢 `INFORMATION_SCHEMA.JOBS` 以找出查詢工作的摘要費用時，請排除 `SCRIPT` 陳述式類型，否則某些值可能會重複計算。`SCRIPT` 列包含這項工作執行時，所有子工作的摘要值。
+
+為確保穩定性，建

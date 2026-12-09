@@ -355,4 +355,5 @@ FROM
     ),
     STRUCT(
       'image_description STRING, entities_in_the_image ARRAY<STRING>'
+        AS
 ```

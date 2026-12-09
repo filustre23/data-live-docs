@@ -213,7 +213,6 @@ Mirrored from <https://docs.getdbt.com/docs/>. Do not edit by hand — regenerat
 - docs/dbt-apis/project-state
 - docs/dbt-apis/rate-limits
 - docs/dbt-apis/schema-discovery-about
-- docs/dbt-apis/service-principals
 - docs/dbt-apis/service-tokens
 - docs/dbt-apis/sl-api-overview
 - docs/dbt-apis/sl-graphql
@@ -231,6 +230,7 @@ Mirrored from <https://docs.getdbt.com/docs/>. Do not edit by hand — regenerat
 - docs/dbt-versions/about-versions
 - docs/dbt-versions/compatible-track-changelog
 - docs/dbt-versions/dbt-platform-release-notes-gen
+- docs/dbt-versions/dbt-upgrade/00-upgrading-to-v2.1
 - docs/dbt-versions/dbt-upgrade/01-upgrading-to-v2
 - docs/dbt-versions/dbt-upgrade/02-upgrading-to-v1.13
 - docs/dbt-versions/dbt-upgrade/03-upgrading-to-v1.12

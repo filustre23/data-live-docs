@@ -1,13 +1,7 @@
-November 24, 2026
+December 8, 2026
 
-### Folders are here (and yes, you can nest them)
+### Start your Evals from the questions your team already asks
 
-Organize projects in nested folders. Share access once, with permissions cascading to every subfolder and project inside.
+Create Evals from Context Studio, the Hex Agent, or a team thread, with rubrics that check the agent's reasoning, not just its answer.
 
-📁 Folders
-
-⚖️ Folders vs. collections
-
-⚙️ Turn on folders for your workspace
-
-🚚 Migrate from collections to folders
+⚖️ Create Evals with the Hex Agent

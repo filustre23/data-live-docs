@@ -65,7 +65,7 @@ Every query has three required top-level keys and one optional key:
 | `semantic_project` | Alias declared in `hexdag.yaml`. |
 | `base` | Starting model or view. |
 | `transforms` | Operations applied in order. |
-| `timezone` | Optional. Timezone for date logic on timezone-aware timestamps. Defaults to the workspace timezone. See [Set the timezone](#set-the-timezone). |
+| `timezone` | Optional. Timezone for date logic on timezone-aware timestamps. Defaults to the workspace timezone. See [Timezone](#timezone). |
 
 For models, `base: orders` is shorthand for `base: { model: orders }`. Views require `base: { view: all_sales, reference_by: name }`.
 
@@ -356,7 +356,7 @@ where:
 * Referenced values must exist in the project.
 * Changes to referenced values trigger query reruns.
 
-## Set the timezone[​](#set-the-timezone "Direct link to Set the timezone")
+## Timezone[​](#timezone "Direct link to Timezone")
 
 Semantic queries use a timezone setting to determine the date and time of timezone-aware timestamps ([`timestamp_tz`](/docs/connect-to-data/semantic-models/semantic-authoring/modeling-specification#datatype)). This affects:
 
@@ -405,23 +405,19 @@ group_by:
 time_unit: day
 ```
 
-This query totals revenue for each day in `America/New_York`. An order placed at 03:00 UTC on January 1 counts toward December 31.
+This query totals revenue by day in New York. An order placed at 03:00 UTC on January 1 counts toward December 31 because it's still 10 p.m. in New York.
 
-### What the timezone doesn't change[​](#what-the-timezone-doesnt-change "Direct link to What the timezone doesn't change")
+Note that the timezone setting won't affect operations on `timestamp_naive` and `date` fields.
 
-* **Fields without a timezone:** `timestamp_naive` and `date` fields are grouped and compared as stored.
-* **Returned values:** `timestamp_tz` columns, including `time_unit` buckets, are returned in UTC. For example, January 1 in `Asia/Tokyo` is returned as `2025-12-31T15:00:00Z` which downstream logic must handle correctly. To return calendar dates, group by `todate()` instead of `time_unit`.
-* **`today()`:** Always returns the warehouse's current date. Use `todate(now())` for the current date in the query's timezone.
+### Dynamically setting the timezone[​](#dynamically-setting-the-timezone "Direct link to Dynamically setting the timezone")
 
-### Choose the timezone at run time[​](#choose-the-timezone-at-run-time "Direct link to Choose the timezone at run time")
-
-To choose the timezone at run time, set `timezone` to a `{{name}}` reference to a string parameter or a single value computed earlier in the project. For example, an app can set a `viewer_timezone` parameter to each viewer's timezone:
+The timezone can also be set to the value of a parameter in a project. For example, if an app had a `viewer_timezone` parameter, it can be referenced for the timezone setting:
 
 ```
 timezone: "{{ viewer_timezone }}"
 ```
 
-The value must be an IANA timezone name. An invalid or null value fails the query instead of falling back to the workspace timezone, so give the parameter a default.
+The value must be an IANA timezone name. An invalid or null value fails the query instead of falling back to the workspace timezone, so make sure the parameter has a valid value.
 
 ## Troubleshooting[​](#troubleshooting "Direct link to Troubleshooting")
 
@@ -456,8 +452,7 @@ The value must be an IANA timezone name. An invalid or null value fails the quer
   + [Top N with "Other"](#top-n-with-other)
 * [Querying views](#querying-views)
 * [Expressions and parameters](#expressions-and-parameters)
-* [Set the timezone](#set-the-timezone)
-  + [What the timezone doesn't change](#what-the-timezone-doesnt-change)
-  + [Choose the timezone at run time](#choose-the-timezone-at-run-time)
+* [Timezone](#timezone)
+  + [Dynamically setting the timezone](#dynamically-setting-the-timezone)
 * [Troubleshooting](#troubleshooting)
 * [Callouts](#callouts)

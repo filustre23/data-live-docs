@@ -7,41 +7,56 @@ Measure how reliably the Hex agent answers questions, and track regressions and 
 info
 
 * Available on the Team and Enterprise [plans](https://hex.tech/pricing/).
-* Users need the Editor, Manager or Admin workspace role to run evals.
-* Users need the Explorer role or higher to view evals.
+* Users need the Admin, Manager, or Editor workspace role to run evals.
 
-Evals let you programmatically run [threads](/docs/explore-data/threads) with the Hex agent and grade each response against rubrics you define. You can use evals to:
+Evals enable you to run [threads](/docs/explore-data/threads) with the Hex agent and grade each response against rubrics you define. The rubrics can be designed to review the thread, examine the tools and resources the agent used, and assess not only the correctness of the answer, but also the reasoning that led to it.
 
-* Establish a baseline for questions the agent should answer reliably
-* Test changes to guides and semantic models before you publish them
-* Catch regressions in agent behavior
-* Measure consistency, run time, and credit usage
-* Compare performance across context, model, or Governed mode configurations
+A few example use cases for evals include:
 
-Because eval suites are defined in YAML files, you can keep them in version control alongside your context files and include them in your development workflows.
+* Establishing a baseline for questions the agent should answer reliably
+* Testing changes to guides and semantic models before publishing
+* Catching regressions in agent behavior
+* Measuring consistency, run time, and credit usage
+* Comparing performance across context, model, or Governed mode configurations
 
-You can also [publish your eval suites](#publishing-your-eval-suites) to Hex and add a schedule to run your suites on a periodic basis. Once you publish an eval suite, you will be able to see the performance of eval runs over time in the Hex UI.
+Eval suites can be created from a Hex thread or defined in a YAML file. If you define your suites in YAML, you can keep them in version control alongside your context files and include them in your development workflows.
+
+Once you [publish your eval suite](#publishing-your-eval-suites), you can manage it in **Context Studio > Evals** or through the Hex CLI. You can also set up a schedule to run the suite regularly and see how it performs over time.
 
 ## Terminology[​](#terminology "Direct link to Terminology")
 
-An **eval suite** holds one or more **cases**, each graded by one or more **rubrics**. When you **run** a suite, the agent answers each case's prompt in its own thread.
+An **eval suite** holds one or more **cases**, each graded by one or more **rubrics**. When you **run** an eval suite, the agent answers each case's prompt in its own thread.
 
-* **Eval suite:** A group of cases and their rubrics, defined together in one YAML file.
-* **Case:** A single test that defines a prompt given to the agent and settings for how the thread should run (attempts, Governed mode, etc.).
-* **Rubric:** A pass/fail check applied to a case. One case can have multiple rubrics — for example, one rubric might verify the agent used the correct guide, while another checks whether the final answer includes the expected value.
-* **Run:** One execution of a suite. Review run results from the [CLI](/docs/api-integrations/cli) or in [Context Studio](/docs/agent-management/context-studio).
+* **Eval suite:** A group of cases and their rubrics.
+* **Case:** A single test or question that defines a prompt given to the agent and settings for how the thread should run.
+* **Rubric:** A pass/fail check applied to a case. One case can have multiple rubrics. For example, one might verify the agent used the correct resource, while another might check whether the final answer was the expected value.
+* **Run:** One execution of an eval suite. You can review results from the original thread, via the [CLI](/docs/api-integrations/cli), or through [Context Studio](/docs/agent-management/context-studio).
 
 ## Run your first eval[​](#run-your-first-eval "Direct link to Run your first eval")
 
-Before you begin, make sure:
+info
 
-* The [Hex CLI](/docs/api-integrations/cli) is installed and authenticated
-* You have an **Admin**, **Manager**, or **Editor** role in the workspace
-* You have access to any resources referenced by the eval
+* Only Workspace **Admins** and **Managers** can create evals within a thread. **Editors** can create and run suites from the CLI.
+* Suites created with a thread support a subset of [fields](#write-an-eval-suite). To configure additional fields, write an eval suite in YAML and run it with the CLI.
+* Each run uses the permissions of the user who started it.
 
-The example below defines a single case with one rubric — enough to create and run your first suite. See [Write an eval suite](#write-an-eval-suite) for the full schema.
+You can create an eval suite in a thread with the Hex agent, or by creating a YAML file and running it with the Hex CLI.
 
-Create a file named `first-eval.yaml`:
+### With a thread[​](#with-a-thread "Direct link to With a thread")
+
+Within a thread, you can ask the Hex agent to create evals. Give it a topic to cover, paste questions your team commonly asks, or direct it to questions from the current conversation.
+
+The agent scopes the topic, looks up relevant data, and verifies business definitions when needed. It then drafts questions and writes rubrics that explain what a passing scenario includes. You can review and edit these questions, rubrics, and the expected SQL directly in the thread, then select **Save** or **Save and run eval**.
+
+tip
+
+You can also ask the agent to edit an existing eval suite. For repo-synced suites, the agent recommends updated YAML — copy it into your external file, then sync it back to Hex to apply the change.
+
+### With the CLI[​](#with-the-cli "Direct link to With the CLI")
+
+Before you begin, install and authenticate the [Hex CLI](/docs/api-integrations/cli).
+
+Here's an example `first-eval.yaml` file with a single case and one rubric - enough to create and run your first suite. See [Write an eval suite](#write-an-eval-suite) for the full schema.
 
 ```
 name: My first eval suite
@@ -79,7 +94,7 @@ type: judge_final_answer
 criterion: Does the final answer say the result is 4?
 ```
 
-Start the run:
+To run the suite:
 
 ```
 hex eval run ./first-eval.yaml
@@ -87,13 +102,7 @@ hex eval run ./first-eval.yaml
 
 The command returns a suite run ID and a link to the run in Context Studio.
 
-### Billing[​](#billing "Direct link to Billing")
-
-Running a suite consumes [credits](/docs/administration/credits), similar to any other agent activity in Hex. Each case runs a real agent thread, and the result is graded by an LLM judge. Credit usage includes both the underlying agent thread and the judge.
-
-Credits are attributed to the user who starts the suite run. Hex uses that user’s available credits first, then draws from the workspace’s shared credit pool if needed.
-
-## Bootstrap a suite with your coding agent[​](#bootstrap-prompt "Direct link to Bootstrap a suite with your coding agent")
+### With a coding agent[​](#bootstrap-prompt "Direct link to With a coding agent")
 
 To build a suite grounded in how your workspace is used, hand this prompt to your coding agent. It walks the agent through installing the Hex CLI, drawing eval questions from your workspace topics and threads, and creating a starter `evals.yaml` for you to run. The agent grounds each judging criterion in your guides, semantic models, or [Verified knowledge](/docs/hex-4-0/knowledge-engine#how-knowledge-is-created) rather than in past agent answers, flags any criterion it can't ground, and checks the criteria with you before writing the file.
 
@@ -253,27 +262,42 @@ criterion: Counts distinct customers, deduplicating fragmented ids and excluding
 
 ## Review results[​](#review-results "Direct link to Review results")
 
-Evals can only be defined and run from the CLI, but you can review results in either the CLI or the Evals page in Context Studio.
+You can review results via the original thread, **Context Studio > Evals**, or through the CLI.
 
-### Review results in the CLI[​](#review-results-in-the-cli "Direct link to Review results in the CLI")
+### In Context Studio[​](#in-context-studio "Direct link to In Context Studio")
+
+In **Context Studio > Evals**, you can see a list of eval suites that have been run in your workspace. It includes a high-level overview of each suite as well as information on its latest result.
+
+You can select an eval suite to see associated runs. This includes the results, model, agent, who ran each suite, run time, credits, and more.
+
+You can also select multiple runs to compare them side by side — for example, to compare the same suite using published context versus a Context Preview.
+
+You can select a run to see more details around each of its cases: the prompt, each rubric's verdict, and the judge's reasoning on why it passed or failed. There's also additional metadata on the number of attempts, run time, credit usage, and model. You can also open the underlying thread for more information on how the agent reached its answer.
+
+### In the CLI[​](#in-the-cli "Direct link to In the CLI")
 
 To find a run, use `hex eval list`. It returns the most recent runs in your workspace along with their run IDs, suite IDs, status, pass and fail counts, etc.
 
 Use `hex eval get <suite_run_id>` to see a suite-level summary and results for each case.
 
-Use `hex eval case get <case_run_id>` to dig into a single case. This shows each rubric's verdict and the judge's reasoning, and a link to the agent thread so you can see exactly what the agent did.
+Use `hex eval case get <case_run_id>` to dig into a single case. This shows each rubric's verdict, the judge's reasoning, and a link to the underlying thread.
 
 Append `--json` to any command for machine-readable output.
 
-### Review results in Context Studio[​](#review-results-in-context-studio "Direct link to Review results in Context Studio")
+### Understand case results[​](#understand-case-results "Direct link to Understand case results")
 
-The Evals page is where you can see all eval suites run in your workspace. This page shows an overview of each suite and a summary of recent runs.
+* **Pass**: All rubrics passed.
+* **Fail**: At least one rubric failed.
+* **Error**: The case could not be run or graded. For example, this could occur because a required resource was unavailable or the workspace was out of credits.
+* **Canceled**: The case was still running when the suite run was canceled.
+* **Skipped**: The case was excluded from a partial run.
 
-Open a suite to see the list of eval suite runs. This page includes the number of cases passed, who ran each suite, run time, and more
+There are two settings that can be defined when creating an eval suite through a YAML file that can impact how a case's result is calculated:
 
-You can also select multiple runs to compare them side by side — for example, to compare the same suite using published context versus a Context Preview.
+* **Warn-only rubrics**: A rubric can be marked `warnOnly`. It is still graded and reported, but it never causes a case to fail or error. See [Warn-only rubrics](#warn-only-rubrics).
+* **Multiple attempts**: Each case can run 1 to 5 attempts. Each attempt is graded independently - if there's one attempt, that attempt must pass. If there are multiple attempts, the case can tolerate one failed attempt and still pass.
 
-Open a run to see its cases, then expand a case for the full detail: the prompt, each rubric's verdict, and the judge's reasoning for why it passed or failed. Each case also shows its attempts, run time, credit usage, and model. You can open the underlying thread to see how the agent reached its answer.
+If any attempt errors, the case is marked **Error**, regardless of how many other attempts pass. The Hex agent is non-deterministic, so the same prompt can produce different responses across runs. Multiple attempts help distinguish a one-off failure, which is tolerated, from a repeated failure that causes the case to fail. Note that more attempts use more AI credits and take longer to run.
 
 ### Cancel a run[​](#cancel-a-run "Direct link to Cancel a run")
 
@@ -285,29 +309,7 @@ hex eval cancel <run_id>
 
 Canceling stops any cases that haven't finished. Cases that already completed keep their grades, and the run keeps a partial summary of those results. Cases that were still running are marked Canceled.
 
-### Understand case results[​](#understand-case-results "Direct link to Understand case results")
-
-* **Pass** — all rubrics passed.
-* **Fail** — at least one rubric failed.
-* **Error** — the case could not run or be graded, for example because a required resource was unavailable or the workspace is out of credits.
-* **Cancelled** — the case was still running when the suite run was cancelled.
-* **Skipped** — the case was excluded from a partial run.
-
-A rubric can be marked `warnOnly`: it is still graded and reported, but it never causes a case to fail or error. See [Warn-only rubrics](#warn-only-rubrics).
-
-#### Multiple attempts[​](#multiple-attempts "Direct link to Multiple attempts")
-
-Each case can run 1-5 attempts. Every attempt is graded independently against the case’s rubrics.
-
-With one attempt, that attempt must pass. With multiple attempts, the case can tolerate one failed attempt and still pass.
-
-If any attempt errors, the case is marked **Error**, regardless of how many other attempts pass.
-
-The Hex agent is non-deterministic, so the same prompt can produce different responses across runs. Multiple attempts help distinguish a one-off failure, which is tolerated, from a repeated failure that causes the case to fail.
-
-More attempts use more AI credits and take longer to run.
-
-## Designing useful evals[​](#designing-useful-evals "Direct link to Designing useful evals")
+## Design helpful evals[​](#designing-useful-evals "Direct link to Design helpful evals")
 
 Good evals reflect real questions your team expects the Hex agent to answer. A strong suite usually includes two kinds: baseline evals that guard what already works, and hill-climbing evals that test harder questions the agent can't reliably answer yet.
 
@@ -325,21 +327,13 @@ They’re especially useful in a test-driven workflow: write the eval first, the
 
 The goal is to improve these cases over time without regressing your baseline cases.
 
-## Test context changes before publishing[​](#test-context-changes-before-publishing "Direct link to Test context changes before publishing")
-
-Evals are especially useful when you run them against a **Context Preview** — a sandboxed fork of your context — before a change reaches production. This mirrors a normal software workflow: fork, change, test, then publish. It assumes you keep your guides and semantic models in a Git-backed context repository.
-
-### The editing loop[​](#the-editing-loop "Direct link to The editing loop")
-
-1. Edit your guides or semantic models locally.
-2. Run `hex context preview` from a git repository that has a `hex_context.config.json` at its root. This uploads the current working tree to an ephemeral context branch and prints a Preview ID and link.
-3. Run `hex eval run <file> --preview-id <preview_id>` to run your suite against that preview instead of currently published context.
-4. Compare to a baseline run (the same suite with no `--preview-id`) to see whether the change caused any regressions, or improved your hill-climbing evals.
-5. When you’re ready to publish, run `hex context publish <preview_id>`. Replace `<preview_id>` with `-` to use the last preview created in this session.
-
 ## Write an eval suite[​](#write-an-eval-suite "Direct link to Write an eval suite")
 
-An eval suite is defined in a YAML file and requires a `name` and at least one case. Each case requires an `id`, a `prompt`, an `attempts` count, and at least one rubric.
+info
+
+Evals created in a thread include `judge_thread` rubrics only (up to two per question) and one attempt per question. For other rubric types, warn-only rubrics, multiple attempts, measures, Governed mode, and model selection, define your eval suite in YAML.
+
+When you define an eval suite in YAML, the file requires a `name` and at least one case. Each case requires an `id`, a `prompt`, an `attempts` count, and at least one rubric.
 
 The example below shows the available suite and case settings, along with all three [rubric types](#rubric-types).
 
@@ -372,7 +366,7 @@ prompt: "How many monthly active users did we have in March 2024?"
 
 
 
-attempts: 1   # 1-5; re-runs the case to show variance
+attempts: 1   # 1 to 5; re-runs the case to show variance
 
 
 
@@ -518,14 +512,14 @@ timeoutSeconds: 30      # optional, max 120
 | `name` | Yes | string | Suite name. Used to derive `id` when `id` is omitted. |
 | `cases` | Yes | array | The suite's cases. At least one is required. |
 | `id` | No | string | Stable identifier used to group runs of the same suite. Derived from `name` when omitted. |
-| `modelSelection` | No | object | Pins the agent `model` and `effortLevel` for the suite. |
+| `modelSelection` | No | object | Pins the agent `model` and `effortLevel` for the suite. See [Compare models](#compare-models). |
 | `threadOptions` | No | object | Default thread settings for cases that omit `threadOptions`. See [Test Governed mode settings](#test-governed-mode-settings). |
 | `caseRunSelection` | No | object | Runs only certain cases or excludes them. Set either `only` or `except` to a non-empty array of case IDs, not both. |
 
 Eval suite limits:
 
 * A suite can contain up to 100 cases
-* Each case can run 1-5 attempts
+* Each case can run 1 to 5 attempts
 * Each case can have up to 15 rubrics
 * A workspace can have up to 3 runs in progress at once
 
@@ -543,7 +537,7 @@ Use `hex eval suite ids --search <string>` to find existing suite IDs in your wo
 | --- | --- | --- | --- |
 | `id` | Yes | string | Unique identifier for the case within the suite. |
 | `prompt` | Yes | string | The question given to the agent. |
-| `attempts` | Yes | number | How many times to run the case, 1-5. No default. See [Multiple attempts](#multiple-attempts). |
+| `attempts` | Yes | number | How many times to run the case, 1 to 5. No default. See [Multiple attempts](#understand-case-results). |
 | `rubrics` | Yes | array | One or more rubrics to grade the case. See [Rubric types](#rubric-types). |
 | `attachments` | No | object | Resources to expose to the agent up front. See [Attach context to a case](#attach-context-to-a-case). |
 | `threadOptions` | No | object | Thread settings for this case. Replaces the suite's `threadOptions` for this case only. See [Test Governed mode settings](#test-governed-mode-settings). |
@@ -561,6 +555,7 @@ Choose a rubric type based on what you want to check.
 | Field | Required | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | Yes | string | Unique identifier. |
+| `title` | No | string | Short display name for the rubric, separate from its `id`. |
 | `type` | Yes | `judge_thread` or `judge_final_answer` | `judge_thread` evaluates evidence from the full thread. `judge_final_answer` evaluates only the final answer. |
 | `criterion` | Yes | string | What the judge checks for, written as a clear pass/fail question or statement. |
 | `expected` | No | string | An optional description of the correct answer to grade against. |
@@ -754,17 +749,35 @@ You must have access to whatever you reference, or the run errors with UNAUTHORI
 
 To choose which data sources the agent should use, configure [Governed mode](#test-governed-mode-settings).
 
-## Test Governed mode settings[​](#test-governed-mode-settings "Direct link to Test Governed mode settings")
+## Test changes before publishing[​](#test-changes-before-publishing "Direct link to Test changes before publishing")
 
-To use your workspace's current [Governed mode](/docs/agent-management/governed-mode) configuration, set `threadOptions: { governedMode: true }`. Changes to workspace settings during a run can affect its results.
+You can run evals for different context previews, Governed mode settings, or models and compare how the agent performs with and without the change.
 
-### Test a potential Governed mode configuration[​](#test-a-potential-governed-mode-configuration "Direct link to Test a potential Governed mode configuration")
+### Context changes[​](#test-context-changes-before-publishing "Direct link to Context changes")
 
-Use `governedModeAccess` to test a potential Governed mode configuration without changing workspace settings. You can also ask your coding agent to write this configuration using the access types below.
+Evals are especially useful when you run them against a **Context Preview** — a sandboxed fork of your context — before a change reaches production. This mirrors a normal software workflow: fork, change, test, then publish.
+
+If you're using Context Studio, you can open the preview in the [Context Workbench](/docs/agent-management/context-management/guides#context-workbench), choose an eval suite to run against it, and select **Run**.
+
+If you're using the CLI:
+
+1. Edit your guides or semantic models locally.
+2. Run `hex context preview` from a git repository that has a `hex_context.config.json` at its root. This uploads the current working tree to an ephemeral context branch and prints a Preview ID and link.
+3. Run `hex eval run <file> --preview-id <preview_id>` to run your suite against that preview instead of published context.
+4. Compare to a baseline run (the same suite with no `--preview-id`) to see whether the change caused any regressions, or improved your hill-climbing evals.
+5. When you’re ready to publish, run `hex context publish <preview_id>`. Replace `<preview_id>` with `-` to use the last preview created in this session.
+
+### Governed mode settings[​](#test-governed-mode-settings "Direct link to Governed mode settings")
 
 info
 
-Only Admins can run cases with a `governedModeAccess` configuration.
+You can configure Governed mode only when creating an eval suite from a YAML file.
+
+To use your workspace's current [Governed mode](/docs/agent-management/governed-mode) configuration, set `threadOptions: { governedMode: true }`. Changes to workspace settings during a run can affect its results.
+
+#### Test a potential Governed mode configuration[​](#test-a-potential-governed-mode-configuration "Direct link to Test a potential Governed mode configuration")
+
+Admins can use `governedModeAccess` to test a potential Governed mode configuration without changing workspace settings. You can also ask your coding agent to write this configuration using the access types below.
 
 In **Settings > Governed mode**, select **Test with evals**. The dialog shows **Current workspace settings**, or **Your unsaved changes** if you have adjusted your selections. Copy the YAML snippet, which includes the UUIDs of any selected statuses.
 
@@ -865,9 +878,13 @@ The configuration is saved with the run and used for every attempt, even if work
 
 The deprecated `endorsedMode` option remains supported as an alias for `governedMode`. If both are set, `governedMode` takes precedence.
 
-## Compare models[​](#compare-models "Direct link to Compare models")
+### Model selection[​](#compare-models "Direct link to Model selection")
 
-You can pin a model and effort level for a single run:
+info
+
+You can set a model in a suite's YAML definition or with CLI flags when starting a run. Eval suites created from a thread use your workspace's default model.
+
+You can pin a model and effort level for a single run in the CLI:
 
 ```
 hex eval run ./my-suite.yaml --model <model_name> --effort medium
@@ -875,7 +892,7 @@ hex eval run ./my-suite.yaml --model <model_name> --effort medium
 
 `--model` and `--effort` must be provided together. Valid effort levels are low, medium, high, xhigh, and max.
 
-You can also set a default model and effort level in the suite definition:
+You can also set a default model and effort level in the suite definition when using a YAML file:
 
 ```
 name: "March MAU checks"
@@ -905,19 +922,17 @@ cases:
 # ...
 ```
 
-If both are provided, the CLI flags override the suite’s modelSelection. If neither is provided, the run uses your workspace default.
+If both are provided, the CLI flags override the suite’s modelSelection. If neither is provided, the run uses your workspace default. The selected model must be available in your workspace.
 
-The selected model must be available in your workspace.
-
-## Publishing your eval suites[​](#publishing-your-eval-suites "Direct link to Publishing your eval suites")
+## Publish eval suites[​](#publishing-your-eval-suites "Direct link to Publish eval suites")
 
 info
 
-* Users need the Manager or Admin workspace role to publish evals.
+* Workspace **Admins** or **Managers** can publish evals.
 
-You can sync your eval suites stored in your repo via the Hex CLI or third-party CI like GitHub Actions. See [Context Sync](/docs/agent-management/context-management/context-sync) for more details.
+You can sync your eval suites stored in your repo via the Hex CLI or third-party CI like GitHub Actions. See [Context Sync](/docs/agent-management/context-management/context-sync) for more details. Eval suites saved from a thread are published in Hex automatically.
 
-Once you have published your eval suites, you can trigger a one off run using the latest published eval suite or setup a schedule to run this suite on a periodic basis.
+Once you have published your eval suites, you can trigger a one-off run using the latest published eval suite or set up a schedule to run the suite on a periodic basis.
 
 You can trigger a run via the CLI using the eval suite ID to run the latest published version of the suite. The eval suite ID is the `id` field in the eval suite YAML definition. If no `id` field is present, the `name` is converted into an ID (e.g. `name: "My Eval Suite"` becomes `id: my-eval-suite`).
 
@@ -925,11 +940,11 @@ You can trigger a run via the CLI using the eval suite ID to run the latest publ
 hex eval run --suite-id <eval_suite_id>
 ```
 
-You can see all published suites using the `hex eval suite list` command, and also see all runs by from a published suite by adding the `--suite-id` option to the `hex eval list --suite-id <suite_id>` command.
+You can see all published suites in Context Studio, or using the `hex eval suite list` command, and see all runs from a published suite with `hex eval list --suite-id <suite_id>`.
 
-### Setting up a schedule[​](#setting-up-a-schedule "Direct link to Setting up a schedule")
+### Set up a schedule[​](#setting-up-a-schedule "Direct link to Set up a schedule")
 
-You can also set up a schedule on a published eval suite. Scheduled evals will always run the latest version of an eval suite. You must be a manager or above to set up and run a scheduled eval run.
+You can also set up a schedule on a published eval suite. Scheduled evals always run the latest version of an eval suite. You must be a Manager or Admin to set up and run a scheduled eval.
 
 Scheduled evals run on a fixed schedule — daily, weekly, or monthly — within a 2-hour delivery window you select at setup. Hex uses these windows to distribute load across the platform. Pick a cadence in the schedule selector, choose the day and time the eval should run, and then save your schedule.
 
@@ -945,28 +960,35 @@ You can also configure scheduled evals via the CLI using the following commands:
 * `hex eval schedule get <schedule_id>`
 * `hex eval schedule list`
 
+## Billing[​](#billing "Direct link to Billing")
+
+Running an eval suite consumes [credits](/docs/administration/credits) as each case runs a real agent thread and has an LLM judge grade the response. Both are included in credit usage.
+
+Hex uses the credits of the user who starts the run first, then draws from the workspace’s shared credit pool if needed.
+
 #### On this page
 
 * [Terminology](#terminology)
 * [Run your first eval](#run-your-first-eval)
-  + [Billing](#billing)
-* [Bootstrap a suite with your coding agent](#bootstrap-prompt)
+  + [With a thread](#with-a-thread)
+  + [With the CLI](#with-the-cli)
+  + [With a coding agent](#bootstrap-prompt)
 * [Review results](#review-results)
-  + [Review results in the CLI](#review-results-in-the-cli)
-  + [Review results in Context Studio](#review-results-in-context-studio)
-  + [Cancel a run](#cancel-a-run)
+  + [In Context Studio](#in-context-studio)
+  + [In the CLI](#in-the-cli)
   + [Understand case results](#understand-case-results)
-* [Designing useful evals](#designing-useful-evals)
-* [Test context changes before publishing](#test-context-changes-before-publishing)
-  + [The editing loop](#the-editing-loop)
+  + [Cancel a run](#cancel-a-run)
+* [Design helpful evals](#designing-useful-evals)
 * [Write an eval suite](#write-an-eval-suite)
   + [Suite-level fields](#suite-level-fields)
   + [Case-level fields](#case-level-fields)
   + [Rubric types](#rubric-types)
   + [Measures](#measures)
   + [Attach context to a case](#attach-context-to-a-case)
-* [Test Governed mode settings](#test-governed-mode-settings)
-  + [Test a potential Governed mode configuration](#test-a-potential-governed-mode-configuration)
-* [Compare models](#compare-models)
-* [Publishing your eval suites](#publishing-your-eval-suites)
-  + [Setting up a schedule](#setting-up-a-schedule)
+* [Test changes before publishing](#test-changes-before-publishing)
+  + [Context changes](#test-context-changes-before-publishing)
+  + [Governed mode settings](#test-governed-mode-settings)
+  + [Model selection](#compare-models)
+* [Publish eval suites](#publishing-your-eval-suites)
+  + [Set up a schedule](#setting-up-a-schedule)
+* [Billing](#billing)
