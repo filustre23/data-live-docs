@@ -796,7 +796,8 @@ Copy
 
 * "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
 * "name": "string",
-* "createdAt": "string"
+* "createdAt": "string",
+* "isDirectorySynced": true
 
 }`
 
@@ -923,7 +924,8 @@ Copy
 
 * "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
 * "name": "string",
-* "createdAt": "string"
+* "createdAt": "string",
+* "isDirectorySynced": true
 
 }`
 
@@ -979,7 +981,8 @@ Copy
   + {
     - "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     - "name": "string",
-    - "createdAt": "string"}],
+    - "createdAt": "string",
+    - "isDirectorySynced": true}],
 * "pagination": {
   + "after": "string",
   + "before": "string"}
@@ -2624,12 +2627,4 @@ Internal server error
 
 patch/v1/cells/{cellId}
 
-https://app.hex.tech/api/v1/cells/{cellId}
-
-### Request samples
-
-* Payload
-
-Content type
-
-application/json
+https://app.hex.tech/api

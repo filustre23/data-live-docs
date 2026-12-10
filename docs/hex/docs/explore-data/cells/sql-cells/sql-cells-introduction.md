@@ -159,7 +159,7 @@ If you're using a query result in one of these cells, consider changing the upst
 
 ### When should I use query mode?[​](#when-should-i-use-query-mode "Direct link to When should I use query mode?")
 
-Use query mode when you're querying large amounts of data ( ≳100k rows), for the following reasons:
+Use query mode when you're querying large amounts of data (≳100k rows), for the following reasons:
 
 * **Reduces time spent streaming data**: In dataframe mode, Hex streams all records from your warehouse, which can take significant time (upwards of a minute) for large datasets. In query mode, Hex only fetches a 1k row preview.
 * **Reduces memory pressure**: Each Hex project has a fixed amount of memory, and returning large amounts of data may exceed that limit, resulting in an "Out of memory" error.

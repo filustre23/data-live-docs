@@ -28,9 +28,7 @@ A **tool** is a discrete action the Hex agent can call on an external system —
 
 ### Available External Apps[​](#available-external-apps "Direct link to Available External Apps")
 
-Hex currently supports **Notion** and **Linear** as first-party External Apps. These apps have a streamlined one-click setup, and are vetted and trusted by Hex.
-
-You can also set up a **custom External App** to any app or tool that exposes an [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) endpoint. When adding one, provide:
+Hex offers support for some first-party External Apps that have a streamlined one-click setup, and are vetted and trusted by Hex (e.g. Notion). However, you can also set up a **custom External App** to any app or tool that exposes an [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) endpoint. When adding one, provide:
 
 * **Name** — how the app appears to users and the agent.
 * **Description** — what the app does. The agent uses this to decide when to call its tools, so be specific!

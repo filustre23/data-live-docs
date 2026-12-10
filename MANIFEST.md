@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-09T14:58+00:00_
+_Generated 2026-12-10T08:04+00:00_
 
-**9 sources, 4990 topics total**
+**9 sources, 5074 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1029 topics_
+_1107 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -50,6 +50,10 @@ _1029 topics_
 - `anthropic-sdk/agents-and-tools/mcp-tunnels/troubleshooting`
 - `anthropic-sdk/agents-and-tools/remote-mcp-servers`
 - `anthropic-sdk/agents-and-tools/tool-use/advisor-tool`
+- `anthropic-sdk/agents-and-tools/tool-use/async-tool-errors`
+- `anthropic-sdk/agents-and-tools/tool-use/async-tool-loop`
+- `anthropic-sdk/agents-and-tools/tool-use/async-tools`
+- `anthropic-sdk/agents-and-tools/tool-use/async-tools-with-other-features`
 - `anthropic-sdk/agents-and-tools/tool-use/bash-tool`
 - `anthropic-sdk/agents-and-tools/tool-use/browser-use-sdk`
 - `anthropic-sdk/agents-and-tools/tool-use/browser-use-tool`
@@ -58,8 +62,11 @@ _1029 topics_
 - `anthropic-sdk/agents-and-tools/tool-use/computer-use-tool`
 - `anthropic-sdk/agents-and-tools/tool-use/define-tools`
 - `anthropic-sdk/agents-and-tools/tool-use/fine-grained-tool-streaming`
+- `anthropic-sdk/agents-and-tools/tool-use/handle-async-tool-output-safely`
 - `anthropic-sdk/agents-and-tools/tool-use/handle-tool-calls`
 - `anthropic-sdk/agents-and-tools/tool-use/how-tool-use-works`
+- `anthropic-sdk/agents-and-tools/tool-use/make-tool-calls-async`
+- `anthropic-sdk/agents-and-tools/tool-use/manage-async-tool-calls`
 - `anthropic-sdk/agents-and-tools/tool-use/manage-tool-context`
 - `anthropic-sdk/agents-and-tools/tool-use/memory-tool`
 - `anthropic-sdk/agents-and-tools/tool-use/overview`
@@ -86,6 +93,50 @@ _1029 topics_
 - `anthropic-sdk/api/beta/agents/update`
 - `anthropic-sdk/api/beta/agents/versions`
 - `anthropic-sdk/api/beta/agents/versions/list`
+- `anthropic-sdk/api/beta/bedrock`
+- `anthropic-sdk/api/beta/bedrock/agents`
+- `anthropic-sdk/api/beta/bedrock/agents/archive`
+- `anthropic-sdk/api/beta/bedrock/agents/create`
+- `anthropic-sdk/api/beta/bedrock/agents/list`
+- `anthropic-sdk/api/beta/bedrock/agents/retrieve`
+- `anthropic-sdk/api/beta/bedrock/agents/update`
+- `anthropic-sdk/api/beta/bedrock/agents/versions`
+- `anthropic-sdk/api/beta/bedrock/agents/versions/list`
+- `anthropic-sdk/api/beta/bedrock/memory_stores`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/archive`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/create`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/delete`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/list`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memories`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memories/create`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memories/delete`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memories/list`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memories/retrieve`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memories/update`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memory_versions`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memory_versions/list`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memory_versions/redact`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/memory_versions/retrieve`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/retrieve`
+- `anthropic-sdk/api/beta/bedrock/memory_stores/update`
+- `anthropic-sdk/api/beta/bedrock/sessions`
+- `anthropic-sdk/api/beta/bedrock/sessions/archive`
+- `anthropic-sdk/api/beta/bedrock/sessions/create`
+- `anthropic-sdk/api/beta/bedrock/sessions/delete`
+- `anthropic-sdk/api/beta/bedrock/sessions/events`
+- `anthropic-sdk/api/beta/bedrock/sessions/events/list`
+- `anthropic-sdk/api/beta/bedrock/sessions/events/send`
+- `anthropic-sdk/api/beta/bedrock/sessions/events/stream`
+- `anthropic-sdk/api/beta/bedrock/sessions/list`
+- `anthropic-sdk/api/beta/bedrock/sessions/retrieve`
+- `anthropic-sdk/api/beta/bedrock/sessions/threads`
+- `anthropic-sdk/api/beta/bedrock/sessions/threads/archive`
+- `anthropic-sdk/api/beta/bedrock/sessions/threads/events`
+- `anthropic-sdk/api/beta/bedrock/sessions/threads/events/list`
+- `anthropic-sdk/api/beta/bedrock/sessions/threads/events/stream`
+- `anthropic-sdk/api/beta/bedrock/sessions/threads/list`
+- `anthropic-sdk/api/beta/bedrock/sessions/threads/retrieve`
+- `anthropic-sdk/api/beta/bedrock/sessions/update`
 - `anthropic-sdk/api/beta/compliance`
 - `anthropic-sdk/api/beta/compliance/review`
 - `anthropic-sdk/api/beta/compliance/review/cases`
@@ -299,6 +350,9 @@ _1029 topics_
 - `anthropic-sdk/api/beta/organization/invites/delete`
 - `anthropic-sdk/api/beta/organization/invites/list`
 - `anthropic-sdk/api/beta/organization/invites/retrieve`
+- `anthropic-sdk/api/beta/organization/ip_allowlist`
+- `anthropic-sdk/api/beta/organization/ip_allowlist/retrieve`
+- `anthropic-sdk/api/beta/organization/ip_allowlist/update`
 - `anthropic-sdk/api/beta/organization/mcp_tunnels`
 - `anthropic-sdk/api/beta/organization/mcp_tunnels/archive`
 - `anthropic-sdk/api/beta/organization/mcp_tunnels/list`
@@ -867,7 +921,9 @@ _1029 topics_
 - `anthropic-sdk/manage-claude/compliance-security-posture/events-reference`
 - `anthropic-sdk/manage-claude/compliance-security-posture/ocsf-mapping`
 - `anthropic-sdk/manage-claude/compliance-security-posture/overview`
+- `anthropic-sdk/manage-claude/compliance-security-posture/refused-saves`
 - `anthropic-sdk/manage-claude/compliance-security-posture/results-reference`
+- `anthropic-sdk/manage-claude/compliance-security-posture/roles`
 - `anthropic-sdk/manage-claude/compliance-security-posture/send-events`
 - `anthropic-sdk/manage-claude/compliance-sessions`
 - `anthropic-sdk/manage-claude/data-residency`
@@ -892,6 +948,7 @@ _1029 topics_
 - `anthropic-sdk/manage-claude/inference-hooks-endpoint`
 - `anthropic-sdk/manage-claude/inference-hooks-file-checks`
 - `anthropic-sdk/manage-claude/ip-allowlist`
+- `anthropic-sdk/manage-claude/ip-allowlist-api`
 - `anthropic-sdk/manage-claude/oauth-apps/endpoints-and-parameters`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/credential-for-each-customer`
@@ -934,6 +991,14 @@ _1029 topics_
 - `anthropic-sdk/managed-agents/accept-workload-authorization-grants`
 - `anthropic-sdk/managed-agents/agent-setup`
 - `anthropic-sdk/managed-agents/amazon-bedrock`
+- `anthropic-sdk/managed-agents/async-tools`
+- `anthropic-sdk/managed-agents/async-tools-errors`
+- `anthropic-sdk/managed-agents/async-tools-features`
+- `anthropic-sdk/managed-agents/async-tools-manage`
+- `anthropic-sdk/managed-agents/async-tools-rules`
+- `anthropic-sdk/managed-agents/async-tools-run`
+- `anthropic-sdk/managed-agents/async-tools-safety`
+- `anthropic-sdk/managed-agents/async-tools-tutorial`
 - `anthropic-sdk/managed-agents/budgets`
 - `anthropic-sdk/managed-agents/choosing-an-environment`
 - `anthropic-sdk/managed-agents/cloud-sandboxes-reference`
@@ -967,16 +1032,29 @@ _1029 topics_
 - `anthropic-sdk/managed-agents/self-hosted-sandboxes-reference`
 - `anthropic-sdk/managed-agents/self-hosted-sandboxes-security`
 - `anthropic-sdk/managed-agents/self-hosted-sandboxes-workers`
+- `anthropic-sdk/managed-agents/self-hosted/accept-workload-authorization-grants`
+- `anthropic-sdk/managed-agents/self-hosted/accept-workload-authorization-grants-keycloak`
 - `anthropic-sdk/managed-agents/self-hosted/agent-identity`
 - `anthropic-sdk/managed-agents/self-hosted/call-the-api`
 - `anthropic-sdk/managed-agents/self-hosted/configuration-reference`
 - `anthropic-sdk/managed-agents/self-hosted/configure`
 - `anthropic-sdk/managed-agents/self-hosted/console`
 - `anthropic-sdk/managed-agents/self-hosted/differences`
+- `anthropic-sdk/managed-agents/self-hosted/email`
 - `anthropic-sdk/managed-agents/self-hosted/inference-provider`
+- `anthropic-sdk/managed-agents/self-hosted/keep-a-pause-through-a-database-restore`
 - `anthropic-sdk/managed-agents/self-hosted/kubernetes`
+- `anthropic-sdk/managed-agents/self-hosted/pause-an-agent`
 - `anthropic-sdk/managed-agents/self-hosted/quickstart`
+- `anthropic-sdk/managed-agents/self-hosted/risk-detection`
+- `anthropic-sdk/managed-agents/self-hosted/risk-detection/investigate-a-flagged-agent`
+- `anthropic-sdk/managed-agents/self-hosted/risk-detection/pricing`
+- `anthropic-sdk/managed-agents/self-hosted/risk-detection/settings-and-limits`
+- `anthropic-sdk/managed-agents/self-hosted/risk-detection/setup`
+- `anthropic-sdk/managed-agents/self-hosted/risk-detection/troubleshooting`
+- `anthropic-sdk/managed-agents/self-hosted/stop-a-sandbox`
 - `anthropic-sdk/managed-agents/self-hosted/upgrade`
+- `anthropic-sdk/managed-agents/self-hosted/workload-authorization-grants`
 - `anthropic-sdk/managed-agents/session-observability`
 - `anthropic-sdk/managed-agents/session-operations`
 - `anthropic-sdk/managed-agents/session-threads`
@@ -2556,7 +2634,7 @@ _1497 topics_
 
 Upstream: <https://code.claude.com/docs/en/>
 
-_219 topics_
+_222 topics_
 
 - `claude-code/accessibility`
 - `claude-code/admin-setup`
@@ -2773,6 +2851,9 @@ _219 topics_
 - `claude-code/ultrareview`
 - `claude-code/voice-dictation`
 - `claude-code/vs-code`
+- `claude-code/vs-code-guide`
+- `claude-code/vs-code-settings`
+- `claude-code/vs-code-troubleshooting`
 - `claude-code/web-quickstart`
 - `claude-code/workflows`
 - `claude-code/worktrees`
@@ -2782,7 +2863,7 @@ _219 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1185 topics_
+_1187 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -2944,6 +3025,8 @@ _1185 topics_
 - `dbt-core/docs/dbt-ai/analyst-agent`
 - `dbt-core/docs/dbt-ai/copilot-overview`
 - `dbt-core/docs/dbt-ai/dbt-ai-faqs`
+- `dbt-core/docs/dbt-ai/dbt-evals/config`
+- `dbt-core/docs/dbt-ai/dbt-evals/overview`
 - `dbt-core/docs/dbt-ai/integrate-mcp-claude`
 - `dbt-core/docs/dbt-ai/integrate-mcp-cursor`
 - `dbt-core/docs/dbt-ai/integrate-mcp-databricks`
@@ -4140,7 +4223,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_409 topics_
+_410 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4442,6 +4525,7 @@ _409 topics_
 - `hex/docs/hex-4-0`
 - `hex/docs/hex-4-0/beta-roadmap`
 - `hex/docs/hex-4-0/knowledge-engine`
+- `hex/docs/hex-4-0/projects-in-hex-4-0`
 - `hex/docs/hex-4-0/semantic-models-in-hex-4-0`
 - `hex/docs/hex-4-0/what-is-hex-4-0`
 - `hex/docs/legal`
