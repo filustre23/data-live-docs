@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-11T03:45+00:00_
+_Generated 2026-12-11T19:07+00:00_
 
-**9 sources, 5078 topics total**
+**9 sources, 5089 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1111 topics_
+_1122 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -253,6 +253,17 @@ _1111 topics_
 - `anthropic-sdk/api/beta/organization/api_keys/list`
 - `anthropic-sdk/api/beta/organization/api_keys/retrieve`
 - `anthropic-sdk/api/beta/organization/api_keys/update`
+- `anthropic-sdk/api/beta/organization/apps`
+- `anthropic-sdk/api/beta/organization/apps/project_tag_keys`
+- `anthropic-sdk/api/beta/organization/apps/project_tag_keys/list`
+- `anthropic-sdk/api/beta/organization/apps/project_tag_keys/retrieve`
+- `anthropic-sdk/api/beta/organization/apps/project_tag_keys/values`
+- `anthropic-sdk/api/beta/organization/apps/project_tag_keys/values/create`
+- `anthropic-sdk/api/beta/organization/apps/project_tag_keys/values/list`
+- `anthropic-sdk/api/beta/organization/apps/projects`
+- `anthropic-sdk/api/beta/organization/apps/projects/tags`
+- `anthropic-sdk/api/beta/organization/apps/projects/tags/retrieve`
+- `anthropic-sdk/api/beta/organization/apps/projects/tags/update`
 - `anthropic-sdk/api/beta/organization/claude_code`
 - `anthropic-sdk/api/beta/organization/claude_code/managed_settings`
 - `anthropic-sdk/api/beta/organization/claude_code/managed_settings/configuration`

@@ -2627,4 +2627,4 @@ Internal server error
 
 patch/v1/cells/{cellId}
 
-https://app.hex.tech/api
+https://app.

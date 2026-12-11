@@ -81,6 +81,8 @@ Warnings are important signals for improving workspace context. In a single conv
 
 Each warning includes suggested context updates to help improve future agent responses. Repeated warning patterns can also contribute to [Suggestions](/docs/agent-management/suggestions), which groups recurring issues into concrete changes you can review and apply.
 
+Warnings do not appear immediately in Context Studio. Hex runs an initial check after 5 minutes of inactivity on a thread, and subsequent checks after 15 minutes of inactivity following new messages.
+
 ## Export[​](#export "Direct link to Export")
 
 Data from the Observability Dashboard and Thread Inspector can be exported programmatically via the [API](/docs/api-integrations/api/overview) or [CLI](/docs/api-integrations/cli).
