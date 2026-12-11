@@ -140,17 +140,4 @@ IBM Netezza 資料倉儲技術專為搭配 Netezza 專屬 SQL 語法而設計。
 |  | [`STRING_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#string_agg) |
 | `SUM` | [`SUM`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#sum) |
 | `VAR_POP` | [`VAR_POP`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/statistical_aggregate_functions?hl=zh-tw#var_pop) |
-| `VAR_SAMP` | [`VAR_SAMP`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/statistical_aggregate_functions?hl=zh-tw#var_samp)  [`VARIANCE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/statistical_aggregate_functions?hl=zh-tw#variance) |
-
-### 分析函式
-
-| **Netezza** | **BigQuery** |
-| --- | --- |
-|  | [`ANY_VALUE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#any_value) |
-|  | [`ARRAY_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#array_agg) |
-| `ARRAY_CONCAT` | [`ARRAY_CONCAT_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#array_concat_agg) |
-| `ARRAY_COMBINE` |  |
-| `ARRAY_COUNT` |  |
-| `ARRAY_SPLIT` |  |
-| `ARRAY_TYPE` |  |
-| `AVG` |  |
+| `VAR_SAMP` |  |

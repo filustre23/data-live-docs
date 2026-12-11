@@ -386,26 +386,4 @@ If you are running inference on image data from an
 [object table](/bigquery/docs/object-table-introduction), you must use the
 [`ML.DECODE_IMAGE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image)
 to convert image bytes to a multi-dimensional `ARRAY` representation. You can
-use `ML.DECODE_IMAGE` output directly in an `ML.PREDICT` function,
-or you can write the results from `ML.DECODE_IMAGE` to a table column and
-reference that column when you call `ML.PREDICT`. You can also pass
-`ML.DECODE_IMAGE` output to another image processing function for
-additional preprocessing during either of these procedures.
-
-You can join the object table to standard BigQuery tables to
-limit the data used in inference, or to provide additional input to the model.
-
-The following examples show different ways you can use the `ML.PREDICT`
-function with image data.
-
-**Example 1**
-
-The following example uses the `ML.DECODE_IMAGE` function directly in the
-`ML.PREDICT` function. It returns the inference results for all images in the
-object table, for a model with an input field of `input` and an output
-field of `feature`:
-
-```
-SELECT * FROM
-ML.PREDICT
-```
+use `ML.DECODE_IMAGE` output directly in an

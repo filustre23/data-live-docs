@@ -98,12 +98,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `metadata_cache_statistics` | `RECORD` | 查詢工作中參照的[資料表中繼資料欄索引使用情形統計資料](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#metadatacachestatistics)。 |
 | `search_statistics` | `RECORD` | [搜尋查詢的統計資料。](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#SearchStatistics) |
 | `query_dialect` | `STRING` | 這個欄位將於 2025 年 5 月推出。 工作使用的查詢方言。有效值包括：   * `GOOGLE_SQL`：工作要求使用 GoogleSQL。 * `LEGACY_SQL`：工作要求使用 LegacySQL。 * `DEFAULT_LEGACY_SQL`：工作要求中未指定查詢方言。   BigQuery 使用 LegacySQL 的預設值。 * `DEFAULT_GOOGLE_SQL`：工作要求中未指定查詢方言。   BigQuery 使用 GoogleSQL 的預設值。   如果是使用者提交的工作，這個欄位只會填入查詢工作。 您可以透過[設定](https://docs.cloud.google.com/bigquery/docs/default-configuration?hl=zh-tw#configuration-settings)控制查詢方言的預設選項。  如果是背景工作，這個欄位的值不受預設查詢方言設定控制，也不會影響使用者提交的工作。如果是某些背景工作，系統會省略這個值。 |
-| `continuous` | `BOOLEAN` | 工作是否為[持續查詢](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw)。 |
-| `continuous_query_info.output_watermark` | `TIMESTAMP` | 代表持續查詢已成功處理資料的時間點。 |
-| `vector_search_statistics` | `RECORD` | [向量搜尋查詢的統計資料。](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#VectorSearchStatistics) |
-| `external_service_costs` | `RECORD` | 查詢工作的外部服務費用資訊陣列。 |
-| `ml_statistics.model_type` | `STRING` | 如果工作是 BigQuery ML 模型建立查詢，這個欄位會指定要建立的[模型類型](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models?hl=zh-tw#ModelType)。如果是其他工作，這個值會是 `NULL`。 |
-
-查詢 `INFORMATION_SCHEMA.JOBS` 以找出查詢工作的摘要費用時，請排除 `SCRIPT` 陳述式類型，否則某些值可能會重複計算。`SCRIPT` 列包含這項工作執行時，所有子工作的摘要值。
-
-為確保穩定性，建
+| `continuous` | `BOOLEAN` | 工作是否為[持](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw) |

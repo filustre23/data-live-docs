@@ -547,21 +547,3 @@ You can create a remote model over a deployed open model from either the
 [Agent Platform Model Garden](/vertex-ai/generative-ai/docs/model-garden/explore-models)
 or
 [Hugging Face](https://huggingface.co/).
-
-### Supported Agent Platform Model Garden models
-
-The following open text generation models in the Agent Platform
-Model Garden are supported:
-
-* [Gemma 3n](https://console.cloud.google.com/vertex-ai/publishers/google/model-garden/gemma3n)
-* [Gemma 3](https://console.cloud.google.com/vertex-ai/publishers/google/model-garden/gemma3)
-* [Gemma 2](https://console.cloud.google.com/vertex-ai/publishers/google/model-garden/gemma2)
-* [CodeGemma](https://console.cloud.google.com/vertex-ai/publishers/google/model-garden/codegemma)
-* [MedGemma](https://console.cloud.google.com/vertex-ai/publishers/google/model-garden/medgemma)
-* [TxGemma](https://console.cloud.google.com/vertex-ai/publishers/google/model-garden/txgemma)
-* [DeepSeek R1](https://console.cloud.google.com/vertex-ai/publishers/deepseek-ai/model-garden/deepseek-r1)
-* [DeepSeek V3](https://console.cloud.google.com/vertex-ai/publishers/deepseek-ai/model-garden/deepseek-v3)
-* [GPT OSS](https://console.cloud.google.com/vertex-ai/publishers/openai/model-garden/gpt-oss)
-* [Kimi-K2.5](https://console.cloud.google.com/vertex-ai/publishers/moonshotai/model-garden/kimi-k2-5)
-* [Llama 4](https://console.cloud.google.com/vertex-ai/publishers/meta/model-garden/llama4)
-* [Llama 3.3](https://console.cloud.google.com/vertex-ai/publishers/meta/model-garden/llama3-3)

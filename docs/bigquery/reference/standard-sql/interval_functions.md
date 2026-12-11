@@ -214,11 +214,5 @@ optional, `0` by default, and can be [named arguments](/bigquery/docs/reference/
 SELECT
   MAKE_INTERVAL(1, 6, 15) AS i1,
   MAKE_INTERVAL(hour => 10, second => 20) AS i2,
-  MAKE_INTERVAL(1, minute => 5, day => 2) AS i3
-
-/*--------------+---------------+-------------+
- | i1           | i2            | i3          |
- +--------------+---------------+-------------+
- | 1-6 15 0:0:0 | 0-0 0 10:0:20 | 1-0 2 0:5:0 |
- +--------------+---------------+-------------*/
+  MAKE_INTERVAL(1, minute => 5<
 ```

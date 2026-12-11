@@ -229,14 +229,4 @@ WHERE
 
 `FLATTEN` 會將結構定義中的一個節點從重複型式轉換成選用型式。如果記錄中有一或多個重複欄位值，`FLATTEN` 會建立多筆記錄，每筆記錄對應重複欄位中的一個值。系統會在每個新的輸出記錄中，複製記錄中所有其他已選取的欄位。`FLATTEN` 可重複套用，以移除多個重複層級。
 
-如需更多資訊和範例，請參閱「[處理資料](https://docs.cloud.google.com/bigquery/docs/data?hl=zh-tw#flatten)」。
-
-#### JOIN 運算子
-
-BigQuery 支援在每個 `FROM` 子句中使用多個 `JOIN` 運算子。後續的 `JOIN` 作業會使用前一個 `JOIN` 作業的結果，做為左側 `JOIN` 輸入。任何前置 `JOIN` 輸入內容中的欄位，都可做為後續 `JOIN` 運算子 `ON` 子句中的索引鍵。
-
-##### JOIN 類型
-
-BigQuery 支援 `INNER`、`[FULL|RIGHT|LEFT] OUTER` 和 `CROSS JOIN` 作業。如未指定，預設值為 `INNER`。
-
-`CROSS JOIN` 作業不允許 `ON` 子句。`CROSS JOIN` 可能會傳回大量資料，導致查詢速度緩慢、效率不彰，或超出每項查詢允許的資源上限。這類查詢會發生錯誤。建議盡可能使用不含 `CROSS JOIN` 的查詢。舉例來說，`CROSS JOIN` 通常用於[視窗函式](#windowfunctions)更有效率的地方。
+如需更多資訊和範例，請參閱「

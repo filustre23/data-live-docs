@@ -392,33 +392,3 @@ Examples:
 58.
 4e2
 ```
-
-Numeric literals that contain
-either a decimal point or an exponent marker are presumed to be type double.
-
-Implicit coercion of floating point literals to float type is possible if the
-value is within the valid float range.
-
-There is no literal
-representation of NaN or infinity, but the following case-insensitive strings
-can be explicitly cast to float:
-
-* "NaN"
-* "inf" or "+inf"
-* "-inf"
-
-A floating-point literal represents a constant value of the
-[floating-point data type](/bigquery/docs/reference/standard-sql/data-types#floating_point_types).
-
-### Array literals
-
-Array literals are comma-separated lists of elements
-enclosed in square brackets. The `ARRAY` keyword is optional, and an explicit
-element type T is also optional.
-
-Examples:
-
-```
-[1, 2, 3]
-['x',
-```

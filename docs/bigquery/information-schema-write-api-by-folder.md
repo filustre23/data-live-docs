@@ -195,23 +195,4 @@ FROM
 GROUP BY
   project_id,
   dataset_id,
-  table_id
-ORDER BY
-  num_bytes DESC
-LIMIT 10;
-```
-
-**注意：** `INFORMATION_SCHEMA` 檢視表名稱會區分大小寫。
-
-結果大致如下：
-
-```
-+----------------------+------------+-------------------------------+------------+----------------+--------------+
-|      project_id      | dataset_id |           table_id            |  num_rows  |   num_bytes    | num_requests |
-+----------------------+------------+-------------------------------+------------+----------------+--------------+
-| my-project1          | dataset1   | table1                        | 8016725532 | 73787301876979 |   8016725532 |
-| my-project2          | dataset1   | table2                        |   26319580 | 34199853725409 |     26319580 |
-| my-project1          | dataset2   | table1                        |   38355294 | 22879180658120 |     38355294 |
-| my-project3          | dataset1   | table3                        |  270126906 | 17594235226765 |    270126906 |
-| my-project2          |
 ```

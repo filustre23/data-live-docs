@@ -276,23 +276,3 @@ VALUES('countertop microwave',
 | top load washer      |       10 |              false |       [] |           NULL |
 +----------------------+----------+--------------------+----------+----------------+
 ```
-
-#### `INSERT` without column names
-
-```
-INSERT dataset.Warehouse VALUES('warehouse #4', 'WA'), ('warehouse #5', 'NY')
-```
-
-This is the `Warehouse` table before you run the query:
-
-```
-+--------------+-------+
-|  warehouse   | state |
-+--------------+-------+
-| warehouse #1 | WA    |
-| warehouse #2 | CA    |
-| warehouse #3 | WA    |
-+--------------+-------+
-```
-
-This is the `Warehouse` table after you run the query:

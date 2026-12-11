@@ -323,15 +323,3 @@ more about this [here](#evaluation_rules_subqueries).
 In this example, a list of mascots that don't have any players assigned to them
 are returned. The [`Mascots`](#example_tables) and [`Players`](#example_tables)
 tables are referenced.
-
-```
-SELECT mascot
-FROM Mascots
-WHERE
-  NOT EXISTS(SELECT username FROM Players WHERE Mascots.team = Players.team);
-
-/*----------+
- | mascot   |
- +----------+
- | sparrow  |
-```

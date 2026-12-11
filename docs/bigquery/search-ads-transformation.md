@@ -446,19 +446,4 @@ Search Ads 360 API 資源：[客戶](https://developers.google.com/search-ads/re
 | metrics\_average\_cpm | 平均千次曝光出價。 |
 | metrics\_clicks | 點擊次數。 |
 | metrics\_client\_account\_conversions | 客戶帳戶轉換次數。這項指標只會計入 include\_in\_client\_account\_conversions\_metric 屬性設為 true 的轉換動作。如果您使用以轉換為準出價，系統會調整出價策略來爭取這些轉換。 |
-| metrics\_client\_account\_conversions\_value | 客戶帳戶轉換價值。這項指標只會計入 include\_in\_client\_account\_conversions\_metric 屬性設為 true 的轉換動作。如果您使用以轉換為準出價，系統會調整出價策略來爭取這些轉換。 |
-| metrics\_client\_account\_view\_through\_conversions | 瀏覽後轉換總數。如果顧客看到圖像或互動式多媒體廣告，後來在網站上完成轉換，但未與其他廣告互動 (例如點擊)，就會計為瀏覽後轉換。 |
-| metrics\_cost\_micros | 這段期間內的單次點擊出價和千次曝光出價費用總和。 |
-| metrics\_ctr | 廣告獲得的點擊次數 (點擊) 除以廣告顯示次數 (曝光)。 |
-| metrics\_impressions | 廣告在搜尋結果網頁或 Google 聯播網網站上顯示的次數。 |
-| metrics\_visits | Search Ads 360 成功記錄並轉送至廣告主到達網頁的點擊。 |
-| segments\_date | 指標適用的日期，格式為 yyyy-MM-dd。例如：2024-04-17 |
-| segments\_device | 指標適用的裝置。 |
-
-Search Ads 360 表格名稱：AccountStats
-
-Search Ads 360 API 資源：[客戶](https://developers.google.com/search-ads/reporting/api/reference/fields/v0/customer?hl=zh-tw)
-
-| Search Ads 360 欄位名稱 | 說明 |
-| --- | --- |
-|  |
+| metrics\_client\_account\_conversions\_value |  |

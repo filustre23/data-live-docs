@@ -345,16 +345,4 @@ transformation:
 * `instance_weight_col`
 
 If these columns are returned by `query_statement`, you must reference them in
-`select_list` by column name outside of any expression, or by using `*`. You
-can't use aliases with these columns.
-
-### `INPUT` and `OUTPUT`
-
-`INPUT` and `OUTPUT` clauses are used to specify input and output format for [remote models](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model) or [XGBoost models](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-xgboost).
-
-#### `field_name`
-
-For remote models, `INPUT` and `OUTPUT` field names must be identical as the
-field names of the Gemini Enterprise Agent Platform endpoint request and response. See examples in [remote model `INPUT` and `OUTPUT` clause](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https#in-out-clause).
-
-For XGBoost models, `INPUT` field names must be identical to the names in the `feature_names` field if `feature_names` field is populated in the XGBoost model file. See [XGBoost INPUT OUTPUT clause](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-xgboost#input_output_clause) for more details.
+`select_list` by column name outside of any expression, or by using

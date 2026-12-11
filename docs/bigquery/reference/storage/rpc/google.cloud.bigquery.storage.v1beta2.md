@@ -128,7 +128,3 @@ Proto schema and data.
 
 | Fields | |
 | --- | --- |
-| `writer_schema` | `ProtoSchema`  Proto schema used to serialize the data. |
-| `rows` | `ProtoRows`  Output only. Serialized row data in protobuf message format. |
-
-## AppendRowsResponse

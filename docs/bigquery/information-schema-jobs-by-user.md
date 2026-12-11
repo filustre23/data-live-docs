@@ -93,17 +93,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 資料保留
 
-這個檢視畫面會顯示執行中的工作，以及過去 180 天的工作記錄。如果專案從無組織或不同組織遷移至某個組織，則無法透過 `INFORMATION_SCHEMA.JOBS_BY_USER` 檢視畫面存取遷移日期之前的作業資訊，因為該檢視畫面只會保留遷移日期起的資料。
-
-## 範圍和語法
-
-對這個檢視表執行的查詢必須包含[區域限定詞](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#syntax)。下表說明這個檢視畫面的區域範圍：
-
-| 檢視表名稱 | 資源範圍 | 區域範圍 |
-| --- | --- | --- |
-| `` [PROJECT_ID.]`region-REGION`.INFORMATION_SCHEMA.JOBS_BY_USER `` | 目前使用者在指定專案中提交的工作。 | `REGION` |
-
-請替換下列項目：
-
-* 選用：`PROJECT_ID`： Google Cloud 專案的 ID。如未指定，則會使用預設專案。
-* `REGION`：任何[資料集區域名稱](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。例如：`` `region-us` ``。**注意：**您必須使用[區域](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#region_qualifier)
+這個檢視畫面會顯示執行中的工作，以及過去 180 天的工作記錄。如果

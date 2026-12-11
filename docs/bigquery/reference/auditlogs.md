@@ -402,30 +402,4 @@ The following audit logs are associated with methods belonging to
 ### `google.iam.v1.IAMPolicy`
 
 The following audit logs are associated with methods belonging to
-`google.iam.v1.IAMPolicy`.
-
-#### `SetIamPolicy`
-
-* **Method**: `google.iam.v1.IAMPolicy.SetIamPolicy`
-* **Audit log type**: [Admin activity](/logging/docs/audit#admin-activity)
-* **Permissions**:
-  + `bigquery.datasets.update - ADMIN_WRITE`
-  + `bigquery.tables.setIamPolicy - ADMIN_WRITE`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="google.iam.v1.IAMPolicy.SetIamPolicy"`
-
-### `jobservice`
-
-The following audit logs are associated with methods belonging to
-`jobservice`.
-
-#### `cancel`
-
-* **Method**: `jobservice.cancel`
-* **Audit log type**: [Data access](/logging/docs/audit#data-access)
-* **Permissions**:
-  + `bigquery.jobs.create - ADMIN_WRITE`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="jobservice.cancel"`
+`google.iam.v1`

@@ -329,23 +329,5 @@ gcloud storage buckets create gs://${PROJECT}-tpch --location=us-central1
 
 ```
 tpch..*
-```
-
-請注意，當中有兩個點。
-
-## 驗證查詢結果
-
-在這個階段，您已經依照各個教學課程的說明建立了範例資料、將資料上傳到 Teradata，也使用了 BigQuery 資料移轉服務將資料遷移至 BigQuery。在本節中，您需執行兩項 TPC-H 標準查詢，驗證 Teradata 和 BigQuery 中的結果是否相同。
-
-### 執行價格摘要報告查詢
-
-第一個查詢是價格摘要報告查詢 (TPC-H 規範第 2.4.1 節)。此查詢會回報截至指定日期止，已開立帳單、出貨和退貨的項目數量。
-
-完整查詢如下：
-
-```
-SELECT
- l_returnflag,
- l_linestatus,
- SUM(l_quantity) AS sum_qty
+<
 ```

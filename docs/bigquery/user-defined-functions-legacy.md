@@ -214,16 +214,5 @@ function urlDecode(row, emit) {
 function decodeHelper(s) {
   try {
     return decodeURI(s);
-  } catch (ex) {
-    return s;
-  }
-}
-
-// UDF registration
-bigquery.defineFunction(
-  'urlDecode',  // Name used to call the function from SQL
-
-  ['title', 'num_requests'],  // Input column names
-
-  // JSON representation
+  } catch (ex
 ```

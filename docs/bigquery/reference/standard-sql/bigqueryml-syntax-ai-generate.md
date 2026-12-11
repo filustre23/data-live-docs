@@ -333,22 +333,4 @@ SELECT
                         weight_in_pounds FLOAT64''') AS info
 FROM
   (
-    SELECT
-      '''John Smith is a 20-year old single man living at 1234 NW 45th St, Kirkland WA, 98033.
-           He has two phone numbers 123-123-1234, and 234-234-2345. He is 200.5 pounds.'''
-        AS input
-  );
 ```
-
-The result is similar to the following:
-
-```
-+------------+----------+-----------------------------+-------------------+-----+
-| info.name  | info.age | info.address.street_address | info.address.city | ... |
-+------------+----------+-----------------------------+-------------------+-----+
-| John Smith | 20       | 1234 NW 45th St             | Kirkland          | ... |
-+------------+----------+-----------------------------+-------------------+-----+
-```
-
-The following query extracts information about customer complaints. The query
-uses the `output_schema` argument to set custom fields in the output:

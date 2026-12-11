@@ -328,13 +328,4 @@ SELECT
 
   -- TRUE: Tokens are made lower-case.
   SEARCH('foobar-example', 'Foobar Example') AS b,
-
-  -- TRUE: An exact match is found.
-  SEARCH('foobar-example', '`foobar-example`') AS c,
-
-  -- FALSE: Backticks preserve capitalization.
-  SEARCH('foobar-example', '`Foobar`') AS d,
-
-  -- FALSE: Backticks don't have special meaning for search_data and are
-  -- not delimiters in the default LOG_ANALYZER.
 ```

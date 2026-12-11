@@ -398,7 +398,7 @@ In order to successfully import dbt MetricFlow files into Hex, the following con
 
 ### Supported Features[​](#supported-features "Direct link to Supported Features")
 
-Not all MetricFlow features translate directly in Hex; check the following table to see what is supported.
+Not all MetricFlow features translate directly in Hex - check the following table to see what is supported.
 
 | Feature | Supported |
 | --- | --- |

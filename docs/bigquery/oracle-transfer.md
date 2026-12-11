@@ -214,22 +214,5 @@ bq mk
     --data_source=oracle
     --display_name='My Transfer'
     --params='{"assets":["DB1/USER1/DEPARTMENT","DB1/USER1/EMPLOYEES"],
-        "connector.authentication.username": "User1",
-        "connector.authentication.password":"ABC12345",
-        "connector.database":"DB1",
-        "connector.endpoint.host":"192.168.0.1",
-        "connector.endpoint.port":1520,
-        "connector.connectionType":"SERVICE",
-        "connector.tls.mode": "ENCRYPT_VERIFY_CA_AND_HOST",
-        "connector.tls.trustedServerCertificate": "PEM-encoded certificate",
-        "connector.networkAttachment":
-        "projects/dev-project1/regions/us-central1/networkattachments/na1"
-        "ingestionType":"incremental",
-        "writeMode":"WRITE_MODE_APPEND",
-        "watermarkColumns":["createdAt","createdAt"],
-        "primaryKeys":[['dep_id'], ['report_by','report_title']]}'
+        "connector.a
 ```
-
-### API
-
-請使用 [`projects.locations.transferConfigs.c`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw)

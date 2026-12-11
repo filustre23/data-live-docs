@@ -221,10 +221,5 @@ CREATE TABLE
     ml_understand_text_status AS `Status`
   FROM
     ML.UNDERSTAND_TEXT( MODEL `mydataset.mynlpmodel`,
-      (SELECT `Original Input` as text_content FROM `mydataset.classfied_result`
-       WHERE Status != ''),
-      STRUCT('classify_text' AS nlu_option))
-  );
-
-SELECT * FROM
+      (SELECT `Original
 ```

@@ -184,36 +184,4 @@ bq mk \
 
 **注意：**您無法使用指令列工具設定通知。
 
-舉例來說，下列指令會使用 `s3://mybucket/myfile/*.csv` 的 `data_path` 值、目標資料集 `mydataset` 和 `file_format` `CSV`，建立名為 `My Transfer` 的 Amazon S3 資料移轉作業。這個範例包含與 `CSV` 檔案格式 相關聯的選用參數非預設值。
-
-資料移轉作業會在預設專案中建立：
-
-```
-bq mk --transfer_config \
---target_dataset=mydataset \
---display_name='My Transfer' \
---params='{"data_path":"s3://mybucket/myfile/*.csv",
-"destination_table_name_template":"MyTable",
-"file_format":"CSV",
-"write_disposition":"WRITE_APPEND",
-"max_bad_records":"1",
-"ignore_unknown_values":"true",
-"field_delimiter":"|",
-"skip_leading_rows":"1",
-"allow_quoted_newlines":"true",
-"allow_jagged_rows":"false"}' \
---data_source=amazon_s3
-```
-
-執行指令後，您會收到如下的訊息：
-
-`[URL omitted] Please copy and paste the above URL into your web browser and
-follow the instructions to retrieve an authentication code.`
-
-請按照指示進行操作，並在指令列中貼上驗證碼。
-
-**注意：**使用指令列工具建立 Amazon S3 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 24 小時) 設定移轉設定。
-
-### API
-
-請使用
+舉例來說，下列指令會使用 `s3://mybucket/myfile/*.csv` 的 `data_path` 值、目標資料集 `mydataset` 和 `file_format`

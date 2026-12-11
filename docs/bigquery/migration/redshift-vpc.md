@@ -219,19 +219,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 排解轉移設定問題
 
-如果連線至叢集或設定移轉作業時發生問題，請參閱「[Amazon Redshift 移轉作業問題](https://docs.cloud.google.com/bigquery/docs/transfer-troubleshooting?hl=zh-tw#redshift-issues)」。
-
-## 配額與限制
-
-如要遷移具備虛擬私有雲網路的 Amazon Redshift 私人執行個體，請在單一租戶基礎架構上執行遷移代理程式。由於運算資源有限，最多只能同時執行 5 項移轉作業。
-
-BigQuery 的載入配額為每個資料表的每個載入工作 15 TB。Amazon Redshift 會在內部壓縮資料表資料，因此匯出的資料表大小會大於 Amazon Redshift 回報的資料表大小。如要遷移超過 15 TB 的資料表，請先與 [Cloud Customer Care](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw) 聯絡。
-
-使用這項服務可能會產生 Google 以外的費用。詳情請參閱 [Amazon Redshift](https://aws.amazon.com/redshift/pricing/) 和 [Amazon S3](https://aws.amazon.com/s3/pricing/) 定價頁面。
-
-由於 [Amazon S3 的一致性模型](https://docs.cloud.google.com/bigquery/docs/s3-transfer-intro?hl=zh-tw#consistency_considerations)，部分檔案可能不會轉移至 BigQuery。
-
-## 後續步驟
-
-* 瞭解標準 [Amazon Redshift 遷移作業](https://docs.cloud.google.com/bigquery/docs/migration/redshift?hl=zh-tw)。
-* 進一步瞭解 [BigQuery 資料移轉服](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)
+如果連線至叢集或設定移轉作業時

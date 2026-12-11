@@ -186,28 +186,4 @@ bq mk \
 * SCHEDULE 是您希望查詢執行的頻率。如未指定 `--schedule`，預設值為每 24 小時一次，從移轉作業建立時間開始計算。
 * REFRESH\_DAYS 是整數，用於指定移轉設定的重新整理時間範圍 (以天為單位)。預設值為 `7`。
 * SERVICE\_ACCOUNT\_NAME 是用於驗證移轉作業的服務帳戶名稱。服務帳戶必須由用於建立移轉作業的 `project_id` 擁有，且必須具備所有[必要權限](#required_permissions)。
-* PMAX\_ENABLE：指定 `true`，納入最高成效廣告活動報表專屬的資料表。預設值為 `false`。如要進一步瞭解最高成效廣告活動的支援情形，請參閱[最高成效廣告活動支援情形](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#pmax-support)的相關說明。
-
-**注意：**您無法使用指令列工具設定通知。
-
-舉例來說，下列指令會使用客戶 ID `123-123-1234` 和目標資料集 `mydataset`，建立名為 `My Transfer` 的 Google Ads 資料移轉作業。資料移轉作業會在預設專案中建立：
-
-```
-bq mk \
---transfer_config \
---target_dataset=mydataset \
---display_name='My Transfer' \
---params='{"customer_id":"123-123-1234","exclude_removed_items":"true"}' \
---data_source=google_ads
-```
-
-首次執行指令時，您會收到類似以下的訊息：
-
-`[URL omitted] Please copy and paste the above URL into your web browser and
-follow the instructions to retrieve an authentication code.`
-
-請按照訊息中的操作說明進行，在指令列中貼上驗證碼。
-
-### API
-
-請使用 [`projects.locations.transf`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw)
+* PMAX\_ENABLE：指定 `true`，納入最高成效廣告活動報表專屬的資料表。預設值為 `false`。如要

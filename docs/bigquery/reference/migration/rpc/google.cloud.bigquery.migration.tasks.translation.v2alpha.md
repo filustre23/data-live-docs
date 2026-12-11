@@ -118,8 +118,4 @@ The file encoding types.
 | Enums | |
 | --- | --- |
 | `FILE_ENCODING_UNSPECIFIED` | File encoding setting is not specified. |
-| `UTF_8` | File encoding is UTF\_8. |
-| `ISO_8859_1` | File encoding is ISO\_8859\_1. |
-| `US_ASCII` | File encoding is US\_ASCII. |
-| `UTF_16` | File encoding is UTF\_16. |
-| `UTF_16LE` | File encoding is UTF\_16LE. |
+| `UTF_8` |

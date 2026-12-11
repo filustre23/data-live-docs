@@ -174,11 +174,4 @@ Indicates the type of the Model.
 | --- | --- |
 | `MODEL_TYPE_UNSPECIFIED` | Default value. |
 | `LINEAR_REGRESSION` | Linear regression model. |
-| `LOGISTIC_REGRESSION` | Logistic regression based classification model. |
-| `KMEANS` | K-means clustering model. |
-| `MATRIX_FACTORIZATION` | Matrix factorization model. |
-| `DNN_CLASSIFIER` | DNN classifier model. |
-| `TENSORFLOW` | An imported TensorFlow model. |
-| `DNN_REGRESSOR` | DNN regressor model. |
-| `XGBOOST` | An imported XGBoost model. |
-| `BOOS` |
+|

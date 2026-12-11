@@ -14,7 +14,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 本教學課程會預測多個時間序列。系統會針對每個時間點，計算一或多個指定資料欄中每個值的預測值。舉例來說，如果您想預測天氣，並指定包含城市資料的資料欄，預測資料就會包含城市 A 所有時間點的預測值，接著是城市 B 所有時間點的預測值，依此類推。
 
-本教學課程使用公開 [`bigquery-public-data.new_york.citibike_trips`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=new_york&%3Bt=citibike_trips&%3Bpage=table&hl=zh-tw) 和 [`iowa_liquor_sales.sales`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=iowa_liquor_sales&%3Bt=sales&%3Bpage=table&hl=zh-tw) 資料表中的資料。單車行程資料僅包含數百個時間序列，因此可用於說明加速模型訓練的各種策略。酒類銷售資料有超過 100 萬個時間序列，因此可用於大規模的時間序列預測。
+本教學課程使用公開資料表 [`bigquery-public-data.new_york.citibike_trips`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=new_york&%3Bt=citibike_trips&%3Bpage=table&hl=zh-tw) 和 [`iowa_liquor_sales.sales`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=iowa_liquor_sales&%3Bt=sales&%3Bpage=table&hl=zh-tw) 的資料。單車行程資料僅包含數百個時間序列，因此可用於說明加速模型訓練的各種策略。酒類銷售資料有超過 100 萬個時間序列，因此可用於展示大規模時間序列預測。
 
 閱讀本教學課程前，請先參閱「[使用單變數模型預測多個時間序列](https://docs.cloud.google.com/bigquery/docs/arima-multiple-time-series-forecasting-tutorial?hl=zh-tw)」和「[大規模時間序列預測最佳做法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#large-scale-time-series-forecasting-best-practices)」。
 
@@ -88,7 +88,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery&hl=zh-tw)
 
@@ -120,14 +120,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -201,7 +201,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 使用預設參數建立多個時間序列的模型
 
-您想預測每個 Citi Bike 站點的單車行程數量，這需要許多時間序列模型，每個模型分別對應輸入資料中包含的各個 Citi Bike 站點。您可以編寫多個 [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw) 查詢來執行這項操作，但這項程序可能相當繁瑣且耗時，尤其是在有大量時間序列的情況下。您可以改用單一查詢建立及擬合一組時間序列模型，一次預測多個時間序列。
+您想預測每個 Citi Bike 站點的單車行程數量，這需要許多時間序列模型，每個模型分別對應輸入資料中包含的各個 Citi Bike 站點。您可以編寫多個 [`CREATE MODEL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw) 查詢來執行這項操作，但這項程序可能相當繁瑣且耗時，尤其是在有大量時間序列的情況下。而是可以使用單一查詢建立及擬合一組時間序列模型，一次預測多個時間序列。
 
 `OPTIONS(model_type='ARIMA_PLUS', time_series_timestamp_col='date', ...)` 子句表示您正在建立一組以 [ARIMA](https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average) 為基礎的時間序列 `ARIMA_PLUS` 模型。`time_series_timestamp_col` 選項會指定包含時間序列的資料欄，`time_series_data_col` 選項會指定要預測的資料欄，`time_series_id_col` 則會指定要建立時間序列的一或多個維度。
 
@@ -229,7 +229,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    查詢作業約需 15 分鐘才能完成。
 
-## 評估每個時間序列的預測準確度
+## 評估各時間序列的預測準確度
 
 使用 `ML.EVALUATE` 函式評估模型的預測準確度。
 
@@ -252,9 +252,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    結果應大致如下：
 
-   `ML.EVALUATE` 函式中的 `TABLE` 子句會識別含有基準真相資料的資料表。系統會將預測結果與基準真相資料進行比較，計算準確度指標。在本例中，`nyc_citibike_time_series` 包含 2016 年 6 月 1 日前後的時間序列點。2016 年 6 月 1 日之後的點是基準真相資料。2016 年 6 月 1 日之前的資料點會用於訓練模型，以產生該日期之後的預測資料。計算指標時，只需要 2016 年 6 月 1 日之後的資料點。計算指標時，系統會忽略 2016 年 6 月 1 日之前的資料點。
+   `ML.EVALUATE` 函式中的 `TABLE` 子句會識別含有基準真相資料的資料表。系統會將預測結果與基準真相資料進行比較，計算準確度指標。在這種情況下，`nyc_citibike_time_series` 會同時包含 2016 年 6 月 1 日之前和之後的時間序列資料點。2016 年 6 月 1 日之後的點是基準真相資料。2016 年 6 月 1 日之前的資料點會用於訓練模型，以產生該日期之後的預測。只需要 2016 年 6 月 1 日之後的資料點，即可計算指標。計算指標時，系統會忽略 2016 年 6 月 1 日之前的資料點。
 
-   `ML.EVALUATE` 函式中的 `STRUCT` 子句指定了函式的參數。`horizon` 值為 `7`，表示查詢會根據七點預測計算預測準確度。請注意，如果基準真相資料的比較點少於七個，系統只會根據可用的點計算準確度指標。`perform_aggregation` 值為 `TRUE`，表示預測準確度指標是依時間點匯總。如果將 `perform_aggregation` 值指定為 `FALSE`，系統會傳回每個預測時間點的預測準確率。
+   `ML.EVALUATE` 函式中的 `STRUCT` 子句指定了函式的參數。`horizon` 值為 `7`，表示查詢會根據七點預測計算預測準確度。請注意，如果基準真相資料的比較點少於七個，系統只會根據可用的點計算準確度指標。`perform_aggregation` 值為 `TRUE`，表示預測準確度指標是依時間點匯總。如果將 `perform_aggregation` 值指定為 `FALSE`，系統會傳回每個預測時間點的預測準確度。
 
    如要進一步瞭解輸出資料欄，請參閱「[`ML.EVALUATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw)」。
 
@@ -262,7 +262,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 評估所有 383 個時間序列的預測準確度。
 
-在 [`ML.EVALUATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw) 傳回的預測指標中，只有[平均絕對百分比誤差](https://en.wikipedia.org/wiki/Mean_absolute_percentage_error)和[對稱平均絕對百分比誤差](https://en.wikipedia.org/wiki/Symmetric_mean_absolute_percentage_error)與時間序列值無關。因此，如要評估一組時間序列的整體預測準確度，只有這兩項指標的匯總值才有意義。
+在 [`ML.EVALUATE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw) 傳回的預測指標中，只有[平均絕對百分比誤差](https://en.wikipedia.org/wiki/Mean_absolute_percentage_error)和[對稱平均絕對百分比誤差](https://en.wikipedia.org/wiki/Symmetric_mean_absolute_percentage_error)與時間序列值無關。因此，如要評估一組時間序列的整體預測準確率，只有這兩項指標的匯總值才有意義。
 
 請按照下列步驟評估模型：
 
@@ -310,7 +310,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    WHERE date < '2016-06-01';
    ```
 
-   查詢作業大約需要 2 分鐘才能完成。先前模型在 `auto_arima_max_order` 值為 `5` 時，需要約 15 分鐘才能完成，因此這項變更可將模型訓練速度提升約 7 倍。如果您想知道為什麼速度提升幅度不是 `5/2=2.5x`，這是因為當 `auto_arima_max_order` 值增加時，候選模型的數量和複雜度都會增加。這會導致模型訓練時間增加。
+   查詢作業大約需要 2 分鐘才能完成。回想一下，當 `auto_arima_max_order` 值為 `5` 時，上一個模型需要約 15 分鐘才能完成，因此這項變更可將模型訓練速度提升約 7 倍。如果您想知道為什麼速度提升幅度不是 `5/2=2.5x`，這是因為當 `auto_arima_max_order` 值增加時，候選模型的數量和複雜度都會增加。這會導致模型的訓練時間增加。
 
 ## 評估超參數搜尋空間較小的模型預測準確度
 
@@ -333,15 +333,15 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 這項查詢會傳回 `0.3337` 的 `MAPE` 值，以及 `0.2337` 的 `sMAPE` 值。
 
-在「[評估整體預測準確度](#evaluate_overall_forecasting_accuracy)」一節中，您評估了超參數搜尋空間較大的模型，其中 `auto_arima_max_order` 選項值為 `5`。這會產生 `0.3471` 的 `MAPE` 值，以及 `0.2563` 的 `sMAPE` 值。在這個例子中，您可以看到較小的超參數搜尋空間，實際上能提供更高的預測準確度。其中一個原因是，`auto.ARIMA` 演算法只會針對整個建模管道的趨勢模組執行超參數調整。`auto.ARIMA` 演算法選出的最佳 ARIMA 模型，不一定能為整個管道產生最佳預測結果。
+在「[評估整體預測準確度](#evaluate_overall_forecasting_accuracy)」一節中，您評估了超參數搜尋空間較大的模型，其中 `auto_arima_max_order` 選項值為 `5`。這會產生 `0.3471` 的 `MAPE` 值，以及 `0.2563` 的 `sMAPE` 值。在這個例子中，您可以看到較小的超參數搜尋空間，實際上能提供更高的預測準確率。其中一個原因是，`auto.ARIMA` 演算法只會針對整個建模管道的趨勢模組執行超參數調整。`auto.ARIMA` 演算法選出的最佳 ARIMA 模型，不一定能為整個管道產生最佳預測結果。
 
 ## 建立模型，以較小的超參數搜尋空間和智慧快速訓練策略，預測多個時間序列
 
 在這個步驟中，您會使用較小的超參數搜尋空間，並透過一或多個 `max_time_series_length`、`max_time_series_length` 或 `time_series_length_fraction` 訓練選項，採用智慧快速訓練策略。
 
-雖然季節性等週期性建模需要一定數量的時間點，但趨勢建模需要的時間點較少。同時，趨勢建模的運算成本也比季節性等其他時間序列元件高得多。使用上述快速訓練選項，您就能有效率地使用時間序列子集，為趨勢元件建立模型，而其他時間序列元件則使用整個時間序列。
+雖然季節性等週期性模型需要一定數量的時間點，但趨勢模型需要的時間點較少。同時，趨勢建模的運算成本也比其他時間序列元件 (例如季節性) 高得多。使用上述快速訓練選項，您就能有效率地使用時間序列子集，為趨勢元件建立模型，而其他時間序列元件則使用整個時間序列。
 
-以下範例使用 `max_time_series_length` 選項，快速完成訓練。將 `max_time_series_length` 選項值設為 `30`，系統只會使用最近 30 個時間點來建立趨勢元件模型。所有 383 個時間序列仍用於模擬非趨勢元件。
+下列範例使用 `max_time_series_length` 選項，可快速完成訓練。將 `max_time_series_length` 選項值設為 `30`，系統只會使用最近 30 個時間點來建立趨勢元件模型。所有 383 個時間序列仍用於模擬非趨勢元件。
 
 請按照下列步驟建立模型：
 
@@ -365,9 +365,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    WHERE date < '2016-06-01';
    ```
 
-   查詢作業約需 35 秒才能完成。這比您在「[建立模型，以較小的超參數搜尋空間預測多個時間序列](#small-search-space)」一節中使用的查詢快 3 倍。由於查詢的非訓練部分 (例如資料預先處理) 具有固定的時間負擔，因此當時間序列數量遠大於本範例時，速度提升幅度會更高。如果有一百萬個時間序列，速度提升幅度會接近時間序列長度與 `max_time_series_length` 選項值的比率。在這種情況下，速度提升幅度會超過 10 倍。
+   查詢作業約需 35 秒才能完成。與「[建立模型，以較小的超參數搜尋空間預測多個時間序列](#small-search-space)」一節中使用的查詢相比，速度快了 3 倍。由於查詢的非訓練部分 (例如資料預處理) 具有固定的時間負擔，因此當時間序列數量遠大於本範例時，速度提升幅度會更高。如果有一百萬個時間序列，速度提升幅度會接近時間序列長度與 `max_time_series_length` 選項值的比率。在這種情況下，速度提升幅度會超過 10 倍。
 
-## 使用超參數搜尋空間較小的模型和智慧快速訓練策略，評估預測準確度
+## 使用較小的超參數搜尋空間和智慧快速訓練策略，評估模型的預測準確度
 
 請按照下列步驟評估模型：
 
@@ -390,7 +390,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 請注意，如果不使用快速訓練策略，預測準確度的 `MAPE` 值為 `0.3337`，`sMAPE` 值為 `0.2337`。兩組指標值的差異在 3% 以內，不具統計顯著性。
 
-簡而言之，您使用較小的超參數搜尋空間和智慧型快速訓練策略，在不犧牲預測準確度的情況下，將模型訓練速度提升 20 倍以上。如前所述，時間序列越多，智慧快速訓練策略提升的速度就越顯著。此外，`ARIMA_PLUS` 模型使用的基礎 ARIMA 程式庫也經過最佳化，執行速度比以往快 5 倍。這些優勢結合起來，就能在數小時內預測數百萬個時間序列。
+簡而言之，您使用了較小的超參數搜尋空間和智慧型快速訓練策略，在不犧牲預測準確度的情況下，將模型訓練速度提升 20 倍以上。如前所述，時間序列越多，智慧快速訓練策略提升的速度就越顯著。此外，`ARIMA_PLUS` 模型使用的基礎 ARIMA 程式庫也經過最佳化，執行速度比以往快 5 倍。這些優勢結合起來，就能在數小時內預測數百萬個時間序列。
 
 ## 建立模型來預測一百萬個時間序列
 
@@ -443,14 +443,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在導覽窗格中，按一下您建立的 **bqml\_tutorial** 資料集。
-3. 按一下「Delete dataset」(刪除資料集)，即可刪除資料集、資料表和所有資料。
+3. 按一下「Delete dataset」(刪除資料集)，刪除資料集、資料表和所有資料。
 4. 在「Delete dataset」(刪除資料集) 對話方塊中，輸入資料集名稱 (`bqml_tutorial`) 來確認刪除指令，然後點選「Delete」(刪除)。
 
 ### 刪除專案
 
 如要刪除專案，請進行以下操作：
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -469,7 +469,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * 瞭解如何[使用多變數模型預測單一時間序列](https://docs.cloud.google.com/bigquery/docs/arima-plus-xreg-single-time-series-forecasting-tutorial?hl=zh-tw)
 * 瞭解如何[使用單變數模型預測多個時間序列](https://docs.cloud.google.com/bigquery/docs/arima-multiple-time-series-forecasting-tutorial?hl=zh-tw)
 * 瞭解如何[使用單變數模型，以階層方式預測多個時間序列](https://docs.cloud.google.com/bigquery/docs/arima-time-series-forecasting-with-hierarchical-time-series?hl=zh-tw)
-* 如要瞭解 BigQuery ML，請參閱「[BigQuery AI 和機器學習簡介](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
+* 如要概略瞭解 BigQuery ML，請參閱「[簡介：在 BigQuery 使用 AI 與機器學習](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
 
 
 
@@ -479,11 +479,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-09 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-09 (世界標準時間)。"],[],[]]

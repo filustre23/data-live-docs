@@ -278,12 +278,4 @@ FROM
           ('BR', 'customer_id_3', 'invoice_id_31'),
           ('CZ', 'customer_id_2', 'invoice_id_22'),
           ('CZ', 'customer_id_2', 'invoice_id_23'),
-          ('BR', 'customer_id_3', 'invoice_id_31'),
-          ('UA', 'customer_id_2', 'invoice_id_24')])
-    GROUP BY country
-  );
-
-/*----------------------------------------------------------------------------------------------+
- | distinct_customers_with_open_invoice                                                         |
- +-------------------------------------------------------------------------------------
 ```

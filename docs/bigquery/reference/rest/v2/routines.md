@@ -119,13 +119,4 @@ Input/output argument of a function or a stored procedure.
 | `name` | `string`  Optional. The name of this argument. Can be absent for function return argument. |
 | `argumentKind` | `enum (ArgumentKind)`  Optional. Defaults to FIXED\_TYPE. |
 | `mode` | `enum (Mode)`  Optional. Specifies whether the argument is input or output. Can be set for procedures only. |
-| `dataType` | `object (StandardSqlDataType)`  Set if argumentKind == FIXED\_TYPE. |
-| `tableType` | `object (StandardSqlTableType)`  Optional. Set if argumentKind == FIXED\_TABLE. |
-
-## ArgumentKind
-
-Represents the kind of a given argument.
-
-| Enums | |
-| --- | --- |
-| `ARGUMENT_KIND_UNSPECIFIED` | Default value. |<
+| `dataType` | `object (` |

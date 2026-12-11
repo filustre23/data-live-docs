@@ -1053,5 +1053,4 @@ public class QueryBatch {
 
       System.out.println("Query batch performed successfully.");
     } catch (BigQueryException | InterruptedException e) {
-      System.out.println("Query batch not performed \n" + e.toSt
 ```

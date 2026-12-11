@@ -21,7 +21,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您將使用下列 Google Cloud計費元件：
+在本文件中，您會使用下列 Google Cloud計費元件：
 
 * [BigQuery](https://cloud.google.com/bigquery/pricing?hl=zh-tw)
 * [Cloud Vision API](https://cloud.google.com/vision/pricing?hl=zh-tw)
@@ -122,14 +122,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」中展開專案，然後按一下「資料集」。
+3. 在「Explorer」中展開專案，然後點選「資料集」。
 4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
 5. 在「建立資料集」窗格中，執行下列操作：
 
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘預設設定則保持不變。
+   其餘設定均保留預設值。
 6. 點選「建立資料集」。
 
 ### bq
@@ -164,14 +164,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 建立物件資料表
 
-[建立名為](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw) `my_object_table`
-的物件資料表，其中包含圖片內容。有了物件資料表，您不必將圖片從 Cloud Storage 移出，就能分析圖片。
+[建立物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw) `my_object_table`，其中包含圖片內容。有了物件資料表，您不必將圖片從 Cloud Storage 移出，就能分析圖片。
 
-物件資料表使用的 Cloud Storage bucket 應位於您要建立模型及呼叫 `ML.ANNOTATE_IMAGE` 函式的專案中。如要呼叫 `ML.ANNOTATE_IMAGE` 函式，但該函式與物件資料表使用的 Cloud Storage bucket 位於不同專案，則必須[在 bucket 層級授予 Storage 管理員角色](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add)。
+物件資料表使用的 Cloud Storage bucket 應位於您要建立模型並呼叫 `ML.ANNOTATE_IMAGE` 函式的專案中。如果想在與物件資料表所用 Cloud Storage bucket 不同的專案中呼叫 `ML.ANNOTATE_IMAGE` 函式，您必須[在 bucket 層級授予 Storage 管理員角色](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add)。
 
 ## 建立模型
 
-建立名為 `my_model` 的遠端模型，並將 [`REMOTE_SERVICE_TYPE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw#remote_service_type) 設為 `CLOUD_AI_VISION_V1`：
+建立名為 `my_model` 的遠端模型，[`REMOTE_SERVICE_TYPE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw#remote_service_type) 為 `CLOUD_AI_VISION_V1`：
 
 ```
 CREATE OR REPLACE MODEL
@@ -184,7 +183,7 @@ OPTIONS (REMOTE_SERVICE_TYPE = 'CLOUD_AI_VISION_V1');
 
 ## 標註圖片
 
-使用 `ML.ANNOTATE_IMAGE` 函式搭配偏好的[特徵](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image?hl=zh-tw#syntax)，為物件資料表中的圖片加上註解。
+使用 `ML.ANNOTATE_IMAGE` 函式搭配偏好的[功能](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image?hl=zh-tw#syntax)，為物件資料表中的圖片加上註解。
 
 1. 如要為圖片中顯示的項目加上標籤，請使用 `ML.ANNOTATE_IMAGE` 函式和 [`label_detection`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image?hl=zh-tw#syntax) 功能：
 
@@ -219,7 +218,7 @@ OPTIONS (REMOTE_SERVICE_TYPE = 'CLOUD_AI_VISION_V1');
 
 ### 控制台
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -234,7 +233,7 @@ OPTIONS (REMOTE_SERVICE_TYPE = 'CLOUD_AI_VISION_V1');
 
 ### gcloud
 
-**警告**：刪除專案會出現以下結果：
+**注意**：刪除專案會造成以下影響：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -259,16 +258,16 @@ gcloud projects delete PROJECT_ID
    * 在對話方塊中輸入 `delete`，然後按一下「Delete」(刪除)。
 2. **刪除連結：**
 
-   * 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連結)。
+   * 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連線)。
    * 按一下所建立連線旁的 more\_vert「View actions」(查看動作) 圖示，然後選取「Delete」(刪除)。
-   * 在對話方塊中，按一下「Delete」(刪除) 即可確認。
+   * 在對話方塊中，按一下「Delete」(刪除) 進行確認。
 
 ## 後續步驟
 
 * 如要進一步瞭解 BigQuery ML 中的模型推論，請參閱「[模型推論總覽](https://docs.cloud.google.com/bigquery/docs/inference-overview?hl=zh-tw)」。
 * 如要進一步瞭解如何使用 Cloud AI API 執行 AI 任務，請參閱「[AI 應用程式總覽](https://docs.cloud.google.com/bigquery/docs/ai-application-overview?hl=zh-tw)」。
 * 如要瞭解生成式 AI 模型支援的 SQL 陳述式和函式，請參閱「[生成式 AI 模型的端對端使用者歷程](https://docs.cloud.google.com/bigquery/docs/e2e-journey-genai?hl=zh-tw)」。
-* 試用[使用 BigQuery ML 和 Gemini Enterprise Agent Platform 預先訓練模型進行非結構化資料分析](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/bigquery_ml/bq_ml_with_vision_translation_nlp.ipynb)筆記本。
+* 試用[使用 BigQuery ML 和 Gemini Enterprise Agent Platform 預先訓練模型分析非結構化資料](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/bigquery_ml/bq_ml_with_vision_translation_nlp.ipynb)筆記本。
 
 
 
@@ -278,11 +277,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-09 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-09 (世界標準時間)。"],[],[]]

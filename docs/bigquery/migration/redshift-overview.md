@@ -224,14 +224,4 @@ BigQuery 資料移轉服務提供自動化工具，可直接將結構定義和�
 
 ## 遷移至 Google Cloud：深入瞭解
 
-請參閱本節，進一步瞭解資料倉儲架構、結構定義和 SQL 方言對遷移作業的影響。
-
-### 架構比較
-
-BigQuery 和 Amazon Redshift 都是以大規模平行處理 (MPP) 架構為基礎。查詢會分散到多個伺服器，以加快執行速度。就系統架構而言，Amazon Redshift 和 BigQuery 的主要差異在於資料的儲存方式和查詢的執行方式。在 BigQuery 中，底層硬體和設定會經過抽象化處理；儲存空間和運算資源可讓資料倉儲成長，不需要您介入。
-
-#### 運算、記憶體和儲存空間
-
-在 Amazon Redshift 中，CPU、記憶體和磁碟儲存空間會透過[運算節點](https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html)連結在一起，如 [Amazon Redshift 說明文件中的這張圖](https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html)所示。叢集效能和儲存空間容量取決於運算節點的類型和數量，這兩者都必須設定。如要變更運算或儲存空間，您必須透過程序調整叢集大小 ([幾小時內，或最多兩天以上](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html))，建立全新叢集並複製資料。Amazon Redshift 也提供具備代管儲存空間的 RA3 節點，可協助您分離運算和儲存空間。RA3 類別中最大的節點，每個節點的受管理儲存空間上限為 64 TB。
-
-BigQuery 從一開
+請參閱本節，進一步瞭解

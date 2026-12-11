@@ -191,7 +191,7 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -495,7 +495,7 @@ public class CreateConnection {
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-下列範例會在 `US` 區域中建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
+下列範例會在 `US` 區域建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
 
 ```
 # This queries the provider for project information.
@@ -548,7 +548,7 @@ resource "google_bigquery_connection" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -774,7 +774,7 @@ gcloud projects delete PROJECT_ID
    2. 按一下「`bqml_tutorial`」。
    3. 在詳細資料窗格中，按一下「delete 刪除」。
    4. 在「Delete dataset」(刪除資料集) 對話方塊中，按一下「Delete」(刪除)。
-3. 刪除連線：
+3. 刪除連結：
 
    1. 在「Explorer」窗格中展開專案，然後按一下「Connections」(連結)。
    2. 按一下您建立的連線。
@@ -794,7 +794,7 @@ gcloud projects delete PROJECT_ID
    ```
    bq rm --dataset --recursive --force bqml_tutorial
    ```
-2. 刪除連線：
+2. 刪除連結：
 
    ```
    bq rm --connection PROJECT_ID.us.CONNECTION_ID
@@ -822,7 +822,6 @@ gcloud projects delete PROJECT_ID
 ## 後續步驟
 
 * 嘗試[使用 ResNet 50 分類模型，對物件資料表執行推論](https://docs.cloud.google.com/bigquery/docs/inference-tutorial-resnet?hl=zh-tw)。
-* 嘗試[使用 MobileNet V3 特徵向量模型，對物件資料表執行推論](https://docs.cloud.google.com/bigquery/docs/inference-tutorial-mobilenet?hl=zh-tw)。
 * 瞭解如何[使用 Gemini 模型分析圖片](https://docs.cloud.google.com/bigquery/docs/image-analysis?hl=zh-tw)，或[使用 `ML.ANNOTATE_IMAGE` 函式為圖片加上註解](https://docs.cloud.google.com/bigquery/docs/annotate-image?hl=zh-tw)。
 * 瞭解如何[使用遠端函式分析物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-remote-function?hl=zh-tw)。
 * 如需更多圖片預先處理範例，請參閱 [`ML.DECODE_IMAGE` 參考文件](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image?hl=zh-tw#examples)。
@@ -835,11 +834,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-06 (世界標準時間)。
+上次更新時間：2026-12-10 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]

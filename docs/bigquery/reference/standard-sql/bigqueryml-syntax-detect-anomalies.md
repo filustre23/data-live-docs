@@ -358,11 +358,5 @@ SELECT
   *
 FROM
   ML.DETECT_ANOMALIES (
-   MODEL `mydataset.my arima_plus_xreg_model`,
-   STRUCT(0.6 AS anomaly_prob_threshold)
-  )
-ORDER BY
-  date ASC;
+   MODEL `mydataset.my arima_plus_xreg_model`
 ```
-
-If the time series input column names are

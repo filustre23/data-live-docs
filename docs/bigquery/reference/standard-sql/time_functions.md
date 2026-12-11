@@ -361,12 +361,4 @@ SELECT
 ```
 
 In the following example, `TIME_DIFF` truncates the output rather than
-rounding it. Both 3 hours 54 minutes (3.9 hours) and 3 hours 6 minutes (3.1
-hours) truncate to 3 hours, and their negative counterparts truncate to -3
-hours:
-
-```
-SELECT
-  TIME_DIFF(TIME '04:54:00', TIME '01:00:00', HOUR) AS diff_3_9,
-  TIME_DIFF(TIME '04:06:00', TIME '01:00:00',
-```
+rounding it. Both 3 hours 54 minutes (3.9 hours) and 3 h

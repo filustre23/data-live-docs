@@ -244,15 +244,5 @@ IF(ARRAY_LENGTH(anomalies) > 0)
       ML.MIN_MAX_SCALER(fare) OVER() AS f1,
       ML.ROBUST_SCALER(pickup_longitude) OVER() AS f2,
       ML.LABEL_ENCODER(company) OVER() AS f3,
-      ML.ONE_HOT_ENCODER(payment_type) OVER() AS f4,
-      label
-    )
-    OPTIONS (
-      model_type = 'linear_reg',
-      max_iterations = 1)
-    AS (
-      SELECT
-        fare,
-        pickup_longitude,
-        company
+      ML.ONE_HOT_ENCODER(payment_type) OVER() AS
 ```

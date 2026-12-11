@@ -426,7 +426,8 @@ curl --request POST \
 
 如要進一步瞭解如何使用這些有狀態作業，請參閱下列主題：
 
-* [持續查詢 `JOIN`s](https://docs.cloud.google.com/bigquery/docs/continuous-query-joins?hl=zh-tw) 會在多個時間導向的資料串流之間執行即時關聯。
+* [串流對串流彙整](https://docs.cloud.google.com/bigquery/docs/continuous-query-joins?hl=zh-tw)會在多個時間導向的資料串流之間執行即時關聯。
+* [串流至資料表彙整](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins?hl=zh-tw)：在時間導向的資料串流和緩慢變化的資料表之間，執行即時關聯。
 * [視窗匯總](https://docs.cloud.google.com/bigquery/docs/window-aggregations?hl=zh-tw)會將串流資料分組為一致的時間間隔，以便使用匯總函式進行分析。
 
 ## 範例
@@ -780,11 +781,11 @@ WHERE
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-09 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-09 (世界標準時間)。"],[],[]]

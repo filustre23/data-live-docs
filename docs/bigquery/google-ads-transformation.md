@@ -521,35 +521,4 @@ Google Ads API resource (v26.0.0):
 :   [Shopping Performance View](https://developers.google.com/google-ads/api/fields/v26/shopping_performance_view)
 
 Google Ads tables:
-:   p\_ads\_ShoppingProductConversionStats\_customer\_id  
-    p\_ads\_ShoppingProductStats\_customer\_id
-
-BigQuery views:
-:   ShoppingProductConversionStats\_customer\_id  
-    ShoppingProductStats\_customer\_id
-
-AdWords report (deprecated):
-:   [Shopping Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/shopping-performance-report)
-
-BigQuery AdWords tables (deprecated):
-:   p\_ShoppingProductConversionStats\_customer\_id  
-    p\_ShoppingProductStats\_customer\_id
-
-#### Video performance report
-
-Google Ads API resource (v26.0.0):
-:   [Video](https://developers.google.com/google-ads/api/fields/v26/video)
-
-Google Ads tables:
-:   p\_ads\_VideoBasicStats\_customer\_id  
-    p\_ads\_VideoConversionStats\_customer\_id  
-    p\_ads\_VideoStats\_customer\_id  
-    p\_ads\_Video\_customer\_id  
-    p\_ads\_VideoNonClickStats\_customer\_id
-
-BigQuery views:
-:   VideoBasicStats\_customer\_id  
-    VideoConversionStats\_customer\_id  
-    VideoStats\_customer\_id  
-    Video\_customer\_id  
-    VideoNonClickStats\_customer\_id
+:   p\_ads\_ShoppingProductConversionStats\_customer\_id

@@ -272,19 +272,4 @@ gcloud config unset auth/impersonate_service_account
 :   指定[憑證授權單位服務](https://docs.cloud.google.com/certificate-authority-service?hl=zh-tw) (CA) 檔案的位置。
 
 **`--dataset_id=DATASET_ID`**
-:   指定要與指令搭配使用的預設資料集。如果不適用的話，系統會忽略這個標記。您可以使用 `PROJECT:DATASET` 或 `DATASET` 格式指定 `DATASET_ID` 引數。如果缺少 `PROJECT` 部分，則會使用預設專案。您可以指定 [`--project_id` 旗標](#project_id_flag)，覆寫預設專案設定。
-
-**`--debug_mode={true|false}`**
-:   如果設為 `true`，則會顯示 Python 例外狀況的回溯。預設值為 `false`。
-
-**`--disable_ssl_validation={true|false}`**
-:   如果設為 `true`，則會停用 HTTPS 憑證驗證。預設值為 `false`。
-
-**`--discovery_file=PATH`**
-:   指定要讀取以進行探索的 JSON 檔案。
-
-**`--enable_gdrive={true|false}`**
-:   如果設為 `false`，則會要求不含 Google 雲端硬碟範圍的新 OAuth 權杖。預設值為 `true`，會要求具有雲端硬碟範圍的新 OAuth 權杖。如要在使用使用者帳戶驗證時將這個旗標設為 `false`，則必須將 `--use_google_auth` 旗標設為 `false`。
-
-**`--enable_resumable_uploads={true|false}`**
-:   針對從本機檔案載入資料的工作，啟用透過 HTTP 支援續傳的上傳作業。預設值為 <
+:   指定要與指令搭配使用的預設資料集。如果不適用的話，系統會忽略這個標記。您可以使用 `PROJECT:DATASET` 或 `DATASET` 格式指定 `DATASET_ID` 引數。如果缺少 `PROJECT` 部分，則會使用預設專案。您可

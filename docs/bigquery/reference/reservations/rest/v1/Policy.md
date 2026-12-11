@@ -231,11 +231,3 @@ Provides the configuration for logging a type of permissions. Example:
 ```
 
 This enables 'DATA\_READ' and 'DATA\_WRITE' logging, while exempting [jose@example.com](mailto:jose@example.com) from DATA\_READ logging.
-
-| JSON representation |
-| --- |
-| ``` {   "logType": enum (LogType),   "exemptedMembers": [     string   ] } ``` |
-
-| Fields | |
-| --- | --- |
-| `logType` | `enum (` |

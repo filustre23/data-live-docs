@@ -226,7 +226,5 @@ func main() {
 
 	// Instantiate the client.
 	ctx := context.Background()
-	ahubClient, err := analyticshub.NewClient(ctx)
-	if err != nil {
-		log.Fatalf("NewClient: %v",
+	ahubClient,
 ```

@@ -334,9 +334,90 @@ gcloud dataplex datascans create data-discovery --location=LOCATION \
 
 ## 查詢已發布的 BigLake 資料表
 
-執行探索掃描後，BigLake 資料表會發布至 BigQuery 的新資料集。接著，您可以使用 SQL 在 BigQuery 中分析這些資料表。
+執行探索掃描後，BigLake 資料表會發布至 BigQuery 的新資料集。接著，您可以在 BigQuery 中使用 SQL 分析資料表，或在 Managed Service for Apache Spark 中使用 Apache Spark 分析資料表。
 
-您可以在 BigQuery 中查看或查詢資料表。如要進一步瞭解如何在 BigQuery 中執行查詢，請參閱「[執行查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw)」。
+### SQL
+
+您可以在 BigQuery 中查看或查詢資料表。詳情請參閱「[執行查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw)」。
+
+### Apache Spark
+
+從 Managed Service for Apache Spark 查詢 BigLake 資料表之前，請先完成下列必要條件：
+
+* 啟用 Dataproc API (`dataproc.googleapis.com`) 和 BigQuery API (`bigquery.googleapis.com`)。如需設定操作說明，請參閱「[查詢 BigQuery 資料表](https://docs.cloud.google.com/managed-spark/docs/guides/query-bigquery-tables?hl=zh-tw#before_you_begin)」中的必要條件。
+* 將下列 IAM 角色授予使用者帳戶：
+
+  + 專案的 [Dataproc 編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc?hl=zh-tw#dataproc.editor) (`roles/dataproc.editor`)
+  + 附加至批次工作負載的服務帳戶 (預設為 Compute Engine 預設服務帳戶) 具備[服務帳戶使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/iam?hl=zh-tw#iam.serviceAccountUser) (`roles/iam.serviceAccountUser`) 角色
+* 將下列 IAM 角色授予工作負載的服務帳戶：
+
+  + 專案中的 [Dataproc 工作站](https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc?hl=zh-tw#dataproc.worker) (`roles/dataproc.worker`)
+  + 專案的 [BigQuery 使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.user) (`roles/bigquery.user`)
+  + 在包含已發布資料表的資料集，具備 [BigQuery 資料檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataViewer) (`roles/bigquery.dataViewer`) 角色 (只有在已發布資料表與具體化資料集位於不同資料集時，才需要具備此角色)
+  + 具備具體化資料集的 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) 角色，可為查詢結果建立臨時資料表
+
+如要進一步瞭解必要角色，請參閱「[提交 Apache Spark 批次工作負載](https://docs.cloud.google.com/managed-spark/docs/quickstarts/spark-batch?hl=zh-tw#grant-iam-roles)」和「[查詢 BigQuery 資料表](https://docs.cloud.google.com/managed-spark/docs/guides/query-bigquery-tables?hl=zh-tw#grant-iam-roles)」。
+
+如要在 Managed Service for Apache Spark 批次工作負載中，使用 Spark SQL 查詢 BigLake 資料表，請按照下列步驟操作：
+
+1. 建立 PySpark 指令碼，類似下列範例指令碼：
+
+   ```
+   from pyspark.sql import SparkSession
+   session = (
+       SparkSession.builder.appName("query-biglake-tables")
+       .config("viewsEnabled", "true")
+       .config("materializationDataset", "DATASET_ID")
+       .config(
+           "spark.hive.metastore.bigquery.project.id",
+           "PROJECT_ID",
+       )
+       .config(
+           "spark.hive.metastore.client.factory.class",
+           "com.google.cloud.bigquery.metastore.client.BigQueryMetastoreClientFactory",
+       )
+       .enableHiveSupport()
+       .getOrCreate()
+   )
+
+   session.sql("show databases").show()
+   session.sql("use DATASET_ID").show()
+   session.sql("show tables").show()
+
+   sql = "SELECT * FROM DATASET_ID.TABLE_ID LIMIT 10"
+   df = (
+       session.read.format("bigquery")
+       .option("dataset", "DATASET_ID")
+       .load(sql)
+   )
+   df.show()
+   ```
+
+   更改下列內容：
+
+   * `DATASET_ID`：BigQuery 資料集的 ID，其中包含 BigLake 資料表，且工作負載的服務帳戶具有 BigQuery 資料編輯者 (`roles/bigquery.dataEditor`) 角色，可建立臨時資料表。
+   * `PROJECT_ID`：BigLake 資料表所在專案的 ID。
+   * `TABLE_ID`：BigLake 資料表的 ID。
+2. 使用 [`gcloud dataproc batches submit pyspark` 指令](https://docs.cloud.google.com/sdk/gcloud/reference/dataproc/batches/submit/pyspark?hl=zh-tw)提交批次工作負載：
+
+   ```
+   gcloud dataproc batches submit pyspark SCRIPT_PATH \
+       --region=REGION \
+       --deps-bucket=gs://DEPS_BUCKET \
+       --version=2.3
+   ```
+
+   更改下列內容：
+
+   * `SCRIPT_PATH`：PySpark 指令碼的本機路徑或 Cloud Storage URI。
+   * `REGION`：執行批次工作負載的 Google Cloud 區域，例如 `us-central1`。
+   * `DEPS_BUCKET`：Cloud Storage bucket 的名稱，Managed Service for Apache Spark 會將本機工作負載依附元件上傳至該 bucket。提交本機檔案時，必須使用 `--deps-bucket` 旗標。如果指令碼已在 Cloud Storage 中，則可省略這個旗標。
+
+   `--version=2.3` 旗標會指定支援的 `3.0` [Managed Service for Apache Spark 執行階段版本](https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions?hl=zh-tw#supported-dataproc-serverless-for-spark-runtime-versions)，以便與 `BigQueryMetastoreClientFactory` 類別相容。
+
+   批次工作負載執行時，指令會將驅動程式輸出內容串流至終端機，並在完成時輸出完成訊息。輸出內容會列出專案中的資料集、`DATASET_ID` 中的資料表，以及 `TABLE_ID` 中最多 10 個資料列。
+
+   如要進一步瞭解如何提交批次工作負載和其他選項 (例如指定自訂服務帳戶)，請參閱「[提交 Spark 批次工作負載](https://docs.cloud.google.com/managed-spark/docs/quickstarts/spark-batch?hl=zh-tw#submit_a_spark_batch_workload)」。
 
 ## 管理已發布的 BigLake 資料表
 
@@ -591,11 +672,11 @@ gcloud dataplex datascans delete SCAN_ID \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-07 (世界標準時間)。
+上次更新時間：2026-12-09 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-07 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-09 (世界標準時間)。"],[],[]]

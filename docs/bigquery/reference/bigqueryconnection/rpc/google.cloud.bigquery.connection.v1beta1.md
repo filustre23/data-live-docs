@@ -109,12 +109,3 @@ Configuration parameters to establish connection with an external data source, e
 | `has_credential` | `bool`  Output only. True, if credential is configured for this connection. |
 | Union field `properties`. Properties specific to the underlying data source. `properties` can be only one of the following: | |
 | `cloud_sql` | `CloudSqlProperties`  Cloud SQL properties. |
-
-## ConnectionCredential
-
-Credential to use with a connection.
-
-| Fields | |
-| --- | --- |
-| Union field `credential`. Credential specific to the underlying data source. `credential` can be only one of the following: | |
-| `cloud_sql` | `CloudSqlCredential` |

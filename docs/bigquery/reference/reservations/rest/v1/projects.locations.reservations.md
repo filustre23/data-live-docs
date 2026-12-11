@@ -85,9 +85,4 @@ Disaster Recovery(DR) replication status of the reservation.
 
 | Methods | |
 | --- | --- |
-| `create` | Creates a new reservation resource. |
-| `delete` | Deletes a reservation. |
-| `failoverReservation` | Fail over a reservation to the secondary location. |
-| `get` | Returns information about the reservation. |
-| `getIamPolicy` | Gets the access control policy for a resource. |
-|  |
+| `creat` |

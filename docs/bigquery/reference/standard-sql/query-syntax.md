@@ -273,9 +273,5 @@ In the following example, `SELECT DISTINCT` is used to produce distinct structs:
 
 ```
 WITH
-  PlayerStats AS (
-    SELECT
-      STRUCT<last_name STRING, first_name STRING, age INT64>(
-        'Adams', 'Noam', 20) AS Player,
-      3 AS PointsScored UNION
+  PlayerStats AS
 ```

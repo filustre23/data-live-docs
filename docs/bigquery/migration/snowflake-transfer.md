@@ -195,17 +195,3 @@ gcloud resource-manager org-policies allow \
 * `PROJECT_ID`： Google Cloud 專案 ID，用於存放暫存 bucket。
 
 詳情請參閱「[使用網域限制共用功能限制身分](https://docs.cloud.google.com/organization-policy/restrict-domains?hl=zh-tw#predefined-constraint)」。
-
-### 建立具備必要權限的 Snowflake 使用者
-
-在 Snowflake 移轉期間，Snowflake 連接器會使用 JDBC 連線連至 Snowflake 帳戶。您必須建立新的 Snowflake 使用者，並指派自訂角色，只授予執行資料移轉作業所需的權限。
-
-下表列出自訂角色 `MIGRATION_ROLE` 所需的角色和權限：
-
-| 身分 | 角色或權限 | 目標資源 | 目的 |
-| --- | --- | --- | --- |
-| 遷移使用者 | `MIGRATION_ROLE` | Snowflake 帳戶 | 使用 RSA 金鑰組進行驗證，並執行遷移作業。 |
-| 遷移角色 | `USAGE` | Snowflake 倉儲 | 提供執行查詢所需的運算能力。 |
-|  | `USAGE` | Snowflake 資料庫和結構定義 | 存取包含來源資料表的資料庫和結構定義。 |
-|  | `SELECT` | 來源資料表 | 讀取資料表中繼資料，並擷取資料進行移轉。 |
-|  | `USAGE` | 儲存空間整合 | 授權將資料卸載至外部 Cloud Storage 暫 |

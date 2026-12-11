@@ -238,20 +238,4 @@ bq mk
 
 | Salesforce Marketing Cloud 資料類型 | BigQuery 資料類型 |
 | --- | --- |
-| `Boolean` | `BOOLEAN` |
-| `Number` | `INTEGER` |
-| `Text` | `STRING` |
-| `Decimal` | `FLOAT` |
-| `EmailAddress` | `STRING` |
-| `Phone` | `STRING` |
-| `Date` | `DATE` |
-| `DateTime` | `TIMESTAMP` |
-| `Locale` | `STRING` |
-
-## 輪換用戶端密鑰
-
-為避免日後資料移轉時發生驗證失敗，請務必每 180 天輪替一次 Salesforce Marketing Cloud 用戶端密鑰。如果用戶端密鑰已過期，且您未輪替用戶端密鑰，BigQuery 資料移轉服務就會失敗。
-
-如要輪替用戶端密鑰，請按照下列步驟操作：
-
-1. 在已安裝的套件設定中，
+| `Boolean` |  |

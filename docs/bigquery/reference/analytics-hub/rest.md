@@ -122,8 +122,4 @@ A [service endpoint](https://cloud.google.com/apis/design/glossary#api_service_e
 | Methods | |
 | --- | --- |
 | `delete` | `DELETE /v1/{name=projects/*/locations/*/subscriptions/*}`   Deletes a subscription. |
-| `get` | `GET /v1/{name=projects/*/locations/*/subscriptions/*}`   Gets the details of a Subscription. |
-| `getIamPolicy` | `POST /v1/{resource=projects/*/locations/*/subscriptions/*}:getIamPolicy`   Gets the IAM policy. |
-| `list` | `GET /v1/{parent=projects/*/locations/*}/subscriptions`   Lists all subscriptions in a given project and location. |
-| `refresh` | `POST /v1/{name=projects/*/locations/*/subscriptions/*}:refresh`   Refreshes a Subscription to a Data Exchange. |
-| `revoke` | `POST /v1/{name=pro` |
+| `get` | `GET /v1/{name=projects/*/locations/*/subscriptions/*}`   Gets the details of a Su |

@@ -270,24 +270,5 @@ EXECUTE IMMEDIATE
 -- Add a row for Middlemarch, using an expression.
 EXECUTE IMMEDIATE
   CONCAT(
-    "INSERT INTO Books (title, publish_date)", "VALUES('Middlemarch', 1871)"
-  );
-
--- The table looks similar to the following:
-/*------------------+------------------+
- | title            | publish_date     |
- +------------------+------------------+
- | Hamlet           | 1599             |
- | Ulysses          | 1922             |
- | Emma             | 1815             |
- | Middlemarch      | 1871             |
- +------------------+------------------*/
-
--- Save the publish date of the earliest book, Hamlet, to a variable called
--- first_date.
-EXECUTE IMMEDIATE "SELECT MIN(publish_date) FROM Books LIMIT 1" INTO first_date;
+    "INSERT INTO Books (title, publish_date)",
 ```
-
-## `BEGIN...END`
-
-**Syntax**

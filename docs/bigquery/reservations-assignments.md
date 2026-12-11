@@ -25,7 +25,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 
 如要使用購買的運算單元，請建立*指派作業*，將專案、資料夾、組織或主體指派給運算單元預留項目。您無法在指派層級指派或分配特定數量的運算單元，運算單元是在預留層級管理及指派。
 
-**注意：**指派對象和預留項目必須位於相同組織和位置。如果建立指派作業後，將受指派者移至其他組織，[預留項目監控](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring?hl=zh-tw)就會不準確。
+**注意：**指派對象和預留項目必須位於相同組織和位置。如果建立指派作業後，將指派對象移至其他組織，[預留項目監控](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring?hl=zh-tw)就會不準確。
 
 ### 指派邏輯和條件
 
@@ -44,7 +44,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 * 設定的自動調度運算單元數量不為零。
 * 設為使用閒置的運算單元，且專案中有可用的閒置運算單元。
 
-如果您嘗試將資源指派給不符合上述任一條件的預留項目，就會收到下列訊息：`Assignment is pending, your project will be executed as on-demand.`
+如果您嘗試將資源指派給不符合上述任一條件的預留項目，會收到下列訊息：`Assignment is pending, your project will be executed as on-demand.`
 
 您可以將資源指派給[容錯移轉預留項目](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery?hl=zh-tw)，但指派作業會在次要位置中暫停。
 
@@ -54,7 +54,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 
 * [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)和被指派者的 `bigquery.reservationAssignments.create`。
 
-下列各項預先定義的 IAM 角色都包含這項權限：
+下列每個預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Admin`
 * `BigQuery Resource Admin`
@@ -82,7 +82,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 
      如要進一步瞭解工作類型，請參閱「[預留項目指派作業](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)」。
 
-     如要進一步瞭解如何允許使用者透過 Enterprise Plus 版指派項目使用 Gemini in BigQuery，請參閱「[設定 Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up?hl=zh-tw)」。
+     如要進一步瞭解如何允許使用者透過 Enterprise Plus 版本指派項目，在 BigQuery 中使用 Gemini，請參閱「[設定 Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up?hl=zh-tw)」。
    * 選用：在「User (optional)」(使用者 (選用)) 欄位中，輸入使用者、服務帳戶或第三方身分的電子郵件地址。
 6. 按一下「繼續」。
 7. 在「Reservation」(預留項目) 清單中，確認或選取預留項目。
@@ -242,8 +242,8 @@ bq mk \
 * `RESERVATION_NAME`：預留項目名稱
 * `PROJECT_ID`：指派的 Google Cloud 專案 ID
 * `MAX_SLOTS`：專案中執行查詢的運算單元用量上限
-* `MAX_CONCURRENCY`：專案允許同時執行的查詢
-  數量上限
+* `MAX_CONCURRENCY`：：專案允許同時執行的
+  查詢數量上限
 
 如要修改或移除現有的排程政策指派作業，請使用 `ALTER ASSIGNMENT` DDL 陳述式：
 
@@ -471,7 +471,7 @@ resource "google_bigquery_reservation_assignment" "default" {
 決定要用於工作的預留項目時，BigQuery 會按照下列順序評估指派項目：
 
 1. 評估資源階層，從專案開始，然後是上層資料夾，最後是機構。
-2. 在階層的每個層級，BigQuery 會先檢查是否有指派項目與執行工作的委託人相符。
+2. 在階層的每個層級，BigQuery 會先檢查是否有與執行工作的委託人相符的指派項目。
 3. 如果沒有任何指派項目與該層級的主體相符，請檢查是否有不含主體的一般指派項目。
 4. 如果找不到指派項目，請移至階層中的下一個層級。
 
@@ -541,7 +541,7 @@ bq mk \
 * `PRINCIPAL: the principal identifier, for example,`principal://goog/subject/EMAIL\_ADDRESS`
 * `JOB_TYPE`：要指派給這項預留項目的[工作類型](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)，例如 `QUERY`、`CONTINUOUS`、`PIPELINE`、`BACKGROUND` 或 `ML_EXTERNAL`
 
-### 將專案指派給`none`
+### 將專案指派給 `none`
 
 指派給 `none` 代表沒有指派。指派給 `none` 的專案採用隨選計價模式。
 
@@ -835,7 +835,7 @@ print(f"Job {query_job.job_id} executed in reservation {query_job.reservation_id
 
 #### 其他模型類型
 
-如果 BigQuery ML 模型不是外部模型或矩陣分解模型，您可以建立使用 `QUERY` 工作類型的預留項目指派，將預留運算單元指派給使用這些服務的查詢。如果找不到工作類型為 `QUERY` 的預留項目指派作業，查詢工作會採用[隨選計價模式](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。
+如果 BigQuery ML 模型不是外部模型或矩陣分解模型，您可以建立使用 `QUERY` 工作類型的預留項目指派，將預留運算單元指派給使用這些服務的查詢。如果找不到工作類型為 `QUERY` 的預留項目指派作業，查詢工作會採用[隨選定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)模式執行。
 
 ## 條件式指派和優先順序
 
@@ -957,7 +957,7 @@ BigQuery 工作啟動時，BigQuery 會依序評估下列條件，選取預留�
 
 ### SQL
 
-您可以使用 [`CREATE ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_assignment_statement)、`ALTER ASSIGNMENT` 和 [`DROP ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#drop_assignment_statement) DDL 陳述式，建立、更新及刪除條件式指派。以 JSON 值形式傳遞條件 (例如使用 `JSON_OBJECT`)。
+您可以使用 [`CREATE ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_assignment_statement)、[`ALTER ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_assignment_statement) 和 [`DROP ASSIGNMENT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#drop_assignment_statement) DDL 陳述式，建立、更新及刪除條件式指派作業。以 JSON 值形式傳遞條件 (例如使用 `JSON_OBJECT`)。
 
 * **建立條件式指派：**
 
@@ -1201,7 +1201,7 @@ bq query \
 * **支援的版本和預留項目：**適用於所有 BigQuery 區域和多區域，以及 Enterprise 和 Enterprise Plus 版本和固定費率承諾使用合約。不適用於 Standard 版本、延遲最佳化預留項目，或設定了個別指派項目排程政策的指派項目。
 * **系統管理的背景工作：**BigQuery 內部維護工作 (例如自動重新整理 materialized view、異動資料擷取、重新整理搜尋索引，以及中繼資料索引) 不會帶有使用者工作標籤或自訂工作 ID。請將這些工作負載的無條件指派範圍設為工作類型，而非條件。
 
-## 查看預留項目指派作業
+## 尋找預留項目指派作業
 
 ### 所需權限
 
@@ -1219,7 +1219,7 @@ bq query \
 
 如要進一步瞭解 BigQuery 的 IAM 角色，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
-### 找出專案的預留項目指派作業
+### 尋找專案的預留項目指派
 
 如要查看是否已將專案、資料夾或機構指派給保留項目，請按照下列步驟操作：
 
@@ -1236,7 +1236,7 @@ bq query \
 
 ### SQL
 
-如要找出專案查詢工作指派給哪個預留項目，請查詢 [`INFORMATION_SCHEMA.ASSIGNMENTS_BY_PROJECT` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-reservations?hl=zh-tw#schema)。
+如要找出專案的查詢工作指派給哪個預留項目，請查詢 [`INFORMATION_SCHEMA.ASSIGNMENTS_BY_PROJECT` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-reservations?hl=zh-tw#schema)。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -1300,7 +1300,7 @@ bq show \
 * `PRINCIPAL`：主體 ID，例如 `principal://goog/subject/EMAIL_ADDRESS`
 
 如要查看有效的使用者專屬指派規則，請在 `INFORMATION_SCHEMA.ASSIGNMENTS` 檢視畫面中查看 `principal` 欄，或執行 `bq ls
---reservation_assignment`。此外，您也可以查詢 `INFORMATION_SCHEMA.JOBS` 檢視表，確認執行特定工作的預留項目。使用 `bq show --reservation_assignment` 指令時，您可以加入選用的 `--principal` 旗標，篩選特定使用者指派項目。
+--reservation_assignment`。此外，您也可以查詢 `INFORMATION_SCHEMA.JOBS` 檢視表，確認執行特定工作的預留項目。使用 `bq show --reservation_assignment` 指令時，您可以加入選用的 `--principal` 旗標，篩選特定使用者指派作業。
 
 ## 更新預留項目指派作業
 
@@ -1308,7 +1308,7 @@ bq show \
 
 ### 將指派項目移至其他預留項目
 
-您可以將指派作業從一個預留項目移至另一個預留項目。
+您可以將指派項目從一個預留項目移至另一個預留項目。
 
 如要移動預留項目指派作業，您必須具備[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)和指派對象的下列 Identity and Access Management (IAM) 權限。
 
@@ -1358,7 +1358,7 @@ bq update \
 
 * [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)和被指派者的 `bigquery.reservationAssignments.delete`。
 
-下列各項預先定義的 IAM 角色都包含這項權限：
+下列每個預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Admin`
 * `BigQuery Resource Admin`
@@ -1433,11 +1433,11 @@ bq rm \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-08 (世界標準時間)。
+上次更新時間：2026-12-10 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-08 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]

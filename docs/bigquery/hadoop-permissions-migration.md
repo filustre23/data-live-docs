@@ -220,19 +220,4 @@ gcs:
 
    替换以下内容：
 
-   * `PATH`：生成的 `permissions.yaml` 文件的路径。
-   * `LOCATION`：脚本将在其中根据权限配置检查和创建文件夹的 [Cloud Storage 存储桶的位置](https://docs.cloud.google.com/storage/docs/locations?hl=zh-cn)。
-   * `OUTPUT`：输出文件 `main.tf` 的路径。
-
-## 规则集 YAML 文件
-
-在将权限从 HDFS 或 Apache Ranger 迁移到Google Cloud时，规则集 YAML 文件将用于映射主账号和角色。规则集 YAML 文件使用通用表达式语言 (CEL) 来指定谓词（结果为布尔值）和表达式（结果为字符串）。
-
-规则集 YAML 文件具有以下特点：
-
-* 每种类型的映射规则会针对每个输入对象按顺序从上到下执行。
-* CEL 表达式可以访问上下文变量，而上下文变量取决于规则集部分。例如，您可以使用 `user` 变量映射到源用户对象，并使用 `group` 变量映射到群组。
-* 您可以使用 CEL 表达式或静态值来更改默认值。例如，在映射群组时，您可以将输出值 `type` 从默认值 `group` 替换为另一个值（例如 `serviceAccount`）。
-* 必须至少有一条规则与每个输入对象匹配。
-
-在
+   * `PATH`：生成的 `permissions.yaml<`

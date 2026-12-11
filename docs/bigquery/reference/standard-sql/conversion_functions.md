@@ -237,18 +237,4 @@ GoogleSQL supports [casting](#cast) to `DATETIME`. The
 
 **Format clause**
 
-When an expression of one type is cast to another type, you can use the
-[format clause](/bigquery/docs/reference/standard-sql/format-elements#formatting_syntax) to provide instructions for how to conduct
-the cast. You can use the format clause in this section if `expression` is a
-`STRING`.
-
-* [Format string as date and time](/bigquery/docs/reference/standard-sql/format-elements#format_string_as_datetime)
-
-**Conversion rules**
-
-| From | To | Rule(s) when casting `x` |
-| --- | --- | --- |
-| `STRING` | `DATETIME` | When casting from string to datetime, the string must conform to the supported datetime literal format, and is independent of time zone. If the string expression is invalid or represents a datetime that's outside of the supported min/max range, then an error is produced. |
-| `TIMESTAMP` | `DATETIME` | Casting from a timestamp to datetime effectively truncates the timestamp as of the default time zone. |
-
-### CAST AS FLOAT64
+When an expression of o

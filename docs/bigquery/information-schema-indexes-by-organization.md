@@ -166,16 +166,3 @@ GROUP BY search_index.project_id, search_index.use_background_reservation
 | projectc            |     false                  |     562910385625126 |
 +---------------------+----------------------------+---------------------+
 ```
-
-#### 找出受到節流的搜尋索引
-
-以下範例會傳回機構和區域內所有受到節流的搜尋索引：
-
-```
-SELECT project_id, index_schema, table_name, index_name
-FROM
- `region-us`.INFORMATION_SCHEMA.SEARCH_INDEXES_BY_ORGANIZATION
-WHERE
- -- Excludes search indexes that are permanently disabled.
- index_status !=</
-```

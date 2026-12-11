@@ -92,10 +92,4 @@ V2 options customizing different types of data transfer schedule. This field sup
 | --- | --- |
 | Data transfer schedules. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: | |
 | `timeBasedSchedule` | `object (TimeBasedSchedule)`  Time based transfer schedule options. This is the default schedule option. |
-| `manualSchedule` | `object (ManualSchedule)`  Manual transfer schedule. If set, the transfer run will not be auto-scheduled by the system, unless the client invokes transferConfigs.startManualRuns. This is equivalent to disableAutoScheduling = true. |
-| `eventDrivenSchedule` | `object (EventDrivenSchedule)`  Event driven transfer schedule options. If set, the transfer will be scheduled upon events arrial. |
-| End of mutually exclusive fields. | |
-
-### TimeBasedSchedule
-
-Options customizing the time based transfer schedule. Options are migrated from the original ScheduleOptions message.
+| `manualSchedule` | `object (ManualSchedule)` |

@@ -66,7 +66,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
+   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您獲派任何專案角色，即可選取該專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
    **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
@@ -434,7 +434,7 @@ resource "google_bigquery_connection" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -771,7 +771,7 @@ FROM AI.GENERATE_TEXT(
 
   如果想藉由提示生成更具確定性、較不具開放性和創意性的回覆，建議調低 `temperature`。另一方面，如果 `temperature` 較高，則可能產生較多元或有創意的結果。`temperature` 的值為 `0` 時，代表具有確定性，即模型一律會選取可能性最高的回覆。
 * `TOP_P`：`[0.0,1.0]` 範圍內的 `FLOAT64` 值，有助於判斷所選詞元的機率。如要取得較不隨機的回覆，請指定較低的值；如要取得較隨機的回覆，請調高此值。預設為 `0.95`。
-* `STOP_SEQUENCES`：`ARRAY<STRING>` 值，如果模型的回覆包含指定字串，就會移除這些字串。字串必須完全相符，包括大小寫。預設為空陣列。
+* `STOP_SEQUENCES`：`ARRAY<STRING>` 值，如果模型的回覆中包含指定字串，則會移除這些字串。字串必須完全相符，包括大小寫。預設為空陣列。
 * `GROUND_WITH_GOOGLE_SEARCH`：`BOOL` 值，決定 Gemini Enterprise Agent Platform 模型是否使用 [以 Google 搜尋強化事實基礎](/vertex-ai/generative-ai/docs/grounding/overview#ground-public)來生成回覆。建立基準後，模型就能在生成回覆時，使用網際網路上的其他資訊，讓回覆更具體且符合事實。如果這個欄位設為 `True`，結果中會包含額外的 `grounding_result` 欄，提供模型用來收集額外資訊的來源。預設值為 `FALSE`。
 * `SAFETY_SETTINGS`：`ARRAY<STRUCT<STRING AS category, STRING AS threshold>>` 值，用於設定內容安全門檻，篩選回覆。struct 中的第一個元素指定危害類別，第二個元素則指定對應的封鎖門檻。模型會篩除違反這些設定的內容。每個類別只能指定一次。舉例來說，您無法同時指定 `STRUCT('HARM_CATEGORY_DANGEROUS_CONTENT' AS category, 'BLOCK_MEDIUM_AND_ABOVE' AS threshold)` 和 `STRUCT('HARM_CATEGORY_DANGEROUS_CONTENT' AS category, 'BLOCK_ONLY_HIGH' AS threshold)`。如果特定類別沒有安全設定，系統會使用 `BLOCK_MEDIUM_AND_ABOVE` 安全設定。
   支援的類別如下：
@@ -1327,5 +1327,4 @@ STRUCT(
 * `TOP_P`：`[0.0,1.0]` 範圍內的 `FLOAT64` 值，會影響模型選取輸出詞元的方式。如要取得較不隨機的回覆，請指定較低的值；如要取得較隨機的回覆，請調高此值。預設為 `0.95`。
 
   模型會按照機率最高到最低的順序選取詞元，直到所選詞元的機率總和等於 `TOP_P` 值。舉例來說，假設詞元 A、B 和 C 的可能性分別為 `0.3`、`0.2` 和 `0.1`，而 `TOP_P` 值為 `0.5`，模型會依據 `TEMPERATURE` 值選取 A 或 B 做為下一個詞元，並排除 C。
-* `TEMPERATURE`：`FLOAT64` 值，範圍為 `[0.0,1.0]`，可控制選取詞元的隨機程度。如果想藉由提示生成更具確定性、較不具開放性和創意性的回覆，建議調低 `TEMPERATURE` 值。另一方面，如果 `TEMPERATURE` 值較高，則可能產生較多元或有創意的結果。`TEMPERATURE` 值為 `0` 代表具有確定性，即模型一律會選取可能性最高的回覆。預設為 `0`。
-* `STOP_SEQUENCES`：`ARRAY` 值，如果模型的回覆中包含指定字串，就會移除這些字串。字串必須完全
+* `TEMPERATURE`：`FLOAT64` 值，範圍為 `[0.0,1.0]`，可控制選取詞元的隨機程度。如果想藉由提示生成更具確定性、較不具開放性和創意性的回覆，建議調低 `TEMPERATURE` 值。另一方面，如果 `TEMPERATURE` 值較高，則可能產生較多元或有創意的結果。`TEMPERATURE` 值為

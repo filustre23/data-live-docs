@@ -247,17 +247,4 @@ The option list specifies options for exporting to Pub/Sub.
 | Options | |
 | --- | --- |
 | `format` | `STRING`  Required. When exporting to Pub/Sub, the value must always be `CLOUD_PUBSUB`. |
-| `uri` | `STRING`  Required. The destination URI for the export. The `uri` option for a Pub/Sub export must be provided in the following format: `https://pubsub.googleapis.com/projects/PROJECT_ID/topics/TOPIC_ID` |
-
-### Example
-
-The following example shows a continuous query that filters data from a
-BigQuery table that is receiving streaming taxi ride information,
-and publishes the data to a Pub/Sub topic in real time:
-
-```
-EXPORT DATA
-  OPTIONS (
-    format = 'CLOUD_PUBSUB',
-    uri = 'https://pubsub.googleapis.com/projects/myproject/topics/taxi-real-time-rides')
-```
+| `uri` | `STRING`  Required. The destination URI for the export. The |

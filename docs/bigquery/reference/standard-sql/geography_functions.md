@@ -114,27 +114,3 @@ behavior:
 | [`ST_Y`](/bigquery/docs/reference/standard-sql/geography_functions#st_y) | Gets the latitude from a point `GEOGRAPHY` value. |
 
 ## `S2_CELLIDFROMPOINT`
-
-```
-S2_CELLIDFROMPOINT(point_geography[, level => cell_level])
-```
-
-**Description**
-
-Returns the [S2 cell ID](https://s2geometry.io/devguide/s2cell_hierarchy) covering a point `GEOGRAPHY`.
-
-* The optional `INT64` parameter `level` specifies the S2 cell level for the
-  returned cell. Naming this argument is optional.
-
-This is advanced functionality for interoperability with systems utilizing the
-[S2 Geometry Library](https://s2geometry.io/).
-
-**Constraints**
-
-* Returns the cell ID as a signed `INT64` bit-equivalent to
-  [unsigned 64-bit integer representation](https://s2geometry.io/devguide/s2cell_hierarchy).
-* Can return negative cell IDs.
-* Valid S2 cell levels are 0 to 30.
-* `level` defaults to 30 if not explicitly specified.
-* The function only supports a single point GEOGRAPHY.
-* To compute the covering of a complex

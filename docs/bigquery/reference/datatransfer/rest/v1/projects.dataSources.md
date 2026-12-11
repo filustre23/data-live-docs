@@ -113,13 +113,3 @@ The type of authorization needed for this data source.
 | `AUTHORIZATION_CODE` | Use OAuth 2 authorization codes that can be exchanged for a refresh token on the backend. |
 | `GOOGLE_PLUS_AUTHORIZATION_CODE` | Return an authorization code for a given Google+ page that can then be exchanged for a refresh token on the backend. |
 | `FIRST_PARTY_OAUTH` | Use First Party OAuth. |
-
-### DataRefreshType
-
-Represents how the data source supports data auto refresh.
-
-| Enums | |
-| --- | --- |
-| `DATA_REFRESH_TYPE_UNSPECIFIED` | The data source won't support data auto refresh, which is default value. |
-| `SLIDING_WINDOW` | The data source supports data auto refresh, and runs will be scheduled for the past few days. Does not allow custom values to be set for each transfer config. |
-| `CUSTOM_SLIDING_WINDOW` | The data source supports data auto refresh, and runs will be scheduled for the past few days |

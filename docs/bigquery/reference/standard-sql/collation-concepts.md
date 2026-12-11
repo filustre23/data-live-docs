@@ -311,24 +311,4 @@ and conditional expressions.
 | [`!=`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
 | [`[NOT] BETWEEN`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
 | [`[NOT] IN`](/bigquery/docs/reference/standard-sql/operators#in_operators) | [Limitations apply](/bigquery/docs/reference/standard-sql/operators#in_operators). |
-| [`[NOT] LIKE`](/bigquery/docs/reference/standard-sql/operators#like_operator) | [Limitations apply](/bigquery/docs/reference/standard-sql/operators#like_operator). |
-| [Quantified `[NOT] LIKE`](/bigquery/docs/reference/standard-sql/operators#like_operator_quantified) | [Limitations apply](/bigquery/docs/reference/standard-sql/operators#like_operator_quantified). |
-
-#### Conditional expressions
-
-| Support |  |
-| --- | --- |
-| [`CASE`](/bigquery/docs/reference/standard-sql/conditional_expressions#case) |  |
-| [`CASE` expr](/bigquery/docs/reference/standard-sql/conditional_expressions#case_expr) |  |
-| [`NULLIF`](/bigquery/docs/reference/standard-sql/conditional_expressions#nullif) |  |
-
-The preceding collation-supported operations
-(functions, operators, and conditional expressions)
-can include input with explicitly defined collation specifications for
-collation-supported types. In a collation-supported operation:
-
-* All inputs with a non-empty, explicitly defined collation specification must
-  be the same, otherwise an error is thrown.
-* If an input doesn't contain an explicitly defined collation
-  and another input contains an explicitly defined collation, the
-  explicitly defined collation is used fo
+| [`[NOT] LIKE`](/bigquery/docs/reference/standard-sql/operators#like_operator) |

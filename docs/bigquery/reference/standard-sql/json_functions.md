@@ -213,33 +213,5 @@ SELECT FLOAT64(JSON '123.4', wide_number_mode=>'exac') as result;
 SELECT FLOAT64(JSON '18446744073709551615', wide_number_mode=>'exact') as result;
 
 -- Returns a SQL NULL
-SELECT SAFE.FLOAT64(JSON '"strawberry"') AS result;
+SELECT SAFE.FLOAT64(JSON '"strawberry"') AS
 ```
-
-## `INT64`
-
-```
-INT64(json_expr)
-```
-
-**Description**
-
-Converts a JSON number to a SQL `INT64` value.
-
-Arguments:
-
-* `json_expr`: JSON. For example:
-
-  ```
-  JSON '999'
-  ```
-
-  If the JSON value isn't a number, or the JSON number isn't in the SQL
-  `INT64` domain, an error is produced. If the expression is SQL `NULL`, the
-  function returns SQL `NULL`.
-
-**Return type**
-
-`INT64`
-
-**Examples**

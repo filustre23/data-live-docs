@@ -41,7 +41,7 @@ BigQuery ML 文字生成函式可讓您將提示傳遞至大型語言模型 (LLM
 | 使用者歷程 | 您必須先建立[遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw#create_model_syntax)，才能使用函式。 | 您可以直接使用函式，不必建立遠端模型。 |
 | 權限設定 | 您必須手動建立 BigQuery 連線，並將 Agent Platform 使用者角色權限授予連線的服務帳戶。如果您使用的是 BigQuery [預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw#example-remote-model)，可以略過這個步驟。 | 您可以使用 [Google 帳戶使用者憑證](https://docs.cloud.google.com/bigquery/docs/permissions-for-ai-functions?hl=zh-tw)呼叫這個函式。 |
 | 優點 | 可使用更靈活的輸入和輸出格式。 | 更容易整合至 SQL 查詢。 |
-| 擴充函式 | 您可以使用 [`AI.GENERATE_TABLE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table?hl=zh-tw)，根據指定的 SQL 輸出結構定義生成結構化輸出內容。 | 您可以使用 [`AI.GENERATE_BOOL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-bool?hl=zh-tw)、[`AI.GENERATE_INT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-int?hl=zh-tw) 和 [`AI.GENERATE_DOUBLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-double?hl=zh-tw) 函式，生成不同類型的純量值。 |
+| 擴充函式 | 您可以使用 [`AI.GENERATE_TABLE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table?hl=zh-tw)，根據指定的 SQL 輸出結構定義生成結構化輸出內容。 | 您可以在 `AI.GENERATE` 中使用 `output_schema` 引數，根據自訂 SQL 結構定義[生成結構化輸出內容](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate?hl=zh-tw#use_structured_output)。 |
 
 
 
@@ -51,11 +51,11 @@ BigQuery ML 文字生成函式可讓您將提示傳遞至大型語言模型 (LLM
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-06 (世界標準時間)。
+上次更新時間：2026-12-09 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-09 (世界標準時間)。"],[],[]]

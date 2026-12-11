@@ -142,12 +142,4 @@ global asia-south1 asia-south2 europe-west1 europe-west10 europe-west2 europe-we
 | Methods | |
 | --- | --- |
 | `get` | `GET /v1/{name=projects/*/transferConfigs/*/transferResources/*}`   Returns a transfer resource. |
-| `list` | `GET /v1/{parent=projects/*/transferConfigs/*}/transferResources`   Returns information about transfer resources. |
-
-
-
-
-
-Send feedback
-
-Except as otherwise noted, the content of this page is licensed under the
+| `list` |  |

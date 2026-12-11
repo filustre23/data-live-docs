@@ -134,10 +134,3 @@ Data format for input or output data.
 
 | Enums | |
 | --- | --- |
-| `DATA_FORMAT_UNSPECIFIED` | Data format is unspecified. |
-| `AVRO` | Avro is a standard open source row based file format. See <https://avro.apache.org/> for more details. |
-| `ARROW` | Arrow is a standard open source column-based message format. See <https://arrow.apache.org/> for more details. |
-
-## FinalizeStreamRequest
-
-Request information for invoking `FinalizeStream`

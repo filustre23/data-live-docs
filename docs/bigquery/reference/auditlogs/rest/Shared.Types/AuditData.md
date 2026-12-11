@@ -146,7 +146,4 @@ Describes a BigQuery table. See the [Table](/bigquery/docs/reference/v2/tables) 
 
 | JSON representation |
 | --- |
-| ``` {   "tableName": {     object (TableName)   },   "info": {     object (TableInfo)   },   "schemaJson": string,   "view": {     object (TableViewDefinition)   },   "expireTime": string,   "createTime": string,   "truncateTime": string,   "updateTime": string,   "encryption": {     object (EncryptionInfo)   } } ``` |
-
-| Fields | |
-| --- | --- |
+| ``` {   "tableName": {     object (TableName)   },   "info": {     object (TableInfo)   },   "schemaJson": string ``` |

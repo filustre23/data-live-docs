@@ -97,15 +97,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 範圍和語法
 
-對這個檢視表執行的查詢必須包含[區域限定詞](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#syntax)。下表說明這個檢視畫面的區域範圍：
-
-| 檢視表名稱 | 資源範圍 | 區域範圍 |
-| --- | --- | --- |
-| `` [PROJECT_ID.]`region-REGION`.INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION `` | 包含指定專案的組織 | `REGION` |
-
-請替換下列項目：
-
-* 選用：`PROJECT_ID`： Google Cloud 專案的 ID。如未指定，則會使用預設專案。
-* `REGION`：任何[資料集區域名稱](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。例如：`` `region-us` ``。**注意：**您必須使用[區域限定詞](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#region_qualifier)，才能查詢 `INFORMATION_SCHEMA` 檢視表。查詢執行位置必須與 `INFORMATION_SCHEMA` 檢視表的區域相符。
-
-**注意：** 查詢 `INFORMATION_SCHEMA.JOBS_BY_ORGANIZATION` 以找出查詢工作的費用摘要時，請排除 `SCRIPT` 陳述式類型，否則部分值可能
+對這個檢視表執行的查詢必須包含[區](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#syntax)

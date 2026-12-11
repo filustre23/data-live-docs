@@ -202,21 +202,5 @@ CREATE TABLE
      WHERE Status != ''),
     STRUCT('translate_text' AS translate_mode, 'zh-CN' AS target_language_code)));
 
-SELECT * FROM `mydataset.translate_result_next`;
+SELECT * FROM
 ```
-
-## What's next
-
-* Learn more about the scalar
-  [`AI.TRANSLATE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate).
-* Get step-by-step instructions on how to
-  [translate text in BigQuery](/bigquery/docs/translate-text)
-  by using the `AI.TRANSLATE` function.
-* Learn more about
-  [other functions you can use](/bigquery/docs/reference/standard-sql/inference-overview#pretrained-models)
-  to analyze BigQuery data.
-* For information about model inference, see
-  [Model inference overview](/bigquery/docs/inference-overview).
-* For more information about supported SQL statements and functions for
-  generative AI models, see
-  [End-to-end user journeys for generative AI models](/bigquery/docs/e2e-journey-genai).

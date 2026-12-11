@@ -131,11 +131,5 @@ JOIN `region-us`.INFORMATION_SCHEMA.RESERVATIONS_TIMELINE res
   ON jobs.reservation_id = res.reservation_id
   AND TIMESTAMP_TRUNC(jobs.period_start, MINUTE) = res.period_start
 LEFT JOIN UNNEST(res.per_second_details) s
-  ON jobs.period_start = s.start_time
-WHERE
-  jobs.job_creation_time
-    BETWEEN TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
-        AND CURRENT_TIMESTAMP()
-  AND res.period_start
-    BETWEEN TIMESTAMP_SUB(
+  ON jobs.period_start =
 ```

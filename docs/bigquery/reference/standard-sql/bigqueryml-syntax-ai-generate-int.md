@@ -15,6 +15,13 @@ Save and categorize content based on your preferences.
 
 # The AI.GENERATE\_INT function
 
+**Caution:** As of April, 2027, the `AI.GENERATE_INT` function is deprecated and
+will eventually be turned down. In the meantime, you shouldn't use the
+`AI.GENERATE_INT` function in new queries. Instead, use the
+[`AI.GENERATE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate)
+and specify the `output_schema` parameter with an `INT64` field.
+
+
 **Preview**
 
 This product or feature is
@@ -311,13 +318,5 @@ pages or distinct items in each file:
 ```
 SELECT
   uri,
-  JSON_VALUE(ref.details, '$.gdrive_metadata.file_name') AS file_name,
-  AI.GENERATE_INT(
-    ('How many pages or distinct items are in this file?', ref)
-  ).result AS item_count
-FROM
-  OBJ.LIST('https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j')
-WHERE
-  content_type NOT IN (
-    'application/vnd.google-apps.folder',
+  JSON_VALUE
 ```

@@ -105,8 +105,4 @@ A capacity commitment is a way to purchase compute capacity for BigQuery jobs (i
 
 | FailoverReservation |
 | --- |
-| `rpc FailoverReservation(FailoverReservationRequest) returns (Reservation)`  Fail over a reservation to the secondary location. The operation should be done in the current secondary location, which will be promoted to the new primary location for the reservation. Attempting to failover a reservation in the current primary location will fail with the error code `google.rpc.Code.FAILED_PRECONDITION`.  Authorization scopes  Requires one of the following OAuth scopes:   * `https://www.googleapis.com/auth/bigquery` * `https://www.googleapis.com/auth/cloud-platform`   For more information, see the [Authentication Overview](/docs/authentication#authorization-gcp). |
-
-| GetBiReservation |
-| --- |
-| `rpc GetBiReservation(GetBiReservationRequest) returns (BiReservation)`  Retrieves a BI reservation.  Authorization scopes |
+| `rpc FailoverReservation(FailoverReservationRequest) returns (Reservation)`  Fail over a reservation to the secondary location. The operation should be done in the current secondary location, which will be promoted to the new primary location for the reservation. Attempting to failover a reservation in the current primary location will fail with the error code `google.rpc.Code.FAILED_PRECONDITION`.  Authorization scopes< |

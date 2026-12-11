@@ -301,12 +301,3 @@ examples:
 | 0 | [**'a'**, 'b', 'c', 'd'] | The final offset is `0`. |
 | 3 | ['a', 'b', 'c', **'d'**] | The final offset is `3`. |
 | 5 | ['a', 'b', 'c', **'d'**] | Because the input offset is out of bounds, the final offset is `3` (`array length - 1`). |
-| -1 | ['a', 'b', 'c', **'d'**] | Because a negative offset is used, the offset starts at the end of the array. The final offset is `3` (`array length - 1`). |
-| -2 | ['a', 'b', **'c'**, 'd'] | Because a negative offset is used, the offset starts at the end of the array. The final offset is `2` (`array length - 2`). |
-| -4 | [**'a'**, 'b', 'c', 'd'] | Because a negative offset is used, the offset starts at the end of the array. The final offset is `0` (`array length - 4`). |
-| -5 | [**'a'**, 'b', 'c', 'd'] | Because the offset is negative and out of bounds, the final offset is `0` (`array length - array length`). |
-
-Additional details:
-
-* The input array can contain `NULL` elements. `NULL` elements are included
-  in the resulting array.

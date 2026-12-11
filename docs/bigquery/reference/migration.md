@@ -201,9 +201,5 @@ func main() {
 		log.Fatalf("workflow execution failed: %v\n", err)
 	}
 
-	reportWorkflowStatus(workflow)
-}
-
-// executeTranslationWorkflow constructs a migration workflow that performs batch SQL translation.
-func executeTranslationWorkflow(ctx context.Context, client *migration.Client, projectID,<
+	reportWorkflowStatus(
 ```

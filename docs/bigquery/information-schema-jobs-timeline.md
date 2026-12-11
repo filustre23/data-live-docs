@@ -204,18 +204,5 @@ WHERE
 +------------------+
 | job_1  | 2415176 |
 | job_2  | 4417245 |
-| job_3  |  427416 |
-| job_4  | 1458122 |
-+------------------+
-```
-
-### 比對管理資源圖表的運算單元用量行為
-
-您可以使用[管理資源圖表](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts?hl=zh-tw)，監控組織的健康狀態、運算單元用量，以及 BigQuery 工作在一段時間內的效能。以下範例會查詢 `INFORMATION_SCHEMA.JOBS_TIMELINE` 檢視表，以一小時為間隔取得運算單元用量時間軸，類似於管理資源圖表中提供的資訊。
-
-```
-DECLARE
-  start_time timestamp DEFAULT TIMESTAMP(START_TIME);
-DECLARE
-  end_time timestamp DEFAULT
+|
 ```

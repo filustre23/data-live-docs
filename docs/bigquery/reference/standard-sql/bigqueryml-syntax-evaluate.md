@@ -439,28 +439,4 @@ ML.EVALUATE(
 * `TOP_P`: a `FLOAT64` value in the range `[0.0,1.0]`
   that changes how the model selects tokens for output. Tokens are selected
   from the most to least probable until the sum of their probabilities
-  equals the `TOP_P` value. For example, if tokens A,
-  B, and C have a probability of `0.3`, `0.2`, and `0.1` and the
-  `TOP_P` value is `0.5`, then the model selects
-  either A or B as the next token by using the
-  `TEMPERATURE` value and doesn't consider C. Specify
-  a lower value for less random responses and a higher value for more random
-  responses.
-
-  The model determines an appropriate value if you don't specify one.
-
-### Remote over Llama or Mistral AI
-
-```
-ML.EVALUATE(
-  MODEL `PROJECT_ID.DATASET.MODEL`
-  [, { TABLE `PROJECT_ID.DATASET.TABLE` | (QUERY_STATEMENT) }],
-    STRUCT(
-      [TASK_TYPE AS task_type]
-      [, MAX_OUTPUT_TOKENS AS max_output_tokens]
-      [, TEMPERATURE AS temperature]
-      [, TOP_P AS top_k])
-)
-```
-
-</
+  equals the `TOP`

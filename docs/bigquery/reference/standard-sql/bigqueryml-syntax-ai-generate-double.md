@@ -15,6 +15,15 @@ Save and categorize content based on your preferences.
 
 # The AI.GENERATE\_DOUBLE function
 
+**Caution:** As of April, 2027, the `AI.GENERATE_DOUBLE` function is deprecated and
+will eventually be turned down. In the meantime, you shouldn't use the
+`AI.GENERATE_DOUBLE` function in new queries. Instead, use the
+[`AI.SCORE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-score)
+or the
+[`AI.GENERATE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate)
+and specify the `output_schema` parameter with a `FLOAT64` field.
+
+
 **Preview**
 
 This product or feature is
@@ -311,37 +320,5 @@ SELECT
   city,
   AI.GENERATE_DOUBLE(('What is the population of ', city, ' in millions?'),
     model_params => JSON '{"generation_config":{"thinking_config": {"thinking_budget": 0}}}')
-FROM mydataset.cities;
+FROM
 ```
-
-## Manage inference costs
-
-Inference using the Vertex AI Gemini model can be a
-relatively expensive operation. Due to the nature of query processing in
-BigQuery, the actual number of rows processed by the model might differ
-from what you expect, particularly when running complex queries, such as
-`JOIN` or `ORDER BY ... LIMIT` clauses. To strictly control the number of rows
-processed by your complex queries, we
-recommended that you write the results of your query
-to a separate table beforehand, and then
-perform the Gemini inference directly on that materialized table.
-For information about how to view inference charges that you incur in Agent Platform, see
-[Track costs](/bigquery/docs/generative-ai-overview#track_costs). To estimate
-the token count of text input, use the
-[`AI.COUNT_TOKENS` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-count-tokens).
-
-## Use Agent Platform Provisioned Throughput
-
-You can use
-[Agent Platform Provisioned Throughput](/vertex-ai/generative-ai/docs/provisioned-throughput/overview)
-with the `AI.GENERATE_DOUBLE` function to provide consistent high throughput for
-requests. The remote model that you reference in the `AI.GENERATE_DOUBLE` function
-must use a
-[supported Gemini model](/vertex-ai/generative-ai/docs/provisioned-throughput/supported-models)
-in order for you to use Provisioned Throughput.
-
-To use Provisioned Throughput,
-[calculate your Provisioned Throughput requirements](/vertex-ai/generative-ai/docs/provisioned-throughput/measure-provisioned-throughput)
-and then
-[purchase Provisioned Throughput](/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput)
-quota before running the `AI.GENERATE_DOUBLE` function.

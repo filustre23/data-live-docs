@@ -340,22 +340,3 @@ The data type for `value_to_find` must be the same data type as `T`in
 
 In the following query, the value `2022-04-01` is found in the range
 `[2022-01-01, 2023-01-01)`:
-
-```
-SELECT RANGE_CONTAINS(
-  RANGE<DATE> '[2022-01-01, 2023-01-01)',
-  DATE '2022-04-01') AS results;
-
-/*---------+
- | results |
- +---------+
- | TRUE    |
- +---------*/
-```
-
-In the following query, the value `2023-04-01` isn't found in the range
-`[2022-01-01, 2023-01-01)`:
-
-```
-SELECT
-```

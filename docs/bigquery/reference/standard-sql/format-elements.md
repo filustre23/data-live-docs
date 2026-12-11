@@ -172,25 +172,5 @@ SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
 format_clause:
   FORMAT format_model
 
-format_model:
-  format_string_expression
+format_mod
 ```
-
-The format clause can be used in some [`CAST` functions](/bigquery/docs/reference/standard-sql/conversion_functions#cast). You
-use a format clause to provide instructions for how to conduct a
-cast. For example, you could
-instruct a cast to convert a sequence of bytes to a base64-encoded string
-instead of a UTF-8-encoded string.
-
-The format clause includes a format model. The format model can contain
-format elements combined together as a format string.
-
-### Format bytes as string
-
-```
-CAST(bytes_expression AS STRING FORMAT format_string_expression)
-```
-
-You can cast a sequence of bytes to a string with a format element in the
-format string. If the bytes can't be formatted with a
-format element

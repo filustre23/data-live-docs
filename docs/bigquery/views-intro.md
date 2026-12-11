@@ -17,9 +17,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 邏輯檢視表簡介
 
-「邏輯檢視表」是由 SQL 查詢定義的虛擬資料表，也是 BigQuery 中的預設檢視表類型。邏輯檢視表可讓您重複使用複雜的查詢，並簡化計算和彙整邏輯。透過[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)，您也可以授予使用者部分資料的存取權，而不必授予基礎資料表的存取權。
+「邏輯檢視表」是由 SQL 查詢定義的虛擬資料表，也是 BigQuery 的預設檢視表類型。邏輯檢視表可讓您重複使用複雜的查詢，並簡化計算和彙整邏輯。透過[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)，您也可以授予使用者部分資料的存取權，而不必授予基礎資料表的存取權。
 
-由於每次查詢檢視表時，都會執行定義邏輯檢視表的查詢，因此結果只會包含查詢指定的資料表和欄位中的目前資料。本文說明邏輯檢視表的常見用途、限制、配額、定價和安全性。
+每次查詢邏輯檢視表時，系統都會執行定義該檢視表的查詢，因此結果只會包含查詢指定的資料表和欄位中的最新資料。本文說明邏輯檢視表的常見用途、限制、配額、定價和安全性。
 
 ## 用途
 
@@ -53,20 +53,20 @@ BigQuery 資料檢視有下列幾項限制：
   + bq 指令列工具中的 [`bq update --view`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_update) 指令
   + [BigQuery 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)
   + [update](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/update?hl=zh-tw) 或 [patch](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch?hl=zh-tw) API 方法。
-* 在定義檢視表的 SQL 查詢中，不得包含 temporary user-defined function 或臨時資料表。
+* 在定義檢視表的 SQL 查詢中，不得包含暫時性使用者定義函式或暫存資料表。
 * 您無法在 [Wildcard 資料表](https://docs.cloud.google.com/bigquery/docs/querying-wildcard-tables?hl=zh-tw)查詢中參照檢視表。
-* 邏輯檢視表無法繼承或明確定義[參數化資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#parameterized_data_types) (例如 `STRING(n)`)，因為只有基礎資料表資料欄和指令碼變數支援參數化資料類型。
+* 邏輯檢視表無法繼承或明確定義[參數化資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#parameterized_data_types) (例如 `STRING(n)`)，因為參數化資料類型僅支援基礎資料表資料欄和指令碼變數。
 
 ## 邏輯檢視表配額
 
-如要瞭解檢視表適用的配額和限制，請參閱「[檢視表限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#view_limits)」。用於定義檢視表的 SQL 查詢也受[查詢工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_jobs)配額限制。
+如要瞭解檢視表的配額和限制，請參閱「[檢視表限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#view_limits)」。用於定義檢視表的 SQL 查詢也受[查詢工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_jobs)配額限制。
 
 ## 邏輯檢視表定價
 
-BigQuery 預設使用邏輯檢視表，而非[materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw)。根據預設，檢視表不會具體化，因此每次查詢檢視表時，系統都會執行定義檢視表的查詢。查詢費用是根據頂層查詢直接或間接參照的所有資料表欄位中的資料總量計算。
+BigQuery 預設使用邏輯檢視表，而非[materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw)。由於檢視表預設不會具體化，因此每次查詢檢視表時，都會執行定義檢視表的查詢。查詢費用是根據頂層查詢直接或間接參照的所有資料表欄位中的資料總量計算。
 
 * 如要瞭解一般查詢定價，請參閱「[隨選運算定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)」。
-* 如要瞭解 materialized view 的相關定價，請參閱「[materialized view 定價](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw#materialized_views_pricing)」。
+* 如要瞭解 materialized view 的相關定價，請參閱「[materialized view 定價](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw#pricing)」。
 
 ## 邏輯檢視表安全性
 
@@ -87,11 +87,11 @@ BigQuery 預設使用邏輯檢視表，而非[materialized view](https://docs.cl
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

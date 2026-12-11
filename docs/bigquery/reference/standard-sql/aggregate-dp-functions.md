@@ -264,24 +264,5 @@ SELECT
     item,
     COUNT(item, contribution_bounds_per_group => (0,100)) times_requested
 FROM professors
-GROUP BY item;
-
--- These results will not change when you run the query.
-/*----------+-----------------+
- | item     | times_requested |
- +----------+-----------------+
- | scissors | 1               |
- | pencil   | 4               |
- | pen      | 3               |
- +----------+-----------------*/
-```
-
-**Note:** For more information about when and when not to use
-noise, see [Remove noise](/bigquery/docs/reference/standard-sql/query-syntax#eliminate_noise).
-
-## `PERCENTILE_CONT` (`DIFFERENTIAL_PRIVACY`)
-
-```
-WITH DIFFERENTIAL_PRIVACY ...
-  PERCENTILE_CONT(
+GROUP BY
 ```

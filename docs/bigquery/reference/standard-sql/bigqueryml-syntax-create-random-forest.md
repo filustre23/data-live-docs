@@ -472,36 +472,3 @@ If you are running hyperparameter tuning, use one of the following options:
   `SUBSAMPLE = HPARAM_RANGE(0, 0.6)`.
 * The `HPARAM_CANDIDATES` keyword and an array of `FLOAT64` values
   that provide discrete values to use for the hyperparameter. For example,
-  `SUBSAMPLE = HPARAM_CANDIDATES([0, 0.1, 0.2, 0.6])`.
-
-When running hyperparameter tuning, the valid range is `(0, 1.0]`, the default
-range is `(0, 1.0]`, and the scale type is `LINEAR`.
-
-### `INSTANCE_WEIGHT_COL`
-
-**Syntax**
-
-`INSTANCE_WEIGHT_COL = string_value`
-
-**Description**
-
-The column used to specify the weights for each data point in the
-training dataset. The column you specify must be a numerical column. You can't
-use this column as a feature or label, and it is excluded from features
-automatically. You can't specify this option if `AUTO_CLASS_WEIGHTS` is `TRUE`
-or if `CLASS_WEIGHTS` is set.
-
-The `INSTANCE_WEIGHT_COL` option is only supported for non-array
-features.
-
-**Arguments**
-
-A `STRING` value.
-
-### `AUTO_CLASS_WEIGHTS`
-
-**Syntax**
-
-```
-AUTO_CLASS_W
-```

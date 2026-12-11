@@ -332,22 +332,4 @@ that are larger than the maximum value generate an `Invalid NUMERIC value`
 error.
 
 If your external query contains a data type that's unsupported for federated
-queries, the query fails immediately. You can cast the unsupported data type
-to a supported data type.
-
-#### SAP Datasphere to BigQuery type mapping
-
-When you execute a [SAP Datasphere federated query](/bigquery/docs/sap-datasphere-federated-queries),
-the data from SAP Datasphere is converted to the following GoogleSQL
-types.
-
-| **SAP Datasphere type** | **SAP Datasphere description** | **BigQuery type** |
-| --- | --- | --- |
-| **Integer** |  |  |
-| Integer | Standard signed integer. | INT64 |
-| Integer64 | Signed 64-bit integer. | BIGNUMERIC |
-| hana.SMALLINT | Signed 16-bit integer supporting the values -32,768 to 32,767. | INT64 |
-| hana.TINYINT | Unsigned 8-bit integer supporting the values 0 to 255. | INT64 |
-| **Exact numeric** |  |  |
-| Decimal (p, s) | Precision (p) defines the number of total digits and can be between 1 and 38.    Scale (s) defines the number of digits after the decimal point and can be between 0 and p. | BIGNUMERIC |
-| DecimalFloat | Decimal floating- |
+queries, the query fai

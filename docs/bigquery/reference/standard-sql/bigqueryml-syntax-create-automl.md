@@ -268,20 +268,33 @@ A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
 For columns other than the label column, any
 [groupable](/bigquery/docs/reference/standard-sql/data-types#data_type_properties)
-data type is supported. The BigQuery column type is used to
-determine the feature column type in AutoML.
+data type is supported. Numeric BigQuery columns are always
+treated as numeric features. For all other column types, AutoML
+inspects the column values to determine the feature column type.
 
 | `BigQuery type` | `AutoML type` |
 | --- | --- |
-| [`INT64`](/bigquery/docs/reference/standard-sql/data-types#integer_types)  [`NUMERIC`](/bigquery/docs/reference/standard-sql/data-types#numeric_type)  [`BIGNUMERIC`](/bigquery/docs/reference/standard-sql/data-types#bignumeric_type)  [`FLOAT64`](/bigquery/docs/reference/standard-sql/data-types#floating_point_types) | [`NUMERIC`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#numeric-transf) or [`TIMESTAMP`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#timestamp) if AutoML determines that it is a UNIX timestamp |
+| [`INT64`](/bigquery/docs/reference/standard-sql/data-types#integer_types)  [`NUMERIC`](/bigquery/docs/reference/standard-sql/data-types#numeric_type)  [`BIGNUMERIC`](/bigquery/docs/reference/standard-sql/data-types#bignumeric_type)  [`FLOAT64`](/bigquery/docs/reference/standard-sql/data-types#floating_point_types) | [`NUMERIC`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#numeric-transf) |
 | [`BOOL`](/bigquery/docs/reference/standard-sql/data-types#boolean_type) | [`CATEGORICAL`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#categorical-transf) |
-| [`STRING`](/bigquery/docs/reference/standard-sql/data-types#string_type)  [`BYTES`](/bigquery/docs/reference/standard-sql/data-types#bytes_type) | Either [`CATEGORICAL`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#categorical-transf) or [`TEXT`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#text-transf), auto-selected by AutoML. |
+| [`STRING`](/bigquery/docs/reference/standard-sql/data-types#string_type)  [`BYTES`](/bigquery/docs/reference/standard-sql/data-types#bytes_type) | [`NUMERIC`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#numeric-transf), [`TIMESTAMP`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#timestamp), [`CATEGORICAL`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#categorical-transf), or [`TEXT`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#text-transf), auto-selected by AutoML based on the column values. A column is treated as `NUMERIC` if more than half of its non-`NULL` values can be parsed as numbers, for example zero-padded codes such as `'012478'`, unless the number of distinct values is very small relative to the number of rows. |
 | [`TIMESTAMP`](/bigquery/docs/reference/standard-sql/data-types#timestamp_type)  [`DATETIME`](/bigquery/docs/reference/standard-sql/data-types#datetime_type)  [`TIME`](/bigquery/docs/reference/standard-sql/data-types#time_type)  [`DATE`](/bigquery/docs/reference/standard-sql/data-types#date_type) | Either [`TIMESTAMP`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#timestamp), [`CATEGORICAL`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#categorical-transf), or [`TEXT`](/gemini-enterprise-agent-platform/machine-learning/datasets/data-types-tabular#text-transf), auto-selected by AutoML. |
 
-To force a numeric column to be treated as categorical, use the
-[`CAST` function](/bigquery/docs/reference/standard-sql/conversion_functions#cast)
-to cast it to a BigQuery string. Arrays of supported types are
-allowed and remain arrays during AutoML training.
+To force a column with numeric values to be treated as categorical, make the
+values non-numeric, for example by adding a letter prefix with
+`CONCAT('p', CAST(col AS STRING))`. Casting a numeric column to a
+BigQuery string isn't enough, because the string values can
+still be parsed as numbers. Don't add spaces to the values, because a column
+in which more than 10% of the values contain a space is treated as `TEXT`.
+Apply the same expression in both the `CREATE MODEL` query and the
+`ML.PREDICT` input query.
+
+If a `STRING` column is treated as `NUMERIC`, `ML.PREDICT` returns an error
+for input values that can't be parsed as numbers. This includes `NULL` values,
+because BigQuery ML passes a `NULL` in a `STRING` column to the
+model as the placeholder string `_null_filler`.
+
+Arrays of supported types are allowed and remain arrays during
+AutoML training.
 
 ## Locations
 
@@ -341,14 +354,5 @@ AND
   AND dropoff_longitude < -70
   AND pickup_latitude > 37
   AND pickup_latitude < 45
-  AND dropoff_latitude > 37
-  AND dropoff_latitude < 45
-  AND passenger_count > 0
-```
-
-Run predictions:
-
-```
-SELECT * FROM ML.PREDICT(MODEL `project_id.mydataset.mymodel`, (
-    SELECT * FROM `nyc-tlc.yellow.trips` LIMIT 100))
+  AND
 ```

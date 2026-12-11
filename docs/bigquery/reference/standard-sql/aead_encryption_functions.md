@@ -216,22 +216,5 @@ FROM PlaintextCustomerData AS pcd;
 ## `DETERMINISTIC_DECRYPT_BYTES`
 
 ```
-DETERMINISTIC_DECRYPT_BYTES(keyset, ciphertext, additional_data)
+DETERMINISTIC_DECRYPT_BYTES(keyset, cip
 ```
-
-**Description**
-
-Uses the matching key from `keyset` to decrypt `ciphertext` and verifies the
-integrity of the data using `additional_data`. Returns an error if decryption
-fails.
-
-`keyset` is a serialized `BYTES` value or a `STRUCT`
-value returned by one of the `KEYS` functions. `keyset` must contain
-the key that was used to encrypt `ciphertext`, the key must be in an `'ENABLED'`
-state, and the key must be of type `DETERMINISTIC_AEAD_AES_SIV_CMAC_256`, or
-else the function returns an error. `DETERMINISTIC_DECRYPT_BYTES` identifies the
-matching key in `keyset` by finding the key with the key ID that matches the one
-encrypted in `ciphertext`.
-
-`ciphertext` is a `BYTES` value that's the result of a call to
-`DETERMINISTIC_ENCRYPT` where the input

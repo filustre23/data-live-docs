@@ -116,12 +116,3 @@ Restricted export policy used to configure restricted export on linked dataset.
 | --- | --- |
 | `enabled` | `boolean`  Optional. If true, enable restricted export. |
 | `restrictDirectTableAccess` | `boolean`  Optional. If true, restrict direct table access (read api/tabledata.list) on linked table. |
-| `restrictQueryResult` | `boolean`  Optional. If true, restrict export of query result derived from restricted linked dataset table. |
-
-## Replica
-
-Represents the state of a replica of a shared dataset. It includes the geographic location of the replica and system-computed, output-only fields indicating its replication state and whether it is the primary replica.
-
-| JSON representation |
-| --- |
-| ``` {   "location": string,   "replicaState": enum ( ``` |

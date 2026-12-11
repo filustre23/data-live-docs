@@ -307,17 +307,5 @@ the ISO year 2015 begins on the preceding Monday, 2014-12-29.
 
 ```
 SELECT
-  DATE_DIFF('2017-12-30', '2014-12-30', YEAR) AS year_diff,
-  DATE_DIFF('2017-12-30', '2014-12-30', ISOYEAR) AS isoyear_diff;
-
-/*-----------+--------------+
- | year_diff | isoyear_diff |
- +-----------+--------------+
- | 3         | 2            |
- +-----------+--------------*/
+  DATE_DIFF('2017-12-30', '2014-12-30', YEAR)
 ```
-
-The following example shows the result of `DATE_DIFF` for two days in
-succession. The first date falls on a Monday and the second date falls on a
-Sunday. `DATE_DIFF` with the date part `WEEK` returns 0 because this date part
-uses weeks that begin on Sunday. `DATE_DIFF` with the date part

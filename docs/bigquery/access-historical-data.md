@@ -50,15 +50,17 @@ Not found: Table myproject:mydataset.table was not found in location LOCATION
 
 如要存取已刪除資料表的歷來資料，您必須從[時間點](https://docs.cloud.google.com/bigquery/docs/access-historical-data?hl=zh-tw#restore-a-table)還原資料表。
 
+**注意：**如果您嘗試在時間旅行期間結束後，但在安全防護期間內查詢歷來資料，則無法直接使用 `FOR SYSTEM_TIME AS OF` 查詢歷來資料。您必須先[還原資料表](https://docs.cloud.google.com/bigquery/docs/access-historical-data?hl=zh-tw#restore-a-table)，才能查詢資料表。詳情請參閱「[從安全防護儲存空間復原資料](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw#recover-fail-safe)」。
+
 ## 還原特定時間點的資料表
 
-您可以將歷來資料複製到新資料表，藉此還原資料表。只要在時間回溯期內還原資料表，即使資料表已刪除或過期，仍可複製歷來資料。
+您可以將歷來資料複製到新資料表，藉此還原資料表。即使資料表已刪除或過期，只要在時間回溯期內還原資料表，仍可複製歷來資料。
 
 從歷來資料還原資料表時，來源資料表的[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)不會複製到目的地資料表。資料表分區資訊也不會複製到目的地資料表。如要重新建立原始資料表的分區配置，您可以在 [Cloud Logging](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface?hl=zh-tw) 中查看初始資料表建立要求，並使用該資訊對還原的資料表進行分區。
 
 您只能還原整個資料表，無法還原個別分區。例如，不支援使用分區裝飾器 (例如 `bq cp mydataset.mytable$20260712@1418864998000 mydataset.mytable_restored`) 複製分區。
 
-您可以使用 `@<time>` 時間裝飾器，將已刪除但仍在時間旅行時間範圍內的資料表複製到新資料表，藉此還原資料表。即使使用時間修飾符，也無法查詢已刪除的資料表。您必須先還原。
+您可以使用 `@<time>` 時間裝飾器，將資料表複製到新資料表，還原已刪除但仍在時間旅行期間內的資料表。即使使用時間修飾符，也無法查詢已刪除的資料表。必須先還原。
 
 請使用下列語法搭配 `@<time>` 時間修飾符：
 
@@ -79,12 +81,12 @@ Not found: Table myproject:mydataset.table was not found in location LOCATION
    [啟用 Cloud Shell](https://console.cloud.google.com/?cloudshell=true&hl=zh-tw)
 
    Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw) 工作階段，並顯示指令列提示。Cloud Shell 是已安裝 Google Cloud CLI 的殼層環境，並已設定適用於您目前專案的值。工作階段可能要幾秒鐘的時間才能初始化。
-2. 如要還原資料表，請先判斷資料表存在的 UNIX 時間戳記 (以毫秒為單位)。您可以使用 Linux `date` 指令，從一般時間戳記值產生 Unix 時間戳記：
+2. 如要還原資料表，請先判斷資料表存在時的 UNIX 時間戳記 (以毫秒為單位)。您可以使用 Linux `date` 指令，從一般時間戳記值產生 Unix 時間戳記：
 
    ```
    date -d '2023-08-04 16:00:34.456789Z' +%s000
    ```
-3. 接著，使用 `bq copy` 指令搭配 `@<time>` 時間旅行修飾符，執行資料表複製作業。
+3. 接著，使用 `bq copy` 指令搭配 `@<time>` 時間旅行裝飾器，執行資料表複製作業。
 
    例如，輸入下列指令，將 `1418864998000` 時間點的 `mydataset.mytable` 資料表複製到新資料表 `mydataset.newtable`。
 
@@ -354,11 +356,11 @@ print(
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-06 (世界標準時間)。
+上次更新時間：2026-12-10 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-06 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]

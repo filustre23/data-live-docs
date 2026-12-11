@@ -469,24 +469,5 @@ results, `2` and `PIEs` is retained because `②` is normalized to `2`
 and `PIEs` is normalized to `pies` after the stop words token filter is applied:
 
 ```
-SELECT TEXT_ANALYZE(
-  'I like ❶ ② pies, you like Ño PIEs',
-  analyzer=>'LOG_ANALYZER',
-  analyzer_options=>'''
-  {
-    "token_filters": [
-      {
-        "stop_words": ["pies", "2"]
-      },
-      {
-        "normalizer": {
-          "mode": "ICU_NORMALIZE",
-          "icu_normalize_mode": "NFKC",
-          "icu_case_folding": true
-        }
-      }
-    ]
-  }
-  '''
-) AS
+SELECT TEXT_ANALYZE
 ```

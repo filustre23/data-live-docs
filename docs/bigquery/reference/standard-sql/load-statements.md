@@ -314,29 +314,4 @@ values:
   by a `DATETIME` column with the specified partitioning type.
 * `TIMESTAMP_TRUNC(<timestamp_column>, { DAY | HOUR | MONTH | YEAR })`.
   Partition by a `TIMESTAMP` column with the specified partitioning type.
-* `TIMESTAMP_TRUNC(_PARTITIONTIME, { DAY | HOUR | MONTH | YEAR })`. Partition
-  by ingestion time with the specified partitioning type. This syntax cannot be
-  used with the `AS query_statement` clause.
-* `DATE_TRUNC(<date_column>, { MONTH | YEAR })`. Partition by a `DATE` column
-  with the specified partitioning type.
-* `RANGE_BUCKET(<int64_column>, GENERATE_ARRAY(<start>, <end>[, <interval>]))`.
-  Partition by an integer column with the specified range, where:
-
-  + `start` is the start of range partitioning, inclusive.
-  + `end` is the end of range partitioning, exclusive.
-  + `interval` is the width of each range within the partition. Defaults to 1.
-
-### `table_option_list`
-
-The option list lets you set table options such as a
-[label](/bigquery/docs/labels) and an expiration time. You can include multiple
-options using a comma-separated list.
-
-Specify a table option list in the following format:
-
-`NAME=VALUE, ...`
-
-`NAME` and `VALUE` must be one of the following combinations:
-
-| `NAME` |
-| --- |
+* `TIMESTAMP_TRUNC(_PARTITIONTIME, { DAY | HOUR |`

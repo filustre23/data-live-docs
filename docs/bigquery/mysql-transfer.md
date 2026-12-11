@@ -210,16 +210,3 @@ bq mk
 ```
 
 在增量移轉期間指定多項資產時，`watermarkColumns` 和 `primaryKeys` 欄位的值會對應至 `assets` 欄位中的值位置。在以下範例中，`dep_id` 對應至資料表 `DB1/DEPARTMENT`，而 `report_by` 和 `report_title` 則對應至資料表 `DB1/EMPLOYEES`。
-
-```
-      "primaryKeys":[["dep_id"], ["report_by","report_title"]],
-      "assets":["DB1/DEPARTMENT","DB1/EMPLOYEES"],
-```
-
-### API
-
-請使用 [`projects.locations.transferConfigs.create` 方法](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw)，並提供 [`TransferConfig` 資源](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs?hl=zh-tw#TransferConfig)的例項。
-
-儲存移轉設定時，MySQL 連接器會根據您的排程選項，自動觸發移轉作業。每次執行移轉作業時，MySQL 連接器都會將 MySQL 中的所有可用資料移轉至 BigQuery。
-
-如要在排程時間以外手動執行資料移轉作

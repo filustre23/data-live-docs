@@ -211,11 +211,4 @@ bq mk
   | `connector.authentication.password` | 必填 | 使用者 ServiceNow 執行個體的密碼。 |
   | `connector.authentication.oauth.clientId` | 必填 | 用於向 ServiceNow 執行個體進行 OAuth 驗證的用戶端 ID。 |
   | `connector.authentication.oauth.clientSecret` | 必填 | 用於向 ServiceNow 執行個體進行 OAuth 驗證的用戶端密鑰。 |
-  | `connector.instanceCloudType` | 選用 | 指定 ServiceNow 帳戶的雲端類型。 支援的值如下： + `COMMERCIAL_CLOUD`：如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.service-now.com` 模式 + 如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.servicenowservices.com` 模式，請選取「`GOVERNMENT_COMMUNITY_CLOUD`」 |
-  | `ingestionType` | 選用 | 定義從來源 ServiceNow 移轉資料至目的地的方法，決定要完整重新載入資料集，還是執行高效率的增量更新。 |
-  | `writeMode` | 選用 | 如果使用增量擷取，則決定增量擷取的同步策略。如要進行增量移轉，則必須填寫這個欄位。支援的值為 `WRITE_MODE_UPSERT`。 |
-  | `assets` | 必填 | ServiceNow 資料表名稱清單，這些資料表會從 ServiceNow 移轉。 |
-  | `watermarkColumns` | 選用 | 如果使用遞增擷取，來源資料表欄位 (通常是日期時間) 會用於追蹤上次成功同步處理的時間點，讓連接器能有效率地查詢及轉移自該特定時間以來建立或修改的記錄。如要進行增量移轉，則必須填寫這個欄位。 |
-  | `primaryKeys` | 選用 | 如果使用增量擷取，則為不重複資料欄或資料欄組合，用於不重複識別來源資料表中的每個資料列。如要進行增量移轉，則必須填寫這個欄位。 |
-  | `valueType` | 選用 | 控管 ServiceNow 的特定資料類型如何對應至 BigQuery 資料類型。 |
-  |  |
+  | `connector.instanceCloudType` | 選用 | 指定 ServiceNow 帳戶的雲端類型。 支援的值如下： + `COMMERCIAL_CLOUD`：如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.service-now.com` 模式 + 如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.servicenowservices.com` 模式，請選取「`GOVERNMENT_COMMU` |

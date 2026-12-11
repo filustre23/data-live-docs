@@ -15,6 +15,15 @@ Save and categorize content based on your preferences.
 
 # The AI.GENERATE\_BOOL function
 
+**Caution:** As of April, 2027, the `AI.GENERATE_BOOL` function is deprecated and
+will eventually be turned down. In the meantime, you shouldn't use the
+`AI.GENERATE_BOOL` function in new queries. Instead, use the
+[`AI.IF` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if)
+or the
+[`AI.GENERATE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate)
+and specify the `output_schema` parameter with a `BOOL` field.
+
+
 **Preview**
 
 This product or feature is
@@ -312,17 +321,5 @@ stored in a publicly available Cloud Storage bucket:
 ```
 CREATE SCHEMA IF NOT EXISTS bqml_tutorial;
 
-CREATE OR REPLACE EXTERNAL TABLE bqml_tutorial.product_images
-  WITH CONNECTION DEFAULT OPTIONS (
-    object_metadata = 'SIMPLE',
-    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']);
-```
-
-To determine which items show cat food, call the `AI.GENERATE_BOOL` function
-and select the `result` field in the output by running the following query:
-
-```
-SELECT
-  uri,
-  OBJ.GET_READ_URL(ref).url AS
+CREATE OR REPLACE
 ```

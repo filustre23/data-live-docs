@@ -465,22 +465,4 @@ Specify one of the following values:
   with [Gaussian processes](https://en.wikipedia.org/wiki/Gaussian_process). It
   also uses
   [transfer learning](/bigquery/docs/reference/standard-sql/bigqueryml-hyperparameter-tuning#transfer_learning)
-  to take advantage of previously tuned models. This is the default, and also
-  the recommended approach.
-* `RANDOM_SEARCH`: Use
-  [random search](https://en.wikipedia.org/wiki/Hyperparameter_optimization#Random_search)
-  to explore the search space.
-* `GRID_SEARCH`: Use
-  [grid search](https://en.wikipedia.org/wiki/Hyperparameter_optimization#Grid_search)
-  to explore the search space. You can only use this algorithm when every
-  hyperparameter's search space is discrete.
-
-### `HPARAM_TUNING_OBJECTIVES`
-
-**Syntax**
-
-```
-HPARAM_TUNING_OBJECTIVES = { 'MEAN_ABSOLUTE_ERROR' | 'MEAN_SQUARED_ERROR' | 'MEAN_SQUARED_LOG_ERROR' }
-```
-
-**Desc**
+  to take advantage of previously tuned models. This is the default, and als

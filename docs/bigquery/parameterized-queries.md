@@ -838,7 +838,5 @@ func queryWithArrayParams(w io.Writer, projectID string) error {
 	// Run the query and print results when the query job is completed.
 	job, err := q.Run(ctx)
 	if err != nil {
-		return err
-	}
-	status, err :=
+		
 ```

@@ -168,10 +168,3 @@ A single task for a migration which has details about the configuration of the t
 | The details of the task. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: | |
 | `assessmentTaskDetails` | `object (AssessmentTaskDetails)`  Task configuration for Assessment. |
 | `translationTaskDetails` | `object (TranslationTaskDetails)`  Task configuration for Batch SQL Translation. |
-| `translationConfigDetails` | `object (TranslationConfigDetails)`  Task configuration for CW Batch/Offline SQL Translation. |
-| `translationDetails` | `object (TranslationDetails)`  Task details for unified SQL Translation. |
-| End of mutually exclusive fields. | |
-
-## AssessmentTaskDetails
-
-Assessment task config.

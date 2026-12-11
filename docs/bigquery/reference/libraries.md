@@ -170,10 +170,5 @@ public class BigQueryQuery
         string projectId = "your-project-id"
     )
     {
-        BigQueryClient client = BigQueryClient.Create(projectId);
-        string query = @"
-            SELECT name FROM `bigquery-public-data.usa_names.usa_1910_2013`
-            WHERE state = 'TX'
-            LIMIT 100";
-        BigQueryJob job = client.
+        BigQueryClient client = BigQueryClient.Create(proje
 ```

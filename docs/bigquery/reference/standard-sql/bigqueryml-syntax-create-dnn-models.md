@@ -423,29 +423,5 @@ class label. The weights are not required to add up to 1.
 A `CLASS_WEIGHTS` value might look like the following example:
 
 ```
-CLASS_WEIGHTS = [STRUCT('example_label', .2)]
+CLASS_WEIGHTS = [STRUCT('example_label',
 ```
-
-### `EARLY_STOP`
-
-**Syntax**
-
-```
-EARLY_STOP = { TRUE | FALSE }
-```
-
-**Description**
-
-Determines whether training should stop after the first iteration in which the
-relative loss improvement is less than the value specified for
-[`MIN_REL_PROGRESS`](#min_rel_progress).
-
-**Arguments**
-
-A `BOOL` value. The default value is `TRUE`.
-
-### `MIN_REL_PROGRESS`
-
-**Syntax**
-
-`MIN_REL_PROGRESS =`

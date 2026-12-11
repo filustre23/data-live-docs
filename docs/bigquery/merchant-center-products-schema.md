@@ -116,18 +116,5 @@ WHERE
 GROUP BY
   date
 ORDER BY
-  date DESC
-```
-
-### 遭到拒絕而無法刊登購物廣告的商品
-
-下列 SQL 範例查詢會提供未獲准在購物廣告中顯示的產品數量，並依國家/地區區分。拒登原因可能是目的地[遭排除](https://support.google.com/merchants/answer/6324486?hl=zh-tw)，或產品有問題。
-
-```
-SELECT
-  _PARTITIONDATE AS date,
-  disapproved_country,
-  COUNT(*) AS num_products
-FROM
-  dataset.P
+  date D
 ```

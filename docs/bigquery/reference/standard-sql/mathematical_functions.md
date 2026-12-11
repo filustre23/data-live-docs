@@ -224,18 +224,4 @@ the two arguments to determine the quadrant. The return value is in the range
 | `NaN` | Any value | `NaN` |
 | Any value | `NaN` | `NaN` |
 | 0.0 | 0.0 | 0.0 |
-| Positive Finite value | `-inf` | π |
-| Negative Finite value | `-inf` | -π |
-| Finite value | `+inf` | 0.0 |
-| `+inf` | Finite value | π/2 |
-| `-inf` | Finite value | -π/2 |
-| `+inf` | `-inf` | ¾π |
-| `-inf` | `-inf` | -¾π |
-| `+inf` | `+inf` | π/4 |
-| `-inf` | `+inf` | -π/4 |
-
-## `ATANH`
-
-```
-ATANH(X</
-```
+|

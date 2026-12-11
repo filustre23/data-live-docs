@@ -231,13 +231,4 @@ JSON 檔案中的 `condition` 欄位支援下列值，每個值都有特定的 `
 
    * 在「Repeat frequency」(重複頻率) 清單選取選項，指定這項資料移轉作業的執行頻率。如要指定自訂重複頻率，請選取「Custom」(自訂)。如果選取「On-demand」(隨選)，這項移轉作業會在您[手動觸發](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)後執行。
    * 視情況選取「Start now」(立即開始) 或「Start at set time」(在所設時間開始執行)，並提供開始日期和執行時間。
-7. 在「Data source details」(資料來源詳細資料) 部分執行下列操作：
-
-   1. 在「Transfer strategy」(移轉策略)，選取下列其中一個選項：
-      * `FULL_TRANSFER`：移轉所有資料，並向目標 metastore 註冊中繼資料。這是預設選項。
-      * `METADATA_ONLY`：僅註冊中繼資料。中繼資料參照的 Cloud Storage 位置必須已有資料。
-   2. 在「Table name patterns」(資料表名稱模式) 部分，提供資料表名稱或與 HDFS 資料庫中資料表相符的模式，指定要移轉的 HDFS 資料湖泊資料表。您必須使用 Java 規則運算式語法指定資料表模式。例如：
-      * `db1..*` 會比對 db1 中的所有資料表。
-      * `db1.table1;db2.table2` 與 db1 中的 table1 和 db2 中的 table2 相符。
-   3. 在「BQMS discovery dump gcs path」(BQMS 探索轉儲 GCS 路徑)，輸入[建立 Apache Hive 中繼資料檔案](#generate-metadata-dump-for-apache-hive)時產生的 `hive-metadata.zip` 檔案路徑。如果您使用[`cron` 自動擷取中繼資料](#automate-dumper)，請提供在 `--gcs-base-path` 中設定的 Cloud Storage 資料夾路徑，其中包含擷取的中繼資料 ZIP 檔案。
-      1. 在「儲存空間類型」部分，選取下列其中一個選項。只有在「Transfer strategy」(轉移策略)
+7. 在「Data source details」(資料來源詳細資料) 部分執行

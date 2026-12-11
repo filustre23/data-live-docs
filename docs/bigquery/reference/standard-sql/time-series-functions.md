@@ -326,24 +326,4 @@ The `CHANGES` function returns a table with the following columns:
   schema.
 * The maximum allowed time range between the `start_timestamp` and
   `end_timestamp` arguments you specify for the function is one day.
-* You can't call the `CHANGES` function within a multi-statement transaction.
-* You can't use the `CHANGES` function with tables that have had multi-statement
-  transactions committed to them within the requested time window.
-* You can only use the `CHANGES` function with regular BigQuery tables.
-  Views, materialized views, external tables, and wildcard tables aren't
-  supported.
-* For tables that have been cloned or snapshotted, and for tables that are
-  restored from a clone or snapshot, change history from the source table isn't
-  carried over to the new table, clone, or snapshot.
-* You can't use the `CHANGES` function with a table that has
-  [change data capture](/bigquery/docs/change-data-capture) enabled.
-* If a table is enabled with
-  [fine-grained DML](/bigquery/docs/data-manipulation-language#fine-grained_dml),
-  and data deletion occurs using either a
-  [`TRUNCATE TABLE` statement](/bigquery/docs/reference/standard-sql/dml-syntax#truncate_table_statement),
-  [`WRITE_TRUNCATE` write disposition](/bigquery/docs/reference/rest/v2/Job#jobconfigurationquery),
-  or a
-  [qualifying `DELETE` statement](/bigquery/docs/using-dml-with-partitioned-tables#using_dml_delete_to_delete_partitions)
-  that covers all rows in a partition, the `CHANGES` function might return
-  additional deleted events.
-* Partition pseudo-columns for ingestion-time partitioned tables, such
+* You can't call the `CHANGES` function within a multi-statement

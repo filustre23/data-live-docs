@@ -358,29 +358,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * [API 參考文件](https://docs.cloud.google.com/go/docs/reference/cloud.google.com/go/bigquery/latest/datatransfer/apiv1?hl=zh-tw)
 * [原始碼](https://github.com/googleapis/google-cloud-go/tree/main/bigquery/datatransfer/apiv1)
 
-### Java
-
-* [API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquerydatatransfer/latest/overview?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/google-cloud-java/tree/main/java-bigquerydatatransfer)
-
-### Node.js
-
-* [API 參考文件](https://docs.cloud.google.com/nodejs/docs/reference/bigquery-data-transfer/latest?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/google-cloud-node/tree/main/packages/google-cloud-bigquery-datatransfer)
-
-### PHP
-
-* [API 參考文件](https://docs.cloud.google.com/php/docs/reference/cloud-bigquerydatatransfer/latest?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/google-cloud-php/tree/main/BigQueryDataTransfer)
-
-### Python
-
-* [API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquerydatatransfer/latest?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/python-bigquery-datatransfer)
-
-### Ruby
-
-* [API 參考文件](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-bigquery-data_transfer/latest?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/google-cloud-ruby/tree/main/google-cloud-bigquery-data_transfer)
-
-<
+### Java <

@@ -208,16 +208,4 @@ gcloud CLI 會自動執行複製作業，並結合多執行緒和多重處理。
 2. 前端會讀取金鑰，並透過 HTTPS 向 Google API 要求 OAuth 權杖。
 3. 前端接著會將 BigQuery 要求連同權杖傳送至 BigQuery。
 
-詳情請參閱「[授權 API 要求](https://docs.cloud.google.com/bigquery/docs/authorization?hl=zh-tw)」。
-
-### 針對 BigQuery 進行最佳化
-
-GoogleSQL 支援 SQL 2011 標準，並具備擴充功能，可查詢[巢狀和重複資料](https://docs.cloud.google.com/bigquery/docs/arrays?hl=zh-tw#querying_nested_arrays)。[最佳化 BigQuery 查詢](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview?hl=zh-tw)是提升效能和縮短回應時間的關鍵。
-
-#### 在 BigQuery 中以 UDF 取代 Months\_Between 函式
-
-Netezza 會將一個月的天數視為 31 天。下列自訂 UDF 會以接近準確度重新建立 Netezza 函式，您可以從查詢中呼叫該函式：
-
-```
-CREATE TEMP FUNCTION months_between(date_1 DATE, date_2
-```
+詳情請參閱「

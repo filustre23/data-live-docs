@@ -131,11 +131,5 @@ This topic contains all functions supported by GoogleSQL for BigQuery.
 | [`FORMAT_TIME`](/bigquery/docs/reference/standard-sql/time_functions#format_time) | Formats a `TIME` value according to the specified format string. |
 | [`FORMAT_TIMESTAMP`](/bigquery/docs/reference/standard-sql/timestamp_functions#format_timestamp) | Formats a `TIMESTAMP` value according to the specified format string. |
 | [`FORMAT`](/bigquery/docs/reference/standard-sql/string_functions#format_string) | Formats data and produces the results as a `STRING` value. |
-| [`FROM_BASE32`](/bigquery/docs/reference/standard-sql/string_functions#from_base32) | Converts a base32-encoded `STRING` value into a `BYTES` value. |
-| [`FROM_BASE64`](/bigquery/docs/reference/standard-sql/string_functions#from_base64) | Converts a base64-encoded `STRING` value into a `BYTES` value. |
-| [`FROM_HEX`](/bigquery/docs/reference/standard-sql/string_functions#from_hex) | Converts a hexadecimal-encoded `STRING` value into a `BYTES` value. |
-| [`GAP_FILL`](/bigquery/docs/reference/standard-sql/time-series-functions#gap_fill) | Finds and fills gaps in a time series. |
-| [`GENERATE_ARRAY`](/bigquery/docs/reference/standard-sql/array_functions#generate_array) | Generates an array of values in a range. |
-| [`GENERATE_DATE_ARRAY`](/bigquery/docs/reference/standard-sql/array_functions#generate_date_array) | Generates an array of dates in a range. |
-| [`GENERATE_RANGE_ARRAY`](/bigquery/docs/reference/standard-sql/range-functions#generate_range_array) | Splits a range into an array of subranges. |
-| [`GENERATE_TIMESTAMP_ARRAY`](/bigquery/docs/reference/standard-sql/array_functions#generate_timestamp_array) | Generates an array of timestamps in a range. |<
+| [`FPE_DECRYPT`](/bigquery/docs/reference/standard-sql/fpe_functions#fpe_decrypt) | Decrypts an `ARRAY<INT64>` value that was encrypted with NIST FF1 format-preserving encryption. |
+| [`FPE_ENCRYPT`](/bigquery/docs/reference/standard-sql/fpe_functions#fpe_encrypt) | Encrypts an |

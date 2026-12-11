@@ -150,28 +150,28 @@ FROM
   | `TimesFM 2.5` | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
   | `TimesFM 3.0` | `n * 32` where `n` is an integer in the range `[2, 64]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value when you use the
-  `TimesFM 2.5` model, the `AI.FORECAST` function
-  automatically chooses the smallest possible context window length to use that
-  is still large enough to cover the number of time series data points in your
-  input data. If you don't specify a `CONTEXT_WINDOW` value when you use the
-  `TimesFM 3.0` model, the `AI.FORECAST` function defaults to the maximum
-  supported size, `2048`. The following table shows the relationships between
-  the number of time series data points in the input data, the selected context
-  window length and the corresponding supported TimesFM model name:
+  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` automatically
+  chooses the smallest supported length greater than or equal to the number
+  of historical data points in each time series. The maximum length is
+  15,360 for `TimesFM 2.5` and 2,048 for `TimesFM 3.0`.
 
-  | **Number of time series data points** | **Context window length** | **Supported model names** |
-  | --- | --- | --- |
-  | `(1, 64]` | 64 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(65, 128]` | 128 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(129, 256]` | 256 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(257, 512]` | 512 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(513, 1024]` | 1,024 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(1025, 2048]` | 2,048 | `TimesFM 2.5`, `TimesFM 3.0` |
-  | `(2049, 4096]` | 4,096 | `TimesFM 2.5` |
-  | `(4097, 8192]` | 8,192 | `TimesFM 2.5` |
-  | `(8193, 15360]` | 15,360 | `TimesFM 2.5` |
-  | `15360` | 15,360 | `TimesFM 2.5` |
+  For `TimesFM 3.0`, the selected length is a multiple of 32 in the range
+  `[64, 2048]`. For `TimesFM 2.5`, the following table shows the
+  relationship between the number of time series data points and the
+  selected context window length:
+
+  | Number of time series data points | Context window length |
+  | --- | --- |
+  | `[3, 64]` | 64 |
+  | `(64, 128]` | 128 |
+  | `(128, 256]` | 256 |
+  | `(256, 512]` | 512 |
+  | `(512, 1024]` | 1,024 |
+  | `(1024, 2048]` | 2,048 |
+  | `(2048, 4096]` | 4,096 |
+  | `(4096, 8192]` | 8,192 |
+  | `(8192, 15360]` | 15,360 |
+  | `> 15360` | 15,360 |
 
   For the `TimesFM 3.0` model, 2,048 is the maximum
   number of time series data
@@ -305,9 +305,10 @@ FROM AI.FORECAST(
   | --- | --- |
   | `TimesFM 3.0` | `n * 32` where `n` is an integer in the range `[2, 64]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value when you use the `TimesFM 3.0`
-  model, the `AI.FORECAST` function defaults to the maximum supported size,
-  `2048`.
+  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` automatically
+  chooses the smallest supported length greater than or equal to the number
+  of historical data points in each time series. The selected length is a
+  multiple of 32 in the range `[64, 2048]`.
 
   For the `TimesFM 3.0` model, 2,048 is the maximum number of time series
   data points that are passed to the model. Any additional time series data
@@ -414,9 +415,3 @@ support multiple targets:
   `STRING` value that contains a value of either `history` or `forecast`. Rows
   that have a value of `history` contain data from the input table or query.
   Rows that have a value of `forecast` contain forecasted data.
-* `confidence_level`: a `FLOAT64` value that contains the
-  `confidence_level` value that you specified in the function input, or
-  `0.95` if you didn't specify a `confidence_level` value. This value is the
-  same across all rows.
-* `ai_forecast_status`: a `STRING` value that contains the forecast status.
-  Th

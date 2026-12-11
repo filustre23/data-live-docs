@@ -159,9 +159,3 @@ User-definable feature flags for assessment tasks.
 
 | JSON representation |
 | --- |
-| ``` {   "addShareableDataset": boolean,   "generateTcoReport": boolean } ``` |
-
-| Fields | |
-| --- | --- |
-| `addShareableDataset` | `boolean`  Optional. Whether to create a dataset containing non-PII data in addition to the output dataset. |
-| `generateTcoReport` | `boolean` |

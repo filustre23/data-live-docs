@@ -230,13 +230,4 @@ WHERE shared_resource_type = 'VIEW'
 ```
 SELECT
   project_id,
-  dataset_id,
-  table_id,
-  num_rows_processed,
-  total_bytes_processed,
-  shared_resource_id,
-  shared_resource_type,
-  referenced_tables
-FROM `myproject`.`region-us`.INFORMATION_SCHEMA.SHARED_DATASET_USAGE
-WHERE shared_resource_type = 'TABLE_VALUED_FUNCTION'
 ```

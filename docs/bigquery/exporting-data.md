@@ -956,8 +956,4 @@ extract_job.result()  # Waits for job to complete.
        overwrite = false)
    AS (
      SELECT *
-     FROM DATASET.TABLE
-   );
    ```
-
-   更改下列內容：

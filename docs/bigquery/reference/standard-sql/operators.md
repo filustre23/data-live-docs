@@ -257,19 +257,5 @@ SELECT ["coffee", "tea", "milk"][6] AS item_offset
 
 ```
 -- Error. Array index 6 is out of bounds.
-SELECT ["coffee", "tea", "milk"][OFFSET(6)] AS item_offset
-```
-
-### Struct subscript operator
-
-**Note:** Syntax characters enclosed in double quotes (`""`) are literal and
-required.
-
-```
-struct_expression "[" struct_subscript_specifier "]"
-
-struct_subscript_specifier:
-  { index | position_keyword(index) }
-
-position_keyword:
+SELECT ["coffee", "tea", "milk"][OFFSET(6)] AS
 ```

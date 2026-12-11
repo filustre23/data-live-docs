@@ -346,14 +346,5 @@ FROM
     (
       SELECT
         uri,
-        OBJ.GET_READ_URL(ref).url AS signed_url,
-        ('What is this: ', ref) AS prompt
-      FROM
-        mydataset.product_images
-      WHERE
-        uri LIKE '%aquarium%'
-    ),
-    STRUCT(
-      'image_description STRING, entities_in_the_image ARRAY<STRING>'
-        AS
+        OBJ.GET_READ_URL(ref).url
 ```

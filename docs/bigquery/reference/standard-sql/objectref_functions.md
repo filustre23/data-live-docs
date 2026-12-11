@@ -312,32 +312,5 @@ FROM mydataset.films;
 ## `OBJ.GET_READ_URL`
 
 ```
-OBJ.GET_READ_URL(objectref)
+OBJ.</
 ```
-
-**Description**
-
-The `OBJ.GET_READ_URL` function returns a `STRUCT` value that contains a read
-URL that you can use to read the Cloud Storage object. The URL expires after
-45 minutes. This function isn't supported for Google Drive objects.
-
-This function requires you to use
-[delegated access](/bigquery/docs/work-with-objectref#delegated-access) to read
-for the input `ObjectRef` value.
-
-**Definitions**
-
-* `objectref`: an `ObjectRef` value that represents a Cloud Storage object
-
-**Output**
-
-A `STRUCT` value that contains the following fields:
-
-* `url`: a read URL that you can use to read the Cloud Storage object. If the
-  function can't create the read URL, then this value is `NULL`.
-* `status`: an error message. If the function successfully creates the read
-  URL, then this value is `NULL`.
-
-**Examples**
-
-In the following example, the `m`

@@ -214,11 +214,5 @@ func main() {
 	}
 	defer bqResClient.Close()
 
-	s, err := reportCapacityCommitments(ctx, bqResClient, *projectID, *location)
-	if err != nil {
-		log.Fatalf("printCapacityCommitments: %v", err)
-	}
-	fmt.Println(s)
-
-	s, err
+	s, err := reportCapacityCommitments(ctx, bqResClient, *projectID<
 ```

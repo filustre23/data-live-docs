@@ -277,19 +277,5 @@ hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
 
 ```
 hive> CREATE TABLE stage_employees LIKE corp.employees;
-hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31 22:15:04" and timestamp_identifier<="2019-01-04 07:21:16"
-```
-
-列出 HDFS 資料檔案、將檔案複製到 Cloud Storage，然後載入現有的 BigQuery 資料表，藉此遷移暫存資料表。
-
-#### 沒有漸進式資料欄的分區資料表
-
-將資料擷取至分區資料表時，可能會建立新的分區、將增量資料附加至現有分區，或同時執行這兩項操作。在這種情況下，您可以找出更新的分區，但由於沒有可區分的增量資料欄，因此無法輕易找出新增至這些現有分區的資料。另一個選項是建立及維護 HDFS 快照，但快照會造成 Hive 效能問題，因此通常會停用。
-
-首次遷移資料表時，請執行 `SHOW PARTITIONS` 指令，並將不同分區的資訊儲存在追蹤資料表中。
-
-```
-hive> SHOW PARTITIONS corp.employees
-partition_column=2018-10-01
-partition_column
+hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31
 ```

@@ -163,16 +163,5 @@ In the following query, the wrapped key is presented in the base64 format:
 ```
 DECLARE DLP_KEY_VALUE BYTES;
 
-SET DLP_KEY_VALUE =
-  FROM_BASE64(
-    'CiQA1W20a6Y5elj6xUMn4u4xPwwYVmchVmgKHhCCjSS3yNkMTpsSOQDz5Jg3vAfguw6KaZY0gP/Dh0NnKrcd6ARn9am5WzKppmp/DwW4JGGJTt8jHbNS4EjbtpD/p4SNmw==');
-
-SELECT
-  DLP_DETERMINISTIC_DECRYPT(
-    DLP_KEY_CHAIN(
-      'gcp-kms://projects/myproject/locations/us/keyRings/kms-test/cryptoKeys/test-Kek',
-      DLP_KEY_VALUE),
-    'your_surrogate(36):AWDeSznl9C7+NzTaCgiqiEAZ8Y55fZSuvCQ=',
-    'your_surrogate',
-    'aad') AS
+SET DLP_KEY_VALUE
 ```

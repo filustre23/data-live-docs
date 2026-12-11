@@ -507,32 +507,3 @@ BigQuery view：
 #### 每部影片的匯總廣告收益
 
 YouTube 報表：
-[每部影片的匯總廣告收益](https://developers.google.com/youtube/reporting/v1/reports/system_managed/ads?hl=zh-tw#aggregate-ad-revenue-per-video)
-
-BigQuery 資料表：
-:   p\_content\_owner\_ad\_revenue\_summary\_a1\_suffix
-
-BigQuery view：
-:   content\_owner\_ad\_revenue\_summary\_a1\_suffix
-
-#### 每週影片廣告收益摘要
-
-YouTube 報表：
-[影片廣告收益每週摘要](https://developers.google.com/youtube/reporting/v1/reports/system_managed/ads?hl=zh-tw#weekly-video-ad-revenue-summary)
-
-BigQuery 資料表：
-:   p\_content\_owner\_ad\_revenue\_summary\_weekly\_a1\_suffix
-
-BigQuery view：
-:   content\_owner\_ad\_revenue\_summary\_weekly\_a1\_suffix
-
-#### 每週影片廣告收益
-
-YouTube 報表：
-[每週影片廣告收益](https://developers.google.com/youtube/reporting/v1/reports/system_managed/ads?hl=zh-tw#weekly-video-ad-revenue)
-
-BigQuery 資料表：
-:   p\_content\_owner\_ad\_revenue\_raw\_weekly\_a1\_suffix
-
-BigQuery view：
-:   content\_owner\_ad\_revenue\_raw\_weekly\_a1\_suffix

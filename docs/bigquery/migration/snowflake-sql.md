@@ -91,32 +91,4 @@ Snowflake and BigQuery.
 
 | **Snowflake** | BigQuery |
 | --- | --- |
-| `DROP FUNCTION [IF EXISTS]`  `function_name`  `([arg_data_type, ... ])` | `DROP FUNCTION [IF EXISTS] dataset_name.function_name`   Note: BigQuery does not require using the function's signature (argument data type) for deleting the function. |
-
-BigQuery requires that you specify the `project_name` if the function
-is not located in the current project.
-
-## Additional function commands
-
-This section covers additional UDF commands supported by Snowflake that are not
-directly available in BigQuery.
-
-### `ALTER FUNCTION` syntax
-
-Snowflake supports the following operations using
-[`ALTER FUNCTION`](https://docs.snowflake.net/manuals/sql-reference/sql/alter-function.html)
-syntax.
-
-* Renaming a UDF
-* Converting to (or reverting from) a secure UDF
-* Adding, overwriting, removing a comment for a UDF
-
-As configuring function security and adding function comments is not available
-in BigQuery, `ALTER FUNCTION` syntax is not supported. However,
-the [CREATE FUNCTION](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw#sql-udf-structure)
-statement can be used to create a UDF with the same function definition but a
-different name.
-
-### `DESCRIBE FUNCTION` syntax
-
-Snowflake supp
+| `DROP FUNCTION [IF EXISTS]`  `function_name`  `([arg_data_type, ... ])` | `DROP FUNCTION [IF EXISTS] dataset_name.function_` |

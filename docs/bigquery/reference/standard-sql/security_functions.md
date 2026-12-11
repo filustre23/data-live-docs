@@ -315,16 +315,4 @@ For more information about identities, see
 SELECT SESSION_USER() as user;
 
 /*----------------------+
- | user                 |
- +----------------------+
- | jdoe@example.com     |
- +----------------------*/
 ```
-
-
-
-
-
-Send feedback
-
-Except as otherwise noted, the content of this page is licensed under the

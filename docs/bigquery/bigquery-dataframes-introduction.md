@@ -54,7 +54,7 @@ BigQuery DataFrames 也包含衍生自下列第三方套件的程式碼：
 
 * BigQuery DataFrames 是一組開放原始碼 Python 程式庫，可不需額外付費下載。
 * BigQuery DataFrames 會使用 BigQuery、Cloud Run functions、Agent Platform 和其他Google Cloud 服務，這些服務會產生各自的費用。
-* 在一般使用期間，BigQuery DataFrames 會將臨時資料 (例如中繼結果) 儲存在 BigQuery 資料表中。根據預設，這些資料表會保留七天，系統會向您收取資料儲存費用。系統會在您透過[`bf.options.bigquery.project` 選項](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html)指定的 Google Cloud 專案中，建立`_anonymous_`資料集。
+* 在一般使用情況下，BigQuery DataFrames 會將臨時資料 (例如中繼結果) 儲存在 BigQuery 資料表中。根據預設，這些資料表會保留七天，系統會依據儲存在其中的資料向您收費。系統會在您透過[`bf.options.bigquery.project` 選項](https://dataframes.bigquery.dev/reference/api/bigframes._config.BigQueryOptions.html)指定的 Google Cloud 專案中，建立`_anonymous_`資料集。
 
 ## 用途
 
@@ -119,11 +119,11 @@ BigQuery DataFrames 可用於下列數據分析和機器學習用途：
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-10 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]

@@ -117,11 +117,4 @@ Container for connection properties for delegation of access to GCP resources.
 | --- | --- |
 | `service_account_id` | `string`  Output only. The account ID of the service created for the purpose of this connection.  The service account does not have any permissions associated with it when it is created. After creation, customers delegate permissions to the service account. When the connection is used in the context of an operation in BigQuery, the service account will be used to connect to the desired resources in GCP.  The account ID is in the form of: @gcp-sa-bigquery-cloudresource.iam.gserviceaccount.com |
 
-## CloudSpannerProperties
-
-Connection properties specific to Cloud Spanner.
-
-| Fields | |
-| --- | --- |
-| `database` | `string`  Cloud Spanner database in the form `project/instance/database' |
-| `use_parallelism` | `bool`  If parallelism should be used when reading from Cloud Spanner |
+## Clou

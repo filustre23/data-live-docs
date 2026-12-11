@@ -202,10 +202,5 @@ WITH WashingtonStations AS (
 SELECT washington_stations.name,
   (SELECT COUNT(*)
    FROM `bigquery-public-data.noaa_gsod.gsod2015` AS weather
-   WHERE washington_stations.station_id = weather.stn
-   AND max >= 70) AS warm_days
-FROM WashingtonStations AS washington_stations
-ORDER BY warm_days DESC;
+   WHERE
 ```
-
-This query computes the names of weather stations in Washington

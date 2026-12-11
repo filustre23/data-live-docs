@@ -893,8 +893,5 @@ def update_transfer_config(
         name=transfer_config_name,
         display_name="My New Transfer Config display name",
     )
-    update_mask = field_mask_pb2.FieldMask(paths=["display_name"])
-
-    try:
-        response
+    update_mask =
 ```

@@ -154,8 +154,4 @@ Container for connection properties specific to Azure.
 
 | JSON representation |
 | --- |
-| ``` {   "application": string,   "clientId": string,   "objectId": string,   "customerTenantId": string,   "redirectUri": string,   "federatedApplicationClientId": string,   "identity": string } ``` |
-
-| Fields | |
-| --- | --- |
-| `application` | `string`  Output only. The name of the Azure Active Directory Application. |
+| ``` {   "application": string,   < ``` |

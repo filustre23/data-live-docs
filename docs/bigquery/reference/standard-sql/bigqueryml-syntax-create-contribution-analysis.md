@@ -440,15 +440,5 @@ CREATE (OR REPLACE) MODEL `myproject.mydataset.ca_model`
     CONTRIBUTION_METRIC = 'SUM(house_price)',
     DIMENSION_ID_COLS = ['city', 'floor_space'],
     IS_TEST_COL = 'dataset_type'
-) AS
-SELECT * FROM mydataset.house_sales WHERE state = 'WA';
-```
-
-**Example 2**
-
-The following example creates a contribution analysis model that uses a
-summable ratio metric:
-
-```
-CREATE (OR REPLACE) MODEL `myproject.mydataset
+)
 ```

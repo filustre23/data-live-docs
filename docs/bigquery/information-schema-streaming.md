@@ -211,19 +211,5 @@ LIMIT 10;
 | my-project           | dataset2   | table1                        |   38355294 | 22879180658120 |     38355294 |
 | my-project           | dataset1   | table3                        |  270126906 | 17594235226765 |    270126906 |
 | my-project           | dataset2   | table2                        |   95511309 | 17376036299631 |     95511309 |
-| my-project           | dataset2   | table3                        |   46500443 | 12834920497777 |     46500443 |
-| my-project           | dataset2   | table4                        |   25846270 |  7487917957360 |     25846270 |
-| my-project           | dataset1   | table4                        |   18318404 |  5665113765882 |     18318404 |
-| my-project           | dataset1   | table5                        |   42829431 |  5343969665771 |     42829431 |
-| my-project           | dataset1   | table6                        |    8771021 |  5119004622353 |      8771021 |
-+----------------------+------------+-------------------------------+------------+----------------+--------------+
-```
-
-##### 範例 4：資料表的串流錯誤率
-
-以下範例會計算特定資料表的每日錯誤細目，並依錯誤代碼分類：
-
-```
-SELECT
-  TIMESTAMP_TRUNC(start_timestamp, DAY) as day,
+| my-project           | dataset2   | table3                        |   46500443 | 128
 ```

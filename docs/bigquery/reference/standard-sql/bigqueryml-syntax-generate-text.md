@@ -451,22 +451,4 @@ STRUCT(
 
 * `TABLE`: the name of the BigQuery
   table that contains the prompt data. The text in the column that's named
-  `prompt` is sent to the model. If your table does not have a `prompt`
-  column, use the `QUERY_STATEMENT` argument instead and provide a `SELECT`
-  statement that includes an alias for an existing table column. An error
-  occurs if no `prompt` column is available.
-* `QUERY_STATEMENT`: the GoogleSQL query
-  that generates the prompt data. The query must produce a column named
-  `prompt`.
-
-**Note:** We recommend against using the
-[`LIMIT and OFFSET` clause](/bigquery/docs/reference/standard-sql/query-syntax#limit_and_offset_clause)
-in the prompt query. Using this clause causes the query to process all
-of the input data first and then apply `LIMIT` and `OFFSET`.**Note:** To minimize Agent Platform charges, write query results
-to a table and then reference that table in the `ML.GENERATE_TEXT`
-function. This can help you ensure that you are sending as few rows as
-possible to the model.
-
-* `MAX_OUTPUT_TOKENS`: an `INT64` value that sets
-  the maximum number of tokens that can be generated in the response.
-  A token mi
+  `prompt`

@@ -225,16 +225,4 @@ same length as `addr_bin`, where the first `prefix_length` bits are equal to
 those in `addr_bin` and the remaining bits are 0.
 
 This function throws an error if `LENGTH(addr_bin)` isn't 4 or 16, or if
-`prefix_len` is negative or greater than `LENGTH(addr_bin) * 8`.
-
-**Return Data Type**
-
-BYTES
-
-**Example**
-
-```
-SELECT
-  FORMAT("%T", x) as addr_bin, prefix_length,
-  FORMAT("%T", NET.IP_TRUNC(x, prefix_length)) AS ip_tru
-```
+`prefix_len` is negative or greater than `LENGTH(a`

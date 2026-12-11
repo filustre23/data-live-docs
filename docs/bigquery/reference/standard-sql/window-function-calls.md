@@ -321,21 +321,4 @@ Only aggregate analytic functions can use a window frame clause.
     key value to define a starting or ending range boundary for the
     window frame. In a range-based window frame, there must be exactly one
     expression in the `ORDER BY` clause, and the expression must have a
-    numeric type.**Tip:** If you want to use a range with a date, use `ORDER BY` with the
-  `UNIX_DATE()` function. If you want to use a range with a timestamp,
-  use the `UNIX_SECONDS()`, `UNIX_MILLIS()`, or `UNIX_MICROS()` function.
-* `frame_between`: Creates a window frame with a lower and upper boundary.
-  The first boundary represents the lower boundary. The second boundary
-  represents the upper boundary. Only certain boundary combinations can be
-  used, as show in the preceding syntax.
-
-  + Define the beginning of the window frame with `unbounded_preceding`,
-    `numeric_preceding`, `numeric_following`, or `current_row`.
-    - `unbounded_preceding`: The window frame starts at the beginning of the
-      partition.
-    - `numeric_preceding` or `numeric_following`: The start of the window
-      frame is relative to the
-      current row.
-    - `current_row`: The window frame starts at the current row.
-  + Define the end of the window frame with `numeric_preceding`,
-    `numeric_following`, `current_row`, or `unbounded_following`.
+    numeric type.**Tip:** If you want to use a range with a date, use `ORDER BY</`

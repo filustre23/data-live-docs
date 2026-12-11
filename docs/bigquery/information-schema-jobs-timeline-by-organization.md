@@ -144,11 +144,3 @@ ORDER BY
 #### 範例：各預留項目的運算單元用量
 
 以下範例顯示過去 1 天內，每個預留項目每秒的運算單元用量：
-
-```
-SELECT
-  jobs.period_start,
-  res.reservation_id,
-  SUM(jobs.period_slot_ms) / 1000 AS period_slot_seconds,
-  ANY_VALUE(COALESCE(s.slots_assigned,
-```

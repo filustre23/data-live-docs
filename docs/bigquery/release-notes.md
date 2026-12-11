@@ -27,6 +27,77 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 10, 2026
+
+Feature
+
+Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the
+built-in `GEOGRAPHY` data type
+([Preview](https://cloud.google.com/products#product-launch-stages)).
+
+You can create, insert, query, update, delete, and evolve schemas for Iceberg V3
+tables with `GEOGRAPHY` columns with full read and write interoperability across
+BigQuery and open source engines like Apache Spark. For more
+information, see
+[Use the geography data type in Iceberg V3 tables](/lakehouse/docs/use-iceberg-v3-geography-datatype).
+
+Feature
+
+BigQuery supports reading and writing `GEOGRAPHY` data in
+Apache Iceberg V3 tables managed by the Lakehouse runtime catalog
+([Preview](https://cloud.google.com/products#product-launch-stages)). You can
+use GoogleSQL geography functions, such as `ST_GEOGFROMTEXT`, `ST_DISTANCE`,
+and `ST_DWITHIN`, directly on `GEOGRAPHY` columns in these tables. For more
+information, see
+[Use the geography data type in Iceberg V3 tables](/lakehouse/docs/use-iceberg-v3-geography-datatype).
+
+## December 09, 2026
+
+Feature
+
+You can now use
+[stream-to-table joins in continuous queries](/bigquery/docs/continuous-query-stream-to-table-joins)
+to analyze data from live event streams against slowly changing dimension tables
+without building lookup caches or restarting queries when data changes.
+
+Additionally, you can now use the `UNION ALL` statement in a single continuous
+query to combine multiple
+[`TUMBLE` aggregation outputs](/bigquery/docs/window-aggregations), even when
+the grouping keys or aggregate functions are different.
+
+Both of these features are in [Preview](https://cloud.google.com/products#product-launch-stages).
+
+Feature
+
+[Format-preserving encryption (FPE) functions](/bigquery/docs/reference/standard-sql/fpe_functions)
+are now available in BigQuery. These functions enable you to encrypt and decrypt
+data while preserving its original format, which is particularly useful for
+structured data such as credit card numbers, Social Security numbers (SSNs), and
+customer IDs. For more information, see [FPE concepts](/bigquery/docs/fpe-concepts).
+
+The FPE functions are
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+Feature
+
+[Conditional reservation assignments and assignment
+precedence](/bigquery/docs/reservations-assignments#conditional-assignments)
+are in [Preview](https://cloud.google.com/products#product-launch-stages). You
+can route queries to dedicated or shared reservations by using Common
+Expression Language (CEL) conditions on job labels or job IDs, and use numeric
+precedence to control which assignment applies when multiple rules match.
+
+Feature
+
+You can pass `BYTES` values to the
+[`BIT_AND`](/bigquery/docs/reference/standard-sql/aggregate_functions#bit_and),
+[`BIT_OR`](/bigquery/docs/reference/standard-sql/aggregate_functions#bit_or), and
+[`BIT_XOR`](/bigquery/docs/reference/standard-sql/aggregate_functions#bit_xor)
+bitwise aggregate functions. This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
 ## December 07, 2026
 
 Security
@@ -5083,38 +5154,4 @@ Libraries
 * Adds dataset\_view parameter to get\_dataset method ([#2198](https://github.com/googleapis/python-bigquery/issues/2198)) ([28a5750](https://github.com/googleapis/python-bigquery/commit/28a5750d455f0381548df6f9b1f7661823837d81))
 * Adds date\_format to load job and external config ([#2231](https://github.com/googleapis/python-bigquery/issues/2231)) ([7d31828](https://github.com/googleapis/python-bigquery/commit/7d3182802deccfceb0646b87fc8d12275d0a569b))
 * Adds datetime\_format as an option ([#2236](https://github.com/googleapis/python-bigquery/issues/2236)) ([54d3dc6](https://github.com/googleapis/python-bigquery/commit/54d3dc66244d50a031e3c80d43d372d2743ecbc3))
-* Adds source\_column\_match and associated tests ([#2227](https://github.com/googleapis/python-bigquery/issues/2227)) ([6d5d236](https://github.com/googleapis/python-bigquery/commit/6d5d23685cd457d85955356705c1101e9ec3cdcd))
-* Adds time\_format and timestamp\_format and associated tests ([#2238](https://github.com/googleapis/python-bigquery/issues/2238)) ([371ad29](https://github.com/googleapis/python-bigquery/commit/371ad292df537278767dba71d81822ed57dd8e7d))
-* Adds time\_zone to external config and load job ([#2229](https://github.com/googleapis/python-bigquery/issues/2229)) ([b2300d0](https://github.com/googleapis/python-bigquery/commit/b2300d032843512b7e4a5703377632fe60ef3f8d))
-
-##### Bug Fixes
-
-* Adds magics.context.project to eliminate issues with unit tests … ([#2228](https://github.com/googleapis/python-bigquery/issues/2228)) ([27ff3a8](https://github.com/googleapis/python-bigquery/commit/27ff3a89a5f97305fa3ff673aa9183baa7df200f))
-* Fix rows returned when both start\_index and page\_size are provided ([#2181](https://github.com/googleapis/python-bigquery/issues/2181)) ([45643a2](https://github.com/googleapis/python-bigquery/commit/45643a2e20ce5d503118522dd195aeca00dec3bc))
-* Make AccessEntry equality consistent with from\_api\_repr ([#2218](https://github.com/googleapis/python-bigquery/issues/2218)) ([4941de4](https://github.com/googleapis/python-bigquery/commit/4941de441cb32cabeb55ec0320f305fb62551155))
-* Update type hints for various BigQuery files ([#2206](https://github.com/googleapis/python-bigquery/issues/2206)) ([b863291](https://github.com/googleapis/python-bigquery/commit/b86329188ba35e61871db82ae1d95d2a576eed1b))
-
-##### Documentation
-
-* Improve clarity of "Output Only" fields in Dataset class ([#2201](https://github.com/googleapis/python-bigquery/issues/2201)) ([bd5aba8](https://github.com/googleapis/python-bigquery/commit/bd5aba8ba40c2f35fb672a68eed11d6baedb304f))
-
-Feature
-
-You can now use the [`DISTINCT` pipe operator](/bigquery/docs/reference/standard-sql/pipe-syntax#distinct_pipe_operator) to select distinct rows from a table in your pipe syntax queries. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
-
-## July 17, 2025
-
-Feature
-
-You can now use the [`WITH` pipe operator](/bigquery/docs/reference/standard-sql/pipe-syntax#with_pipe_operator) to define common table expressions in your pipe syntax queries. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
-
-Feature
-
-You can now use [named windows](/bigquery/docs/reference/standard-sql/pipe-syntax#select_pipe_operator) in your pipe syntax queries. This feature is [generally available](https://cloud.google.com/products#product-launch-stages) (GA).
-
-## July 16, 2025
-
-Feature
-
-You can now create [BigQuery ML models by using the
-Google Cloud console user interface](/bigquery/docs/create-machine-learning-model-console). This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
+* Adds source\_col

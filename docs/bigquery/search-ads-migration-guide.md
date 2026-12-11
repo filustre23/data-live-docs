@@ -118,12 +118,3 @@ ORDER BY
 ```
 
 對應至與新版 Search Ads 360 Reporting API 相容的格式後，相同的查詢會轉換為下列格式：
-
-```
-SELECT
-  c.customer_id,
-  c.campaign_name,
-  C.campaign_status,
-  SUM(cs.metrics_impressions) AS Impressions,
-  SUM(cs.metrics_clicks) AS Clicks
-```

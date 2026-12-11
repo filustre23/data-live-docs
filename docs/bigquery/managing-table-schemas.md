@@ -1025,5 +1025,5 @@ func createTableAndWidenQuery(projectID, datasetID, tableID string) error {
 	original := &bigquery.TableMetadata{
 		Schema: sampleSchema,
 	}
-	tableRef := client.Dataset(datasetID).
+	tableRef :=
 ```

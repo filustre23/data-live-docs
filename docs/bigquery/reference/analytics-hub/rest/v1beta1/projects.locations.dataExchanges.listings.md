@@ -144,8 +144,4 @@ Restricted export config, used to configure restricted export on linked dataset.
 | `delete` | Deletes a listing. |
 | `get` | Gets the details of a listing. |
 | `getIamPolicy` | Gets the IAM policy. |
-| `list` | Lists all listings in a given project and location. |
-| `patch` | Updates an existing listing. |
-| `setIamPolicy` | Sets the IAM policy. |
-| `subscribe` | Subscribes to a listing. |
-| `testIamPermissions` | Returns the permissions that a caller has. |
+|  |

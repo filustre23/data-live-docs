@@ -501,26 +501,3 @@ For more information about the training objectives and hyperparameters
 supported for k-means models, see
 [`KMEANS`](/bigquery/docs/hp-tuning-overview#kmeans).
 To try a tutorial that walks you through hyperparameter tuning, see
-[Improve model performance with hyperparameter tuning](/bigquery/docs/hyperparameter-tuning-tutorial).
-
-## Locations
-
-For information about supported locations, see
-[Locations for non-remote models](/bigquery/docs/locations#locations-for-non-remote-models).
-
-## `CREATE MODEL` examples
-
-The following examples create models named `mymodel` in `mydataset` in your
-default project.
-
-### Train a k-means model
-
-This example creates a k-means model with four clusters using the default
-`distance_type` value of `euclidean_distance`.
-
-```
-CREATE MODEL
-  `mydataset.mymodel`
-OPTIONS
-  ( MODEL_TYPE=
-```

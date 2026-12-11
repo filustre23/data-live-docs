@@ -167,12 +167,4 @@ location ID.
 ```
 SELECT
   S_location_id,
-  AGG(L_total_population) AS true_total_population,
-  SUM(L_population) AS overcounted_population
-FROM GRAPH_EXPAND('mydataset.StoreGraph')
-GROUP BY S_location_id;
-
-/*---------------+-----------------------+------------------------+
- | S_location_id | true_total_population | overcounted_population |
- +---------------+-----------------------+----------------------
 ```

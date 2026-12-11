@@ -179,7 +179,5 @@ SELECT
   SUM(active_logical_bytes) / power(1024, 3) AS active_logical_gib,
   SUM(long_term_logical_bytes) / power(1024, 3) AS long_term_logical_gib,
   -- Physical
-  SUM(total_physical_bytes) / power(1024, 3) AS total_physical_gib,
-  SUM(active_physical_bytes) / power(1024, 3) AS active_physical_gib,
-  SUM(active_physical_bytes - time_travel_physical_bytes)
+  SUM(total_physical_bytes) / power(
 ```

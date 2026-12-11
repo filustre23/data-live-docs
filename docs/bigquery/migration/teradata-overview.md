@@ -224,14 +224,5 @@ BigQuery Data Transfer Service 支持两种提取方法，使用这两种方法�
             {
               "name": "O_TOTALPRICE",
               "originalName": "O_TOTALPRICE",
-              "type": "NUMERIC",
-              "originalType": "decimal",
-              "usageType": [
-                "DEFAULT"
-              ],
-              "isRequired": true,
-              "originalColumnLength": 8
-            },
-            {
-              "name": "O_ORDERDATE",
+              "type":
 ```

@@ -342,24 +342,5 @@ arrays:
 
   /*--------------+
    | numbers      |
-   +--------------+
-   | [1, NULL, 3] |
-   +--------------*/
+   +-----
   ```
-
-  But this raises an error:
-
-  ```
-  -- error
-  SELECT [1, NULL, 3] as numbers;
-  ```
-
-### Declare an array type
-
-```
-ARRAY<T>
-```
-
-Array types are declared using the angle brackets (`<` and `>`). The type
-of the elements of an array can be arbitrarily complex with the exception that
-an array

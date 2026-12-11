@@ -135,14 +135,4 @@ SELECT * FROM myProject.myDataset.INFORMATION_SCHEMA.TABLES;
 
 ## 限制
 
-* BigQuery `INFORMATION_SCHEMA` 查詢必須採用 GoogleSQL 語法。`INFORMATION_SCHEMA` 並不支援舊版 SQL。
-* `INFORMATION_SCHEMA` 查詢結果不會快取。
-* `INFORMATION_SCHEMA` 檢視表無法用於 DDL 陳述式。
-* `INFORMATION_SCHEMA` 檢視表不含[隱藏資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw#hidden_datasets)的相關資訊。
-* `INFORMATION_SCHEMA` 查詢若包含區域限定詞，可能會納入[時光旅行期間內已刪除資料集](https://docs.cloud.google.com/bigquery/docs/restore-deleted-datasets?hl=zh-tw)中該區域資源的中繼資料。
-* 從 `INFORMATION_SCHEMA` 檢視表列出資源時，系統只會在上層檢查權限，不會在個別資料列層級檢查。因此，任何使用標記有條件指定個別資料列的[拒絕政策](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#deny_access_to_a_resource)都會遭到忽略。
-
-## 後續步驟
-
-* [取得資料表資訊](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#get_table_information_using_information_schema)。
-* [查看 Iceberg 代管資料表中繼資料](https://docs.cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery?hl=zh-tw#view-iceberg-table-metadata-snapshot)。
+* BigQuery `INFORMATION_SCHEMA` 查詢必須採用 GoogleSQL 語法。`INFORMATION_SCHEMA</`

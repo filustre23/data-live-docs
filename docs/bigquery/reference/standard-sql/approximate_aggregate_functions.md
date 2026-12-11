@@ -244,21 +244,4 @@ FROM UNNEST([NULL, "pear", "pear", "pear", "apple", NULL]) as x;
  +------------------------*/
 ```
 
-## `APPROX_TOP_SUM`
-
-```
-APPROX_TOP_SUM(expression, weight, number)
-```
-
-**Description**
-
-Returns the approximate top elements of `expression`, ordered by the sum of the
-`weight` values provided for each unique value of `expression`. The `number`
-parameter specifies the number of elements returned.
-
-If the `weight` input is negative or `NaN`, this function returns an error.
-
-The elements are returned as an array of `STRUCT`s.
-Each `STRUCT` contains two fields: `value` and `sum`.
-The `value` field contains the value of the input expression. The `sum` field is
-the same type as `weight`
+##

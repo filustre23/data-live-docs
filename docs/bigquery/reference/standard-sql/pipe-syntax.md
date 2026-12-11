@@ -266,13 +266,5 @@ FROM (SELECT 'apples' AS item, 2 AS sales)
 ```
 -- Window function with a named window
 FROM Produce
-|> SELECT item, sales, category, SUM(sales) OVER item_window AS category_total
-   WINDOW item_window AS (PARTITION BY category);
-
-/*---------+-------+-----------+----------------+
- | item    | sales | category  | category_total |
- +---------+-------+-----------+----------------+
- | apples  | 2     | fruit     | 14             |
- | apples  | 7     | fruit     | 14             |
- | bananas | 5     | fruit     | 14             |
+|> SELECT item, sales, category,
 ```

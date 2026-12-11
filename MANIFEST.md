@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-10T08:04+00:00_
+_Generated 2026-12-11T03:45+00:00_
 
-**9 sources, 5074 topics total**
+**9 sources, 5078 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1107 topics_
+_1111 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -965,6 +965,10 @@ _1107 topics_
 - `anthropic-sdk/manage-claude/opentelemetry/sdk`
 - `anthropic-sdk/manage-claude/organization-webhooks`
 - `anthropic-sdk/manage-claude/plugins-api`
+- `anthropic-sdk/manage-claude/project-tags`
+- `anthropic-sdk/manage-claude/project-tags/project-ids`
+- `anthropic-sdk/manage-claude/project-tags/rules-and-limits`
+- `anthropic-sdk/manage-claude/project-tags/troubleshooting`
 - `anthropic-sdk/manage-claude/rate-limits-api`
 - `anthropic-sdk/manage-claude/spend-limits-api`
 - `anthropic-sdk/manage-claude/usage-cost-analytics-api`

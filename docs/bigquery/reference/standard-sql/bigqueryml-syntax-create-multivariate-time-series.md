@@ -486,34 +486,5 @@ HOLIDAY_REGION = 'GLOBAL'
 Use an array of string values to identify multiple regions. For example:
 
 ```
-HOLIDAY_REGION = ['US', 'GB']
+HOLIDAY_REGION
 ```
-
-This option accepts the following values:
-
-**Global**
-
-* `GLOBAL`
-
-**Continental regions**
-
-* `NA`: North America
-* `JAPAC`: Japan and Asia Pacific
-* `EMEA`: Europe, the Middle East and Africa
-* `LAC`: Latin America and the Caribbean
-
-**Countries**
-
-* `AE`: United Arab Emirates
-* `AR`: Argentina
-* `AT`: Austria
-* `AU`: Australia
-* `BE`: Belgium
-* `BR`: Brazil
-* `CA`: Canada
-* `CH`: Switzerland
-* `CL`: Chile
-* `CN`: China
-* `CO`: Colombia
-* `CZ`: Czechia
-* `DE`: Germa
