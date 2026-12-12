@@ -260,7 +260,6 @@ Mirrored from <https://docs.getdbt.com/docs/>. Do not edit by hand — regenerat
 - docs/dbt-versions/upgrade-dbt-platform-version
 - docs/dbt/about-dbt-install
 - docs/dbt/adbc
-- docs/dbt/dbt-availability
 - docs/dbt/dbt-readiness
 - docs/dbt/dbt-releases
 - docs/dbt/get-started-dbt
@@ -930,6 +929,7 @@ Mirrored from <https://docs.getdbt.com/docs/>. Do not edit by hand — regenerat
 - reference/global-configs/behavior-flags/skip_nodes_if_on_run_start_fails
 - reference/global-configs/behavior-flags/source_freshness_run_project_hooks
 - reference/global-configs/behavior-flags/state_modified_compare_more_unrendered_values
+- reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite
 - reference/global-configs/behavior-flags/validate_macro_args
 - reference/global-configs/bigquery-changes
 - reference/global-configs/cache

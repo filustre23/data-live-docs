@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-11T19:07+00:00_
+_Generated 2026-12-12T15:01+00:00_
 
-**9 sources, 5089 topics total**
+**9 sources, 5102 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1122 topics_
+_1126 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -1024,6 +1024,10 @@ _1122 topics_
 - `anthropic-sdk/managed-agents/events-and-streaming`
 - `anthropic-sdk/managed-agents/files`
 - `anthropic-sdk/managed-agents/github`
+- `anthropic-sdk/managed-agents/limited-sandbox-api-calls`
+- `anthropic-sdk/managed-agents/limited-sandbox-api-calls/migration`
+- `anthropic-sdk/managed-agents/limited-sandbox-api-calls/rejected-calls`
+- `anthropic-sdk/managed-agents/limited-sandbox-api-calls/troubleshooting`
 - `anthropic-sdk/managed-agents/mcp-connector`
 - `anthropic-sdk/managed-agents/memory`
 - `anthropic-sdk/managed-agents/migration`
@@ -2649,7 +2653,7 @@ _1497 topics_
 
 Upstream: <https://code.claude.com/docs/en/>
 
-_222 topics_
+_227 topics_
 
 - `claude-code/accessibility`
 - `claude-code/admin-setup`
@@ -2752,6 +2756,7 @@ _222 topics_
 - `claude-code/devcontainer`
 - `claude-code/env-vars`
 - `claude-code/errors`
+- `claude-code/eval-builder`
 - `claude-code/fast-mode`
 - `claude-code/feature-availability`
 - `claude-code/features-overview`
@@ -2834,7 +2839,11 @@ _222 topics_
 - `claude-code/quickstart`
 - `claude-code/remote-control`
 - `claude-code/routines`
+- `claude-code/sandbox-admin-config`
 - `claude-code/sandbox-environments`
+- `claude-code/sandbox-reference`
+- `claude-code/sandbox-setup`
+- `claude-code/sandbox-troubleshooting`
 - `claude-code/sandboxing`
 - `claude-code/scheduled-tasks`
 - `claude-code/security`
@@ -3136,7 +3145,6 @@ _1187 topics_
 - `dbt-core/docs/dbt-versions/upgrade-dbt-platform-version`
 - `dbt-core/docs/dbt/about-dbt-install`
 - `dbt-core/docs/dbt/adbc`
-- `dbt-core/docs/dbt/dbt-availability`
 - `dbt-core/docs/dbt/dbt-readiness`
 - `dbt-core/docs/dbt/dbt-releases`
 - `dbt-core/docs/dbt/get-started-dbt`
@@ -3806,6 +3814,7 @@ _1187 topics_
 - `dbt-core/reference/global-configs/behavior-flags/skip_nodes_if_on_run_start_fails`
 - `dbt-core/reference/global-configs/behavior-flags/source_freshness_run_project_hooks`
 - `dbt-core/reference/global-configs/behavior-flags/state_modified_compare_more_unrendered_values`
+- `dbt-core/reference/global-configs/behavior-flags/use_v2_empty_sql_rewrite`
 - `dbt-core/reference/global-configs/behavior-flags/validate_macro_args`
 - `dbt-core/reference/global-configs/bigquery-changes`
 - `dbt-core/reference/global-configs/cache`
@@ -4238,7 +4247,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_410 topics_
+_414 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4631,6 +4640,10 @@ _410 topics_
 - `hex/tutorials/develop-notebooks/project-execution-guide`
 - `hex/tutorials/develop-notebooks/sql-query-caching`
 - `hex/tutorials/quickstart`
+- `hex/tutorials/quickstart-4-0`
+- `hex/tutorials/quickstart-4-0/admin-101-4-0`
+- `hex/tutorials/quickstart-4-0/hex-advanced-4-0`
+- `hex/tutorials/quickstart-4-0/hex-basics-4-0`
 - `hex/tutorials/quickstart/admin-101`
 - `hex/tutorials/quickstart/hex-advanced`
 - `hex/tutorials/quickstart/hex-basics`
