@@ -479,4 +479,4 @@ default range is `(0, 10.0]`, and the scale type is `LOG`.
 
 **Syntax**
 
-`MAX_ITERATIONS = int64_value`
+`MAX_ITERA`

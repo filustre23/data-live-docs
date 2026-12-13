@@ -23,7 +23,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 * 在 BigQuery sharing (舊稱 Analytics Hub) 中，尋找公開的 Google Earth Engine 資料。
 * 使用 [`ST_REGIONSTATS` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/geography_functions?hl=zh-tw#st_regionstats)計算各國家/地區在某個時間點的平均溫度。
-* 在 [BigQuery Geo Viz](https://docs.cloud.google.com/bigquery/docs/geospatial-visualize?hl=zh-tw) 中以圖表呈現結果，這項網頁工具可使用 Google Maps API，在 BigQuery 中以圖表呈現地理空間資料。
+* 在 [BigQuery Geo Viz](https://docs.cloud.google.com/bigquery/docs/geospatial-visualize?hl=zh-tw) 中以圖表呈現結果。這項網頁工具可使用 Google Maps API，以圖表呈現 BigQuery 中的地理空間資料。
 
 ## 費用
 
@@ -107,9 +107,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 如要取得執行本教學課程工作所需的權限，請要求管理員在專案中授予您下列 IAM 角色：
 
-* [Earth Engine 資源檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/earthengine?hl=zh-tw#earthengine.viewer)  (`roles/earthengine.viewer`)
-* [服務使用情形消費者](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage?hl=zh-tw#serviceusage.serviceUsageConsumer)  (`roles/serviceusage.serviceUsageConsumer`)
-* [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor)  (`roles/bigquery.dataEditor`)
+* [Earth Engine 資源檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/earthengine?hl=zh-tw#earthengine.viewer) (`roles/earthengine.viewer`)
+* [服務使用情形消費者](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage?hl=zh-tw#serviceusage.serviceUsageConsumer) (`roles/serviceusage.serviceUsageConsumer`)
+* [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -131,10 +131,10 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 1. 前往「Sharing (Analytics Hub)」頁面。
 
-   [前往「Sharing (Analytics Hub)」](https://console.cloud.google.com/bigquery/analytics-hub?hl=zh-tw)
+   [前往「Sharing (Analytics Hub)」(共用 (Analytics Hub))](https://console.cloud.google.com/bigquery/analytics-hub?hl=zh-tw)
 2. 按一下「search 搜尋產品資訊」。
-3. 在「Search for listings」(搜尋產品) 欄位中輸入 `"ERA5-Land Daily Aggregated"`。
-4. 按一下結果。詳細資料窗格隨即開啟，顯示 ERA5-Land 氣候再分析資料集的相關資訊，包括說明、波段資訊連結、可用性、像素大小和使用條款。
+3. 在「Search for listings」(搜尋產品) 欄位中，輸入 `"ERA5-Land Daily Aggregated"`。
+4. 按一下結果。詳細資料窗格隨即開啟，顯示 ERA5-Land 氣候重新分析資料集的相關資訊，包括說明、波段資訊連結、可用性、像素大小和使用條款。
 5. 點選「訂閱」。
 6. 選用：更新「Project」(專案)。
 7. 將「連結的資料集名稱」更新為 `era5_climate_tutorial`。
@@ -192,7 +192,7 @@ ORDER BY
 1. 在「查詢結果」窗格中，點選「圖表」分頁標籤。
 2. 在「資料欄」部分，選取「`mean_temperature`」。
 
-   世界地圖隨即顯示，並根據各國的平均溫度，以顏色漸層呈現。
+   世界地圖隨即顯示，並依各國平均氣溫以顏色漸層標示。
 
 ## 在 Geo Viz 中將查詢結果視覺化
 
@@ -208,8 +208,8 @@ ORDER BY
 
    [開啟 Geo Viz](https://bigquerygeoviz.appspot.com/?hl=zh-tw)
 
-   **或者，在「Query results」(查詢結果) 窗格中，依序點選
-   **「Open in」(開啟方式) >「GeoViz」**。**
+   或者，在**「Query results」(查詢結果)** 窗格中，依序點選
+   **「Open in」(開啟方式) >「GeoViz」**。
 2. 在步驟一「查詢」中，點選「授權」。
 3. 在「Choose an account」(選擇帳戶) 對話方塊中，按一下您的 Google 帳戶。
 4. 在存取對話方塊中，按一下 [Allow] (允許) 以取得您 BigQuery 資料的 Geo Viz 存取權。
@@ -294,11 +294,11 @@ ORDER BY
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

@@ -237,4 +237,4 @@ GoogleSQL supports [casting](#cast) to `DATETIME`. The
 
 **Format clause**
 
-When an expression of o
+When an expression

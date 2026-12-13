@@ -402,4 +402,4 @@ The following audit logs are associated with methods belonging to
 ### `google.iam.v1.IAMPolicy`
 
 The following audit logs are associated with methods belonging to
-`google.iam.v1`
+`google.iam.v1.IAMPolicy`.

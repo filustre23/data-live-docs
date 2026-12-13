@@ -53,9 +53,9 @@ BigQuery 可讓您對儲存在 [Cloud Storage BigLake 資料表](https://docs.cl
 
 ### Apache Spark
 
-以下範例使用 [Managed Service for Apache Spark](https://docs.cloud.google.com/dataproc?hl=zh-tw)，但也適用於任何使用 [Spark-BigQuery 連接器](https://docs.cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example?hl=zh-tw)的 Spark 部署作業。
+下列範例使用 [Managed Service for Apache Spark](https://docs.cloud.google.com/dataproc?hl=zh-tw)，但也適用於任何使用 [Spark-BigQuery 連接器](https://docs.cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example?hl=zh-tw)的 Spark 部署作業。
 
-在這個範例中，您會在[建立叢集](https://docs.cloud.google.com/dataproc/docs/guides/create-cluster?hl=zh-tw)時，提供 Spark-BigQuery 連接器做為初始化動作。這項操作可讓您使用 Zeppelin 筆記本，並執行資料分析師使用者歷程。
+在本範例中，您會在[建立叢集](https://docs.cloud.google.com/dataproc/docs/guides/create-cluster?hl=zh-tw)時，提供 Spark-BigQuery 連接器做為初始化動作。這項操作可讓您使用 Zeppelin 筆記本，並執行資料分析師使用者歷程。
 
 如要查看 Spark-BigQuery 連接器版本，請前往 GitHub 的 [GoogleCloudDataproc/spark-bigquery-connector 存放區](https://github.com/GoogleCloudDataproc/spark-bigquery-connector/releases)。
 
@@ -73,10 +73,10 @@ gcloud dataproc clusters create biglake-demo-cluster \
 
 ### Apache Hive
 
-下列範例使用 [Managed Service for Apache Spark](https://docs.cloud.google.com/dataproc?hl=zh-tw)，但也適用於任何使用 [Hive-BigQuery 連接器](https://github.com/GoogleCloudDataproc/hive-bigquery-connector)的 Hive 部署作業。
+下列範例使用 [Managed Service for Apache Spark](https://docs.cloud.google.com/dataproc?hl=zh-tw)，但也適用於任何使用 [Hive-BigQuery 連接器](https://github.com/GoogleCloudDataproc/hive-bigquery-connector)的 Hive 部署。
 
-[在本範例中，您會在
-建立叢集](https://docs.cloud.google.com/dataproc/docs/guides/create-cluster?hl=zh-tw)時，提供 Hive-BigQuery 連接器做為初始化動作。
+在本範例中，您會在[建立叢集](https://docs.cloud.google.com/dataproc/docs/guides/create-cluster?hl=zh-tw)時，提供 Hive-BigQuery 連接器做為初始化
+動作。
 
 如要查看 Hive-BigQuery 連接器版本，請前往 GitHub 的 [GoogleCloudDataproc/hive-bigquery-connector 存放區](https://github.com/GoogleCloudDataproc/hive-bigquery-connector/releases)。
 
@@ -96,7 +96,7 @@ gcloud dataproc clusters create biglake-hive-demo-cluster \
 
 如要從 [Dataflow](https://docs.cloud.google.com/dataflow?hl=zh-tw) 讀取 BigLake 資料表，請在 `DIRECT_READ` 模式下使用 Dataflow 連接器，以便使用 BigQuery Storage API。也支援從查詢字串讀取。請參閱 Apache Beam 說明文件中的 [BigQuery I/O](https://beam.apache.org/documentation/io/built-in/google-bigquery/)。
 
-**注意：** Dataflow 不支援預設的 `EXPORT` 模式。
+**注意：**不支援 Dataflow 的預設 `EXPORT` 模式。
 
 ## 查詢臨時 BigLake 資料表
 
@@ -108,9 +108,9 @@ gcloud dataproc clusters create biglake-hive-demo-cluster \
 * 內嵌結構定義
 * [JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)
 
-系統會使用資料表定義檔案或提供的結構定義，建立臨時外部資料表，並對該資料表執行查詢。
+系統會使用資料表定義檔或提供的結構定義建立臨時外部資料表，並針對臨時外部資料表執行查詢。
 
-使用臨時外部資料表時，並不會在某個 BigQuery 資料集中建立資料表。由於資料表並非永久儲存在資料集中，因此無法與他人共用。
+使用臨時外部資料表時，並不會在某個 BigQuery 資料集中建立資料表。由於資料表不會永久儲存在資料集中，因此無法與他人共用。
 
 您可以使用 bq 指令列工具、API 或用戶端程式庫，建立及查詢連結至外部資料來源的臨時資料表。
 
@@ -167,7 +167,7 @@ bq --location=LOCATION query \
 
   您可以提供多個路徑，為 `uris` 選項指定多個 bucket。
 
-  以下範例顯示有效的 `uris` 值：
+  以下是有效的 `uris` 值範例：
 
   + `gs://bucket/path1/myfile.csv`
   + `gs://bucket/path1/*.parquet`
@@ -177,7 +177,8 @@ bq --location=LOCATION query \
 
   如要進一步瞭解如何在 BigQuery 中使用 Cloud Storage URI，請參閱「[Cloud Storage 資源路徑](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage?hl=zh-tw#google-cloud-storage-uri)」。
 * `PROJECT_ID`：連線所在的專案。
-* `REGION`：連線所在的區域，例如 `us`。
+* `REGION`：
+  連線所在的區域，例如 `us`
 * `CONNECTION_ID`：連線名稱，例如 `myconnection`。
 * `QUERY`：您要提交至臨時資料表的查詢。
 
@@ -212,7 +213,7 @@ bq --location=LOCATION query \
 
   您可以提供多個路徑，為 `uris` 選項指定多個 bucket。
 
-  以下範例顯示有效的 `uris` 值：
+  以下是有效的 `uris` 值範例：
 
   + `gs://bucket/path1/myfile.csv`
   + `gs://bucket/path1/*.parquet`
@@ -222,7 +223,8 @@ bq --location=LOCATION query \
 
   如要進一步瞭解如何在 BigQuery 中使用 Cloud Storage URI，請參閱「[Cloud Storage 資源路徑](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage?hl=zh-tw#google-cloud-storage-uri)」。
 * `PROJECT_ID`：連線所在的專案。
-* `REGION`：連線所在的區域，例如 `us`。
+* `REGION`：
+  連線所在的區域，例如 `us`
 * `CONNECTION_ID`：連線名稱，例如 `myconnection`。
 * `QUERY`：您要提交至臨時資料表的查詢。
 
@@ -262,11 +264,11 @@ bq --location=LOCATION query \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

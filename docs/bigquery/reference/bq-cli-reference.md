@@ -272,4 +272,4 @@ gcloud config unset auth/impersonate_service_account
 :   指定[憑證授權單位服務](https://docs.cloud.google.com/certificate-authority-service?hl=zh-tw) (CA) 檔案的位置。
 
 **`--dataset_id=DATASET_ID`**
-:   指定要與指令搭配使用的預設資料集。如果不適用的話，系統會忽略這個標記。您可以使用 `PROJECT:DATASET` 或 `DATASET` 格式指定 `DATASET_ID` 引數。如果缺少 `PROJECT` 部分，則會使用預設專案。您可
+:   指定要與指令搭配使用的預設資料集。如果不適用的話，系統會忽略這個標記。您可以使用 `PROJECT:DATASET` 或 `DATASET` 格式指定 `DATASET_ID` 引數。如果缺少 `PROJECT` 部分，則會使用預設專案。

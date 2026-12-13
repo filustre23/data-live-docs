@@ -217,5 +217,5 @@ int main(int argc, char* argv[]) try {
   namespace bigquery_storage = ::google::cloud::bigquery_storage_v1;
   constexpr int kMaxReadStreams = 1;
   // Create the ReadSession.
-  auto client = bigquery_storage::BigQ
+  auto client = bigquery_storage::
 ```

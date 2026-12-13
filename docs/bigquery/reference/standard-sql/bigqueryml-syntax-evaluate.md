@@ -439,4 +439,4 @@ ML.EVALUATE(
 * `TOP_P`: a `FLOAT64` value in the range `[0.0,1.0]`
   that changes how the model selects tokens for output. Tokens are selected
   from the most to least probable until the sum of their probabilities
-  equals the `TOP`
+  equals the <

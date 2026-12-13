@@ -24,8 +24,8 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 ServiceNow 資料移轉作業有下列限制：
 
 * ServiceNow 連接器僅支援 [ServiceNow 資料表 API](https://www.servicenow.com/docs/bundle/zurich-api-reference/page/integrate/inbound-rest/concept/c_TableAPI.html)。
-* 不建議在同一個 ServiceNow 執行個體上同時執行多項資料移轉作業。這可能會因 ServiceNow 執行個體負載過重，導致延遲或失敗。
-  + 建議您錯開轉移作業的開始時間，以免轉移作業重疊。
+* 不建議在同一個 ServiceNow 執行個體上同時執行多項資料移轉作業。這可能會因 ServiceNow 執行個體負載而導致延遲或失敗。
+  + 建議您錯開移轉作業的開始時間，以免移轉作業重疊。
 * 為提升資料移轉效能，建議您將每次資料移轉的資產數量限制在 20 項。
 * 週期性資料移轉作業之間的最短間隔時間為 15 分鐘。週期性移轉作業的預設間隔為 24 小時。
 * 單一移轉設定在特定時間只能支援一項資料移轉作業。如果第二項資料移轉作業排定在第一項移轉作業完成前執行，則只有第一項資料移轉作業會完成，而與第一項移轉作業重疊的其他資料移轉作業則會略過。
@@ -38,7 +38,7 @@ ServiceNow 資料移轉作業有下列限制：
 ServiceNow 增量移轉作業有下列限制：
 
 * 最多只能選擇 `DATETIME` 個資料欄做為浮水印欄。
-* 只有具備有效浮水印資料欄的資產，才支援增量擷取。
+* 只有具備有效浮水印資料欄的資產，才支援漸進式擷取。
 * 基準欄中的值必須單調遞增。
 * 增量移轉作業無法同步處理來源資料表中的刪除作業。
 * 單一移轉設定只能支援增量或完整擷取。
@@ -46,7 +46,7 @@ ServiceNow 增量移轉作業有下列限制：
 * 首次執行增量擷取後，您就無法變更移轉設定中的寫入模式。
 * 首次執行增量擷取後，就無法變更基準欄或主鍵。
 * 目的地 BigQuery 資料表會使用提供的主鍵進行分群，並受[分群資料表限制](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw#limitations)規範。
-* 首次將現有移轉設定更新為遞增擷取模式時，更新後的第一次資料移轉會從資料來源移轉所有可用資料。後續的任何增量資料移轉作業，都只會從資料來源移轉新的和更新的資料列。
+* 首次將現有移轉設定更新為遞增擷取模式時，更新後的第一次資料移轉會從資料來源移轉所有可用資料。後續的任何增量資料移轉作業，都只會移轉資料來源中新增和更新的資料列。
 
 ## 資料擷取選項
 
@@ -62,7 +62,7 @@ ServiceNow 增量移轉作業有下列限制：
 
 #### 更新插入寫入模式
 
-upsert 寫入模式會檢查主鍵，然後更新目的地資料表中的資料列，或插入新的資料列。您可以指定主鍵，讓 ServiceNow 連接器判斷需要進行哪些變更，確保目的地資料表與來源資料表保持同步。如果資料移轉期間，目的地 BigQuery 資料表中有指定的主鍵，ServiceNow 連接器就會使用來源資料表的新資料更新該資料列。如果資料移轉期間沒有主鍵，ServiceNow 連接器會插入新資料列。
+upsert 寫入模式會檢查主鍵，然後更新目的地資料表中的資料列，或插入新的資料列。您可以指定主鍵，讓 ServiceNow 連接器判斷需要進行哪些變更，確保目的地資料表與來源資料表保持最新。如果資料移轉期間，指定的主鍵存在於目的地 BigQuery 資料表中，ServiceNow 連接器會使用來源資料表的新資料更新該資料列。如果資料移轉期間沒有主鍵，ServiceNow 連接器會插入新資料列。
 
 選取 upsert 模式時，必須選取浮水印欄和主鍵：
 
@@ -72,7 +72,7 @@ upsert 寫入模式會檢查主鍵，然後更新目的地資料表中的資料�
 
 * 主鍵可以是資料表中的一或多個資料欄，ServiceNow 連接器會根據主鍵判斷是否需要插入或更新資料列。
 
-  選取包含非空值的資料欄，這些值在資料表的所有資料列中都是不重複的。建議您使用包含系統產生 ID、不重複參考代碼 (例如自動遞增 ID) 或不可變更的時間序列 ID 的資料欄。
+  選取包含非空值的資料欄，這些值在資料表的所有資料列中都是不重複的。建議您使用包含系統產生 ID、不重複參照代碼 (例如自動遞增 ID) 或不可變更的時間序列 ID 的資料欄。
 
   為避免資料遺失或損毀，您選取的主鍵資料欄必須包含不重複的值。如果您不確定所選主鍵欄是否不重複，建議您改用完整擷取。
 
@@ -82,10 +82,10 @@ upsert 寫入模式會檢查主鍵，然後更新目的地資料表中的資料�
 
 | 資料來源異動 | 增量擷取行為 |
 | --- | --- |
-| 新增資料欄 | 目的地 BigQuery 資料表會新增資料欄。這個資料欄的所有先前記錄都會是空值。 |
+| 新增資料欄 | 目的地 BigQuery 資料表會新增資料欄。這個資料欄的任何先前記錄都會有空值。 |
 | 刪除資料欄 | 已刪除的資料欄會保留在目的地 BigQuery 資料表中。這個已刪除資料欄的新項目會填入空值。 |
-| 變更資料欄的資料類型 | 連接器僅支援 [`ALTER COLUMN` DDL 陳述式支援的資料類型轉換](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_column_set_data_type_statement)。任何其他資料類型轉換都會導致資料移轉失敗。 如果遇到任何問題，建議您建立新的移轉設定。 |
-| 重新命名資料欄 | 原始資料欄會保留在目的地 BigQuery 資料表中，而目的地資料表會新增一個資料欄，並使用更新後的名稱。 |
+| 變更資料欄的資料類型 | 連接器僅支援[`ALTER COLUMN` DDL 陳述式支援的資料類型轉換](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_column_set_data_type_statement)。任何其他資料類型轉換都會導致資料移轉失敗。 如果遇到任何問題，建議您建立新的移轉設定。 |
+| 重新命名資料欄 | 原始資料欄會保留在目的地 BigQuery 資料表中，而目的地資料表會新增一個具有更新名稱的新資料欄。 |
 
 ## 事前準備
 
@@ -104,7 +104,7 @@ upsert 寫入模式會檢查主鍵，然後更新目的地資料表中的資料�
   + 如要取得 ServiceNow 開發人員執行個體的憑證，請登入 [ServiceNow 開發人員入口網站](https://developer.servicenow.com/dev.do)。您可以使用「Manage instance password」(管理執行個體密碼) 頁面中列出的使用者名稱和密碼。如要瞭解如何重設 ServiceNow 密碼，請參閱「[重設密碼](https://www.servicenow.com/docs/csh?topicname=password-reset-landing-page.html&version=latest)」
   + 如要取得 ServiceNow 正式版或子正式版執行個體的憑證，請與 ServiceNow 客戶管理員聯絡，索取使用者名稱和密碼。
 
-### BigQuery 事前準備
+### BigQuery 必要條件
 
 * 完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
 * [建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)，用於儲存資料。
@@ -164,11 +164,11 @@ upsert 寫入模式會檢查主鍵，然後更新目的地資料表中的資料�
      + 如果選取「Incremental」(增量)，請在「Write mode」(寫入模式) 選取「Upsert」(新增或更新)。如要進一步瞭解寫入模式，請參閱「[完整或增量轉移](https://docs.cloud.google.com/bigquery/docs/servicenow-transfer?hl=zh-tw#full_or_incremental_transfers)」一節。
    * 在「ServiceNow tables to transfer」(要移轉的 ServiceNow 資料表)，點選「Browse」(瀏覽)：
      + 選取要轉移至 BigQuery 目的地資料集的所有物件。您也可以在這個欄位手動輸入要移轉資料的物件。
-     + 如果選取「Upsert」(新增或更新) 做為增量寫入模式，就必須選取一個欄做為浮水印欄，然後選取一或多個欄做為主鍵。
+     + 如果選取「Upsert」(新增或更新) 做為增量寫入模式，則必須選取一個欄做為浮水印欄，然後選取一或多個欄做為主鍵。
    * 在「Value type」(值類型) 選取下列其中一個選項：
      + 如要移轉資料庫中儲存的資料值，請選取「Actual」(實際)。
      + 如要移轉資料欄的顯示值，請選取「Display」(顯示)。
-5. 在「Destination settings」(目的地設定) 部分，「Dataset」(資料集) 請選取您為了儲存資料而建立的資料集。
+5. 在「Destination settings」(目的地設定) 專區，針對「Dataset」(資料集)選擇您建立來儲存資料的資料集。
 6. 在「Transfer config name」(轉移設定名稱) 部分，「Display name」(顯示名稱) 請輸入資料移轉作業名稱。
 7. 在「Schedule options」(排程選項) 部分執行下列操作：
 
@@ -197,7 +197,7 @@ bq mk
 更改下列內容：
 
 * `PROJECT_ID` (選用)：您的 Google Cloud 專案 ID。
-  如未指定專案 ID，則會使用預設專案。
+  如未指定專案 ID，系統會使用預設專案。
 * `DATA_SOURCE`：資料來源 (例如 `servicenow`)。
 * `DISPLAY_NAME`：移轉設定的顯示名稱。資料移轉作業名稱可以是任何值，能讓您辨識移轉作業，方便您日後在必要時進行修改。
 * `DATASET`：移轉設定的目標資料集。
@@ -207,8 +207,8 @@ bq mk
   | --- | --- | --- |
   | `connector.networkAttachment` | 選用 | 網路連結名稱，用於確保與 ServiceNow 執行個體的連線能力。 |
   | `connector.instanceId` | 必填 | ServiceNow 執行個體的執行個體 ID |
-  | `connector.authentication.username` | 必填 | 使用者的 ServiceNow 執行個體使用者名稱。 |
+  | `connector.authentication.username` | 必填 | 使用者 ServiceNow 執行個體的使用者名稱。 |
   | `connector.authentication.password` | 必填 | 使用者 ServiceNow 執行個體的密碼。 |
   | `connector.authentication.oauth.clientId` | 必填 | 用於向 ServiceNow 執行個體進行 OAuth 驗證的用戶端 ID。 |
   | `connector.authentication.oauth.clientSecret` | 必填 | 用於向 ServiceNow 執行個體進行 OAuth 驗證的用戶端密鑰。 |
-  | `connector.instanceCloudType` | 選用 | 指定 ServiceNow 帳戶的雲端類型。 支援的值如下： + `COMMERCIAL_CLOUD`：如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.service-now.com` 模式 + 如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.servicenowservices.com` 模式，請選取「`GOVERNMENT_COMMU` |
+  | `connector.instanceCloudType` | 選用 | 指定 ServiceNow 帳戶的雲端類型。 支援的值如下： + `COMMERCIAL_CLOUD`：如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.service-now.com` 模式 + 如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.servicenowservices.com` 模式，請選取「`GOVERNMENT_COMMUNIT` |

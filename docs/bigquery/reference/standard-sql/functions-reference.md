@@ -247,5 +247,4 @@ SELECT "Two birds and one mouse"
  |      result          |
  +----------------------+
  | Two dogs and one cat |
- +-----------------
 ```

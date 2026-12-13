@@ -19,16 +19,18 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 本文說明如何在 BigQuery sharing (舊稱 Analytics Hub) 監控清單。資料供應商可以追蹤產品資訊的使用指標。取得共用資料用量指標的方法有兩種：
 
-* [使用 BigQuery sharing](#use-analytics-hub)。您可以使用「Sharing」(共用) 頁面，查看清單的使用指標資訊主頁。這個資訊主頁包含每日訂閱、每日執行工作、各組織的訂閱者數量，以及各資料表的工作頻率。您可以查詢 `INFORMATION_SCHEMA.SHARED_DATASET_USAGE` 檢視表，擷取共用資料的用量指標。
+* [使用 BigQuery sharing](#use-analytics-hub)。您可以使用「Sharing」(共用) 查看清單的使用指標資訊主頁。這個資訊主頁包含每日訂閱項目、每日執行的工作、各組織的訂閱者數量，以及各資料表的工作頻率。您可以查詢 `INFORMATION_SCHEMA.SHARED_DATASET_USAGE` 檢視表，擷取共用資料的用量指標。
 * [使用 `INFORMATION_SCHEMA` 檢視畫面](#use-information-schema)。您可以查詢 `INFORMATION_SCHEMA.SHARED_DATASET_USAGE` 檢視表，追蹤訂閱者如何使用資料集。
 
-## 使用共用功能
+如要稽核資料交換、清單和訂閱活動，以確保安全性和管理，而非作業用量指標，請參閱「[共用稽核記錄](https://docs.cloud.google.com/bigquery/docs/analytics-hub-audit-logging?hl=zh-tw)」。
 
-如要使用「共用」功能取得共用資料的用量指標，請按照下列步驟操作：
+## 使用分享功能
 
-1. 前往 Google Cloud 控制台的「Sharing (Analytics Hub)」(共用 (Analytics Hub)) 頁面。
+如要透過「共用」功能取得共用資料的用量指標，請按照下列步驟操作：
 
-   [前往「共用 (Analytics Hub)」](https://console.cloud.google.com/bigquery/analytics-hub?hl=zh-tw)
+1. 在 Google Cloud 控制台中，前往「Sharing (Analytics Hub)」(共用 (Analytics Hub)) 頁面。
+
+   [前往「Sharing (Analytics Hub)」(共用 (Analytics Hub))](https://console.cloud.google.com/bigquery/analytics-hub?hl=zh-tw)
 2. 按一下[資料交換](https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction?hl=zh-tw#data_exchanges)名稱，查看其中項目的用量指標。
 3. 按一下「用量指標」，然後執行下列操作：
 
@@ -40,15 +42,15 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * **訂閱總數**：所選產品資訊目前的訂閱數。最多可查看 60 天內的訂閱總數。
 * **訂閱者總數**：所選產品資訊中所有訂閱項目的不重複訂閱者人數。最多可查看 60 天內的總訂閱人數。
 * **執行的工作總數**：在所選產品資訊的各個資料表上執行的不重複工作數量。
-* **掃描的位元組總數**：從所選產品資訊的所有資料表掃描的位元組總數。
-* **每日訂閱數**：這張圖表會追蹤所選產品資訊在一段時間範圍內的訂閱數。最多可查看 60 天的每日訂閱資料。
+* **掃描的位元組總數**：從所選清單的所有資料表掃描的位元組總數。
+* **每日訂閱數**：這張圖表會追蹤所選產品資訊在一段時間範圍內的訂閱數。您最多可以查看 60 天內的每日訂閱資料。
 * **每個組織的訂閱者**：列出組織和使用所選清單的訂閱者數量。
-* **每日執行的工作**：這張圖表會顯示所選產品資訊的工作用量。
+* **每日執行的工作**：這張圖表會顯示所選產品的工作用量。
 * **資料表的工作頻率**：所選產品資訊中資料表的存取頻率。
 
-**注意：** 您也可以使用 [BigQuery sharing subscriber API](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.subscriptions/list?hl=zh-tw) 擷取「Total Subscriptions」(訂閱總數)、「Total Subscribers」(訂閱者總數) 和「Daily Subscriptions」(每日訂閱數) 欄位。
+**注意：**您也可以使用 [BigQuery Sharing Subscriber API](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.subscriptions/list?hl=zh-tw) 擷取「Total Subscriptions」(訂閱總數)、「Total Subscribers」(訂閱者總數)和「Daily Subscriptions」(每日訂閱數) 欄位。
 
-## 使用`INFORMATION_SCHEMA`檢視畫面
+## 使用 `INFORMATION_SCHEMA` 檢視畫面
 
 資料供應商可以查詢 [`INFORMATION_SCHEMA.SHARED_DATASET_USAGE` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-shared-dataset-usage?hl=zh-tw)，追蹤訂閱者如何使用資料集。請確認您具備查詢這個檢視表的必要角色。
 
@@ -67,7 +69,7 @@ PROJECT_ID.region-REGION_NAME.INFORMATION_SCHEMA.SHARED_DATASET_USAGE
 
 以下範例說明如何查詢 `INFORMATION_SCHEMA` 檢視表，查看用量指標。
 
-### 取得所有共用資料表執行的工作總數
+### 取得在所有共用資料表上執行的工作總數
 
 以下範例會計算專案中[訂閱者](https://docs.cloud.google.com/bigquery/docs/analytics-hub-view-subscribe-listings?hl=zh-tw)執行的工作總數：
 
@@ -123,9 +125,9 @@ LIMIT
 +---------------+-------------+----------------+
 ```
 
-### 找出使用資料表最多的機構
+### 找出最常使用資料表的機構
 
-下列查詢會根據資料表處理的位元組數，計算出用量最高的訂閱者。您也可以將 `num_rows_processed` 欄當做指標。
+下列查詢會根據資料表處理的位元組數，計算出前幾名訂閱者。您也可以將 `num_rows_processed` 欄當做指標。
 
 ```
 SELECT
@@ -148,7 +150,7 @@ GROUP BY
 +--------------------------+--------------------------------+----------------+
 ```
 
-如果訂閱者沒有組織，您可以使用 `job_project_number`，而非 `subscriber_org_number`。
+如果訂閱者沒有組織，可以使用 `job_project_number`，而非 `subscriber_org_number`。
 
 ### 取得資料交換的使用指標
 
@@ -236,7 +238,8 @@ WHERE shared_resource_type = 'TABLE_VALUED_FUNCTION'
 
 ## 後續步驟
 
-* 瞭解如何[管理 BigQuery sharing 項目](https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-listings?hl=zh-tw)。
+* 在[共用稽核記錄](https://docs.cloud.google.com/bigquery/docs/analytics-hub-audit-logging?hl=zh-tw)中稽核管理和訂閱者活動。
+* 瞭解如何[管理 BigQuery 共用項目](https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-listings?hl=zh-tw)。
 * 瞭解 [BigQuery 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw)。
 
 
@@ -247,11 +250,11 @@ WHERE shared_resource_type = 'TABLE_VALUED_FUNCTION'
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

@@ -211,5 +211,5 @@ LIMIT 10;
 | my-project           | dataset2   | table1                        |   38355294 | 22879180658120 |     38355294 |
 | my-project           | dataset1   | table3                        |  270126906 | 17594235226765 |    270126906 |
 | my-project           | dataset2   | table2                        |   95511309 | 17376036299631 |     95511309 |
-| my-project           | dataset2   | table3                        |   46500443 | 128
+| my-project           | dataset2
 ```

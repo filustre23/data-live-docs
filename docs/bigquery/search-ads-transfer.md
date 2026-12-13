@@ -25,11 +25,11 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
 
 | 資料移轉選項 | 支援 |
 | --- | --- |
-| 受支援的報表 | Search Ads 360 連接器支援從 [Search Ads 360 第 0 版報表](https://developers.google.com/search-ads/reporting/api/reference/fields/v0/overview?hl=zh-tw)中的報表移轉資料。 如要瞭解 Search Ads 360 報表如何轉換為 BigQuery 資料表和檢視表，請參閱「[Search Ads 360 報表轉換](https://docs.cloud.google.com/bigquery/docs/search-ads-transformation?hl=zh-tw)」。 |
+| 受支援的報表 | Search Ads 360 連接器支援從 [Search Ads 360 第 0 版報表](https://developers.google.com/search-ads/reporting/api/reference/fields/v0/overview?hl=zh-tw)轉移資料。 如要瞭解 Search Ads 360 報表如何轉換為 BigQuery 資料表和檢視表，請參閱「[Search Ads 360 報表轉換](https://docs.cloud.google.com/bigquery/docs/search-ads-transformation?hl=zh-tw)」。 |
 | 重複頻率 | Search Ads 360 連接器支援每日資料移轉。    根據預設，資料移轉作業會排定在建立資料移轉作業時執行。您可以在[設定資料移轉作業](#setup-data-transfer)時，設定資料移轉時間。 |
-| 重新整理時間範圍 | 您可以排定資料移轉作業，在執行時擷取最多 30 天前的 Search Ads 360 資料。[設定資料移轉作業](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#setup-data-transfer)時，您可以設定重新整理回溯期的時間長度。    根據預設，Search Ads 360 連接器的重新整理回溯期為 7 天。    詳情請參閱「[重新整理時間範圍](#refresh)」。 系統每天會擷取一次[比對表格](https://docs.cloud.google.com/bigquery/docs/search-ads-transformation?hl=zh-tw#search_ads_match_tables)的快照，並儲存在上次執行日期的分區中。 比對表快照不會因回填或使用重新整理時間範圍載入的天數而更新。 |
-| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。只要在資料來源的資料保留政策允許範圍內，即可擷取歷來資料。    如要瞭解 Search Ads 360 的資料保留政策，請參閱「[報表資料保留政策](https://support.google.com/sa360/answer/13292701?hl=zh-tw)」一文。 |
-| 每個管理員帳戶的客戶 ID 數 | BigQuery 資料移轉服務最多支援每個 Search Ads 360 [管理員帳戶](https://support.google.com/sa360/answer/9158072?hl=zh-tw)有 **8,000 個客戶 ID**。 |
+| 重新整理時間範圍 | 您可以排定資料移轉作業，在執行資料移轉時擷取最多 30 天前的 Search Ads 360 資料。[設定資料移轉作業](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw#setup-data-transfer)時，您可以設定重新整理回溯期的時間長度。    根據預設，Search Ads 360 連接器的重新整理回溯期為 7 天。    詳情請參閱「[重新整理時間範圍](#refresh)」。 系統每天會擷取一次[比對表格](https://docs.cloud.google.com/bigquery/docs/search-ads-transformation?hl=zh-tw#search_ads_match_tables)的快照，並儲存在上次執行日期的分區中。 比對表快照不會因回填或使用重新整理回溯期載入的天數而更新。 |
+| 補充資料可用性 | [執行資料補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)，擷取排定資料移轉作業以外的資料。您可以擷取資料來源資料保留政策允許範圍內的資料。    如要瞭解 Search Ads 360 的資料保留政策，請參閱「[報表資料保留政策](https://support.google.com/sa360/answer/13292701?hl=zh-tw)」。 |
+| 每個管理員帳戶的客戶 ID 數 | BigQuery 資料移轉服務支援每個 Search Ads 360 [管理員帳戶](https://support.google.com/sa360/answer/9158072?hl=zh-tw)最多 **8,000 個客戶 ID**。 |
 
 如要查看使用舊版 Search Ads 360 Reporting API 的 Search Ads 360 移轉指南，請參閱「[Search Ads 360 移轉作業 (已淘汰)](https://docs.cloud.google.com/bigquery/docs/sa360-transfer?hl=zh-tw)」。
 
@@ -39,7 +39,7 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
 
 ### 重新整理時間範圍
 
-「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果重新整理時間範圍為三天，且每天執行移轉作業，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的回填執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
+「更新回溯期」是指資料移轉時，資料移轉作業擷取資料的天數。舉例來說，如果重新整理時間範圍為三天，且每天執行移轉作業，BigQuery 資料移轉服務會從來源資料表擷取過去三天的所有資料。在本例中，每日移轉作業執行時，BigQuery 資料移轉服務會建立新的 BigQuery 目的地資料表分區，並複製當天的來源資料表資料，然後自動觸發補充執行作業，使用過去兩天的來源資料表資料更新 BigQuery 目的地資料表分區。自動觸發的補充作業執行作業會覆寫或增量更新 BigQuery 目的地資料表，具體取決於 BigQuery 資料移轉服務連接器是否支援增量更新。
 
 首次執行資料移轉作業時，系統會擷取重新整理期間內的所有可用來源資料。舉例來說，如果更新時間範圍為三天，且您首次執行資料移轉作業，BigQuery 資料移轉服務會擷取三天內的所有來源資料。
 
@@ -54,7 +54,7 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
 
 建立 Search Ads 360 資料移轉作業前，請先完成下列事項：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)所需的所有動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
 * [建立 BigQuery 資料移轉服務資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)，用於儲存 Search Ads 360 報表資料。
 * 如果您想要為 Pub/Sub 設定移轉作業執行通知，您必須擁有`pubsub.topics.setIamPolicy` 權限。如果您只想設定電子郵件通知，則不需要擁有 Pub/Sub 權限。詳情請參閱「[BigQuery 資料移轉服務執行通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)」。
 * 在專案中[啟用 Search Ads 360 Reporting API 存取權](https://console.developers.google.com/apis/api/searchads360.googleapis.com/?hl=zh-tw)。
@@ -89,11 +89,11 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
 
 ### 必要 Google Cloud 角色
 
-您必須具備 `serviceusage.services.use` 權限，才能從 Search Ads 360 下載資料。預先定義的 IAM 角色「[服務使用情形消費者](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage?hl=zh-tw#serviceusage.serviceUsageConsumer)」(`roles/serviceusage.serviceUsageConsumer`) 包含這項權限。
+您必須具備 `serviceusage.services.use` 權限，才能從 Search Ads 360 下載資料。[服務使用情形消費者](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage?hl=zh-tw#serviceusage.serviceUsageConsumer) (`roles/serviceusage.serviceUsageConsumer`) 預先定義的 IAM 角色包含這項權限。
 
 ### 必要的 Search Ads 360 角色
 
-授予讀取權限給移轉設定中使用的 Search Ads 360 客戶 ID 或[管理員帳戶](https://support.google.com/sa360/answer/9158072?hl=zh-tw)。如要設定服務帳戶的讀取權限，請[聯絡 Search Ads 360 支援團隊](https://support.google.com/sa360/gethelp?hl=zh-tw)尋求協助。
+將讀取權限授予移轉設定中使用的 Search Ads 360 客戶 ID 或[管理員帳戶](https://support.google.com/sa360/answer/9158072?hl=zh-tw)。如要設定服務帳戶的讀取權限，請[聯絡 Search Ads 360 支援團隊](https://support.google.com/sa360/gethelp?hl=zh-tw)尋求協助。
 
 ## 建立 Search Ads 360 資料移轉作業
 
@@ -111,12 +111,12 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
 
    * 在「Repeat frequency」(重複頻率) 部分選取選項，指定資料移轉作業的執行頻率。如果選取「Days」(天)，請按照世界標準時間提供有效的值。
    * 視情況選取「Start now」(立即開始) 或「Start at set time」(在所設時間開始執行)，並提供開始日期和執行時間。
-6. 在「Destination settings」(目的地設定) 部分，「Dataset」(資料集) 請選取您為了儲存資料而建立的資料集。
+6. 在「Destination settings」(目的地設定) 專區，針對「Dataset」(資料集)選擇您建立來儲存資料的資料集。
 7. 在「Data source details」(資料來源詳細資料) 區段：
 
    1. 在「Customer ID」(客戶 ID)，輸入 Search Ads 360 客戶 ID。
    2. 選用步驟：輸入**代理商 ID** 和**廣告主 ID**，即可擷取 [ID 對應表格](https://docs.cloud.google.com/bigquery/docs/search-ads-transfer?hl=zh-tw#id-mapping)。
-   3. 選用步驟：在「Custom Floodlight Variables」(自訂 Floodlight 變數) 部分，輸入要加進資料移轉的[自訂 Floodlight 變數](https://support.google.com/sa360/answer/13567857?hl=zh-tw)。自訂 Floodlight 變數的擁有者須為 Search Ads 360 帳戶 (由移轉作業設定中的客戶 ID 指定)。這個參數會以 JSON 陣列格式接收輸入字串，並支援多個自訂 Floodlight 變數。在 JSON 陣列的個別項目，您必須提供下列參數：
+   3. 選用步驟：在「Custom Floodlight Variables」(自訂 Floodlight 變數) 部分，輸入要加進資料移轉的[Floodlight 自訂變數](https://support.google.com/sa360/answer/13567857?hl=zh-tw)。Floodlight 自訂變數的擁有者須為 Search Ads 360 帳戶 (由移轉作業設定中的客戶 ID 指定)。這項參數會以 JSON 陣列格式接收輸入字串，並支援多項自訂 Floodlight 變數。在 JSON 陣列的個別項目，您必須提供下列參數：
 
       * `id`：自訂 Floodlight 變數的數值 ID。您[在 Search Ads 360 建立自訂 Floodlight 變數](https://support.google.com/sa360/answer/14316155?hl=zh-tw)時，系統會指派這組 ID。
         如果已指定 `id`，就不需要指定 `name`。
@@ -145,7 +145,7 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
       "bigquery_column_name_suffix": "suffix2"
       }]
       ```
-   4. 選用步驟：在「Custom Columns」(自訂欄) 欄位，輸入要包含在資料移轉中的[自訂欄](https://developers.google.com/search-ads/reporting/concepts/custom-columns?hl=zh-tw)。自訂資料欄的擁有者須為 Search Ads 360 帳戶 (由移轉作業設定中的客戶 ID 指定)。這個欄位會以 JSON 陣列格式接收輸入字串，並支援多個資料欄。在 JSON 陣列的個別項目，您必須提供下列參數：
+   4. 選用步驟：在「Custom Columns」(自訂欄) 欄位，輸入要包含在資料移轉中的[自訂欄](https://developers.google.com/search-ads/reporting/concepts/custom-columns?hl=zh-tw)。自訂欄必須由移轉設定中，客戶 ID 指定的 Search Ads 360 帳戶所擁有。這個欄位會以 JSON 陣列格式接收輸入字串，並支援多個資料欄。在 JSON 陣列的個別項目，您必須提供下列參數：
 
       * `id`：自訂資料欄的數值 ID。[建立自訂資料欄](https://support.google.com/sa360/answer/9633916?amp%3Bref_topic=14138984&%3Bsjid=5858325799664893372-NC&hl=zh-tw)時，系統會指派這組 ID。如果已指定 `id`，就不需要指定 `name`。
       * `name`：使用者在 Search Ads 360 定義的自訂資料欄名稱。如果已指定 `name`，就不需要指定 `id`。
@@ -165,10 +165,10 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
         "bigquery_column_name": "column2"
       }]
       ```
-   5. 選用：在「Table Filter」(資料表篩選器) 欄位，輸入要納入的資料表清單 (以半形逗號分隔)，例如 `Campaign, AdGroup`。您可以為這份清單加上 `-` 前置字元，藉此排除特定資料表，例如 `-Campaign, AdGroup`。預設會加入所有資料表。
+   5. 選用：在「Table Filter」(資料表篩選器) 欄位中，輸入要納入的資料表清單 (以半形逗號分隔)，例如 `Campaign, AdGroup`。您可以為這份清單加上 `-` 前置字元，藉此排除特定資料表，例如 `-Campaign, AdGroup`。預設會加入所有資料表。
    6. 選用步驟：選取「Include PMax Campaign Data」(納入最高成效廣告活動資料)，藉此加入最高成效廣告活動資料，並從特定資料表中排除 `ad_group` 欄位。詳情請參閱[最高成效廣告活動](https://docs.cloud.google.com/bigquery/docs/search-ads-transfer?hl=zh-tw#pmax-support)
    7. 選用步驟：選取「Use Client Account Currency」(使用客戶帳戶幣別)，以客戶帳戶的幣別載入費用資料，而非這次資料移轉作業所用帳戶的幣別。
    8. 選用步驟：在「Refresh window」(重新整理時間範圍) 部分，輸入介於 1 至 30 之間的值。如未設定，重新整理時間範圍預設為 7 天。詳情請參閱「[重新整理時間範圍](https://docs.cloud.google.com/bigquery/docs/search-ads-transfer?hl=zh-tw#refresh)」
 8. 在「Service Account」(服務帳戶) 選單，選取與貴組織 Google Cloud 專案相關聯的[服務帳戶](https://docs.cloud.google.com/iam/docs/service-account-overview?hl=zh-tw)。您可以將服務帳戶與移轉作業建立關聯，這樣就不需要使用者憑證。如要進一步瞭解如何搭配使用服務帳戶與資料移轉作業，請參閱[使用服務帳戶](https://docs.cloud.google.com/bigquery/docs/use-service-accounts?hl=zh-tw)的相關說明。
 
-   如果使用[聯合身分](https://docs.cloud.google.com/iam/docs/workforce-identity-federation?hl=zh-tw)登入，您必須擁有服務帳戶才能建立移轉作業。如果是以 [Google 帳戶](https://docs.cloud.google.com/iam/docs/principals-overview?hl=zh-tw#google-account)登入，則不一定要透過服務帳戶建立移轉作業。服務
+   如果使用[聯合身分](https://docs.cloud.google.com/iam/docs/workforce-identity-federation?hl=zh-tw)登入，您必須擁有服務帳戶才能建立移轉作業。如果是以 [Google 帳戶](https://docs.cloud.google.com/iam/docs/principals-overview?hl=zh-tw#google-account)登入，則不一定要透過服務帳戶建立移轉作業。服務帳戶必須具備

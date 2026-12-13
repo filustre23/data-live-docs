@@ -71,28 +71,28 @@ AEAD 加密函式可讓您建立包含加密和解密金鑰的金鑰組、使用
 
 金鑰類型會決定可搭配金鑰使用的[加密模式](#block_cipher_modes)。
 
-使用相同金鑰組多次加密明文時，通常會傳回不同的密文值，因為[初始化向量 (IV)](#block_cipher_modes) 不同，而這些向量是使用 OpenSSL 提供的偽隨機號碼產生器選擇。
+使用相同金鑰組多次加密明文時，通常會傳回不同的密文值，因為[初始化向量 (IV)](#block_cipher_modes) 不同，而這些向量是使用 OpenSSL 提供的偽隨機數字產生器選擇。
 
-**注意：** 如果您嘗試在查詢中以明文形式傳遞金鑰集，系統可能會記錄查詢文字，以及明文金鑰集。您可以使用 BigQuery 的[參數化查詢](https://docs.cloud.google.com/bigquery/docs/parameterized-queries?hl=zh-tw)，避免記錄明文金鑰組。
+**注意：**如果您嘗試在查詢中以明文形式傳遞金鑰組，系統可能會記錄查詢文字，以及明文金鑰組。您可以使用 BigQuery 的[參數化查詢](https://docs.cloud.google.com/bigquery/docs/parameterized-queries?hl=zh-tw)，避免記錄明文金鑰組。
 
 ### 經過包裝的金鑰集
 
 如需安全地管理金鑰組，或透過不受信任的管道傳輸金鑰組，建議使用包裝金鑰組。包裝原始金鑰組時，系統會使用 [Cloud KMS 金鑰](#cloud_kms_protection)加密原始金鑰組。
 
-包裝金鑰組可以加密及解密資料，而不會公開金鑰組資料。雖然可能有其他方法可以限制欄位層級資料的存取權，但與原始金鑰集相比，包裝金鑰集提供更安全的金鑰集管理機制。
+包裝的金鑰組可以加密及解密資料，而不會公開金鑰組資料。雖然可能有其他方法可以限制欄位層級資料的存取權，但與原始金鑰集相比，包裝金鑰集提供更安全的金鑰集管理機制。
 
-與[金鑰組](#keysets)一樣，包裝金鑰組可以且應該定期輪替。包裝金鑰組用於 [AEAD 信封加密函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw)。
+與[金鑰集](#keysets)一樣，包裝金鑰集可以且應該定期輪替。包裝金鑰組用於 [AEAD 信封加密函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw)。
 
-以下列舉幾個含有包裝金鑰集的函式：
+以下列舉幾個使用包裝金鑰集的函式：
 
-* [`KEYS.NEW_WRAPPED_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysnew_wrapped_keyset)：建立新的包裝金鑰集。
+* [`KEYS.NEW_WRAPPED_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysnew_wrapped_keyset)：建立新的包裝金鑰組。
 * [`KEYS.ROTATE_WRAPPED_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysrotate_wrapped_keyset)：輪替包裝的金鑰組。
 * [`KEYS.REWRAP_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysrewrap_keyset)：使用新資料重新包裝已包裝的金鑰集。
 * [`KEYS.KEYSET_CHAIN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keyskeyset_chain)：取得以 [Cloud KMS 金鑰](#cloud_kms_protection)加密的 [Tink](https://github.com/google/tink/blob/master/proto/tink.proto) 金鑰組。
 
 ### 高級加密標準 (AES)
 
-[AEAD 加密函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw)採用[高級加密標準 (AES) 加密](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)。AES 加密會將明文和加密編譯金鑰做為輸入內容，並傳回加密的位元組序列做為輸出內容。日後要解密這個位元組序列時，可使用與加密時相同的金鑰進行。AES 使用 16 位元組的區塊大小，也就是說 AES 將明文視為 16 位元組區塊的序列。密文會包含 Tink 專屬的前置字串，指出用來執行加密的金鑰。AES 加密支援多種[區塊加密模式](#block_cipher_modes)。
+[AEAD 加密函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw)使用[高級加密標準 (AES) 加密](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)。AES 加密會將明文和加密編譯金鑰做為輸入內容，並傳回加密的位元組序列做為輸出內容。日後要解密這個位元組序列時，可使用與加密時相同的金鑰進行。AES 使用 16 位元組的區塊大小，也就是說 AES 將明文視為 16 位元組區塊的序列。密文會包含 Tink 專屬的前置字串，指出用來執行加密的金鑰。AES 加密支援多種[區塊加密模式](#block_cipher_modes)。
 
 ### 區塊加密模式
 
@@ -104,15 +104,15 @@ AEAD 加密函式支援兩種區塊加密模式：GCM 和 CBC。
 
 #### CBC 模式
 
-CBC 會先將每個明文區塊與前一個密文區塊進行 XOR 運算，再進行加密，藉此「鏈結」區塊。CBC 模式使用的加密編譯金鑰長度為 128、192 或 256 位元。CBC 以 16 位元組初始向量做為初始區塊，並針對這個初始區塊與第一個明文區塊進行 XOR 運算。
+CBC 會在加密前，將每個明文區塊與前一個密文區塊進行 XOR 運算，藉此「鏈結」區塊。CBC 模式使用的加密編譯金鑰長度為 128、192 或 256 位元。CBC 以 16 位元組初始向量做為初始區塊，並針對這個初始區塊與第一個明文區塊進行 XOR 運算。
 
-CBC 模式並非[密碼學意義上的 AEAD 方案](https://en.wikipedia.org/wiki/Authenticated_encryption)，因為它不提供資料完整性；換句話說，對加密資料的惡意修改不會被偵測到，這也會損害資料的機密性。因此，除非因舊版原因而有必要，否則不建議使用 CBC。
+CBC 模式並非[密碼學意義上的 AEAD 配置](https://en.wikipedia.org/wiki/Authenticated_encryption)，因為它不提供資料完整性；換句話說，對加密資料的惡意修改不會被偵測到，這也會損害資料的機密性。因此，除非因舊版原因而有必要，否則不建議使用 CBC。
 
 ### 額外資料
 
 AEAD 加密函式支援使用 `additional_data` 引數，也稱為關聯資料 (AD) 或額外驗證資料。只有在提供與加密時相同的額外資料時，才能解密密文。因此，額外資料可用於將密文繫結至情境。
 
-舉例來說，為特定客戶加密資料時，`CAST(customer_id AS STRING)` 的輸出內容可能是 `additional_data`。這樣一來，當資料解密時，系統會確認資料先前是使用預期的 `customer_id` 加密。解密時必須使用相同的 `additional_data` 值。詳情請參閱 [RFC 5116](https://tools.ietf.org/html/rfc5116)。
+舉例來說，為特定客戶加密資料時，`CAST(customer_id AS STRING)` 的輸出內容可能是 `additional_data`。這樣一來，系統在解密資料時，就會使用預期的 `customer_id` 進行加密。解密時必須使用相同的 `additional_data` 值。詳情請參閱 [RFC 5116](https://tools.ietf.org/html/rfc5116)。
 
 ### 解密
 
@@ -120,7 +120,7 @@ AEAD 加密函式支援使用 `additional_data` 引數，也稱為關聯資料 (
 
 使用金鑰組進行解密時，系統會根據在密文中編碼的金鑰 ID 選擇適當的金鑰進行解密。
 
-`AEAD.DECRYPT_STRING` 的輸出內容是純文字 STRING，而 `AEAD.DECRYPT_BYTES` 的輸出內容則是純文字 `BYTES`。`AEAD.DECRYPT_STRING` 可解密編碼 STRING 值的密文；`AEAD.DECRYPT_BYTES` 可解密編碼 `BYTES` 值的密文。如果使用其中一個函式解密編碼錯誤資料類型的密文，例如使用 `AEAD.DECRYPT_STRING` 解密編碼 `BYTES` 值的密文，會導致未定義的行為，並可能發生錯誤。
+`AEAD.DECRYPT_STRING` 的輸出內容是明文字串，`AEAD.DECRYPT_BYTES` 的輸出內容則是明文 `BYTES`。`AEAD.DECRYPT_STRING` 可解密編碼 STRING 值的密文；`AEAD.DECRYPT_BYTES` 可解密編碼 `BYTES` 值的密文。如果使用其中一個函式解密編碼錯誤資料類型的密文，例如使用 `AEAD.DECRYPT_STRING` 解密編碼 `BYTES` 值的密文，會導致未定義的行為，並可能發生錯誤。
 
 ### 金鑰輪替
 
@@ -131,7 +131,7 @@ AEAD 加密函式支援使用 `additional_data` 引數，也稱為關聯資料 (
 1. 在每個金鑰組中建立新的主要加密編譯金鑰。
 2. 解密並重新加密所有已加密資料。
 
-[`KEYS.ROTATE_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysrotate_keyset) 或 [`KEYS.ROTATE_WRAPPED_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysrotate_wrapped_keyset) 函式會執行第一個步驟，將新的主要加密編譯金鑰新增至金鑰組，並將舊的主要加密編譯金鑰變更為次要加密編譯金鑰。
+[`KEYS.ROTATE_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysrotate_keyset) 或 [`KEYS.ROTATE_WRAPPED_KEYSET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aead_encryption_functions?hl=zh-tw#keysrotate_wrapped_keyset) 函式會執行第一個步驟，將新的主要加密編譯金鑰新增至金鑰集，並將舊的主要加密編譯金鑰變更為次要加密編譯金鑰。
 
 ### Cloud KMS 金鑰
 
@@ -149,11 +149,11 @@ GoogleSQL 支援 [AEAD 加密函式](https://docs.cloud.google.com/bigquery/docs
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

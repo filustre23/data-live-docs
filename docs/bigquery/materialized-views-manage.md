@@ -158,6 +158,16 @@ public class UpdateMaterializedView {
 }
 ```
 
+### 套用 `max_staleness` 選項
+
+您可以使用 `ALTER MATERIALIZED VIEW` 陳述式，將 `max_staleness` 選項套用至現有的 materialized view。例如：
+
+```
+ALTER MATERIALIZED VIEW `PROJECT_ID.DATASET.MATERIALIZED_VIEW_NAME`
+SET OPTIONS (enable_refresh = true, refresh_interval_minutes = 120,
+  max_staleness = INTERVAL "8:0:0" HOUR TO SECOND);
+```
+
 ## 列出 materialized view
 
 您可以透過 Google Cloud 控制台、bq 指令列工具或 BigQuery API 列出 materialized view。
@@ -533,7 +543,7 @@ SET OPTIONS (refresh_interval_minutes = 60);
 
 **注意：**查詢 materialized view 會反映基礎資料表的最新狀態，但如果 view 最近未重新整理，查詢費用或延遲時間可能會高於預期。
 
-自動重新整理的處理方式與[批次](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#batch)優先順序的查詢類似。如果 materialized view 的專案當時沒有可用運算資源，重新整理作業就會延遲。如果專案包含許多需要耗費大量資源重新整理的檢視表，每個檢視表可能會比基礎資料表明顯落後。如要在 Enterprise 或 Enterprise Plus 中隔離背景重新整理工作負載，可以將專案指派給`BACKGROUND`預留項目指派作業。標準預留項目不支援自動或手動重新整理 materialized view。詳情請參閱「[BigQuery 版本支援和背景重新整理容量](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw#editions_support)」。
+自動重新整理的處理方式與[批次](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#batch)優先順序的查詢類似。如果 materialized view 的專案當時沒有可用運算資源，重新整理作業就會延遲。如果專案包含許多需要耗費大量資源重新整理的檢視表，每個檢視表可能會比基礎資料表明顯落後。如要在 Enterprise 或 Enterprise Plus 中隔離背景重新整理工作負載，可以將專案指派給 `AUTOMATIC_MATERIALIZED_VIEW_REFRESH` 預留項目指派作業。否則，重新整理作業會改用 `QUERY` 預留項目指派作業或隨選運算資源。標準預留項目不支援自動或手動重新整理 materialized view。詳情請參閱「[BigQuery 版本支援和背景重新整理容量](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw#editions_support)」。
 
 ### 手動重新整理
 
@@ -579,11 +589,11 @@ CALL BQ.REFRESH_MATERIALIZED_VIEW('PROJECT_ID.DATASET_ID.MATERIALIZED_VIEW_NAME'
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-08 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-08 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

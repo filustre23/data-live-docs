@@ -326,4 +326,4 @@ The `CHANGES` function returns a table with the following columns:
   schema.
 * The maximum allowed time range between the `start_timestamp` and
   `end_timestamp` arguments you specify for the function is one day.
-* You can't call the `CHANGES` function within a multi-statement
+* You can't call the `CHANGES` function within a multi-state

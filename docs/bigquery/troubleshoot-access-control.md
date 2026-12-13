@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 排解存取控管問題
 
-本文說明如何排解 BigQuery 安全性和權限問題，包括 Identity and Access Management (IAM) 權限、資料欄層級存取控管、客戶自行管理的加密金鑰 (CMEK) 和違反政策。當主體執行工作或存取資源時，存取控管失敗通常會產生 `Access Denied` 或 `403 Forbidden` 錯誤。
+本文說明如何排解 BigQuery 安全性和權限問題，包括 Identity and Access Management (IAM) 權限、資料欄層級存取控管、客戶自行管理的加密金鑰 (CMEK) 和違反政策。主體執行工作或存取資源時，存取控管失敗通常會產生 `Access Denied` 或 `403 Forbidden` 錯誤。
 
 ## 常見的「存取遭拒」錯誤
 
@@ -47,7 +47,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 排解資源存取問題的第一步，是判斷缺少的權限、存取遭拒的 IAM 主體，以及主體嘗試存取的資源。
 
-### 從錯誤或工作記錄取得資訊
+### 從錯誤或工作記錄中取得資訊
 
 如要取得主體、資源和權限的相關資訊，請查看 bq 指令列工具的輸出內容、API 回應，或 Google Cloud 控制台中的 BigQuery。
 
@@ -99,17 +99,17 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 允許政策的政策分析工具可讓您根據 [IAM 允許政策](https://docs.cloud.google.com/iam/docs/policies?hl=zh-tw)，找出哪些 [IAM 主體](https://docs.cloud.google.com/iam/docs/principals-overview?hl=zh-tw)具備哪些 BigQuery 資源的哪些存取權。
 
-**注意：**Policy Intelligence 也提供 [IAM 政策疑難排解工具](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access?hl=zh-tw)，可協助您排解特定主體的存取權問題。
+**注意：**Policy Intelligence 也提供 [IAM 政策疑難排解工具](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access?hl=zh-tw)，可排解特定主體的存取權問題。
 
 收集權限錯誤的相關資訊後，您可以使用政策分析工具，瞭解主體為何缺少必要存取權。這項工具會分析所有相關政策、Google 群組成員資格，以及從專案、資料夾和組織等上層資源繼承的權限。
 
 如要使用政策分析工具分析允許政策，請建立分析查詢、指定分析範圍，然後執行查詢。
 
-1. 前往 Google Cloud 控制台的「Policy Analyzer」頁面。
+1. 前往 Google Cloud 控制台的「政策分析工具」頁面。
 
    [前往 Policy Analyzer](https://console.cloud.google.com/iam-admin/analyzer?hl=zh-tw)
 
-   或者，您也可以從導覽選單中，依序選擇**「IAM & Admin」(IAM 與管理)>
+   或者，您也可以從導覽選單中依序選擇**「IAM & Admin」(IAM 與管理) >
    「Policy Analyzer」(政策分析工具)**。
 2. 按一下「建立自訂查詢」。
 3. 在「Configure your query」(設定查詢) 頁面中，輸入先前收集的資訊：
@@ -117,7 +117,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    1. 在「Select the scope」(選取範圍) 區段的「Select query scope」(選取查詢範圍) 欄位中，確認目前專案是否顯示，或按一下「Browse」(瀏覽) 選擇其他資源。
    2. 在「Set the query parameters」(設定查詢參數) 專區中，針對「Parameter 1」(參數 1) 選擇「Principal」(主體)，然後在「Principal」(主體) 欄位中輸入使用者、群組或服務帳戶的電子郵件地址。
    3. 按一下 add「Add parameter」(新增參數)。
-   4. 在「Parameter 2」(參數 2) 中，選擇「Permission」(權限)，然後在「Permission」(權限) 欄位中，按一下「Select」(選取)，選擇 BigQuery 權限，然後按一下「Add」(新增)。例如，選取 **`bigquery.tables.getData`**。
+   4. 在「Parameter 2」(參數 2) 中選擇「Permission」(權限)，然後在「Permission」(權限) 欄位中按一下「Select」(選取)，選擇 BigQuery 權限，然後按一下「Add」(新增)。例如，選取 **`bigquery.tables.getData`**。
    5. 按一下 add「Add parameter」(新增參數)。
    6. 在「Parameter 3」(參數 3) 中選擇「Resource」(資源)，然後在「Resource」(資源) 欄位中輸入完整資源名稱。資源名稱必須包含服務前置字串，如以下範例所示：
 
@@ -130,21 +130,21 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 5. 查看查詢結果。結果可能是下列其中一種：
 
    * **空白清單**。如果沒有結果，代表主體不具備必要權限。您必須[授予主體具備正確權限的角色](#find-role)。
-   * **一或多個結果**。如果分析工具找到允許政策，代表存在某種形式的存取權。按一下各項結果的「View Binding」(查看繫結)，即可查看提供資源存取權的角色，而主體是該資源的成員。政策繫結會顯示存取權是透過群組成員資格或繼承授予，還是遭到 [IAM 條件](https://docs.cloud.google.com/bigquery/docs/conditions?hl=zh-tw)或 [IAM 拒絕政策](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#deny_access_to_a_resource)拒絕。
+   * **一或多個結果**。如果分析工具找到允許政策，代表存在某種形式的存取權。按一下各項結果中的「View Binding」(查看繫結)，即可查看提供主體所屬資源存取權的角色。政策繫結會顯示存取權是透過群組成員資格或繼承授予，還是遭到 [IAM 條件](https://docs.cloud.google.com/bigquery/docs/conditions?hl=zh-tw)或 [IAM 拒絕政策](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#deny_access_to_a_resource)拒絕。
 
 ## 找出可授予必要權限的正確 IAM 角色
 
-確認主體沒有足夠的存取權後，下一步是找出適當的預先定義或自訂 IAM 角色，授予必要權限。選擇的角色應遵循最小權限原則。
+確認主體沒有足夠的存取權後，下一步是找出適當的預先定義或自訂 IAM 角色，授予必要權限。選擇角色時，應遵循最小權限原則。
 
 如果貴組織使用自訂角色，您可以[列出專案或組織中建立的所有自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw#roles-list)，找出正確的角色。舉例來說，在 Google Cloud 控制台的「Roles」(角色) 頁面中，您可以依「Type:Custom」(類型：自訂) 篩選清單，只查看自訂角色。
 
 如要找出正確的預先定義 IAM 角色，請按照下列步驟操作。
 
 1. 開啟 BigQuery IAM 角色和權限頁面的「[BigQuery 權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bq-permissions)」部分。
-2. 在「Enter a permission」(輸入權限) 搜尋列中，輸入從錯誤訊息、工作記錄或稽核記錄中擷取的權限。例如：`bigquery.tables.getData`。
+2. 在「Enter a permission」(輸入權限) 搜尋列中，輸入從錯誤訊息、工作記錄或稽核記錄擷取的權限。例如：`bigquery.tables.getData`。
 
    搜尋結果會顯示授予該權限的所有預先定義 BigQuery 角色。
-3. 套用最小權限原則：在角色清單中，選擇可授予必要權限的最嚴格角色。舉例來說，如果您搜尋 `bigquery.tables.getData` 來授予查詢資料表資料的能力，則「BigQuery Data Viewer」(BigQuery 資料檢視者) 是授予該權限的最低權限角色。
+3. 套用最小權限原則：在角色清單中，選擇可授予必要權限的最嚴格角色。舉例來說，如果您搜尋 `bigquery.tables.getData`，想授予查詢資料表資料的能力，[BigQuery 資料檢視者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataViewer)是授予該權限的最低權限角色。
 4. 將適當的角色授予主體。如要瞭解如何將 IAM 角色授予 BigQuery 資源，請參閱「[使用 IAM 控管資源存取權](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw)」。
 
 ## 排解常見的「存取遭拒」問題
@@ -153,27 +153,27 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 RESOURCE_TYPE RESOURCE_ID: DETAILS`)，除了上述一般 IAM 步驟外，請檢查下列常見情境：
 
 * **Non-existent resource or location mismatch (`or perhaps it does not
-  exist`).**：如果錯誤訊息結尾是 `or perhaps it does not exist`，代表主體缺少資料集或專案中繼資料權限 (`bigquery.tables.get` 或 `bigquery.datasets.get`)，因此 BigQuery 會遮蓋資料表、檢視表或常式是否存在。請確認專案 ID、資料集 ID 和資料表名稱拼寫正確，並確認查詢是在資料集所在位置執行。
+  exist`).**：如果錯誤訊息結尾為 `or perhaps it does not exist`，BigQuery 會遮蓋資料表、檢視表或常式是否存在，因為主體缺少資料集或專案中繼資料權限 (`bigquery.tables.get` 或 `bigquery.datasets.get`)。請確認專案 ID、資料集 ID 和資料表名稱拼寫正確，並確認查詢在資料集所在位置執行。
 * **授權檢視表和常式**。使用者查詢[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)或[授權常式](https://docs.cloud.google.com/bigquery/docs/authorized-routines?hl=zh-tw)時，必須具備查詢檢視表或常式的權限，且檢視表或常式本身必須在來源資料集的存取控制清單 (ACL) 中獲得授權。如果查詢因基礎資料表上的 `Access Denied` 而失敗，請將檢視表或常式 (或其整個資料集做為[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)) 新增至來源資料集的授權存取清單。如果某個檢視表查詢另一個檢視表，則鏈結中的每個檢視表都必須獲得授權，才能讀取資料集。
 
-  如果刪除授權 view 或授權資料集，並建立另一個同名的 view 或資料集，查詢可能會失敗，並顯示 `Access Denied`。即使名稱仍顯示在來源資料集的授權存取清單中，也可能發生這項錯誤，因為已刪除的項目最多可保留 24 小時。請查看 Cloud 稽核記錄，確認自上次查詢成功後，鏈結中的授權檢視表或授權資料集是否遭到刪除及替換。如要還原存取權，請先從來源資料集的授權存取清單中移除現有項目，然後重新新增檢視表或資料集。如果先新增檢視畫面再移除舊項目，可能會發生 `Duplicate authorized views` 錯誤。
+  如果刪除授權 view 或授權資料集，並建立另一個同名的 view 或資料集，查詢可能會失敗，並顯示 `Access Denied`。即使名稱仍顯示在來源資料集的授權存取清單中，也可能發生這項錯誤，因為已刪除的項目最多可保留 24 小時。請查看 Cloud 稽核記錄，確認自上次查詢成功後，鏈結中的授權檢視表或授權資料集是否遭到刪除及替換。如要還原存取權，請先從來源資料集的授權存取清單中移除現有項目，然後重新加入新的檢視表或資料集。如果先新增檢視畫面再移除舊項目，可能會發生 `Duplicate authorized views` 錯誤。
 
   如要修改檢視表而不破壞授權，請[更新檢視表的 SQL 查詢](https://docs.cloud.google.com/bigquery/docs/managing-views?hl=zh-tw#update-sql)，而非刪除並重新建立檢視表。不過，如果您使用 `CREATE OR REPLACE` 陳述式或 `routines.update` 方法修改已授權的常式，就必須重新授權。
 * **VPC Service Controls**。如果貴組織使用 [VPC Service Controls](https://docs.cloud.google.com/bigquery/docs/vpc-sc?hl=zh-tw)，跨越 service perimeter 邊界的要求會失敗，並傳回 `403 accessDenied` 或 `policyViolation`。在 Cloud 稽核記錄中，搜尋失敗時間前後的錯誤訊息 `vpcServiceControlsUniqueIdentifier` 值，並使用[違規分析工具](https://docs.cloud.google.com/vpc-service-controls/docs/violation-analyzer?hl=zh-tw)檢查輸入和輸出規則。如要瞭解要使用的 Logs Explorer 查詢，請參閱「[依據機構政策的規定，您無法提出要求](#ts-policy-violation-vpc-sc)」。
 * **基本角色 (`roles/owner`、`roles/editor`、`roles/viewer`)。**基本專案角色不含檢視表所需的組織層級權限 (例如 `INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE_BY_ORGANIZATION`)，也不含特殊權限 (例如 `bigquery.rowAccessPolicies.overrideTimeTravelRestrictions`)，後者是存取資料表歷來資料的必要權限，適用於具有或曾有資料列層級存取權政策的資料表 (請參閱「[時間旅行和資料列層級存取權](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw#time_travel_and_row-level_access)」)。請授予預先定義的 [BigQuery IAM 角色](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)，而非依賴基本角色。
-* **暫時性 IAM 政策覆寫 (`SetIamPolicy`)。**如果權限時好時壞，請在管理員活動稽核記錄中搜尋 `protoPayload.methodName=~"SetIamPolicy"`，確認自動化指令碼或基礎架構即程式碼管道是否覆寫現有政策繫結，而非合併。
+* **暫時性 IAM 政策覆寫 (`SetIamPolicy`)。**如果權限時好時壞，請在管理員活動稽核記錄中搜尋 `protoPayload.methodName=~"SetIamPolicy"`，檢查自動化指令碼或基礎架構即程式碼管道是否覆寫現有政策繫結，而非合併。
 * **外部資料來源 (Google 雲端硬碟、Cloud Storage、BigLake)：**
 
   + **Google 雲端硬碟 (`Permission denied while getting Drive credentials`)。**
     請將 Google 雲端硬碟檔案或 Google 試算表的檢視權限授予使用者或服務帳戶，並確保呼叫端提供 `https://www.googleapis.com/auth/drive` OAuth 範圍，或更新[排定查詢憑證](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries?hl=zh-tw#error_code_invalid_userid)。
   + **Cloud Storage 和 BigLake 資料表。**將 Cloud Storage bucket 的 `roles/storage.objectViewer` 授予使用者 (適用於標準外部資料表) 或 [BigLake 連線服務帳戶](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw) (適用於 BigLake 資料表)。
-* **客戶自行管理的加密金鑰 (CMEK)**。如果查詢參照受 CMEK 保護的資料表，請確認對應的 Cloud KMS 金鑰存在且已啟用。如果查詢或載入工作失敗，並顯示 `Cloud KMS Error: Permission 'cloudkms.cryptoKeyVersions.useToEncrypt'
+* **客戶自行管理的加密金鑰 (CMEK)。**如果查詢參照受 CMEK 保護的資料表，請確認對應的 Cloud KMS 金鑰存在且已啟用。如果查詢或載入工作失敗，並顯示 `Cloud KMS Error: Permission 'cloudkms.cryptoKeyVersions.useToEncrypt'
   denied` (或 `useToDecrypt`)，請將 Cloud Key Management Service 金鑰的 `roles/cloudkms.cryptoKeyEncrypterDecrypter` 角色授予 BigQuery 加密服務代理 (`bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`)。請參閱「[授予加密和解密權限](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#grant_permission)」。如需其他 CMEK 錯誤，請參閱「[排解客戶自行管理的加密金鑰問題](#troubleshoot-cmek)」。
 * **服務帳戶模擬**：如果使用服務帳戶模擬功能的請求失敗，並顯示 `Permission 'iam.serviceAccounts.getAccessToken'
   denied`，請將目標服務帳戶的 `roles/iam.serviceAccountTokenCreator` 授予呼叫主體。
 * **資料欄層級安全性 (政策標記) 和資料列層級安全性。**如果查詢或 DML 陳述式失敗，並顯示 `Requires fineGrainedGet permission on the read
   columns` 或 `User does not have permission to access data protected by
-  policy tag`，請為政策標記的主體授予 Data Catalog [精細讀取者](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw#fine_grained_reader) (`roles/datacatalog.categoryFineGrainedReader`) 角色，或從 `SELECT` 清單中排除受保護的資料欄。請參閱「[資料欄層級存取控管權限不足](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries?hl=zh-tw#column-dml)」。如果資料表使用[資料列層級安全性](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro?hl=zh-tw)，請在 Google Cloud 控制台中查看其有效的資料列層級存取權政策，或執行 `bq ls --row_access_policies`。請參閱「[列出資料表資料列層級存取權政策](https://docs.cloud.google.com/bigquery/docs/managing-row-level-security?hl=zh-tw#list-policy)」。
+  policy tag`，請將政策標記的 Data Catalog [精細讀取者](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw#fine_grained_reader) (`roles/datacatalog.categoryFineGrainedReader`) 角色授予主體，或從 `SELECT` 清單中排除受保護的資料欄。請參閱「[資料欄層級存取控管權限不足](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries?hl=zh-tw#column-dml)」。如果資料表使用[資料列層級安全性](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro?hl=zh-tw)，請在 Google Cloud 控制台中查看其有效的資料列層級存取權政策，或執行 `bq ls --row_access_policies`。請參閱「[列出資料表資料列層級存取權政策](https://docs.cloud.google.com/bigquery/docs/managing-row-level-security?hl=zh-tw#list-policy)」。
 * **IAM 和中繼資料傳播延遲。**新授予的 IAM 角色和資料集 ACL 更新最終會保持一致，通常需要幾分鐘才能在快取中傳播。如果權限才剛授予，請稍候幾分鐘，再重新傳送要求。
 
 ## 未接受《BigQuery 服務條款》
@@ -195,7 +195,7 @@ RESOURCE_TYPE RESOURCE_ID: DETAILS`)，除了上述一般 IAM 步驟外，請檢
 
 在 BigQuery 中收到 HTTP `403 PERMISSION_DENIED` 錯誤，且錯誤原因為 `policyViolation` 時，表示組織政策、資料 perimeter 或 VPC Service Controls 導致失敗。
 
-以下各節說明與這個錯誤原因相關的最常見錯誤訊息、原因和解決方法。
+以下各節說明與這項錯誤原因相關的最常見錯誤訊息、原因和解決方法。
 
 ### 依據機構政策的規定，您無法提出要求
 
@@ -218,8 +218,8 @@ VPC_SERVICE_CONTROLS_UNIQUE_IDENTIFIER`
    ```
 
    在 `protoPayload.metadata.violationReason` 下方尋找 `violationReason` 值。找出問題後，請研究記錄項目中的其他詳細資料，並按照現有的 [VPC Service Controls 疑難排解指南](https://docs.cloud.google.com/vpc-service-controls/docs/troubleshooting?hl=zh-tw#debugging)操作。此外，建議您使用[違規分析工具](https://docs.cloud.google.com/vpc-service-controls/docs/violation-analyzer?hl=zh-tw)。
-2. **修正跨專案計費問題。**如果是跨專案查詢，請確保執行查詢的計費專案與查詢的資料位於 perimeter 內的相同 perimeter。如有需要，請使用 Google Cloud 控制台專案挑選器、bq 指令列工具中的 [`--project_id` 旗標](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#project_id_flag)，或 [API 或用戶端程式庫要求](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)，手動指定符合規定的計費專案。
-3. **驗證存取層級。**請使用 [Access Context Manager](https://docs.cloud.google.com/access-context-manager/docs/overview?hl=zh-tw)，確認用戶端網路、IP 或使用者帳戶已獲准。Google Cloud 控制台需要特別設定輸入規則，允許使用者存取受保護的環境。
+2. **修正跨專案計費問題。**如果是跨專案查詢，請確保執行查詢的計費專案與查詢的資料位於 perimeter 內的相同 perimeter。如有需要，請使用 Google Cloud 控制台專案挑選器、bq 指令列工具中的 [`--project_id` 旗標](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#project_id_flag)，或 [API 或用戶端程式庫要求](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)，手動指定符合規範的計費專案。
+3. **驗證存取層級。**請使用 [Access Context Manager](https://docs.cloud.google.com/access-context-manager/docs/overview?hl=zh-tw)，確保用戶端網路、IP 或使用者帳戶已獲得許可。Google Cloud 控制台需要特別設定輸入規則，允許使用者存取受保護的環境。
 
 ### 如果專案已啟用 VPC Service Controls，就無法匯出至 Google 雲端硬碟
 
@@ -232,20 +232,20 @@ Google 雲端硬碟不支援 VPC Service Controls。由於 Google 雲端硬碟�
 
 #### 解析度
 
-請勿直接匯出至 Google 雲端硬碟，而是將查詢結果擷取至位於相同 VPC Service Controls perimeter 內的 Cloud Storage bucket，或將結果儲存為本機檔案。
+請改為將查詢結果擷取至位於相同 VPC Service Controls perimeter 內的 Cloud Storage bucket，或將結果儲存為本機檔案。
 
-### 如果專案啟用 VPC Service Controls，Google 雲端硬碟外部資料表會遭到封鎖
+### 如果專案已啟用 VPC Service Controls，則無法使用 Google 雲端硬碟外部資料表
 
 錯誤字串：
 `Google Drive external tables are blocked for projects with VPC-SC enabled`
 
 #### 診斷
 
-根據預設，VPC Service Controls 不會封鎖 Google 雲端硬碟外部資料表 (例如連結試算表) 的查詢。不過， Google Cloud 組織已明確要求 Google Cloud對專案強制執行嚴格的封鎖設定，覆寫預設的允許行為，防止從 VPC Service Controls perimeter 內對 Google 雲端硬碟資料進行任何傳入查詢，因此會出現這項錯誤。
+根據預設，VPC Service Controls 不會封鎖查詢 Google 雲端硬碟外部資料表 (例如連結試算表) 的要求。不過，之所以會出現這項錯誤，是因為 Google Cloud 貴組織明確要求 Google Cloud對專案強制執行嚴格的封鎖設定，覆寫預設的寬鬆行為，防止任何來自 VPC Service Controls perimeter 內部的 Google 雲端硬碟資料輸入查詢。
 
 #### 解析度
 
-將 Google 試算表或 Google 雲端硬碟檔案中的資料，直接匯入 VPC Service Controls 範圍內的標準 BigQuery 資料表，而不是以外部聯合資料表的形式動態查詢。或者，您也可以與內部 Cloud 管理員聯絡，討論貴組織的資料匯出界限。
+將 Google 試算表或 Google 雲端硬碟檔案中的資料，直接匯入 VPC Service Controls 範圍內的標準 BigQuery 資料表，而非以外部聯合資料表的形式動態查詢。或者，您也可以與內部 Cloud 管理員聯絡，討論貴組織的資料匯出界限。
 
 ### 專案無法匯出至 Google 雲端硬碟
 
@@ -270,7 +270,7 @@ resource projects/PROJECT_ID/datasets/DATASET_ID`
 
 #### 診斷
 
-Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints?hl=zh-tw)，明確限制可建立或分析資源的位置。這項錯誤通常會在下列情況出現：
+Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints?hl=zh-tw)，嚴格限制可建立或分析資源的位置。這項錯誤通常會在下列情況出現：
 
 * 在未經授權的地理區域建立資料集 (例如受 `constraints/gcp.resourceLocations` 限制)。
 * 嘗試在不允許的情況下，跨外部雲端使用 BigQuery Omni (例如，遭到 `constraints/bigquery.disableBQOmniAWS` 或 `constraints/bigquery.disableBQOmniAzure` 封鎖)。
@@ -299,13 +299,13 @@ Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organ
 
 #### 診斷
 
-要求提供的存取權杖、服務帳戶金鑰或應用程式預設憑證 (ADC) 已過期、撤銷，或缺少必要的 OAuth 2.0 範圍。如果要求的簽署系統時鐘與網路時間通訊協定 (NTP) 時間不一致，也會發生這個錯誤。
+要求提供的存取權杖、服務帳戶金鑰或應用程式預設憑證 (ADC) 已過期、撤銷或缺少必要的 OAuth 2.0 範圍。如果要求的簽署系統時鐘與網路時間通訊協定 (NTP) 時間不一致，也會發生這個錯誤。
 
 #### 解析度
 
-* **重新整理憑證。**如果您是從本機開發環境進行驗證，請執行 `gcloud auth application-default login` (適用於 ADC) 或 `gcloud auth login`，取得新的權杖。
+* **更新憑證。**如果您是從本機開發環境進行驗證，請執行 `gcloud auth application-default login` (適用於 ADC) 或 `gcloud auth login`，取得新的權杖。
 * **驗證服務帳戶金鑰和 OAuth 範圍。**如果應用程式使用 `GOOGLE_APPLICATION_CREDENTIALS`，請確認變數指向有效且未撤銷的 JSON 金鑰檔案、服務帳戶已在Google Cloud 控制台啟用，且憑證包含必要的 `https://www.googleapis.com/auth/bigquery` 或 `https://www.googleapis.com/auth/cloud-platform` 範圍。
-* **使用目前的用戶端程式庫，並同步處理系統時鐘。**請將 [BigQuery 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)、[ODBC](https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery?hl=zh-tw) 或 [JDBC](https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery?hl=zh-tw) 驅動程式更新至最新版本，以便自動處理 OAuth 2.0 權杖更新和聯合憑證。此外，請務必使用 NTP 同步處理主機系統時鐘。
+* **使用目前的用戶端程式庫並同步處理系統時鐘。**請將 [BigQuery 用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/libraries?hl=zh-tw)、[ODBC](https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery?hl=zh-tw) 或 [JDBC](https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery?hl=zh-tw) 驅動程式更新至最新版本，以便自動處理 OAuth 2.0 權杖更新和聯合憑證。此外，請務必使用 NTP 同步處理主機系統時鐘。
 
 ### 缺少 Google 帳戶使用者憑證或服務帳戶模擬權限
 
@@ -319,7 +319,7 @@ Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organ
 
 #### 診斷
 
-工作或持續查詢設為以自訂服務帳戶的身分執行，但呼叫端沒有權限以該帳戶的身分執行，或者目標資料表或安全性政策需要 Google 帳戶使用者憑證，BigQuery 才能根據互動式使用者身分評估存取權。
+工作或持續查詢設為以自訂服務帳戶的身分執行，但呼叫端沒有權限以該帳戶的身分執行，或者目標資料表或安全性政策規定需要 Google 帳戶使用者憑證，BigQuery 才能根據互動式使用者身分評估存取權。
 
 #### 解析度
 
@@ -342,7 +342,7 @@ Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organ
 
 請與 Google Workspace 或 Cloud Identity 管理員聯絡，在 Google 管理控制台中查看帳戶狀態，並還原或取消停權使用者帳戶，或更新工作負載，以便使用有效的服務帳戶進行驗證。
 
-## 專案未啟用計費功能
+## 這項專案未啟用計費功能
 
 錯誤字串：
 `Billing has not been enabled for this project. Enable billing at https://console.cloud.google.com/billing. DETAILS`
@@ -404,7 +404,7 @@ Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organ
 
 * 在已遷移的專案中，您無法再透過 Google Cloud 控制台管理政策標記。
 * 您無法將這些政策標記套用至已遷移專案中的新資料欄。
-* 現有的資料欄層級存取控管機制可能仍會顯示，但基於管理目的，原始組織中來源分類的連結已中斷。
+* 現有的資料欄層級存取控管機制可能仍會顯示，但基於管理目的，原始組織中來源分類的連結會中斷。
 
 如要解決這個問題，必須由 Google Cloud 支援團隊手動介入，將分類重新與新組織建立關聯。如果您遷移了含有政策標記的專案，並遇到這些問題，請[與 Cloud Customer Care 聯絡](https://docs.cloud.google.com/support?hl=zh-tw)。
 
@@ -414,7 +414,7 @@ Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organ
 
 ### 標記名稱格式不正確
 
-建立標記時，您會定義簡稱 (例如 `ssn`)。不過，將標記附加至結構定義中的資料欄，或在條件中使用標記時，標記索引鍵必須使用命名空間格式 (`PROJECT_ID/TAG_KEY` 或 `ORGANIZATION_ID/TAG_KEY`)，而標記值仍使用簡稱。如果只提供標記鍵的簡稱，會產生 `Invalid tagKey` 或 `Invalid tagValue` 錯誤。
+建立標記時，您會定義簡稱 (例如 `ssn`)。不過，將標記附加至結構定義中的資料欄或在條件中使用標記時，標記索引鍵必須使用命名空間格式 (`PROJECT_ID/TAG_KEY` 或 `ORGANIZATION_ID/TAG_KEY`)，而標記值仍使用簡稱。如果只提供標記鍵的簡稱，會產生 `Invalid tagKey` 或 `Invalid tagValue` 錯誤。
 
 ### 跨專案政策應用
 
@@ -447,7 +447,7 @@ Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organ
 * 如要進一步瞭解如何排解 IAM 允許和拒絕政策的問題，請參閱「[排解政策問題](https://docs.cloud.google.com/iam/docs/troubleshoot-policies?hl=zh-tw)」。
 * 如要進一步瞭解 Policy Intelligence 政策分析工具，請參閱「[允許政策的政策分析工具](https://docs.cloud.google.com/policy-intelligence/docs/policy-analyzer-overview?hl=zh-tw)」。
 * 如要進一步瞭解政策疑難排解工具，請參閱「[使用政策疑難排解工具](https://docs.cloud.google.com/iam/docs/troubleshoot-policies?hl=zh-tw#troubleshooter)」。
-* 如需 BigQuery API HTTP 狀態碼和錯誤原因，請參閱「[BigQuery API 的 HTTP 狀態和錯誤代碼](https://docs.cloud.google.com/bigquery/docs/errors?hl=zh-tw)」。
+* 如要瞭解 BigQuery API HTTP 狀態碼和錯誤原因，請參閱「[BigQuery API 的 HTTP 狀態和錯誤代碼](https://docs.cloud.google.com/bigquery/docs/errors?hl=zh-tw)」。
 
 
 
@@ -457,11 +457,11 @@ Cloud 管理員已設定[組織政策限制](https://docs.cloud.google.com/organ
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

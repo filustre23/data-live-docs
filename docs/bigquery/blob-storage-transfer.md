@@ -183,18 +183,5 @@ bq mk \
       "data_path":"myfolder/*.csv",
       "sas_token":"my_sas_token_value",
       "file_format":"CSV",
-      "max_bad_records":"1",
-      "ignore_unknown_values":"true",
-      "field_delimiter":"|",
-      "skip_leading_rows":"1",
-      "allow_quoted_newlines":"true",
-      "allow_jagged_rows":"false"}
+      "max_bad_recor
 ```
-
-### API
-
-請使用 [`projects.locations.transferConfigs.create`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw) 方法，並提供 [`TransferConfig`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs?hl=zh-tw#TransferConfig) 資源的執行個體。
-
-### Java
-
-在試用這個

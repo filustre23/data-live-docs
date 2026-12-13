@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用主鍵和外鍵
 
-在 BigQuery 資料表宣告主鍵和外鍵限制，有助於查詢最佳化工具排除不必要的 join，並重新排序 join，加快執行速度。建立及管理這些資料表限制，即可加快查詢速度 (尤其是複雜檢視表)，不必手動重寫 SQL。
+在 BigQuery 資料表上宣告主鍵和外鍵限制，有助於查詢最佳化工具排除不必要的 join，並重新排序 join，加快執行速度。建立及管理這些資料表限制，即可加快查詢速度 (尤其是複雜檢視表)，不必手動重寫 SQL。
 
 BigQuery 支援下列鍵限制：
 
@@ -28,11 +28,11 @@ BigQuery 支援下列鍵限制：
 
 ## 管理限制
 
-您可以透過下列 DDL 陳述式，建立及管理主鍵和外鍵關係：
+您可以透過下列 DDL 陳述式建立及管理主鍵和外鍵關係：
 
 * 使用 [`CREATE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)建立資料表時，建立主鍵和外鍵限制。
 * 使用 [`ALTER TABLE ADD PRIMARY KEY` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_add_primary_key_statement)，為現有資料表新增主鍵限制。
-* 使用 [`ALTER TABLE ADD FOREIGN KEY` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_add_foreign_key_statement)，將外鍵限制新增至現有資料表。
+* 使用 [`ALTER TABLE ADD FOREIGN KEY` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_add_foreign_key_statement)，為現有資料表新增外鍵限制。
 * 使用 [`ALTER TABLE DROP PRIMARY KEY` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_drop_primary_key_statement)，從資料表捨棄主鍵限制。
 * 使用 [`ALTER TABLE DROP CONSTRAINT` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_drop_constraint_statement)，從資料表捨棄外鍵限制。
 
@@ -40,17 +40,17 @@ BigQuery 支援下列鍵限制：
 
 ## 查看限制
 
-下列檢視畫面會提供資料表限制的相關資訊：
+下列檢視畫面提供資料表限制的相關資訊：
 
 * [`INFORMATION_SCHEMA.TABLE_CONSTRAINTS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-table-constraints?hl=zh-tw)包含資料集內資料表的所有主鍵和外鍵限制資訊。
-* [`INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-constraint-column-usage?hl=zh-tw)包含各資料表主鍵欄的資訊，以及資料集內其他資料表外鍵參照的欄。
+* [`INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-constraint-column-usage?hl=zh-tw)包含每個資料表的主鍵欄資訊，以及資料集內資料表定義的外鍵所參照的主鍵欄。
 * [`INFORMATION_SCHEMA.KEY_COLUMN_USAGE` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-key-column-usage?hl=zh-tw)包含每個資料表的資料欄資訊，這些資料欄受限為主鍵或外鍵。
 
 ## 最佳化查詢
 
 在資料表上建立並強制執行主鍵和外鍵時，BigQuery 可以使用這項資訊，排除或最佳化特定查詢彙整。雖然可以透過重寫查詢來模擬這些最佳化作業，但這類重寫作業不一定實用。
 
-在正式環境中，您可能會建立檢視表，彙整多個事實和維度資料表。開發人員可以查詢檢視表，而不必查詢基礎資料表，並在每次手動重寫彙整。只要定義適當的限制，系統就會自動對任何適用的查詢執行 join 最佳化。
+在正式環境中，您可能會建立檢視表，彙整多個事實和維度資料表。開發人員可以查詢檢視表，而不必查詢基礎資料表，並在每次手動重寫 join。只要定義適當的限制，系統就會自動對任何適用的查詢執行彙整最佳化。
 
 **注意：**BigQuery 不會強制執行鍵限制。您必須隨時維護限制。如果查詢的資料表違反限制，可能會傳回不正確的結果。
 
@@ -76,7 +76,7 @@ FROM mydataset.store_sales AS ss
     ON ss.sales_customer = c.customer_name;
 ```
 
-`customer_name` 資料欄是 `customer` 資料表的主鍵，因此 `store_sales` 資料表的每個資料列都只有一個相符項目，如果 `sales_customer` 為 `NULL`，則沒有相符項目。由於查詢只會從 `store_sales` 資料表選取資料欄，因此查詢最佳化工具可以消除 join，並將查詢重寫為下列內容：
+`customer_name` 資料欄是 `customer` 資料表的主鍵，因此 `store_sales` 資料表的每個資料列都只有一個相符項目，如果 `sales_customer` 為 `NULL`，則沒有相符項目。由於查詢只會從 `store_sales` 資料表選取資料欄，查詢最佳化工具可以消除彙整，並將查詢重寫為下列內容：
 
 ```
 SELECT *
@@ -84,7 +84,7 @@ FROM mydataset.store_sales
 WHERE sales_customer IS NOT NULL;
 ```
 
-### 消除外部彙整
+### 排除外部 join
 
 如要移除`LEFT OUTER JOIN`，右側的彙整索引鍵必須不重複，且只能選取左側的資料欄。請參考下列查詢：
 
@@ -119,8 +119,10 @@ FROM mydataset.store_sales;
 * 無法重新命名設有主鍵限制的資料表。
 * 一個資料表最多可有 64 個外鍵。
 * 外鍵無法參照同一資料表中的資料欄。
-* 無法重新命名或變更主鍵限制或外鍵限制中的欄位類型。
-* 如果您[複製](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy-table)、[複製](https://docs.cloud.google.com/bigquery/docs/table-clones-create?hl=zh-tw)、[還原](https://docs.cloud.google.com/bigquery/docs/table-snapshots-restore?hl=zh-tw)或[建立](https://docs.cloud.google.com/bigquery/docs/table-snapshots-create?hl=zh-tw)資料表快照，但未使用 `-a` 或 `--append_table` 選項，來源資料表的限制會複製並覆寫至目的地資料表。如果使用 `-a` 或 `--append_table` 選項，系統只會將來源資料表記錄新增至目的地資料表，不會套用資料表限制。
+* 外鍵無法參照其他專案或位置中的資料表。不過，如果兩個資料表位於相同專案和位置，外鍵可以參照不同資料集中的資料表。
+* 如果欄位屬於主鍵限制或外鍵限制，則無法重新命名或變更類型。
+* 如果您[複製](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy-table)、[複製](https://docs.cloud.google.com/bigquery/docs/table-clones-create?hl=zh-tw)、[還原](https://docs.cloud.google.com/bigquery/docs/table-snapshots-restore?hl=zh-tw)或[建立快照](https://docs.cloud.google.com/bigquery/docs/table-snapshots-create?hl=zh-tw)資料表，來源資料表限制會複製到目的地資料表，並覆寫現有限制。如果使用 `-a` 或 `--append_table` 選項複製資料表，系統只會附加來源記錄，不會附加資料表限制。跨區域複製作業會捨棄目的地資料表的外鍵限制。在相同區域中，除非您複製並附加至現有資料表，否則這些作業在不同專案中會因資料表具有外鍵而失敗。
+* 如果您使用 [`CREATE TABLE LIKE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_like)建立資料表，新資料表會沿用來源資料表的主鍵和外鍵限制。如果來源資料表有外鍵限制，則無法在其他專案中建立資料表。
 
 ## 後續步驟
 
@@ -134,11 +136,11 @@ FROM mydataset.store_sales;
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

@@ -197,5 +197,5 @@ GROUP BY
   table_id
 ORDER BY
   num_bytes DESC
-LIMIT 10
+LIMIT
 ```

@@ -197,4 +197,4 @@ ORDER BY
 LIMIT 10;
 ```
 
-**注意：** `INFORMATION_SCHEMA` 檢視表名稱會區
+**注意：** `INFORMATION_SCHEMA` 檢視表名稱會

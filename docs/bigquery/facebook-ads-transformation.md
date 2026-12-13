@@ -146,11 +146,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `action_attribution_windows` | ActionAttributionWindows | *字串* | 以半形逗號分隔的清單，用於決定動作的歸因回溯期。舉例來說，28d\_click 表示 API 會傳回使用者點按廣告後 28 天內發生的所有動作。預設選項為 [1d\_view,7d\_click]。可能的值包括 1d\_view、7d\_view、28d\_view、1d\_click、7d\_click、28d\_click、default。 |
 |  | ActionCollection | *字串* | 這項資訊來自您在轉移期間選擇的動作集合。 |
 | `account_id` | AdAccountId | *字串* | 與報表列相關聯的廣告帳戶 ID。 |
-| `account_name` | AdAccountName | *字串* | 與報表列相關聯的廣告帳戶名稱。 |
-| `campaign_id` | CampaignId | *字串* | 與報表列相關聯的廣告活動 ID。 |
-| `campaign_name` | CampaignName | *字串* | 與報表列相關聯的廣告活動名稱。 |
-| `adset_id` | AdSetId | *字串* | 與報表列相關聯的廣告組合 ID。 |
-| `adset_name` | AdSetName | *字串* | 與報表列相關聯的廣告組合名稱。 |
-| `ad_id` | AdId | *字串* | 與報表列相關聯的廣告 ID。 |
-| `ad_name` | AdName | *字串* | 與報表列相關聯的廣告名稱。 |
-| `ACTION_COLLECTION.value` | ActionValue | *整數* | 預設歸因期間的指標值。  Facebook 廣告計畫更新這個資料類型對應。詳情請參閱 |
+|  |

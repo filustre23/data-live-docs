@@ -187,17 +187,5 @@ bq mk \
 --transfer_config \
 --project_id=PROJECT_ID \
 --data_source=DATA_SOURCE \
---display_name=NAME \
---target_dataset=DATASET \
---destination_kms_key="DESTINATION_KEY" \
---params='PARAMETERS' \
---service_account_name=SERVICE_ACCOUNT_NAME
+--display_name=
 ```
-
-更改下列內容：
-
-* PROJECT\_ID 是您的專案 ID。如未提供 `--project_id` 指定特定專案，系統會使用預設專案。
-* DATA\_SOURCE 是資料來源，例如 `google_cloud_storage`。
-* NAME 是資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
-* DATASET 是移轉設定的目標資料集。
-* DESTINATION\_KEY：[Cloud KMS 金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)，例如

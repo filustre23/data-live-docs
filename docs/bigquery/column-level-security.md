@@ -861,5 +861,4 @@ public class ListDataPolicies {
     LocationName parent = LocationName.of(projectId, location);
 
     ListDataPoliciesRequest request =
-        ListDataPoliciesRequest.newBuilder
 ```

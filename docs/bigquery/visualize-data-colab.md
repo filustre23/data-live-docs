@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 以圖表呈現查詢結果
 
-您可以使用 Colab Enterprise 筆記本中的[圖表儲存格](https://docs.cloud.google.com/colab/docs/visualization-cells?hl=zh-tw)，根據 BigQuery 資料生成及自訂圖表，不必編寫 Python 程式碼。在筆記本環境中以視覺化方式探索查詢結果，即可找出趨勢並分析大規模資料集，不必中斷工作流程。
+您可以使用 Colab Enterprise 筆記本中的[圖表儲存格](https://docs.cloud.google.com/colab/docs/visualization-cells?hl=zh-tw)，根據 BigQuery 資料生成及自訂圖表，不必編寫 Python 程式碼。在筆記本環境中以視覺化方式探索查詢結果，即可找出趨勢並分析大規模資料集，而不會中斷工作流程。
 
 在本教學課程中，您將使用 Colab Enterprise 筆記本中的圖表儲存格，分析 `bigquery-public-data.ml_datasets.penguins` 公開資料集的資料。您將完成下列工作：
 
@@ -78,7 +78,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 如要建立及執行筆記本，您必須具備下列 Identity and Access Management (IAM) 角色：
 
 * [BigQuery 使用者 (`roles/bigquery.user`)](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.user)
-* [Colab Enterprise 企業版使用者 (`roles/aiplatform.colabEnterpriseUser`)](https://docs.cloud.google.com/vertex-ai/docs/general/access-control?hl=zh-tw#aiplatform.colabEnterpriseUser)
+* [Colab Enterprise 使用者 (`roles/aiplatform.colabEnterpriseUser`)](https://docs.cloud.google.com/vertex-ai/docs/general/access-control?hl=zh-tw#aiplatform.colabEnterpriseUser)
 
 ## 建立 Colab Enterprise 筆記本
 
@@ -94,16 +94,16 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    ```
    SELECT * FROM `bigquery-public-data.ml_datasets.penguins`;
    ```
-3. 按一下 play\_circle「Run cell」(執行儲存格)。
+3. 按一下「play\_circle 執行儲存格」。
 
-   查詢結果會自動儲存至名為 `df` 的 DataFrame。
+   查詢結果會自動儲存在名為 `df` 的 DataFrame。
 4. 建立另一個 SQL 儲存格，並將標題變更為 `female_penguins`。
 5. 輸入下列查詢，參照您剛建立的 DataFrame，並篩選結果，只納入雌性企鵝：
 
    ```
    SELECT * FROM {df} WHERE sex = 'FEMALE';
    ```
-6. 按一下 play\_circle「Run cell」(執行儲存格)。
+6. 按一下「play\_circle 執行儲存格」。
 
    查詢結果會自動儲存在名為 `female_penguins` 的 DataFrame 中。
 
@@ -114,8 +114,8 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    圖表介面隨即顯示。
 3. 按一下「Scatter chart」(散布圖) 開啟圖表選單，然後選取 bar\_chart「Vertical bar chart」(垂直長條圖)。
-4. 在「Metric」(指標) 部分，確認「`culmen_length_mm`」和「`culmen_depth_mm`」是否顯示。如果缺少指標，請按一下 add\_circle\_outline「Add metric」(新增指標)，然後選取該指標。如要移除指標，請將指標懸停在指標名稱上，然後按一下「close 關閉」。
-5. 將游標懸停在匯總類型 (例如 **AVG** 或 **SUM**) 上，畫面上會顯示 edit 圖示，點選該圖示即可將匯總類型變更為「平均值」。
+4. 在「Metric」(指標) 部分，確認「`culmen_length_mm`」和「`culmen_depth_mm`」是否顯示。如果缺少指標，請按一下 add\_circle\_outline「Add metric」(新增指標)，然後選取指標。如要移除指標，請將指標懸停在指標名稱上，然後按一下「close 關閉」。
+5. 將游標懸停在匯總類型 (例如「AVG」或「SUM」) 上，即可看到 edit 圖示，點選該圖示即可將匯總類型變更為「平均值」。
 
 ## 清除所用資源
 
@@ -152,11 +152,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

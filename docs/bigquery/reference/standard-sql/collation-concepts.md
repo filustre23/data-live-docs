@@ -311,4 +311,4 @@ and conditional expressions.
 | [`!=`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
 | [`[NOT] BETWEEN`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
 | [`[NOT] IN`](/bigquery/docs/reference/standard-sql/operators#in_operators) | [Limitations apply](/bigquery/docs/reference/standard-sql/operators#in_operators). |
-| [`[NOT] LIKE`](/bigquery/docs/reference/standard-sql/operators#like_operator) |
+| [`[NOT] LIKE`</](/bigquery/docs/reference/standard-sql/operators#like_operator) |

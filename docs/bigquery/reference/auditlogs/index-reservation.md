@@ -327,7 +327,5 @@ This query shows the history of a project's reservation assignments.
 ```
   #standardSQL
   SELECT
-    protopayload_auditlog.requestMetadata.requestAttributes.time request_time,
-    protopayload_auditlog.methodName,
-    pro
+    protopayload_auditlog.requestMetadata.requestAttributes.
 ```

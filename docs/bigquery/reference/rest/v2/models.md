@@ -174,4 +174,4 @@ Indicates the type of the Model.
 | --- | --- |
 | `MODEL_TYPE_UNSPECIFIED` | Default value. |
 | `LINEAR_REGRESSION` | Linear regression model. |
-|
+|  |

@@ -180,29 +180,4 @@ bq mk --transfer_config \
   + `network_code`：聯播網代碼
   + `load_match_tables`：是否載入對照表。預設為 `True`
 * data\_source 是資料來源：`dfp_dt` (Google Ad Manager)。
-* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用的 `project_id` 擁有，且應具備所有[必要權限](#required_permissions)。
-
-**注意：**您無法使用指令列工具設定通知。
-
-您還可以提供 `--project_id` 標記來指定特定專案。如果未指定 `--project_id`，系統會採用預設專案。
-
-舉例來說，下列指令會使用聯播網代碼 `12345678`、Cloud Storage bucket `gdfp-12345678` 和目標資料集 `mydataset`，建立名為 `My Transfer` 的 Google Ad Manager 資料移轉作業。資料移轉作業會在預設專案中建立：
-
-```
-bq mk --transfer_config \
---target_dataset=mydataset \
---display_name='My Transfer' \
---params='{"bucket": "gdfp-12345678","network_code": "12345678"}' \
---data_source=dfp_dt
-```
-
-執行指令後，您會收到如下的訊息：
-
-`[URL omitted] Please copy and paste the above URL into your web browser and
-follow the instructions to retrieve an authentication code.`
-
-請按照指示進行操作，並在指令列中貼上驗證碼。
-
-### API
-
-請使用
+* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用的 `projec`

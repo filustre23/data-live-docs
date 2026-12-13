@@ -167,4 +167,4 @@ A single task for a migration which has details about the configuration of the t
 | `totalResourceErrorCount` | `integer`  Output only. Count of all the resource errors in this task and its subtasks. |
 | The details of the task. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: | |
 | `assessmentTaskDetails` | `object (AssessmentTaskDetails)`  Task configuration for Assessment. |
-| `translationTaskDetails` | `object (TranslationTaskDetails)`  Task configuration for Batch SQL Translation. |
+| `translationTaskDetails` | `object (TranslationTaskDetails)`  Task configuration for Batch SQL Translation. |<

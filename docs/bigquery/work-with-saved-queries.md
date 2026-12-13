@@ -44,7 +44,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * [BigQuery 讀取工作階段使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.readSessionUser) (`roles/bigquery.readSessionUser`)
 * [程式碼建立者](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#dataform.codeCreator) (`roles/dataform.codeCreator`)
 
-**注意：**在專案中獲派程式碼建立者角色的使用者，可以使用 Dataform API 或 Dataform 指令列介面 (CLI)，列出該專案中的程式碼資產名稱。**注意：**建立已儲存的查詢時，BigQuery 會授予您該查詢的 [Dataform 管理員角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#dataform.admin) (`roles/dataform.admin`)。凡是具備 Google Cloud 專案 Dataform 管理員角色的使用者，都擁有該專案中所有已儲存的查詢的擁有者存取權。如要覆寫這項行為，請參閱「[在建立資源時授予特定角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#grant-specific-role)」。
+**注意：**在專案中獲派程式碼建立者角色的使用者，可以使用 Dataform API 或 Dataform 指令列介面 (CLI)，列出該專案中的程式碼資產名稱。**注意：**建立已儲存的查詢時，BigQuery 會授予您該查詢的 [Dataform 管理員角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#dataform.admin) (`roles/dataform.admin`)。凡是具備 Google Cloud 專案 Dataform 管理員角色的使用者，都擁有專案中所有已儲存的查詢的擁有者存取權。如要覆寫這項行為，請參閱「[在建立資源時授予特定角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#grant-specific-role)」。
 
 ### 編輯已儲存的查詢的權限
 
@@ -67,9 +67,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 BigQuery 中的程式碼資產是由 Dataform 提供，因此請考量下列安全性影響，再決定是否讓使用者存取這些資產：
 
 * 程式碼資產的瀏覽權限由專案層級的 Dataform 權限控管。使用者只要具備 `dataform.repositories.list` 權限 (包含在 [BigQuery 工作使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.jobUser)、[BigQuery Studio 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.studioUser)和 [BigQuery 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.user)等標準 BigQuery 角色中)，就能在 Google Cloud 專案的「Explorer」面板中查看所有程式碼資產，無論這些資產是否由他們建立或與他們共用。如要限制瀏覽權限，可以建立不含 `dataform.repositories.list` 權限的[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)。
-* BigQuery 工作使用者、BigQuery Studio 使用者和 BigQuery 使用者等標準 BigQuery 角色也包含 `dataform.repositories.create` 權限，可讓使用者在 Google Cloud 專案中建立 Dataform 存放區。使用者只要能建立、更新、編輯或編譯 Dataform 存放區，就能在 Google Cloud 專案中，參照或存取與 Dataform 服務代理共用的資源。這項存取權不需要共用資源的直接 IAM 權限，例如 Secret Manager 密鑰、Developer Connect Git 存放區連結，以及用於存放區快照的 Cloud Storage bucket。為保護憑證和儲存空間 bucket，請僅將 Dataform 存放區建立、編輯和編譯權限授予信任的使用者。強制執行 [`constraints/dataform.restrictGitRemotes` 組織政策限制](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)，並將 Dataform 服務代理的權限範圍限制在必要資源。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」和「[安裝套件期間的 Secret 存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#secret-access-risk)」。
+* BigQuery 工作使用者、BigQuery Studio 使用者和 BigQuery 使用者等標準 BigQuery 角色也包含 `dataform.repositories.create` 權限，可讓使用者在 Google Cloud 專案中建立 Dataform 存放區。使用者只要能建立、更新、編輯或編譯 Dataform 存放區，就能在 Google Cloud 專案中，參照或存取與 Dataform 服務代理共用的資源。這項存取權不需要共用資源的直接 IAM 權限，例如 Secret Manager 密鑰、Developer Connect Git 存放區連結，以及用於存放區快照的 Cloud Storage bucket。為保護憑證和儲存空間 bucket，請僅將 Dataform 存放區建立、編輯和編譯權限授予信任的使用者。強制執行 [`constraints/dataform.restrictGitRemotes` 組織政策限制](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)，並將 Dataform 服務代理的權限範圍限制在必要資源。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」和「[安裝套件時的 Secret 存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#secret-access-risk)」。
 
-詳情請參閱「[Dataform 權限的安全性考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
+詳情請參閱「[Dataform 權限的安全考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
 
 ## 設定程式碼資產的預設區域
 
@@ -102,7 +102,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 按一下 add\_box「SQL query」(SQL 查詢)。
+2. 點選「add\_box SQL 查詢」。
 3. 在查詢編輯器中輸入有效的 SQL 查詢。例如，您可以查詢[公開資料集](https://cloud.google.com/bigquery/public-data?hl=zh-tw)：
 
    ```
@@ -119,8 +119,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
      10;
    ```
 
-   或者，您也可以使用「[**Reference**」(參考資料) 面板](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#use-reference-panel)
-   建構新查詢。
+   或者，您也可以使用[「Reference」(參考資料) 面板](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#use-reference-panel)建構新的查詢。
 4. 按一下
    **「Save」(儲存) >「Save query」(儲存查詢)**，或按下 `Control+S` 鍵 (在 macOS 上為 `Command+S` 鍵)。
 5. 在「儲存查詢」對話方塊中，輸入已儲存的查詢名稱。
@@ -132,7 +131,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 
    「Comments」(註解) 工具列功能目前為[預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)。如要提供意見回饋或尋求支援，請傳送電子郵件至 [bqui-workspace-pod@google.com](mailto:bqui-workspace-pod@google.com)。
 
-## 分享已儲存的查詢
+## 共用已儲存的查詢
 
 如要與使用者共用已儲存的查詢，請先授予該使用者已儲存查詢的存取權，並將其新增至適當的 IAM 角色。接著，您產生已儲存的查詢的連結，並與使用者共用該連結。
 
@@ -164,7 +163,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 
 ## 將已儲存的查詢版本開啟為新查詢
 
-如要將現有已儲存查詢的任何版本開啟為新查詢，請按照下列步驟操作：
+如要將現有已儲存的查詢的任何版本開啟為新查詢，請按照下列步驟操作：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -186,18 +185,16 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 2. 在左側窗格中，按一下「folder Files」(檔案)，開啟檔案瀏覽器：
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Files」(檔案) 窗格中，展開專案和子資料夾，找出要更新的已儲存的查詢。
+3. 在「Files」(檔案) 窗格中，展開專案和子資料夾，找出要更新的已儲存查詢。
 4. 按一下已儲存的查詢即可開啟。
 5. 修改查詢。
-6. 如要儲存修改後的查詢，請按一下
-   **「Save query」(儲存查詢) >「Save query」(儲存查詢)**
-   ，或按下 `Control+S` 鍵 (在 macOS 上為 `Command+S` 鍵)。
+6. 如要儲存修改後的查詢，請依序點選 「Save query」(儲存查詢)**>「Save query」(儲存查詢)**，或按下 `Control+S` 鍵 (在 macOS 上為 `Command+S` 鍵)。
 
    系統會建立新版查詢。
 
 ## 上傳已儲存的查詢
 
-您可以上傳本機 SQL 查詢，在 BigQuery Studio 中做為已儲存的查詢使用。上傳的已儲存的查詢也會顯示在 Google Cloud 控制台的 BigQuery 頁面中。
+您可以上傳本機 SQL 查詢，在 BigQuery Studio 中做為已儲存的查詢使用。上傳的已儲存查詢也會顯示在 Google Cloud 控制台的 BigQuery 頁面中。
 
 如要上傳已儲存的查詢，請按照下列步驟操作：
 
@@ -209,7 +206,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Files」(檔案) 窗格中，找到要上傳查詢的資料夾，點選旁邊的 more\_vert「View actions」(查看動作)，然後依序點選「Upload」(上傳) >「Query」(查詢)。
 4. 在「Upload SQL」(上傳 SQL) 對話方塊的「SQL」欄位中，按一下「Browse」(瀏覽)，然後選取要上傳的查詢。
-5. 選用：在「SQL name」(SQL 名稱) 欄位中編輯查詢名稱。
+5. 選用：在「SQL name」(SQL 名稱) 欄位中，編輯查詢名稱。
 6. 在「Region」(區域) 欄位中，選取要上傳已儲存的查詢的區域。
 7. 按一下「上傳」。
 
@@ -238,7 +235,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 
 ## 傳統版已儲存的查詢
 
-**已淘汰：**[BigQuery Studio](https://docs.cloud.google.com/bigquery/docs/enable-assets?hl=zh-tw) 中的已儲存的查詢，日後將全面取代傳統版已儲存查詢。淘汰時程正在審查中。
+**已淘汰：**[BigQuery Studio](https://docs.cloud.google.com/bigquery/docs/enable-assets?hl=zh-tw) 中的已儲存查詢，日後將全面取代傳統已儲存查詢。我們正在審查淘汰時程。
 詳情請參閱「[淘汰傳統版已儲存的查詢](https://docs.cloud.google.com/bigquery/docs/saved-queries-introduction?hl=zh-tw#classic_saved_queries_deprecated)」。如要瞭解如何遷移至已儲存的查詢，請參閱「[遷移傳統版已儲存的查詢](https://docs.cloud.google.com/bigquery/docs/manage-saved-queries?hl=zh-tw#migrate_classic_saved_queries)」。
 
 請參閱下列各節，瞭解如何建立及更新[傳統已儲存的查詢](https://docs.cloud.google.com/bigquery/docs/saved-queries-introduction?hl=zh-tw#classic_saved_queries_deprecated)。如要進一步瞭解如何共用、遷移及刪除傳統版已儲存的查詢，請參閱「[傳統版已儲存的查詢](https://docs.cloud.google.com/bigquery/docs/manage-saved-queries?hl=zh-tw#classic_saved_queries)」。
@@ -255,7 +252,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
   + 如要**更新**專案層級的傳統版已儲存的查詢，必須具備 `bigquery.savedqueries.update` 權限。`bigquery.admin` 這個預先定義的角色具備 `bigquery.savedqueries.update` 權限。
   + 如要**刪除**專案層級的傳統版已儲存的查詢，必須具備 `bigquery.savedqueries.delete` 權限。`bigquery.admin` 這個預先定義的角色具備 `bigquery.savedqueries.delete` 權限。
 * **公開**傳統版已儲存的查詢：
-  + 建立公開的傳統版已儲存的查詢不需要特殊權限。您可以在任何專案中儲存公開的傳統版已儲存的查詢，但只有您能更新或刪除該查詢。知道連結的使用者都能查看公開的傳統版已儲存的查詢。
+  + 建立公開的傳統版已儲存的查詢不需要特殊權限。您可以在任何專案中儲存公開的傳統版已儲存的查詢，但只有您能更新或刪除該查詢。任何人只要有連結，就能查看公開的傳統版已儲存的查詢。
 
 如要進一步瞭解 BigQuery 中的 IAM 角色，請參閱[預先定義的角色與權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)一文。
 
@@ -264,7 +261,7 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 按一下 add\_box「SQL query」(SQL 查詢)。
+2. 點選「add\_box SQL 查詢」。
 3. 在查詢編輯器中輸入有效的 SQL 查詢。例如，您可以查詢[公開資料集](https://cloud.google.com/bigquery/public-data?hl=zh-tw)：
 
    ```
@@ -290,15 +287,15 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 
 ### 共用傳統版已儲存的查詢
 
-您可以共用已設為專案或公開瀏覽權限的傳統版已儲存的查詢。具備[必要權限](https://docs.cloud.google.com/bigquery/docs/work-with-saved-queries?hl=zh-tw#required_permissions_for_classic_saved_queries)的主體可查看、更新或刪除查詢。公開瀏覽權限可讓任何擁有查詢連結的使用者查看查詢，但無法更新或刪除。
+您可以共用已設為專案或公開瀏覽權限的傳統版已儲存的查詢。專案瀏覽權限可讓具備[必要權限](https://docs.cloud.google.com/bigquery/docs/work-with-saved-queries?hl=zh-tw#required_permissions_for_classic_saved_queries)的主體查看、更新或刪除查詢。公開瀏覽權限可讓任何擁有查詢連結的使用者查看查詢，但無法更新或刪除。
 
-如要與其他使用者共用傳統版已儲存的查詢，請產生並分享傳統版已儲存的查詢連結。
+如要與其他使用者共用傳統版已儲存的查詢，請產生並分享傳統版已儲存查詢的連結。
 
-如要執行傳統共用查詢，使用者必須有權存取查詢存取的資料。詳情請參閱「[授予資料集存取權](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#grant_access_to_a_dataset)」。
+如要執行傳統共用查詢，使用者必須具備查詢存取資料的權限。詳情請參閱「[授予資料集存取權](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#grant_access_to_a_dataset)」。
 
 如果您打算共用傳統版已儲存的查詢，建議在查詢中加入註解，說明查詢用途。
 
-如要共用傳統版已儲存的查詢，請按照下列步驟操作：
+如要分享傳統版已儲存的查詢，請按照下列步驟操作：
 
 1. 點選左側窗格中的 explore「Explorer」。
 
@@ -317,9 +314,9 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案，然後按一下「(傳統版) 查詢」。
-4. 按一下傳統版已儲存查詢的名稱，即可開啟查詢。
+4. 按一下傳統版已儲存查詢的名稱，即可開啟。
 5. 修改查詢。
-6. 如要儲存修改後的查詢，請依序點選 「Save Query (Classic)」(儲存查詢 (傳統版))**>「Save query (Classic)」(儲存查詢 (傳統版))**。
+6. 如要儲存修改後的查詢，請依序點選 「Save Query (Classic)」(儲存查詢 (傳統版)) **>「Save query (Classic)」(儲存查詢 (傳統版))**。
 
 ### 排解傳統版已儲存查詢的問題
 
@@ -337,10 +334,10 @@ BigQuery Studio 已儲存的查詢可由專案管理員存取，但如果建立�
 4. 在查詢編輯器中，開啟各項已儲存的查詢。
 5. 按一下「儲存」或「將查詢另存為」。
 6. 將「瀏覽權限」從「個人」變更為「專案」。
-7. 按一下 [儲存]。這樣一來，同一專案中具備必要權限的其他使用者就能查看查詢。
+7. 按一下 [儲存]。這樣一來，同一專案中具備必要權限的其他使用者就能看到這項查詢。
 8. 所有查詢都遷移完畢後，請重新將使用者帳戶停權。
 
-為避免發生這個問題，請將業務關鍵或團隊共用的查詢儲存為「Project」(專案) 瀏覽權限。
+為避免這個問題，請將業務關鍵或團隊共用的查詢儲存為「Project」(專案) 瀏覽權限。
 
 ## 後續步驟
 
@@ -354,11 +351,11 @@ BigQuery Studio 已儲存的查詢可由專案管理員存取，但如果建立�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

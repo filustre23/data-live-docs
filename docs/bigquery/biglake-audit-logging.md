@@ -34,7 +34,7 @@ BigLake 的 Cloud 稽核記錄可讓您追蹤資源的管理和資料存取作�
 1. 前往 Google Cloud 控制台的「Logs Explorer」頁面：
 
    [前往 Logs Explorer](https://console.cloud.google.com/logs/query?hl=zh-tw)
-2. 複製下列查詢並貼到 Logs Explorer 的「Query」(查詢) 欄位，然後點選「Run query」(執行查詢)。
+2. 複製下列查詢並貼到 Logs Explorer 的 **Query** 欄位，然後點選 **Run query**。
 
    ```
        protoPayload.serviceName="biglake.googleapis.com"
@@ -1601,6 +1601,13 @@ BigLake 的 Cloud 稽核記錄可讓您追蹤資源的管理和資料存取作�
 * `google.cloud.biglake.v1beta.IcebergCatalogService.RegisterIcebergTable`
 * `google.cloud.biglake.v1beta.IcebergCatalogService.ReportIcebergTableMetrics`
 
+## 後續步驟
+
+BigLake API (`biglake.googleapis.com`) 的 Cloud 稽核記錄會記錄 metastore 目錄、資料庫、資料表和存取政策作業，用於安全性和管理稽核。
+
+* 如要瞭解一般 BigQuery 稽核概念和遙測對應，請參閱「[稽核資料法規遵循簡介](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads?hl=zh-tw)」。
+* 如要查看作業查詢統計資料和成效監控，請參閱「[BigQuery 監控功能簡介](https://docs.cloud.google.com/bigquery/docs/monitoring?hl=zh-tw)」。
+
 
 
 
@@ -1609,11 +1616,11 @@ BigLake 的 Cloud 稽核記錄可讓您追蹤資源的管理和資料存取作�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

@@ -15,56 +15,56 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您可以依據偏好儲存及分類內容。
 
-# 使用 MCP 將大型語言模型連結至 BigQuery
+# 透過 MCP 將 LLM 連結至 BigQuery
 
-本指南說明如何使用 [MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox)，將 BigQuery 專案連至各種整合開發環境 (IDE) 和開發人員工具。這項功能採用 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction)，這項開放式通訊協定可將大型語言模型 (LLM) 連至 BigQuery 等資料來源，讓您直接透過現有工具執行 SQL 查詢，並與專案互動。
+本指南說明如何使用 [MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox)，將 BigQuery 專案連結至各種整合式開發環境 (IDE) 和開發人員工具。這項工具採用 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction)，這項開放通訊協定可將大型語言模型 (LLM) 連結至 BigQuery 等資料來源，讓您直接透過現有工具執行 SQL 查詢，並與專案互動。
 
-如果您使用 Gemini CLI，可以運用 BigQuery 擴充功能。如要瞭解如何使用，請參閱「[使用 Gemini CLI 開發](https://docs.cloud.google.com/bigquery/docs/develop-with-gemini-cli?hl=zh-tw)」。如果您打算為 Gemini CLI 建構自訂工具，請繼續閱讀。
+如果使用 Gemini CLI，則可使用 BigQuery 擴充功能。如要瞭解如何操作，請參閱「[使用 Gemini CLI 開發](https://docs.cloud.google.com/bigquery/docs/develop-with-gemini-cli?hl=zh-tw)」。如果您打算為 Gemini CLI 建構自訂工具，請繼續閱讀。
 
-本指南將說明如何連結下列 IDE：
+本指南說明下列 IDE 的連線程序：
 
 * Cursor
-* Windsurf (原名 Codeium)
+* Windsurf (原稱 Codeium)
 * Visual Studio Code (Copilot)
 * Cline (VS Code 擴充功能)
 * Claude 電腦版
-* Claude 程式碼
+* Claude Code
 * Antigravity
 
 ## 事前準備
 
-1. 在 Google Cloud 控制台的[專案選擇器頁面](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)中，選取或建立 Google Cloud 專案。
+1. 在 Google Cloud 控制台的[專案選取器頁面](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)中，選取或建立 Google Cloud 專案。
 2. [請確認您已為 Google Cloud 專案啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
-3. 在 Google Cloud 專案中[啟用 BigQuery API。](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com&%3Bredirect=https%3A%2F%2Fconsole.cloud.google.com%2F&hl=zh-tw)
-4. 設定完成這項工作所需的角色和權限。如要連結至專案，您需要 [BigQuery 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)角色 (`roles/bigquery.user`)、BigQuery 資料檢視者角色 (`roles/bigquery.dataViewer`) 或對等的 IAM 權限。
+3. [在 Google Cloud 專案中啟用 BigQuery API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com&%3Bredirect=https%3A%2F%2Fconsole.cloud.google.com%2F&hl=zh-tw)。
+4. 設定完成這項工作所需的角色和權限。您必須具備 [BigQuery 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)角色 (`roles/bigquery.user`)、BigQuery 資料檢視者角色 (`roles/bigquery.dataViewer`) 或同等的 IAM 權限，才能連結至專案。
 5. 為環境設定[應用程式預設憑證 (ADC)](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)。
 
-## 連結至 Antigravity
+## 連線至 Antigravity
 
 您可以透過下列方式將 BigQuery 連結至 Antigravity：
 
-* 使用 MCP 商店
+* 使用 MCP 伺服器庫
 * 使用自訂設定
 
-**附註：**使用這些方法時，不需要下載 MCP Toolbox 二進位檔。
+**注意：**您不需要下載 MCP Toolbox 二進位檔，即可使用這些方法。
 
-### MCP 商店
+### MCP 伺服器庫
 
-在 Antigravity 中連線至 BigQuery 最簡單的方法，就是使用內建的 MCP 商店。
+在 Antigravity 中，最簡單的 BigQuery 連線方式是使用內建的 MCP 伺服器庫。
 
-1. 開啟 [Antigravity](https://antigravity.google/docs/mcp?hl=zh-tw)，然後開啟**編輯器的代理程式面板**。
-2. 按一下面板頂端的「...」圖示，然後選取「MCP Servers」(MCP 伺服器)。
+1. 開啟 [Antigravity](https://antigravity.google/docs/mcp?hl=zh-tw)，然後開啟**編輯器的代理面板**。
+2. 按一下面板頂端的「...」圖示，然後選取「MCP 伺服器」。
 3. 在可用伺服器清單中找到「BigQuery」，然後點選「安裝」。
-4. 按照畫面上的提示安全地連結帳戶 (如適用)。
+4. 按照畫面上的指示，安全地連結帳戶 (如適用)。
 
-在 MCP 商店中安裝 BigQuery 後，編輯器就會自動提供伺服器的資源和工具。
+在 MCP 伺服器庫安裝 BigQuery 後，編輯器會自動提供伺服器的資源和工具。
 
 ### 自訂設定
 
 如要連線至自訂 MCP 伺服器，請按照下列步驟操作：
 
-1. 開啟 [Antigravity](https://antigravity.google/docs/mcp?hl=zh-tw)，然後使用編輯器代理程式面板頂端的「...」下拉式選單，前往 MCP 商店。
-2. 如要開啟 **mcp\_config.json** 檔案，請依序點選「MCP Servers」(MCP 伺服器) >「Manage MCP Servers」(管理 MCP 伺服器) >「View raw config」(查看原始設定)。
+1. 開啟 [Antigravity](https://antigravity.google/docs/mcp?hl=zh-tw)，然後使用編輯器代理面板頂端的「...」下拉式選單，前往 MCP 伺服器庫。
+2. 如要開啟 **mcp\_config.json** 檔案，請依序點選「MCP 伺服器」>「管理 MCP 伺服器」>「查看原始設定」。
 3. 新增下列設定，將環境變數替換為您的值，然後儲存。
 
 ```
@@ -83,11 +83,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 安裝 MCP Toolbox
 
-如果您只打算使用 BigQuery Gemini CLI 擴充功能，就不需要安裝 MCP Toolbox，因為這些擴充功能會一併提供必要的伺服器功能。如要使用其他 IDE 和工具，請按照本節的步驟安裝 MCP Toolbox。
+如果只打算使用 BigQuery Gemini CLI 擴充功能，就不需要安裝 MCP Toolbox，因為這些擴充功能已整合必要的伺服器功能。如要使用其他 IDE 和工具，請按照本節的步驟安裝 MCP Toolbox。
 
-這個工具箱是開放原始碼的 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) 伺服器，位於 IDE 和 BigQuery 之間，可為 AI 工具提供安全有效率的控制層。
+這個工具箱是開放原始碼的 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) 伺服器，位於 IDE 和 BigQuery 之間，可為 AI 工具提供安全高效的控制層。
 
-1. 以二進位檔形式下載最新版 MCP Toolbox。選取與作業系統 (OS) 和 CPU 架構對應的[二進位檔](https://github.com/googleapis/mcp-toolbox/releases)。您必須使用 MCP Toolbox V0.7.0 以上版本：
+1. 下載最新版本 MCP Toolbox 二進位檔。選取與作業系統 (OS) 和 CPU 架構對應的[二進位檔](https://github.com/googleapis/mcp-toolbox/releases)。您必須使用 MCP Toolbox V0.7.0 以上版本：
 
    ### linux/amd64
 
@@ -133,17 +133,17 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 設定用戶端和連線
 
-本節說明如何將 BigQuery 連線至工具。
+本節說明如何將 BigQuery 連結至工具。
 
-如果您使用獨立的 Gemini CLI，則無須安裝或設定 MCP Toolbox，因為擴充功能會將必要的伺服器功能綁在一起。
+如果您使用獨立 Gemini CLI，就不需要安裝或設定 MCP Toolbox，因為擴充功能已整合必要的伺服器功能。
 
 如要使用其他與 MCP 相容的工具和 IDE，請先[安裝 MCP Toolbox](#install)。
 
-### Claude 程式碼
+### Claude Code
 
 1. 安裝 [Claude Code](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview)。
 2. 在專案根目錄中建立 `.mcp.json` 檔案 (如果不存在)。
-3. 新增設定、將環境變數替換為您的值，然後儲存：
+3. 新增設定，將環境變數替換為您的值，然後儲存：
 
    ```
            {
@@ -158,13 +158,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
              }
            }
    ```
-4. 重新啟動 Claude Code，載入新設定。重新開啟時，工具會顯示已偵測到設定的 MCP 伺服器。
+4. 重新啟動 Claude Code，載入新設定。重新開啟後，工具會顯示已偵測到設定的 MCP 伺服器。
 
 ### Claude 電腦版
 
 1. 開啟 [Claude Desktop](https://claude.ai/download)，然後前往「設定」。
-2. 在「開發人員」分頁中，按一下「編輯設定」，開啟設定檔。
-3. 新增設定、將環境變數替換為您的值，然後儲存：
+2. 在「Developer」分頁中，按一下「Edit Config」開啟設定檔。
+3. 新增設定，將環境變數替換為您的值，然後儲存：
 
    ```
            {
@@ -179,13 +179,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
              }
            }
    ```
-4. 重新啟動 Claude Desktop。
-5. 新的對話畫面會顯示槌子 (MCP) 圖示和新的 MCP 伺服器。
+4. 重新啟動 Claude 電腦版。
+5. 新的對話畫面會顯示鎚子 (MCP) 圖示和新的 MCP 伺服器。
 
 ### Cline
 
 1. 在 VS Code 中開啟 [Cline](https://github.com/cline/cline) 擴充功能，然後輕觸「MCP 伺服器」圖示。
-2. 輕觸「設定 MCP 伺服器」即可開啟設定檔。
+2. 輕觸「設定 MCP 伺服器」，開啟設定檔。
 3. 新增下列設定，將環境變數替換為您的值，然後儲存：
 
    ```
@@ -223,11 +223,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
              }
            }
    ```
-4. 開啟「游標」，然後依序前往「設定」>「游標設定」>「MCP」。伺服器連線後，會顯示綠色的「有效」狀態。
+4. 開啟 [Cursor](https://www.cursor.com/)，然後依序前往「Settings」>「Cursor Settings」>「MCP」。伺服器連線後，會顯示綠色的「有效」狀態。
 
 ### Visual Studio Code (Copilot)
 
-1. 開啟 [VS Code](https://code.visualstudio.com/docs/copilot/overview)，並在專案根目錄中建立 `.vscode` 目錄 (如果不存在)。
+1. 開啟 [VS Code](https://code.visualstudio.com/docs/copilot/overview)，並在專案根目錄中建立 `.vscode` 目錄 (如果尚未建立)。
 2. 如果 `.vscode/mcp.json` 檔案不存在，請建立並開啟該檔案。
 3. 新增下列設定，將環境變數替換為您的值，然後儲存：
 
@@ -244,12 +244,12 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
              }
            }
    ```
-4. 重新載入 VS Code 視窗。與 MCP 相容的擴充功能會自動偵測設定並啟動伺服器。
+4. 重新載入 VS Code 視窗。MCP 相容擴充功能會自動偵測設定並啟動伺服器。
 
 ### 風浪板
 
 1. 開啟 [Windsurf](https://docs.codeium.com/windsurf)，然後前往 Cascade 助理。
-2. 點按 MCP 圖示，然後點選「設定」開啟設定檔。
+2. 依序點按 MCP 圖示和「設定」，開啟設定檔。
 3. 新增下列設定，將環境變數替換為您的值，然後儲存：
 
    ```
@@ -266,20 +266,20 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
            }
    ```
 
-> **注意：**`BIGQUERY_PROJECT` 環境變數會指定 MCP Toolbox 要使用的預設 Google Cloud 專案 ID。所有 BigQuery 作業 (例如執行查詢) 都會在這個專案中執行。
+> **注意：**`BIGQUERY_PROJECT` 環境變數會指定 MCP Toolbox 使用的預設 Google Cloud 專案 ID。所有 BigQuery 作業 (例如執行查詢) 都會在這個專案中執行。
 
 ## 使用工具
 
-您的 AI 工具現已透過 MCP 連結至 BigQuery。試著要求 AI 助理列出資料表、建立資料表，或是定義及執行其他 SQL 陳述式。
+AI 工具現已透過 MCP 連結至 BigQuery。試著要求 AI 助理列出資料表、建立資料表，或定義及執行其他 SQL 陳述式。
 
-大型語言模型可使用下列工具：
+LLM 可使用下列工具：
 
 * **analyze\_contribution**：執行貢獻分析，也稱為主要驅動因素分析。
 * **ask\_data\_insights**：執行資料分析、取得洞察資訊，或回答有關 BigQuery 資料表內容的複雜問題。
 * **execute\_sql**：執行 SQL 陳述式。
 * **forecast**：預測時間序列資料。
 * **get\_dataset\_info**：取得資料集中繼資料。
-* **get\_table\_info**：取得表格中繼資料。
+* **get\_table\_info**：取得資料表中繼資料。
 * **list\_dataset\_ids**：列出資料集。
 * **list\_table\_ids**：列出資料表。
 * **search\_catalog**：使用自然語言搜尋資料表。
@@ -292,11 +292,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

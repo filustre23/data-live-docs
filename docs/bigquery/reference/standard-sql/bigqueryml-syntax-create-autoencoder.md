@@ -465,4 +465,5 @@ Specify one of the following values:
   with [Gaussian processes](https://en.wikipedia.org/wiki/Gaussian_process). It
   also uses
   [transfer learning](/bigquery/docs/reference/standard-sql/bigqueryml-hyperparameter-tuning#transfer_learning)
-  to take advantage of previously tuned models. This is the default, and als
+  to take advantage of previously tuned models. This is the default, and also
+  the recommended approach.

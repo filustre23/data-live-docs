@@ -348,5 +348,6 @@ WITH
 SELECT *
 FROM
   AI.EVALUATE(
-    (SELECT * FROM citibike_trips WHERE date < '2016-07-01'
+    (SELECT * FROM citibike_trips WHERE date < '2016-07-01'),
+    (SELECT * FROM citibike_trips WHERE date &
 ```

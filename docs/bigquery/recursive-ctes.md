@@ -12,11 +12,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 在 GoogleSQL for BigQuery 中，`WITH` 子句包含一或多個通用資料表運算式 (CTE)，您可以在查詢運算式中參照這些運算式。CTE 可以是[非遞迴](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#simple_cte)、[遞迴](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#recursive_cte)或兩者兼具。[`RECURSIVE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#recursive_keyword) 關鍵字會在 `WITH` 子句 (`WITH RECURSIVE`) 中啟用遞迴。
 
-遞迴 CTE 可以參照自身、前一個 CTE 或後續 CTE。非遞迴 CTE 只能參照前面的 CTE，無法參照自身。遞迴 CTE 會持續執行，直到找不到新結果為止，而非遞迴 CTE 則只會執行一次。因此，遞迴 CTE 通常用於查詢階層式資料和圖形資料。
+遞迴 CTE 可以參照自身、前一個 CTE 或後續 CTE。非遞迴 CTE 只能參照前面的 CTE，不能參照自身。遞迴 CTE 會持續執行，直到找不到新結果為止，而非遞迴 CTE 則只會執行一次。因此，遞迴 CTE 通常用於查詢階層式資料和圖形資料。
 
-舉例來說，假設有一個圖表，其中每一列代表一個可連結至其他節點的節點。如要從特定起始節點找出所有可連線節點的可轉移閉包，但不知道躍點數上限，您需要在查詢中使用遞迴 CTE (`WITH RECURSIVE`)。遞迴查詢會從起始節點的基本案例開始，每個步驟都會計算新的未見節點，這些節點可從目前為止看到的所有節點連線到上一個步驟。找不到新節點時，查詢就會結束。
+舉例來說，假設有一個圖表，其中每一列代表一個可連結至其他節點的節點。如要從特定起始節點找出所有可連線節點的可轉移閉包，但不知道最大躍點數，則需要在查詢中使用遞迴 CTE (`WITH RECURSIVE`)。遞迴查詢會從起始節點的基本案例開始，每個步驟都會計算新的未見節點，這些節點可從目前為止看到的所有節點連線到上一個步驟。找不到新節點時，查詢就會結束。
 
-不過，遞迴 CTE 可能會耗用大量運算資源，因此使用前請詳閱本指南和 GoogleSQL 參考文件的 [`WITH` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#with_clause)一節。
+不過，遞迴 CTE 的運算成本可能很高，因此在使用之前，請先詳閱本指南和 GoogleSQL 參考文件的 [`WITH` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#with_clause)一節。
 
 ## 建立遞迴 CTE
 
@@ -55,14 +55,14 @@ ORDER BY 1 ASC
 * 遞迴 CTE 名稱：`CTE_1`
 * 基本條款：`SELECT 1 AS iteration`
 * 聯集運算子：`UNION ALL`
-* 遞迴詞：`SELECT iteration + 1 AS iteration FROM CTE_1 WHERE
+* 遞迴字詞：`SELECT iteration + 1 AS iteration FROM CTE_1 WHERE
   iteration < 3`
 
 如要進一步瞭解遞迴 CTE 語法、規則和範例，請參閱 GoogleSQL 參考文件中的 [`WITH` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#with_clause)。
 
 ## 探索有向無環圖 (DAG) 的可達性
 
-您可以使用遞迴查詢，探索有向無環圖 (DAG) 中的可連性。下列查詢會找出圖表 `GraphData` 中可從節點 `5` 連接的所有節點：
+您可以使用遞迴查詢，探索有向無環圖 (DAG) 中的可連性。下列查詢會找出圖表 `GraphData` 中可從節點 `5` 連到的所有節點：
 
 ```
 WITH RECURSIVE
@@ -109,15 +109,15 @@ SELECT DISTINCT node FROM R ORDER BY node;
 
 ## 排解疊代限制錯誤
 
-遞迴 CTE 可能會導致無限遞迴，也就是遞迴詞彙持續執行，但未達到終止條件。為終止無限遞迴，系統會強制限制每個遞迴 CTE 的疊代次數。BigQuery 的疊代次數上限為 500 次。遞迴 CTE 達到疊代次數上限後，CTE 執行作業會中止並顯示錯誤。
+遞迴 CTE 可能會導致無限遞迴，也就是遞迴詞彙持續執行，但未符合終止條件。為終止無限遞迴，系統會強制限制每個遞迴 CTE 的疊代次數。BigQuery 的疊代次數上限為 500 次。遞迴 CTE 達到疊代次數上限後，CTE 執行作業會中止並顯示錯誤。
 
-之所以有這項限制，是因為遞迴 CTE 的運算可能耗費大量資源，而執行具有大量疊代的 CTE 會耗用大量系統資源，且需要更長的時間才能完成。
+這項限制的原因在於，遞迴 CTE 的運算可能相當耗費資源，而執行具有大量疊代的 CTE 會耗用大量系統資源，且需要更長的時間才能完成。
 
-達到疊代限制的查詢通常缺少適當的終止條件，因此會建立無限迴圈，或在不適當的情境中使用遞迴 CTE。
+達到疊代限制的查詢通常缺少適當的終止條件，因此會建立無限迴圈，或是在不適當的情境中使用遞迴 CTE。
 
 如果遇到遞迴疊代限制錯誤，請參閱本節的建議。
 
-### 檢查是否有無限遞迴
+### 檢查無限遞迴
 
 為避免無限遞迴，請確保遞迴詞彙在執行特定次數的疊代後，能夠產生空白結果。
 
@@ -159,7 +159,7 @@ WITH RECURSIVE
   )
 ```
 
-本範例使用下列值：
+這個範例使用下列值：
 
 * `recursive_cte_name`：`TestCTE`
 * `base_expression`：`SELECT 1`
@@ -201,7 +201,7 @@ ORDER BY iteration;
 SELECT * FROM TestCTE WHERE iteration = 2;
 ```
 
-上述範例會產生下列結果，其中包含疊代 ID 和該疊代期間產生的資料列數量：
+上述範例會產生下列結果，包括疊代 ID 和該疊代期間產生的資料列數量：
 
 ```
 /*-----------+----------+
@@ -231,7 +231,7 @@ SELECT * FROM TestCTE WHERE iteration = 2;
  +----------+-----------*/
 ```
 
-如果資料列數量一律大於零 (如本例所示)，則範例可能會有無限遞迴。
+如果資料列數量一律大於零 (本範例即是如此)，則範例可能會有無限遞迴。
 
 ### 確認遞迴 CTE 的適當用法
 
@@ -315,20 +315,20 @@ ORDER BY 1 ASC
 
 ### 使用迴圈，而非遞迴 CTE
 
-為避免疊代次數限制，建議使用迴圈，而非遞迴 CTE。您可以使用多種迴圈陳述式建立迴圈，例如 `LOOP`、`REPEAT` 或 `WHILE`。詳情請參閱「[迴圈](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#loops)」。
+為避免疊代限制，建議使用迴圈，而非遞迴 CTE。您可以使用多種迴圈陳述式建立迴圈，例如 `LOOP`、`REPEAT` 或 `WHILE`。詳情請參閱「[迴圈](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#loops)」。
 
 ### 變更遞迴限制
 
-如果您認為下列因素適用，請與客戶服務聯絡，提高遞迴限制：
+如果您認為下列因素適用，請與客戶服務團隊聯絡，提高遞迴限制：
 
 * 您有正當理由讓遞迴 CTE 執行超過 500 次疊代。
-* 您可以接受較長的執行時間。
+* 執行時間較長也沒關係。
 
 請注意，提高遞迴限制可能會有潛在風險：
 
 * CTE 可能會失敗，並顯示其他錯誤訊息，例如記憶體超出上限或逾時。
-* 如果專案採用的是隨選計價模式，CTE 可能仍會發生計費級別錯誤，直到您改用以運算資源為準的計價模式為止。
-* 如果遞迴 CTE 的疊代次數過多，會耗用大量資源。這可能會影響在相同預留項目中執行的其他查詢，因為這些查詢會爭用共用資源。
+* 如果專案採用隨選定價模式，CTE 仍可能因計費級別錯誤而失敗，直到您改用按處理能力計費模式為止。
+* 疊代次數多的遞迴 CTE 會耗用大量資源。這可能會影響在相同預留項目中執行的其他查詢，因為這些查詢會爭用共用資源。
 
 ## 定價
 
@@ -348,11 +348,11 @@ ORDER BY 1 ASC
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

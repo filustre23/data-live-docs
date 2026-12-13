@@ -41,7 +41,7 @@ BigQuery ML 參考模式提供經過驗證的最佳做法和資源，例如程�
 
 ### 使用 BigQuery ML 透過 Google 試算表進行預測
 
-瞭解如何將[連結試算表](https://docs.cloud.google.com/bigquery/docs/connected-sheets?hl=zh-tw)與 BigQuery ML 的預測模型結合，在業務流程中運用機器學習技術。這個模式會逐步引導您使用 Google Analytics 資料，建構網站流量預測模型。您可以擴充這個模式，以便與其他資料類型和其他機器學習模型搭配使用。
+瞭解如何將[連結試算表](https://docs.cloud.google.com/bigquery/docs/connected-sheets?hl=zh-tw)與 BigQuery ML 的預測模型結合，將機器學習技術運用於業務流程。這個模式會逐步引導您使用 Google Analytics 資料，建立網站流量預測模型。您可以擴充這個模式，以便與其他資料類型和其他機器學習模型搭配使用。
 
 * 網誌文章：[如何透過 BigQuery ML 使用 Google 試算表的機器學習模型](https://cloud.google.com/blog/topics/developers-practitioners/how-use-machine-learning-model-google-sheet-using-bigquery-ml?hl=zh-tw)
 * 程式碼範例：[使用試算表進行 BigQuery ML 預測](https://github.com/googleworkspace/ml-integration-samples/tree/master/apps-script/BQMLForecasting)
@@ -51,7 +51,7 @@ BigQuery ML 參考模式提供經過驗證的最佳做法和資源，例如程�
 
 這個模式說明如何使用異常偵測功能，即時找出信用卡詐欺行為。
 
-瞭解如何使用交易和顧客數位資料，在 BigQuery ML 中訓練機器學習模型，並在即時資料管道中使用這些模型，識別、分析潛在信用卡詐欺行為，並觸發警示。
+瞭解如何使用交易和顧客數位資料，在 BigQuery ML 中訓練機器學習模型，並在即時資料管道中使用這些模型，找出、分析潛在信用卡詐欺行為，並觸發警示。
 
 * 程式碼範例：[即時信用卡詐欺偵測](https://github.com/googlecloudplatform/fraudfinder)
 * 總覽影片：[Fraudfinder：解決實際資料科學問題的全方位解決方案](https://io.google/2022/program/9a759b60-9a9b-4744-bd22-6e21a4a864cd/?hl=zh-tw)
@@ -64,11 +64,11 @@ BigQuery ML 參考模式提供經過驗證的最佳做法和資源，例如程�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

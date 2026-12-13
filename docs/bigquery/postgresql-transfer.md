@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 將 PostgreSQL 資料載入 BigQuery
 
-如要安排從 PostgreSQL 到 BigQuery 的週期性資料移轉作業，您可以建立移轉設定，指定要移轉的資料物件，以及資料移轉作業的排程頻率。設定移轉設定後，[BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)會按照指定的時間表，將最新資料移轉至 BigQuery 資料表。
+如要安排從 PostgreSQL 到 BigQuery 的週期性資料移轉作業，您可以建立移轉設定，指定要移轉的資料物件，以及資料移轉作業的排程頻率。設定移轉設定後，[BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)會按照指定的排程，將最新資料移轉至 BigQuery 資料表。
 
 如要瞭解 PostgreSQL 移轉作業的運作方式，請參閱「[PostgreSQL 資料移轉簡介](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw)」。
 
@@ -29,9 +29,9 @@ PostgreSQL 資料移轉作業須遵守下列限制：
 * 單一移轉設定在特定時間只能支援一項資料移轉作業。如果第二項資料移轉作業排定在第一項移轉作業完成前執行，則只有第一項資料移轉作業會完成，而與第一項移轉作業重疊的其他資料移轉作業都會略過。
 
   為避免單一移轉設定略過移轉作業，建議您設定重複頻率，增加大型資料移轉作業之間的時間長度。
-* 在資料移轉期間，PostgreSQL 連接器會識別已建立索引和分區的鍵資料欄，以平行批次方式移轉資料。因此，建議您指定主鍵資料欄，或使用資料表中的索引資料欄，以提升效能並降低資料移轉的錯誤率。請考量下列事項：
+* 在資料移轉期間，PostgreSQL 連接器會識別已建立索引和分區的鍵資料欄，以平行批次方式移轉資料。因此，建議您在資料表中指定主鍵資料欄或使用索引資料欄，以提升效能並降低資料移轉的錯誤率。請考量下列事項：
 
-  + 如果您有索引或主鍵限制，則只有下列資料欄類型支援建立平行批次：
+  + 如果您有索引或主鍵限制，則只能使用下列資料欄類型建立平行批次：
     - `INTEGER`
     - `TINYINT`
     - `SMALLINT`
@@ -43,14 +43,14 @@ PostgreSQL 資料移轉作業須遵守下列限制：
     - `DECIMAL`
     - `DATE`
   + 如果 PostgreSQL 資料移轉作業未使用主鍵或索引資料欄，則每個資料表最多只能支援 2,000,000 筆記錄。
-* 如果網路連結是在與 Google Cloud 資料移轉專案不同的 Google Cloud 專案中建立，您必須將 `compute.networkAttachments.get` 和 `compute.networkAttachments.update` 權限授予 Google Cloud 資料移轉專案所屬的[服務代理](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw#service_agent)。
+* 如果網路連結是在與 Google Cloud 資料移轉專案不同的 Google Cloud 專案中建立，您必須將 `compute.networkAttachments.get` 和 `compute.networkAttachments.update` 權限授予 Google Cloud 資料移轉專案的[服務代理](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw#service_agent)。
 
 ### 增量移轉作業限制
 
 PostgreSQL 增量移轉作業有下列限制：
 
 * 最多只能選擇 `TIMESTAMP` 個資料欄做為浮水印欄。
-* 只有具備有效浮水印資料欄的資產，才支援增量擷取。
+* 只有具備有效浮水印資料欄的資產，才支援漸進式擷取。
 * 基準欄中的值必須單調遞增。
 * 增量移轉作業無法同步處理來源資料表中的刪除作業。
 * 單一移轉設定只能支援增量或完整擷取。
@@ -58,9 +58,9 @@ PostgreSQL 增量移轉作業有下列限制：
 * 首次執行增量擷取後，您就無法變更移轉設定中的寫入模式。
 * 首次執行增量擷取後，就無法變更基準欄或主鍵。
 * 目的地 BigQuery 資料表會使用提供的主鍵進行分群，並受[分群資料表限制](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw#limitations)規範。
-* 首次將現有移轉設定更新為遞增擷取模式時，更新後的第一次資料移轉會從資料來源移轉所有可用資料。後續的任何增量資料移轉作業，都只會從資料來源移轉新的和更新的資料列。
-* 建議您在基準欄建立索引。這個連接器會使用浮水印資料欄篩選遞增移轉作業，因此為這些資料欄建立索引可提升效能。
-* 執行增量移轉作業時，必須使用更新後的資料類型對應。
+* 首次將現有移轉設定更新為遞增擷取模式時，更新後的第一次資料移轉會從資料來源移轉所有可用資料。後續的任何增量資料移轉作業，都只會移轉資料來源中新增和更新的資料列。
+* 建議您在基準欄建立索引。這個連接器會使用浮水印資料欄，在遞增移轉作業中篩選資料，因此為這些資料欄建立索引可提升效能。
+* 執行增量移轉時，必須使用更新後的資料類型對應。
 
 ## 事前準備
 
@@ -111,7 +111,7 @@ PostgreSQL 增量移轉作業有下列限制：
 
 ### 控制台
 
-1. 前往「Data transfers」(資料移轉) 頁面。
+1. 前往「資料移轉」頁面。
 
    [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
 2. 按一下「add 建立移轉作業」。
@@ -122,7 +122,7 @@ PostgreSQL 增量移轉作業有下列限制：
    * 在「Host」(主機) 部分，輸入 PostgreSQL 資料庫伺服器的主機名稱或 IP 位址。
    * 在「Port number」(通訊埠編號) 部分，輸入 PostgreSQL 資料庫伺服器的通訊埠編號。
    * 在「Database name」(資料庫名稱) 部分，輸入 PostgreSQL 資料庫的名稱。
-   * 在「Username」(使用者名稱) 部分，輸入發起 PostgreSQL 資料庫連線的 PostgreSQL 使用者名稱。
+   * 在「Username」(使用者名稱) 部分，輸入啟動 PostgreSQL 資料庫連線的 PostgreSQL 使用者名稱。
    * 在「Password」(密碼) 部分，輸入啟動 PostgreSQL 資料庫連線的 PostgreSQL 使用者密碼。
    * 在「TLS Mode」(TLS 模式) 中，從選單選取一個選項。如要進一步瞭解 TLS 模式，請參閱「[TLS 設定](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw#tls-configuration)」。
    * 在「Trusted PEM Certificate」(信任的 PEM 憑證) 欄位中，輸入核發資料庫伺服器 TLS 憑證的憑證授權單位 (CA) 公開憑證。詳情請參閱「[信任的伺服器憑證 (PEM)](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw#trusted_server_certificate_pem)」一文。
@@ -134,16 +134,16 @@ PostgreSQL 增量移轉作業有下列限制：
      選取要轉移至 BigQuery 目的地資料集的所有物件。您也可以在這個欄位手動輸入要移轉資料的物件。
 
      + 如果選取「Append」(附加) 做為增量寫入模式，就必須選取一個欄做為浮水印欄。
-     + 如果選取「Upsert」(新增或更新) 做為增量寫入模式，就必須選取一個欄做為浮水印欄，然後選取一或多個欄做為主鍵。
+     + 如果選取「Upsert」(新增或更新) 做為增量寫入模式，則必須選取一個欄做為浮水印欄，然後選取一或多個欄做為主鍵。
 5. 在「Transfer config name」(轉移設定名稱) 部分，「Display name」(顯示名稱) 請輸入移轉作業的名稱。移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 6. 在「Schedule options」(排程選項) 部分執行下列操作：
 
    * 選取重複頻率。如果選取「Hours」(小時)、「Days」(天) (預設)、「Weeks」(週) 或「Months」(月) 選項，則必須指定頻率。您也可以選取「Custom」(自訂)，設定更明確的重複頻率。如果選取「On-demand」(隨選) 選項，系統只會在您[手動觸發移轉作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)時，執行這項資料移轉作業。
    * 視情況選取「Start now」(立即開始) 或「Start at set time」(在所設時間開始執行)，並提供開始日期和執行時間。
-7. 在「Destination settings」(目的地設定) 部分，「Dataset」(資料集) 請選取您為了儲存資料而建立的資料集，或點選「Create new dataset」(建立新的資料集)，建立要當做目的地資料集的資料集。
+7. 在「Destination settings」(目的地設定) 部分，「Dataset」(資料集) 請選取您為了儲存資料而建立的資料集，或點選「Create new dataset」(建立新的資料集)，建立要用做目的地資料集的資料集。
 8. 選用：在「Notification options」(通知選項) 專區，執行下列操作：
 
-   * 如要啟用電子郵件通知，請將「Email notifications」(電子郵件通知) 切換按鈕設為開啟。啟用這個選項之後，若移轉失敗，移轉作業管理員就會收到電子郵件通知。
+   * 如要啟用電子郵件通知，請將「Email notifications」切換按鈕設為開啟。啟用這個選項之後，若移轉失敗，移轉作業管理員就會收到電子郵件通知。
    * 如要設定移轉作業的 Pub/Sub 執行[通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)，請將「Pub/Sub notifications」(Pub/Sub 通知) 切換鈕撥到開啟位置。您可以選取[主題](https://docs.cloud.google.com/pubsub/docs/admin?hl=zh-tw)名稱，或點選「Create a topic」(建立主題) 來建立主題。
 9. 按一下「儲存」。
 
@@ -163,7 +163,8 @@ bq mk
 
 更改下列內容：
 
-* PROJECT\_ID (選用)：您的 Google Cloud 專案 ID。如未提供 `--project_id` 旗標來指定特定專案，系統會使用預設專案。
+* PROJECT\_ID (選用)：您的 Google Cloud 專案 ID。
+  如未提供 `--project_id` 旗標來指定特定專案，系統會使用預設專案。
 * DATA\_SOURCE：資料來源，即 `postgresql`。
 * DISPLAY\_NAME：資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 * DATASET：資料移轉設定的目標資料集。
@@ -175,12 +176,12 @@ bq mk
   + `connector.endpoint.port`：資料庫的通訊埠編號。
   + `connector.authentication.username`：資料庫使用者的使用者名稱。
   + `connector.authentication.password`：資料庫使用者的密碼。
-  + `connector.tls.mode`：指定要與這項轉移作業搭配使用的 [TLS 設定](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw#tls-configuration)：
+  + `connector.tls.mode`：指定要與這項移轉作業搭配使用的 [TLS 設定](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw#tls-configuration)：
     - `ENCRYPT_VERIFY_CA_AND_HOST`：加密資料，並驗證憑證授權單位和主機名稱
     - `ENCRYPT_VERIFY_CA`：加密資料，僅驗證憑證授權單位
     - `ENCRYPT_VERIFY_NONE` 僅用於資料加密
     - `DISABLE`：不加密或驗證
-  + `connector.tls.trustedServerCertificate`：(選用) 提供一或多個 [PEM 編碼憑證](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw#trusted_server_certificate_pem)。只有在 `connector.tls.mode` 為 `ENCRYPT_VERIFY_CA_AND_HOST` 或 `ENCRYPT_VERIFY_CA` 時才需要。
+  + `connector.tls.trustedServerCertificate`：(選用) 提供一或多個 [PEM 編碼憑證](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw#trusted_server_certificate_pem)。只有在 `connector.tls.mode` 為 `ENCRYPT_VERIFY_CA_AND_HOST` 或 `ENCRYPT_VERIFY_CA` 時才須提供。
   + `ingestionType`：指定 `full` 或 `incremental`。[預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)支援增量移轉。詳情請參閱「[完整或增量移轉](https://docs.cloud.google.com/bigquery/docs/postgresql-transfer-intro?hl=zh-tw#full-incremental-transfers)」。
   + `writeMode`：指定 `WRITE_MODE_APPEND` 或 `WRITE_MODE_UPSERT`。
   + `watermarkColumns`：將資料表中的資料欄指定為浮水印欄。如要進行增量移轉，則必須填寫這個欄位。
@@ -210,4 +211,4 @@ bq mk
         "connector.tls.trustedServerCertificate": "PEM-encoded certificate"}'
 ```
 
-在增量移轉期間指定多個資產時，`watermarkColumns` 和 `primaryKeys` 欄位的值會對應 `assets` 欄位中的值位置。在以下範例中，`dep_id` 對應至資料表 `DB1/USER1/DEPARTMENT`，而 `report_by` 和 `report_title` 則對應至資料表
+在遞增移轉期間指定多個資產時，`watermarkColumns` 和 `primaryKeys` 欄位的值會對應至 `assets` 欄位中的值位置。在以下範例中，`dep_id` 對應至資料表 `DB1/USER1/DEPARTMENT`，而 `report_by` 和 `report_title` 則對應至資料表

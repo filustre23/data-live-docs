@@ -332,4 +332,4 @@ that are larger than the maximum value generate an `Invalid NUMERIC value`
 error.
 
 If your external query contains a data type that's unsupported for federated
-queries, the query fai
+queries, the quer

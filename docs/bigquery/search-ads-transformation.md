@@ -446,4 +446,4 @@ Search Ads 360 API 資源：[客戶](https://developers.google.com/search-ads/re
 | metrics\_average\_cpm | 平均千次曝光出價。 |
 | metrics\_clicks | 點擊次數。 |
 | metrics\_client\_account\_conversions | 客戶帳戶轉換次數。這項指標只會計入 include\_in\_client\_account\_conversions\_metric 屬性設為 true 的轉換動作。如果您使用以轉換為準出價，系統會調整出價策略來爭取這些轉換。 |
-| metrics\_client\_account\_conversions\_value |  |
+| metrics\_client\_account\_conversions\_value |

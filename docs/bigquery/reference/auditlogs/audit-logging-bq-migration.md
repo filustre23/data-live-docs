@@ -241,6 +241,19 @@ The following audit logs are associated with methods belonging to
   No.
 * **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.migration.v2alpha.SqlTranslationService.TranslateQuery"`
 
+## What's next
+
+Cloud Audit Logs for the BigQuery Migration API (`bigquerymigration.googleapis.com`)
+record migration workflow, subtask, and SQL translation activity for security
+and governance auditing.
+
+* For general BigQuery auditing concepts and telemetry mapping,
+  see
+  [Introduction to auditing data compliance](/bigquery/docs/introduction-audit-workloads).
+* For operational translation job status and performance monitoring, see
+  [batch SQL translation](/bigquery/docs/batch-sql-translator) and
+  [Introduction to BigQuery monitoring](/bigquery/docs/monitoring).
+
 
 
 
@@ -249,11 +262,11 @@ Send feedback
 
 Except as otherwise noted, the content of this page is licensed under the [Creative Commons Attribution 4.0 License](https://creativecommons.org/licenses/by/4.0/), and code samples are licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). For details, see the [Google Developers Site Policies](https://developers.google.com/site-policies). Java is a registered trademark of Oracle and/or its affiliates.
 
-Last updated 2026-12-03 UTC.
+Last updated 2026-12-11 UTC.
 
 
 
 
 Need to tell us more?
 
-[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-03 UTC."],[],[]]
+[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-11 UTC."],[],[]]

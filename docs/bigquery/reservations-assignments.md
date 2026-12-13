@@ -72,7 +72,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 2. 在導覽選單中，依序前往「Administration」(管理) >「Workload management」(工作負載管理)。
 3. 使用下列任一方法開啟「Create assignment rule」(建立指派規則) 窗格：
 
-   * 在「Capacity Management」(容量管理) 分頁中，按一下「Slot Reservations」(運算單元預留項目) 子標籤，找到預留項目，然後依序點選 more\_vert「Actions」(動作) 和「Create assignment」(建立指派作業)。
+   * 在「Capacity management」(容量管理) 分頁中，按一下「Slot Reservations」(運算單元預留項目) 子標籤，找到預留項目，然後依序點選 more\_vert「Actions」(動作) 和「Create assignment」(建立指派作業)。
    * 按一下「Assignment rules」(指派規則) 分頁標籤，然後點選「Create assignment rule」(建立指派規則)。
 4. 在「Rule type」(規則類型) 清單中，確認已選取「Job Routing (Assignment)」(工作轉送 (指派))。
 5. 在「Assignee」(指派對象) 部分，設定下列欄位：
@@ -242,8 +242,8 @@ bq mk \
 * `RESERVATION_NAME`：預留項目名稱
 * `PROJECT_ID`：指派的 Google Cloud 專案 ID
 * `MAX_SLOTS`：專案中執行查詢的運算單元用量上限
-* `MAX_CONCURRENCY`：：專案允許同時執行的
-  查詢數量上限
+* `MAX_CONCURRENCY`：專案允許同時執行的查詢
+  數量上限
 
 如要修改或移除現有的排程政策指派作業，請使用 `ALTER ASSIGNMENT` DDL 陳述式：
 
@@ -279,7 +279,7 @@ SET OPTIONS (
 2. 在導覽選單中，依序前往「Administration」(管理) >「Workload management」(工作負載管理)。
 3. 使用下列任一方法開啟「Create assignment rule」(建立指派規則) 窗格：
 
-   * 在「Capacity Management」(容量管理) 分頁中，按一下「Slot Reservations」(運算單元預留項目) 子標籤，找到預留項目，然後依序點選 more\_vert「Actions」(動作) 和「Create assignment」(建立指派作業)。
+   * 在「Capacity management」(容量管理) 分頁中，按一下「Slot Reservations」(運算單元預留項目) 子標籤，找到預留項目，然後依序點選 more\_vert「Actions」(動作) 和「Create assignment」(建立指派作業)。
    * 按一下「Assignment rules」(指派規則) 分頁標籤，然後點選「Create assignment rule」(建立指派規則)。
 4. 在「Rule type」(規則類型) 清單中，確認已選取「Job Routing (Assignment)」(工作轉送 (指派))。
 5. 在「Assignee」(指派對象) 部分，設定下列欄位：
@@ -728,7 +728,7 @@ resource "google_bigquery_reservation_assignment" "default" {
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
-舉例來說，下列查詢使用 [`SET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#set) 陳述式，將預留項目設為 `US` 多區域中的 `test-reservation`，然後呼叫基本查詢：
+舉例來說，下列查詢會使用 [`SET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#set) 陳述式，將預留項目設為 `US` 多區域中的 `test-reservation`，然後呼叫基本查詢：
 
 ```
 SET @@reservation='projects/project1/locations/US/reservations/test-reservation';
@@ -825,7 +825,7 @@ print(f"Job {query_job.job_id} executed in reservation {query_job.reservation_id
 * [隨機森林](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-random-forest?hl=zh-tw)
 * [Wide-and-Deep 網路](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-wnd-models?hl=zh-tw)
 
-如要將預留運算單元指派給使用這些服務的查詢，請建立使用 `ML_EXTERNAL` 工作類型的預留項目指派作業。如果找不到 `ML_EXTERNAL` 工作類型的預留項目指派作業，查詢工作會依[隨選定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)執行。
+如要將預留運算單元指派給使用這些服務的查詢，請建立使用 `ML_EXTERNAL` 工作類型的預留項目指派作業。如果找不到工作類型為 `ML_EXTERNAL` 的預留項目指派作業，查詢工作會採用[隨選定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)模式。
 
 如果是外部模型訓練工作，預留項目指派作業中的運算單元會用於預先處理、訓練和後續處理步驟。訓練期間，運算單元無法先占，但預先處理和後處理期間，可以使用閒置的運算單元。
 
@@ -1209,7 +1209,7 @@ bq query \
 
 * 管理專案的 `bigquery.reservationAssignments.list`。
 
-下列各項預先定義的 IAM 角色都包含這項權限：
+下列每個預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Admin`
 * `BigQuery Resource Admin`
@@ -1231,7 +1231,7 @@ bq query \
 2. 在導覽選單中，依序前往「Administration」(管理) >「Workload management」(工作負載管理)。
 3. 使用下列任一方法找出作業：
 
-   * 在「Capacity Management」(運算資源管理) 分頁中，點選「Slot Reservations」(運算單元預留項目) 子標籤，展開預留項目即可查看指派的資源，或使用「Filter」(篩選器) 欄位依資源名稱篩選。
+   * 在「Capacity management」(容量管理) 分頁中，點選「Slot Reservations」(運算單元預留項目) 子標籤，展開預留項目即可查看指派的資源，或使用「Filter」(篩選器) 欄位依資源名稱篩選。
    * 按一下「Assignment rules」(指派規則) 分頁標籤，即可查看所選位置中的所有指派規則，並使用「Filters」(篩選器) 窗格篩選規則 (如果窗格已隱藏，請按一下「Show filters」(顯示篩選器))。
 
 ### SQL
@@ -1344,7 +1344,7 @@ bq update \
 
   如要取得指派作業 ID，請參閱「[列出專案的預留項目指派作業](#list-assignment)」。
 
-**注意：**更新後的預留項目指派作業只會套用至新工作。現有工作會繼續使用原本的預留項目指派作業。
+**注意：**更新後的預留項目指派作業僅適用於新工作。現有工作會繼續使用原本的預留項目指派作業。
 
 ## 可刪除保留項目指派作業
 
@@ -1376,8 +1376,8 @@ bq update \
 2. 在導覽選單中，依序前往「Administration」(管理) >「Workload management」(工作負載管理)。
 3. 使用下列任一方法刪除指派作業：
 
-   * 在「Capacity Management」(容量管理) 分頁中，點選「Slot Reservations」(運算單元預留項目) 子標籤，展開預留項目來找出專案，然後依序點選 more\_vert「Actions」(動作) 和「Delete」(刪除)。
-   * 按一下「Assignment rules」(指派規則) 分頁標籤，找到指派規則，然後依序點選 more\_vert「More options」(更多選項) 和「Delete」(刪除)。
+   * 在「Capacity management」(容量管理) 分頁中，按一下「Slot Reservations」(運算單元預留項目) 子標籤，展開預留項目來找出專案，然後依序點選 more\_vert「Actions」(動作) 和「Delete」(刪除)。
+   * 按一下「Assignment rules」(指派規則) 分頁標籤，找到指派規則，按一下 more\_vert「More options」(更多選項)，然後按一下「Delete」(刪除)。在「Delete assignment rule?」(要刪除指派規則嗎？) 對話方塊中，按一下「Delete」(刪除) 即可確認。
 
 ### SQL
 
@@ -1433,11 +1433,11 @@ bq rm \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-10 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

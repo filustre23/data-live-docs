@@ -208,4 +208,4 @@ gcloud CLI 會自動執行複製作業，並結合多執行緒和多重處理。
 2. 前端會讀取金鑰，並透過 HTTPS 向 Google API 要求 OAuth 權杖。
 3. 前端接著會將 BigQuery 要求連同權杖傳送至 BigQuery。
 
-詳情請參閱「
+詳情請參

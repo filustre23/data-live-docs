@@ -15,7 +15,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您可以依據偏好儲存及分類內容。
 
-# 使用者定義函式
+# User-defined functions
 
 BigQuery 的 user-defined function (UDF) 可讓您使用 SQL 運算式或 JavaScript 程式碼，封裝自訂商業邏輯。定義自己的臨時或永久函式，即可擴充 BigQuery 的功能，並在多個查詢中重複使用複雜的計算。
 
@@ -77,10 +77,10 @@ FROM
 如果參數的類型等於 `ANY TYPE`，則在呼叫函式時，可以比對多個引數類型。
 
 * 如果有多個參數的類型為 `ANY TYPE`，BigQuery 不會強制執行這些引數之間的任何類型關係。
-* 函式傳回類型不得為 `ANY TYPE`。您必須省略這個屬性 (系統會根據 `sql_expression` 自動判斷)，或明確指定類型。
+* 函式傳回類型不得為 `ANY TYPE`。您必須省略這個屬性 (也就是根據 `sql_expression` 自動決定)，或明確指定類型。
 * 如果傳遞的函式引數類型與函式定義不相容，呼叫時就會發生錯誤。
 
-以下範例顯示使用範本參數的 SQL UDF。
+以下範例顯示使用範本化參數的 SQL UDF。
 
 ```
 CREATE TEMP FUNCTION addFourAndDivideAny(x ANY TYPE, y ANY TYPE)
@@ -130,7 +130,7 @@ FROM (
 
 ### Scalar subquery
 
-SQL UDF 可以傳回[純量子查詢](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries?hl=zh-tw#scalar_subquery_concepts)的值。純量子查詢必須選取單一資料欄。
+SQL UDF 可傳回[純量子查詢](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/subqueries?hl=zh-tw#scalar_subquery_concepts)的值。純量子查詢必須選取單一資料欄。
 
 以下範例顯示 SQL UDF 使用純量子查詢，計算使用者資料表中特定年齡的使用者人數：
 
@@ -181,8 +181,7 @@ AS (
 );
 ```
 
-如果您從 `project1` 執行這個陳述式，且 `mydataset.mytable` 存在於
-`project1` 中，則陳述式會成功。不過，如果您從其他專案執行這個陳述式，陳述式就會失敗。如要修正錯誤，請在資料表參照中加入專案 ID：
+如果您從 `project1` 執行這個陳述式，且 `project1` 存在於 `project1` 中，則陳述式會成功。`mydataset.mytable`不過，如果您從其他專案執行這個陳述式，陳述式就會失敗。如要修正錯誤，請在資料表參照中加入專案 ID：
 
 ```
 CREATE FUNCTION project1.mydataset.myfunction()
@@ -202,7 +201,7 @@ AS (
 
 ### 搭配使用系統變數與 SQL UDF
 
-SQL UDF 支援 `@@session_id` 和 `@@location` [系統變數](https://docs.cloud.google.com/bigquery/docs/reference/system-variables?hl=zh-tw)。您可以在函式建立陳述式的任何位置加入這些系統變數，傳回目前查詢的工作階段 ID 或位置。不支援其他所有系統變數。
+SQL UDF 支援 `@@session_id` 和 `@@location` [系統變數](https://docs.cloud.google.com/bigquery/docs/reference/system-variables?hl=zh-tw)。您可以在函式建立陳述式的任何位置加入這些系統變數，傳回目前查詢的工作階段 ID 或位置。不支援其他系統變數。
 
 ### 在持續查詢中使用 SQL UDF
 
@@ -316,17 +315,17 @@ FROM Input AS t;
 | STRUCT | OBJECT，其中每個 STRUCT 欄位都是已命名欄位 |
 | TIMESTAMP | DATE，其微秒欄位包含時間戳記的 `microsecond` 部分 |
 | DATE | DATE |
-| JSON | JSON 物件、陣列和值會轉換為對等的 JavaScript 物件、陣列和值。  JavaScript 不支援 INT64 值。只有範圍 [-253, 253] 內的 JSON 數字會精確轉換。否則，數值會四捨五入，可能導致精確度降低。 |
+| JSON | JSON 物件、陣列和值會轉換為對等的 JavaScript 物件、陣列和值。  JavaScript 不支援 INT64 值。只有 [-253, 253] 範圍內的 JSON 數字會精確轉換。否則，數值會四捨五入，可能導致精確度降低。 |
 
 因為 JavaScript 不支援 64 位元整數類型，因此 JavaScript UDF 也不支援使用 `INT64` 的輸入類型。請改用 `FLOAT64` 將整數值以數字表示，或用 `STRING` 將整數值以字串表示。
 
 BigQuery 不支援 `INT64` 做為 JavaScript UDF 中的傳回類型。在這種情況下，JavaScript 函式主體可以傳回 JavaScript 數字或字串。然後，BigQuery 會將這兩種類型轉換成 `INT64`。
 
-如果 JavaScript UDF 的傳回值是 [`Promise`](https://tc39.es/ecma262/#sec-promise-objects)，BigQuery 會等待 `Promise`，直到 `Promise` 結算為止。如果 `Promise` 進入已完成狀態，BigQuery 就會傳回結果。如果 `Promise` 進入拒絕狀態，BigQuery 會傳回錯誤。
+如果 JavaScript UDF 的傳回值是 [`Promise`](https://tc39.es/ecma262/#sec-promise-objects)，BigQuery 會等待 `Promise`，直到 `Promise` 結算為止。如果 `Promise` 進入已完成狀態，BigQuery 會傳回結果。如果 `Promise` 進入拒絕狀態，BigQuery 會傳回錯誤。
 
 ### 報價規則
 
-您必須使用引號包覆 JavaScript 程式碼。如果程式碼片段只有一行，可以使用標準引號字串：
+您必須使用引號包覆 JavaScript 程式碼。如果是單行程式碼片段，可以使用標準引號字串：
 
 ```
 CREATE TEMP FUNCTION plusOne(x FLOAT64)
@@ -434,7 +433,7 @@ JavaScript 處理環境限制了每個查詢可用的記憶體。
 
 ## 授權給處理常式
 
-您可以將 UDF 授權為*常式*。授權常式可讓您與特定使用者或群組分享查詢結果，而不必直接授予基礎資料表的存取權。舉例來說，常式可以計算匯總值或查詢資料表值，並在計算中使用該值。詳情請參閱「[授權常式](https://docs.cloud.google.com/bigquery/docs/authorized-routines?hl=zh-tw)」。
+您可以將 UDF 授權為*常式*。授權常式可讓您與特定使用者或群組分享查詢結果，而不必直接授予基礎資料表的存取權。例如，常式可以計算匯總值或查詢資料表值，並在計算中使用該值。詳情請參閱「[授權常式](https://docs.cloud.google.com/bigquery/docs/authorized-routines?hl=zh-tw)」。
 
 ## 為 UDF 新增說明
 
@@ -556,7 +555,7 @@ JavaScript 處理環境限制了每個查詢可用的記憶體。
 * 如果提供輸入內容，輸入和輸出資料類型必須相同。
 * 必須提供輸出類型。
 * 定義主體中不得參照其他 UDF、子查詢、資料表或檢視表。
-* 遮蓋常式建立後，就無法變更為標準函式。也就是說，如果 `data_governance_type` 選項設為 `DATA_MASKING`，您就無法使用 DDL 陳述式或 API 呼叫變更 `data_governance_type`。
+* 遮蓋常式建立後，就無法變更為標準函式。也就是說，如果 `data_governance_type` 選項設為 `DATA_MASKING`，就無法使用 DDL 陳述式或 API 呼叫變更 `data_governance_type`。
 * 自訂遮蓋常式支援 [CASE](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions?hl=zh-tw#case) 和 [CASE expr](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions?hl=zh-tw#case_expr) 陳述式。下列運算子可與 `CASE` 和 `CASE expr` 陳述式搭配使用：
   + [`Comparison Operators`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#comparison_operators) - `<`、`<=`、`>`、`>=`、`=`、`!=`、`IN`
   + [`Logical Operators`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#logical_operators) - `AND`，`OR`，`NOT`
@@ -571,7 +570,7 @@ JavaScript 處理環境限制了每個查詢可用的記憶體。
   );
 ```
 
-以下範例使用 [`SHA256`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/hash_functions?hl=zh-tw#sha256) 函式，以使用者提供的[鹽](https://en.wikipedia.org/wiki/Salt_(cryptography))進行雜湊處理：
+以下範例使用 [`SHA256`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/hash_functions?hl=zh-tw#sha256) 函式，以使用者提供的[鹽](https://en.wikipedia.org/wiki/Salt_(cryptography))進行雜湊：
 
 ```
 CREATE OR REPLACE FUNCTION `project.dataset.masking_routine1`(
@@ -595,13 +594,13 @@ AS (
 
 **建議您盡可能使用 [`SAFE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-reference?hl=zh-tw#safe_prefix) 前置字元，避免透過錯誤訊息公開原始資料。**
 
-建立自訂遮蓋常式後，即可在「[建立資料政策](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw#create_data_policies)」中做為遮蓋規則使用。
+建立自訂遮蓋常式後，您可以在「[Create data policies](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw#create_data_policies)」(建立資料政策) 中，將該常式設為遮蓋規則。
 
 ## 社群貢獻的函式
 
-社群貢獻的 UDF 可在 `bigquery-public-data.persistent_udfs` 公開資料集和開放原始碼 [`bigquery-utils` GitHub 存放區](https://github.com/GoogleCloudPlatform/bigquery-utils)中取得。如要查看 Google Cloud 控制台中的所有[社群 UDF](https://github.com/GoogleCloudPlatform/bigquery-utils/tree/master/udfs/community)，請在「Explorer」窗格中，為 `bigquery-public-data` 專案[加上星號](https://docs.cloud.google.com/bigquery/docs/quickstarts/query-public-dataset-console?hl=zh-tw#open_a_public_dataset)，然後展開該專案中的巢狀 `persistent_udfs` 資料集。
+社群貢獻的 UDF 可在 `bigquery-public-data.persistent_udfs` 公開資料集和開放原始碼 [`bigquery-utils` GitHub 存放區](https://github.com/GoogleCloudPlatform/bigquery-utils)中取得。如要在 Google Cloud 控制台中查看所有[社群 UDF](https://github.com/GoogleCloudPlatform/bigquery-utils/tree/master/udfs/community)，請在「Explorer」窗格中為 `bigquery-public-data` 專案[加上星號](https://docs.cloud.google.com/bigquery/docs/quickstarts/query-public-dataset-console?hl=zh-tw#open_a_public_dataset)，然後展開該專案中巢狀結構的 `persistent_udfs` 資料集。
 
-### 允許存取 VPC Service Controls 範圍內社群貢獻的函式
+### 允許在 VPC Service Controls 範圍內存取社群貢獻的函式
 
 如果專案已啟用 VPC Service Controls，且 BigQuery 是受保護的服務，您必須為 `bigquery-public-data` 專案 (專案 ID：1057666841514) 定義輸出規則。
 
@@ -625,11 +624,11 @@ AS (
       - projects/1057666841514 # bigquery-public-data
 ```
 
-如要為這個存放區中的 UDF 做出貢獻，請參閱「[貢獻 UDF](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/udfs/CONTRIBUTING.md)」的操作說明。
+如要為這個存放區中的 UDF 貢獻內容，請參閱「[貢獻 UDF](https://github.com/GoogleCloudPlatform/bigquery-utils/blob/master/udfs/CONTRIBUTING.md)」的操作說明。
 
-## 在多個區域統一存取常式
+## 統一存取多個區域的常式
 
-如要在多個區域的查詢中使用 UDF，則必須在執行含有 UDF 的查詢的每個區域中提供 UDF。因此，您應在可能使用 UDF 執行查詢的任何區域建立及維護 UDF。即使資料表完全相同，您也必須維護兩個版本的函式。舉例來說，如果您將銷售資料儲存在 `EU` 和 `US` 多區域，則應在每個區域維護一個函式版本。例如：
+如要在多個區域的查詢中使用 UDF，則必須在執行含有 UDF 的查詢的每個區域中提供 UDF。因此，您應在可能使用 UDF 執行查詢的所有區域建立及維護 UDF。即使資料表完全相同，您也必須維護兩個版本的函式。舉例來說，如果您將銷售資料儲存在 `EU` 和 `US` 多區域，則應在每個區域維護一個函式版本。例如：
 
 在 `EU` 多區域中執行查詢：
 
@@ -656,10 +655,10 @@ AS (
 如要讓 UDF 不受區域限制，可以使用[跨區域資料集複製功能](https://docs.cloud.google.com/bigquery/docs/data-replication?hl=zh-tw)：
 
 1. [建立新的專用資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw) (例如 `my_utils`)，儲存所有必要的 UDF。請注意，新增至這個資料集的任何資料表都會複製，因此費用會增加。不過，複製 UDF 和程序不會產生任何額外費用。
-2. 將所有 UDF 新增至新資料集。這也包括從 [GitHub](https://github.com/GoogleCloudPlatform/bigquery-utils/tree/master/udfs) 複製的社群 UDF，例如 `bqutil`。
-3. [啟用資料集複製功能](https://docs.cloud.google.com/bigquery/docs/data-replication?hl=zh-tw#replicate_a_dataset)。請設定這個資料集，將其複製到需要執行查詢來呼叫這些 UDF 的所有區域。這會將函式複製到這些區域，並保持同步。
+2. 將所有 UDF 新增至新資料集。這也可能包含社群 UDF，例如從 [GitHub](https://github.com/GoogleCloudPlatform/bigquery-utils/tree/master/udfs) 複製的 `bqutil`。
+3. [啟用資料集複製功能](https://docs.cloud.google.com/bigquery/docs/data-replication?hl=zh-tw#replicate_a_dataset)。請設定這個資料集，將其複製到您需要執行查詢來呼叫這些 UDF 的所有區域。這會將函式複製到這些區域，並保持同步。
 
-執行查詢時，BigQuery 會自動使用本機資料集副本中的本機 UDF 版本，您不必指定定義函式的區域，因此查詢可在不同位置之間轉移。例如：
+執行查詢時，BigQuery 會自動使用本機資料集副本中的 UDF 本機版本，您不必指定定義函式的區域，因此查詢可在不同位置之間轉移。例如：
 
 ```
   SELECT
@@ -671,7 +670,7 @@ AS (
 
 ## 限制
 
-臨時和永久使用者定義函式有下列限制：
+臨時和 persistent user-defined function 有下列限制：
 
 * 不支援 DOM 物件 `Window`、`Document` 和 `Node`，以及需要這些物件的函式。
 * JavaScript 函式會在沙箱環境中運作，而依賴基礎系統程式碼的函式可能會因系統呼叫受限而失敗。
@@ -686,11 +685,11 @@ persistent user-defined function 有下列限制：
 * 從其他 persistent UDF 或邏輯檢視表參照 persistent UDF 時，必須使用資料集限定名稱。例如：  
   `CREATE FUNCTION mydataset.referringFunction()
   AS (mydataset.referencedFunction());`
-* 在擁有者之間共用時，可以安全地呼叫 persistent UDF。UDF 無法變更資料、與外部系統通訊，或將記錄傳送至 Google Cloud Observability 或類似應用程式。
+* 在擁有者之間共用時，可以安全呼叫 persistent UDF。UDF 無法變更資料、與外部系統通訊，或將記錄傳送至 Google Cloud Observability 或類似應用程式。
 
-temporary user-defined function 有下列限制。
+temporary user-defined function 具有下列限制。
 
-* 建立 temporary UDF 時，`function_name` 不得包含半形句號。
+* 建立暫時 UDF 時，`function_name` 不得包含半形句號。
 * 檢視表和 persistent UDF 無法參照 temporary UDF。
 
 
@@ -701,11 +700,11 @@ temporary user-defined function 有下列限制。
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

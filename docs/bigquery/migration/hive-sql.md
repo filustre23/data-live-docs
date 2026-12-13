@@ -174,4 +174,4 @@ BigQuery 也會對下列常值執行隱含轉換：
 | `REGR_INTERCEPT` | `AVG(dep_var_expr)`  `- AVG(ind_var_expr)`  `* (COVAR_SAMP(ind_var_expr,dep_var_expr)`  `/ VARIANCE(ind_var_expr)`  `)` |
 | `REGR_R2` | `(COUNT(dep_var_expr) *` `SUM(ind_var_expr * dep_var_expr) -`  `SUM(dep_var_expr) * SUM(ind_var_expr))`  `/ SQRT(`  `(COUNT(ind_var_expr) *`  `SUM(POWER(ind_var_expr, 2)) *`  `POWER(SUM(ind_var_expr),2)) *`  `(COUNT(dep_var_expr) *`  `SUM(POWER(dep_var_expr, 2)) *`  `POWER(SUM(dep_var_expr), 2)))` |
 | `REGR_SLOPE` | `COVAR_SAMP(ind_var_expr,` `dep_var_expr)`  `/ VARIANCE(ind_var_expr)` |
-|
+|  |

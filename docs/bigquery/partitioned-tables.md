@@ -59,7 +59,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 * **標準 BigQuery 資料表**。您可以對標準資料表進行分區、分群，或同時進行分區和分群。
 * **資料表副本和資料表快照。**支援方式與標準資料表相同。資料表快照為唯讀，會保留基礎資料表的分區和分群。分區也有助於降低複製項目和快照的儲存成本，因為 BigQuery 只會複製分區內修改過的資料，而非整個資料表。如果對已設定分區到期時間的分區資料表建立快照，快照不會保留分區到期時間。詳情請參閱「[資料表副本簡介](https://docs.cloud.google.com/bigquery/docs/table-clones-intro?hl=zh-tw)」和「[資料表快照簡介](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)」。
-* **外部資料表：**外部資料表 (包括 BigLake 資料表) 不支援叢集。這類資料表支援有限的分區功能：如果外部資料使用 Apache Hive 分區版面配置或 Apache Iceberg 分區規格，BigQuery 就能在您篩選分區資料欄時，剪除分區。詳情請參閱「[管理外部 Hive 分區資料](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-queries?hl=zh-tw)」。
+* **外部資料表。**外部資料表 (包括 BigLake 資料表) 不支援叢集。這類資料表支援有限的分區功能：如果外部資料使用 Apache Hive 分區版面配置或 Apache Iceberg 分區規格，BigQuery 就能在您篩選分區資料欄時，剪除分區。詳情請參閱「[管理外部 Hive 分區資料](https://docs.cloud.google.com/bigquery/docs/hive-partitioned-queries?hl=zh-tw)」。
 * **檢視畫面。**檢視表是邏輯資料表，不會儲存資料，因此您無法對檢視表進行分區或分群。不過，如果對檢視表或檢視表定義的查詢，是依分區或分群資料欄篩選，則對檢視表執行的查詢仍可受益於基礎資料表的分區和分群。
 * **materialized view。**materialized view 會將預先運算的結果儲存在 BigQuery 儲存空間，因此您可以將其分群及分區，以便與分區基礎資料表保持一致。如果 BigLake 資料表已啟用中繼資料快取，則無法對該資料表建立分區 materialized view，但如果 Iceberg 外部資料表已分區，則可建立分區相符的 materialized view。詳情請參閱「[建立 materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=zh-tw)」。
 
@@ -275,11 +275,11 @@ Number of partition modifications to a column partitioned table
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

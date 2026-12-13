@@ -17,21 +17,21 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用 Wildcard 資料表查詢多個資料表
 
-**注意：** Wildcard 資料表有許多[限制](#limitations)，效能不如採用[分區](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw)和[分群](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)的一般 BigQuery 資料表。最佳做法是盡可能使用分區或分群資料表。
+**注意：**Wildcard 資料表有許多[限制](#limitations)，效能不如採用[分區](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw)和[分群](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)的一般 BigQuery 資料表。最佳做法是盡可能使用分區或分群資料表。
 
-BigQuery 的 Wildcard 資料表可讓您查詢多個名稱相似且結構定義相容的資料表。Wildcard 資料表代表與萬用字元運算式相符的所有資料表聯集。因此，您可以分析分散的資料集，不必編寫包含 `UNION ALL` 陳述式的冗長複雜查詢。
+BigQuery 的 Wildcard 資料表可讓您查詢多個名稱相似、結構定義相容的資料表。Wildcard 資料表代表與萬用字元運算式相符的所有資料表聯集。因此，您可以分析分散的資料集，而不必編寫包含 `UNION ALL` 陳述式的冗長複雜查詢。
 
 ## 限制
 
 Wildcard 資料表查詢有下列限制。
 
-* Wildcard 資料表僅適用於 GoogleSQL。如需舊版 SQL 的同等功能，請參閱「[表格萬用字元函式](https://docs.cloud.google.com/bigquery/query-reference?hl=zh-tw#tablewildcardfunctions)」。
+* Wildcard 資料表僅適用於 GoogleSQL。如需舊版 SQL 的對等功能，請參閱「[表格萬用字元函式](https://docs.cloud.google.com/bigquery/query-reference?hl=zh-tw#tablewildcardfunctions)」。
 * Wildcard 資料表功能不支援檢視表。如果 Wildcard 資料表與資料集中的任何檢視表相符，即使查詢包含 `_TABLE_SUFFIX` 虛擬資料欄的 `WHERE` 子句來篩除檢視表，查詢也會傳回錯誤。
-* 無論是否已勾選「Use Cached Results」(使用快取結果)，目前使用萬用字元查詢多個資料表時，不支援快取結果。如果多次執行相同的萬用字元查詢，系統會針對每次查詢向您收費。
-* Wildcard 資料表僅支援內建 BigQuery 儲存空間。您無法使用萬用字元查詢[外部資料表](https://docs.cloud.google.com/bigquery/external-data-sources?hl=zh-tw)或[檢視表](https://docs.cloud.google.com/bigquery/docs/views?hl=zh-tw)。
-* 如果資料表的分區不相容，或同時包含分區和非分區資料表，則無法使用萬用字元查詢。查詢的資料表也必須具有相同的分群規格。
-* Wildcard 資料表可與分區資料表搭配使用，且支援分區剪除和叢集剪除。不過，如果資料表已分群但未分區，使用萬用字元就無法充分發揮分群修剪功能。
-* 含有[資料操縱語言](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw) (DML) 陳述式的查詢，無法使用萬用字元資料表做為查詢目標。舉例來說，Wildcard 資料表可用於 `UPDATE` 查詢的 `FROM` 子句，但無法做為 `UPDATE` 作業的目標。
+* 無論是否已勾選「Use Cached Results」(使用快取結果)，目前使用萬用字元查詢多個資料表時，不支援快取結果。如果多次執行相同的萬用字元查詢，系統會針對每次查詢收費。
+* Wildcard 資料表僅支援內建的 BigQuery 儲存空間。您無法使用萬用字元查詢[外部資料表](https://docs.cloud.google.com/bigquery/external-data-sources?hl=zh-tw)或[檢視表](https://docs.cloud.google.com/bigquery/docs/views?hl=zh-tw)。
+* 您無法對分區不相容的資料表，或分區和非分區資料表的組合使用萬用字元查詢。查詢的資料表也必須具有相同的分群規格。
+* 您可以將 Wildcard 資料表與分區資料表搭配使用，系統支援分區剪除和叢集剪除。不過，如果資料表已分群但未分區，使用萬用字元就無法充分發揮分群修剪功能。
+* 如果查詢含有[資料操縱語言](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw) (DML) 陳述式，則無法使用萬用字元資料表做為查詢目標。舉例來說，Wildcard 資料表可用於 `UPDATE` 查詢的 `FROM` 子句，但無法做為 `UPDATE` 作業的目標。
 * 如果 `_TABLE_SUFFIX` 或 `_PARTITIONTIME` 虛擬資料欄的篩選器包含 JavaScript user-defined function，則不會限制 Wildcard 資料表中掃描的資料表數量。
 * 萬用字元查詢不支援受客戶自行管理的加密金鑰 (CMEK) 保護的資料表。
 * 萬用字元查詢中參照的所有資料表，都必須具有完全相同的[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)鍵和值組合。
@@ -42,8 +42,8 @@ Wildcard 資料表查詢有下列限制。
   FROM my_project.my_dataset.my_table_*
   WHERE _TABLE_SUFFIX = '03'
   ```
-* BI Engine 不支援 Wildcard 資料表。
-* 如果資料表具有彈性資料欄名稱或重新命名的資料欄，則不支援 Wildcard 資料表。如要避開這項限制，請從查詢中排除受影響的資料欄，或使用 `_TABLE_SUFFIX` 虛擬資料欄篩選資料表。
+* BI Engine 不支援萬用字元資料表。
+* 如果資料表具有彈性資料欄名稱或重新命名的資料欄，則不支援萬用字元資料表。如要避開這項限制，請從查詢中排除受影響的資料欄，或使用 `_TABLE_SUFFIX` 虛擬資料欄篩選資料表。
 
 ## 事前準備
 
@@ -51,9 +51,9 @@ Wildcard 資料表查詢有下列限制。
 * 如果您使用的是舊版 SQL，請參閱[表格萬用字元函式](https://docs.cloud.google.com/bigquery/query-reference?hl=zh-tw#tablewildcardfunctions)一文。
 * 本頁面中許多範例使用了美國國家海洋暨大氣總署 (NOAA) 的公開資料集。如要進一步瞭解這些資料，請參閱 [NOAA 全球每日地面天氣摘要資料](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=noaa_gsod&%3Bpage=dataset&hl=zh-tw)。
 
-## 萬用字元資料表的使用時機
+## 使用萬用字元資料表的時機
 
-如果資料集包含多個名稱相似且架構相容的 Wildcard 資料表，Wildcard 資料表就非常實用。一般來說，這類資料集所包含的每一個資料表都分別代表單日、單月或單一年度的資料。舉例來說，BigQuery 所託管的公開資料集 [NOAA 全球每日地面天氣摘要資料](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=noaa_gsod&%3Bpage=dataset&hl=zh-tw)包含許多資料表，分別代表 1929 年至今每一年的資料。
+如果資料集包含多個名稱相似且結構定義相容的 Wildcard 資料表，Wildcard 資料表就非常實用。一般來說，這類資料集所包含的每一個資料表都分別代表單日、單月或單一年度的資料。舉例來說，BigQuery 所託管的公開資料集 [NOAA 全球每日地面天氣摘要資料](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=noaa_gsod&%3Bpage=dataset&hl=zh-tw)包含許多資料表，分別代表 1929 年至今每一年的資料。
 
 執行查詢以掃描 1929 年到 1940 年之間所有的資料表 ID 時，如果要在 `FROM` 子句中指定所有 12 個資料表，查詢會變得相當冗長 (以下範例已省略大部分的資料表)：
 
@@ -91,7 +91,7 @@ ORDER BY
   max DESC
 ```
 
-使用 Wildcard 資料表的相同查詢則簡潔得多：
+使用 Wildcard 資料表的相同查詢則更為精簡：
 
 ```
 #standardSQL
@@ -137,7 +137,7 @@ WHERE
 \* (萬用字元)
 :   萬用字元「\*」代表資料表名稱中的一或多個字元。萬用字元只能出現在 Wildcard 資料表名稱的最後一個字元。
 
-使用 Wildcard 資料表的查詢，支援 `WHERE` 子句中的 `_TABLE_SUFFIX` 虛擬資料欄。這個資料欄包含與萬用字元相符的值，因此查詢可以篩選要存取的資料表。舉例來說，下列 `WHERE` 子句會使用[比較運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#comparison_operators)篩選相符的資料表：
+使用 Wildcard 資料表的查詢支援 `WHERE` 子句中的 `_TABLE_SUFFIX` 虛擬資料欄。這個資料欄包含與萬用字元相符的值，因此查詢可以篩選要存取的資料表。舉例來說，下列 `WHERE` 子句會使用[比較運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#comparison_operators)篩選相符的資料表：
 
 ```
 WHERE
@@ -154,7 +154,7 @@ WHERE
 
 ### 在倒引號中以萬用字元括住資料表名稱
 
-Wildcard 資料表名稱包含特殊字元 (\*)，因此必須用反引號 (`) 括住。舉例來說，以下查詢使用了倒引號，屬於有效的查詢：
+Wildcard 資料表名稱包含特殊字元 (\*)，因此您必須在 Wildcard 資料表名稱前後加上反引號 (`) 字元。舉例來說，以下查詢使用了倒引號，屬於有效的查詢：
 
 ```
 #standardSQL
@@ -208,7 +208,7 @@ ORDER BY
 
 Wildcard 資料表可讓您精簡地查詢多個資料表。舉例來說，BigQuery 代管的公開資料集 [NOAA Global Surface Summary of the Day Weather Data](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=noaa_gsod&%3Bpage=dataset&hl=zh-tw) 包含 1929 年至今每年的資料表，這些資料表都共用前置字串 `gsod`，後面接著四位數年份。資料表名稱為 `gsod1929`、`gsod1930`、`gsod1931` 等。
 
-如要查詢共用相同前置字元的一組資料表，請在 `FROM` 陳述式中的資料表前置字元後方，使用資料表萬用字元符號 (\*)。舉例來說，以下查詢會找出 1940 年代期間所回報的最高氣溫：
+如要查詢共用相同前置字元的一組資料表，請在 `FROM` 陳述式中的資料表前置字元後方，使用表格萬用字元符號 (\*)。舉例來說，以下查詢會找出 1940 年代期間所回報的最高氣溫：
 
 ```
 #standardSQL
@@ -259,9 +259,9 @@ ORDER BY
   max DESC
 ```
 
-使用 `_TABLE_SUFFIX` 可大幅減少掃描的位元組數，進而降低執行查詢的費用。
+使用 `_TABLE_SUFFIX` 可大幅減少掃描的位元組數，有助於降低執行查詢的費用。
 
-不過，如果 `_TABLE_SUFFIX` 的篩選器包含不含常數運算式的條件，就不會限制 Wildcard 資料表中掃描的資料表數量。舉例來說，下列查詢不會限制萬用字元資料表 `bigquery-public-data.noaa_gsod.gsod19*` 掃描的資料表，因為篩選器使用 `table_id` 資料欄的動態值：
+不過，如果 `_TABLE_SUFFIX` 篩選器包含不含常數運算式的條件，就不會限制 Wildcard 資料表中掃描的資料表數量。舉例來說，下列查詢不會限制萬用字元資料表 `bigquery-public-data.noaa_gsod.gsod19*` 掃描的資料表，因為篩選器使用 `table_id` 資料欄的動態值：
 
 ```
 #standardSQL
@@ -294,7 +294,7 @@ WHERE
       WHERE table_name LIKE 'gsod194%')
 ```
 
-如要解決這個問題，您可以改為執行兩項不同的查詢，例如：
+如要解決這個問題，您可以改為執行兩項獨立查詢，例如：
 
 第一個查詢：
 
@@ -367,7 +367,7 @@ FROM
   `bigquery-public-data.noaa_gsod.*`
 ```
 
-如果前置字串空白，`_TABLE_SUFFIX` 虛擬資料欄會包含完整資料表名稱。舉例來說，下列查詢與前一個範例相同，都是找出 1929 年至 1935 年之間的最高溫度，但在 `WHERE` 子句中使用完整資料表名稱：
+如果前置字串空白，`_TABLE_SUFFIX` 虛擬資料欄會包含完整資料表名稱。舉例來說，下列查詢等同於前一個範例，可找出 1929 年至 1935 年之間的最高溫度，但在 `WHERE` 子句中使用完整資料表名稱：
 
 ```
 #standardSQL
@@ -392,9 +392,9 @@ ORDER BY
 
 ### 用於評估查詢作業的結構定義
 
-為了執行使用 Wildcard 資料表的 GoogleSQL 查詢，BigQuery 會自動推論該資料表的結構定義。BigQuery 會使用最近建立且符合萬用字元的資料表結構定義，做為 Wildcard 資料表的結構定義。即使您使用 `WHERE` 子句中的 `_TABLE_SUFFIX` 虛擬資料欄，限制要從 Wildcard 資料表使用的資料表數量，BigQuery 仍會使用與萬用字元相符、最近建立的資料表結構定義。
+為了執行使用 Wildcard 資料表的 GoogleSQL 查詢，BigQuery 會自動推論該資料表的結構定義。BigQuery 會使用最近建立且符合萬用字元的資料表結構定義，做為 Wildcard 資料表的結構定義。即使您使用 `WHERE` 子句中的 `_TABLE_SUFFIX` 虛擬資料欄，限制要從 Wildcard 資料表使用的資料表數量，BigQuery 仍會使用與 Wildcard 相符、最近建立的資料表結構定義。
 
-如果推論結構定義中的資料欄不存在於相符的資料表中，BigQuery 會在缺少該資料欄的資料表資料列中，為該資料欄傳回 `NULL` 值。
+如果推論結構定義中的資料欄不存在於相符的資料表中，BigQuery 會在缺少該資料欄的資料表資料列中，傳回該資料欄的 `NULL` 值。
 
 如果萬用字元查詢比對出的資料表結構定義不一致，BigQuery 就會傳回錯誤。如果相符資料表的資料欄具有不同的資料類型，或並非所有相符資料表都存在的資料欄無法假設為空值，就會發生這種情況。
 
@@ -429,7 +429,7 @@ ORDER BY
   ORDER BY
   max DESC
   ```
-* 建議您使用分區，而非資料分割，因為分區資料表的效能較佳。資料分割會降低效能，並建立更多資料表來管理。詳情請參閱「[分區與 sharding](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw#dt_partition_shard)」。
+* 建議您使用分區，而非資料分割，因為分區資料表的效能較佳。資料分割會降低效能，並產生更多資料表需要管理。詳情請參閱「[分區與 sharding](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw#dt_partition_shard)」。
 
 如要瞭解在 BigQuery 控管費用的最佳做法，請參閱「[在 BigQuery 控管費用](https://docs.cloud.google.com/bigquery/docs/best-practices-costs?hl=zh-tw)」
 
@@ -445,11 +445,11 @@ ORDER BY
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

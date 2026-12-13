@@ -154,4 +154,4 @@ Container for connection properties specific to Azure.
 
 | JSON representation |
 | --- |
-| ``` {   "application": string,   < ``` |
+| ``` {   "application": string,   "clientId" ``` |

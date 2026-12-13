@@ -414,4 +414,4 @@ support multiple targets:
 * `time_series_type`: a
   `STRING` value that contains a value of either `history` or `forecast`. Rows
   that have a value of `history` contain data from the input table or query.
-  Rows that have a value of `forecast` contain forecasted data.
+  Rows that have a value of `forecast` contain forecasted

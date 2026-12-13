@@ -301,3 +301,4 @@ examples:
 | 0 | [**'a'**, 'b', 'c', 'd'] | The final offset is `0`. |
 | 3 | ['a', 'b', 'c', **'d'**] | The final offset is `3`. |
 | 5 | ['a', 'b', 'c', **'d'**] | Because the input offset is out of bounds, the final offset is `3` (`array length - 1`). |
+| - |

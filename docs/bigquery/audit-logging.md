@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # BigQuery 資料移轉服務稽核記錄
 
-BigQuery 資料移轉服務的 Cloud 稽核記錄可讓您追蹤資源的管理和資料存取作業，協助您監控存取權和設定變更。您可以在 Logs Explorer 中查詢這些記錄，並查看哪些 BigQuery 資料移轉服務 API 方法會產生 Cloud 稽核記錄。
+BigQuery 資料移轉服務的 Cloud 稽核記錄可讓您追蹤資源的管理和資料存取作業，協助您監控存取權和設定變更。您可以在記錄檔探索工具中查詢這些記錄，並查看哪些 BigQuery 資料移轉服務 API 方法會產生 Cloud 稽核記錄。
 
 如要進一步瞭解 Cloud 稽核記錄，請參閱下列文件：
 
@@ -34,7 +34,7 @@ BigQuery 資料移轉服務的 Cloud 稽核記錄可讓您追蹤資源的管理�
 1. 前往 Google Cloud 控制台的「Logs Explorer」頁面：
 
    [前往 Logs Explorer](https://console.cloud.google.com/logs/query?hl=zh-tw)
-2. 複製下列查詢並貼到 Logs Explorer 的「Query」(查詢) 欄位，然後按一下「Run query」(執行查詢)。
+2. 複製下列查詢並貼到 Logs Explorer 的 **Query** 欄位，然後點選 **Run query**。
 
    ```
        protoPayload.serviceName="bigquerydatatransfer.googleapis.com"
@@ -261,7 +261,14 @@ BigQuery 資料移轉服務的 Cloud 稽核記錄可讓您追蹤資源的管理�
   + `bigquery.transfers.get - ADMIN_READ`
 * **方法的作業種類**：
   非長時間執行或串流作業。
-* **此方法的篩選條件**：`protoPayload.methodName="google.cloud.location.Locations.ListLocations"`
+* **篩選條件**：`protoPayload.methodName="google.cloud.location.Locations.ListLocations"`
+
+## 後續步驟
+
+BigQuery 資料移轉服務 API (`bigquerydatatransfer.googleapis.com`) 的 Cloud 稽核記錄會記錄移轉設定、執行作業和資料來源活動，以便進行安全性和管理稽核。
+
+* 如要瞭解一般 BigQuery 稽核概念和遙測對應，請參閱「[稽核資料法規遵循簡介](https://docs.cloud.google.com/bigquery/docs/introduction-audit-workloads?hl=zh-tw)」。
+* 如要查看作業成效指標和移轉作業執行記錄，請參閱「[監控及查看 BigQuery 資料移轉服務的記錄](https://docs.cloud.google.com/bigquery/docs/dts-monitor?hl=zh-tw)」。
 
 
 
@@ -271,11 +278,11 @@ BigQuery 資料移轉服務的 Cloud 稽核記錄可讓您追蹤資源的管理�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

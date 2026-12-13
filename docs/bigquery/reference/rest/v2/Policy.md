@@ -234,4 +234,3 @@ This enables 'DATA\_READ' and 'DATA\_WRITE' logging, while exempting [jose@examp
 
 | JSON representation |
 | --- |
-</

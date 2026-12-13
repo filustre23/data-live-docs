@@ -32,7 +32,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 建議的知識
 
-只要使用 `CREATE MODEL` 陳述式和 `ML.PREDICT` 函式中的預設設定，即使不具備太多機器學習知識，也能建立及使用迴歸模型。不過，具備機器學習開發的基本知識，有助於最佳化資料和模型，進而提升成效。建議您使用下列資源，熟悉機器學習技術和程序：
+只要在 `CREATE MODEL` 陳述式和 `ML.PREDICT` 函式中使用預設設定，即使不具備太多機器學習知識，也能建立及使用迴歸模型。不過，具備機器學習開發的基本知識，有助於最佳化資料和模型，進而提升成效。建議您使用下列資源，熟悉機器學習技術和程序：
 
 * [機器學習密集課程](https://developers.google.com/machine-learning/crash-course?hl=zh-tw)
 * [機器學習簡介](https://www.kaggle.com/learn/intro-to-machine-learning)
@@ -46,11 +46,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

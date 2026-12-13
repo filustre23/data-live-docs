@@ -74,11 +74,11 @@ BigQuery 支援從 Cloud Storage 載入下列任一檔案格式的資料：
 * ORC
 * Parquet
 
-BigQuery 可直接載入 Avro、ORC 和 Parquet 格式的資料檔案，不需要結構定義檔案。如果文字檔案的格式不是 CSV 或 JSON (以換行符號分隔)，您可以將資料複製到 Avro 格式的 Hive 資料表，也可以將資料表結構定義轉換為 BigQuery [JSON 結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)，以便在擷取時提供。
+BigQuery 可以直接載入 Avro、ORC 和 Parquet 格式的資料檔案，不需要結構定義檔案。如果文字檔格式不是 CSV 或 JSON (以換行符號分隔)，您可以將資料複製到 Avro 格式的 Hive 資料表，也可以將資料表結構定義轉換為 BigQuery [JSON 結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)，以便在擷取時提供。
 
 ### 收集 Hive 存取控管設定
 
-Hive 和 BigQuery 的存取控管機制不同。收集所有 Hive 存取控管設定，例如角色、群組、成員和授予的權限。在 BigQuery 中，以資料集為單位規劃安全性模型，並導入精細的 ACL。舉例來說，Hive 使用者可以對應至 [Google 帳戶](https://docs.cloud.google.com/iam/docs/principals-overview?hl=zh-tw#google-account)，HDFS 群組則可以對應至 [Google 群組](https://docs.cloud.google.com/iam/docs/overview?hl=zh-tw#google_group)。您可以在資料集層級設定存取權。使用下列指令，收集 Hive 中的存取控管設定：
+Hive 和 BigQuery 的存取控管機制不同。收集所有 Hive 存取控管設定，例如角色、群組、成員和授予的權限。在 BigQuery 中，以資料集為單位規劃安全性模型，並導入精細的 ACL。舉例來說，Hive 使用者可以對應至 [Google 帳戶](https://docs.cloud.google.com/iam/docs/principals-overview?hl=zh-tw#google-account)，HDFS 群組則可以對應至 [Google 群組](https://docs.cloud.google.com/iam/docs/overview?hl=zh-tw#google_group)。您可以在資料集層級設定存取權。使用下列指令收集 Hive 中的存取控管設定：
 
 ```
 # List all the users
@@ -117,7 +117,7 @@ hive> SHOW GRANT ROLE role_name on object_type object_name;
 
 在 Hive 中，分區資料表中的資料會儲存在目錄結構中。資料表的每個分區都與分區資料欄的特定值相關聯。資料檔案本身不含分區資料欄的任何資料。使用 `SHOW PARTITIONS` 指令，列出分區資料表中的不同分區。
 
-以下範例顯示來源 Hive 資料表在 `joining_date` 和 `department` 資料欄上進行分區。這個資料表下的資料檔案不含與這兩個資料欄相關的任何資料。
+以下範例顯示來源 Hive 資料表在 `joining_date` 和 `department` 資料欄上分區。這個資料表下的資料檔案不含與這兩個資料欄相關的任何資料。
 
 ```
 hive> SHOW PARTITIONS corp.employees_partitioned
@@ -154,7 +154,7 @@ hdfs://demo_cluster/user/hive/warehouse/corp/employees
 gs://hive_data/corp/employees
 ```
 
-請注意，系統會根據[資料儲存空間定價](https://cloud.google.com/storage/pricing?hl=zh-tw#storage-pricing)，向您收取在 Cloud Storage 儲存資料的費用。
+請注意，系統會根據[資料儲存定價](https://cloud.google.com/storage/pricing?hl=zh-tw#storage-pricing)，向您收取在 Cloud Storage 儲存資料的費用。
 
 暫存目錄可能包含為查詢工作建立的中繼檔案。執行 `bq load` 指令前，請務必刪除這類目錄。
 
@@ -178,7 +178,7 @@ gs://hive-migration/corp/employees/000002_0
 bq load --source_format=AVRO corp.employees gs://hive_data/corp/employees/*
 ```
 
-由於工作可能需要很長時間才能完成，您可以將 `--sync` 旗標設為 `False`，以非同步方式執行工作。執行 `bq load` 指令會輸出所建立載入工作的 ID，因此您可以使用這個指令輪詢工作狀態。這類資料包括工作類型、工作狀態，以及執行工作的使用者等詳細資料。
+由於工作可能需要很長時間才能完成，您可以將 `--sync` 旗標設為 `False`，以非同步方式執行工作。執行 `bq load` 指令會輸出所建立載入工作的 ID，因此您可以使用這個指令輪詢工作狀態。這類資料包括工作類型、工作狀態，以及執行工作的特定使用者等詳細資料。
 
 使用各項載入工作的 工作 ID 輪詢工作狀態，並檢查是否有任何工作因錯誤而失敗。如果發生失敗，BigQuery 會在將資料載入資料表時，採用「全部或全無」的做法。您可以嘗試解決錯誤，並安全地重新建立其他載入工作。詳情請參閱「[排解錯誤](https://docs.cloud.google.com/bigquery/troubleshooting-errors?hl=zh-tw)」。
 
@@ -198,7 +198,7 @@ bq load --source_format=AVRO corp.employees gs://hive_data/corp/employees/*
 
 選取 `INT64`、`TIMESTAMP` 或 `DATE` 類型的 ID 欄，以區分增量資料。這稱為增量資料欄。
 
-下表是未分區資料表的範例，其增量資料欄使用 `TIMESTAMP` 類型：
+下表是未分區資料表的範例，其遞增資料欄使用 `TIMESTAMP` 類型：
 
 ```
 +-----------------------------+-----------+-----------+-----------+-----------+
@@ -259,7 +259,7 @@ hdfs://demo_cluster/user/hive/warehouse/corp/employees/000004_0
 
 #### 含有漸進式資料欄的非分區資料表
 
-在這種情況下，您可以使用遞增資料欄的最大值，判斷是否新增了任何資料。執行初始遷移作業時，請查詢 Hive 資料表，擷取遞增資料欄的最大值，並將其儲存在追蹤資料表中：
+在這種情況下，您可以使用遞增資料欄的最大值，判斷是否有新增資料。執行初始遷移作業時，請查詢 Hive 資料表，擷取遞增資料欄的最大值，並儲存在追蹤資料表中：
 
 ```
 hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
@@ -277,5 +277,5 @@ hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
 
 ```
 hive> CREATE TABLE stage_employees LIKE corp.employees;
-hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31
+hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31 22:15:04" and
 ```

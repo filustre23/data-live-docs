@@ -489,4 +489,4 @@ one region string, the union of the holidays in all the provided regions are
 taken into account when modeling.
 
 Holiday effect modeling is only applicable when the time series is daily
-or weekly,
+or wee

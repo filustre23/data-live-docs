@@ -21,9 +21,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 機器學習模型是在訓練資料上執行機器學習演算法後，儲存的構件。模型代表規則、數字和任何其他演算法專屬的資料結構，這些結構是進行預測時所必需。以下提供幾個範例：
 
-* 線性迴歸模型是由具有特定值的係數向量組成。
+* 線性迴歸模型由具有特定值的係數向量組成。
 * 決策樹模型由一或多個樹狀結構組成，其中包含具有特定值的 if-then 陳述式。
-* 深層類神經網路模型是由圖表結構組成，其中包含具有特定值的權重向量或矩陣。
+* 深層類神經網路模型是由圖形結構組成，其中包含具有特定值的權重向量或矩陣。
 
 在 BigQuery ML 中，「模型權重」一詞用於描述模型組成的元件。
 
@@ -64,11 +64,11 @@ BigQuery ML 不支援下列模型類型的模型權重函式：
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

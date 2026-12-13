@@ -314,4 +314,4 @@ values:
   by a `DATETIME` column with the specified partitioning type.
 * `TIMESTAMP_TRUNC(<timestamp_column>, { DAY | HOUR | MONTH | YEAR })`.
   Partition by a `TIMESTAMP` column with the specified partitioning type.
-* `TIMESTAMP_TRUNC(_PARTITIONTIME, { DAY | HOUR |`
+* `TIMESTAMP_TRUNC(_PARTITIONTIME, { DAY | HO`

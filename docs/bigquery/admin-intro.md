@@ -46,11 +46,11 @@ BigQuery 資源包括組織、資料夾、專案、資料集和資料表。本�
 如要進一步瞭解資料集管理，請參閱下列文件：
 
 * 如要進一步瞭解如何建立、複製、移動及更新資料集，請參閱「[資料集簡介](https://docs.cloud.google.com/bigquery/docs/datasets-intro?hl=zh-tw)」。
-* 如要進一步瞭解資料集層級的存取控管，請參閱「[使用資料集存取控管](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#work_with_dataset_access_controls)」和「[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)」。
+* 如要進一步瞭解資料集層級存取控管，請參閱「[使用資料集存取控管](https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam?hl=zh-tw#work_with_dataset_access_controls)」和「[授權資料集](https://docs.cloud.google.com/bigquery/docs/authorized-datasets?hl=zh-tw)」。
 
 ### 管理資料表
 
-在 BigQuery 中，資料會儲存在資料表，方便您查詢。您可以建立資料表、從各種來源和格式載入資料、依特定資料欄或擷取時間分區資料表、分群資料表、更新資料表屬性，以及匯出資料表資料。
+BigQuery 會將資料儲存在資料表中，方便您查詢。您可以建立資料表、從各種來源和格式將資料載入資料表、根據特定資料欄或擷取時間將資料表分區、分群資料表、更新資料表屬性，以及匯出資料表資料。
 
 如要進一步瞭解資料表管理，請參閱下列文件：
 
@@ -66,7 +66,7 @@ BigQuery 資源包括組織、資料夾、專案、資料集和資料表。本�
 
 ### 取得資源資訊
 
-您可以查詢 `INFORMATION_SCHEMA` 檢視表，取得 BigQuery 資源的相關資訊。BigQuery 會為每種資源類型提供[檢視表](https://docs.cloud.google.com/bigquery/docs/views-intro?hl=zh-tw)。例如，`INFORMATION_SCHEMA.TABLES` 檢視表包含資料表的相關資訊。
+您可以查詢 `INFORMATION_SCHEMA` 檢視表，取得 BigQuery 資源的相關資訊。BigQuery 為每種資源類型提供[檢視表](https://docs.cloud.google.com/bigquery/docs/views-intro?hl=zh-tw)。例如，`INFORMATION_SCHEMA.TABLES` 檢視表包含資料表的相關資訊。
 
 以下列舉幾個例子，說明您可以透過查詢 `INFORMATION_SCHEMA` 檢視表取得哪些資訊：
 
@@ -88,10 +88,11 @@ BigQuery 資源包括組織、資料夾、專案、資料集和資料表。本�
 * **時間回溯。**您可能需要存取資料表在過去一週內某個時間點的狀態，例如資料因人為錯誤而損毀時。BigQuery 會保留資料表的歷來資料七天。您可以使用時光旅行功能，存取資料表近期的歷來資料。
 
   詳情請參閱「[使用時間旅行功能存取歷來資料](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw)」。
-* **資料表快照。**如要存取一週前的資料表狀態，建議定期建立[資料表快照](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)。資料表快照是輕量級的唯讀副本，可讓您無限期保留資料表的狀態。舉例來說，您可以透過資料表快照，比較資料表目前的資料與年初的資料，但無法使用時間旅行功能。您只需支付基礎資料表與其資料表快照之間差異資料的儲存費用。
+* **資料表快照。**如要存取一週前的資料表狀態，建議定期建立[資料表快照](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)。資料表快照是輕量級的唯讀副本，可讓您無限期保留資料表的狀態。舉例來說，您可以透過資料表快照，比較資料表目前的資料與年初的資料，但無法使用時間旅行功能。您只需支付基礎資料表和資料表快照之間差異資料的儲存費用。
 
   詳情請參閱「[資料表快照簡介](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)」。
-* **資料表副本**如要建立輕量、可寫入的資料表副本，可以使用資料表副本。您只需支付基礎資料表和資料表副本之間差異資料的儲存費用。舉例來說，您可以在測試環境中建立資料表副本，以便在不影響正式環境資料的情況下，對正式環境資料副本進行實驗，而且不必支付完整資料表副本的儲存費用。
+* **資料表副本。**
+  如要建立輕量、可寫入的資料表副本，可以使用資料表副本。您只需支付基礎資料表和資料表副本之間差異資料的儲存費用。舉例來說，您可以在測試環境中建立資料表副本，以便在不影響正式環境資料的情況下，對正式環境資料副本進行實驗，而且不必支付完整資料表副本的儲存費用。
 
   詳情請參閱「[資料表副本簡介](https://docs.cloud.google.com/bigquery/docs/table-clones-intro?hl=zh-tw)」。
 
@@ -119,25 +120,25 @@ BigQuery 管理員可以監控、管理及排解組織的工作，確保工作�
 
 ### 管理保留項目
 
-BigQuery 執行查詢時，會使用稱為「*運算單元*」的運算單位。BigQuery 會依據查詢的規模和複雜程度，計算執行每項查詢所需的運算單元數量。
+BigQuery 執行查詢時，會使用稱為*運算單元*的運算單位。BigQuery 會依據查詢的規模和複雜程度，計算執行每項查詢所需的運算單元數量。
 
 BigQuery 針對執行查詢的運算單元，提供兩種計費模式：
 
 * **隨選計費。**查詢會使用共用的運算單元集區，費用則依查詢處理的位元組數計算。如要進一步瞭解隨選計費限制，請參閱「[查詢工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_jobs)」。
-* **以容量為依據計費。**您可以將預留項目或運算資源承諾使用合約指派給版本，每個版本都有專屬的功能集和價位，可提供最適合您的工作環境。
+* **依處理能力計費。**您可以將預留項目或運算資源承諾使用合約指派給版本，每個版本都有專屬的特徵集和價位，可為您提供最佳工作環境。
 
 這些定價模式適用於各項專案，因此您可以讓部分專案使用隨選計費，部分專案使用依容量計費。
 
-如果採用隨選計價模式，當月[免費額度](https://cloud.google.com/bigquery/pricing?hl=zh-tw#free-tier)用完後，系統會根據每項查詢處理的位元組數收費。處理量受限於預先定義的運算單元配額，由專案中執行的查詢共用。
+如果採用隨選計價模式，當您用完每月[免費額度](https://cloud.google.com/bigquery/pricing?hl=zh-tw#free-tier)後，系統會根據每次查詢處理的位元組數收費。處理量受限於預先定義的運算單元配額，由專案中執行的查詢共用。
 
-採用 BigQuery 版本計費模式時，您可透過自動調度資源預留項目，以及選用但更便宜的運算資源承諾使用合約，為組織分配運算單元。每個版本的運算單元都有各自的價位和功能。如要進一步瞭解 BigQuery 版本和相關功能，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
+採用 BigQuery 版本計費模式時，您可以透過自動調度資源預留項目，以及選用但更便宜的運算資源承諾使用合約，為組織分配到的運算單元。每個版本的運算單元都有各自的價格和功能。如要進一步瞭解 BigQuery 版本和相關功能，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
 
 如要進一步瞭解如何管理處理查詢的運算能力，請參閱下列文件：
 
-* 如要瞭解運算單元，以及隨選計費和以運算資源計價模式之間的取捨，請參閱「[預留項目簡介](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw)」。
-* 如要瞭解依據運算能力計費的不同選項 (按月或按年承諾使用合約)，請參閱「[管理工作負載承諾使用合約](https://docs.cloud.google.com/bigquery/docs/reservations-commitments?hl=zh-tw)」。
+* 如要瞭解運算單元，以及隨選計費和以運算資源為基礎的計費模式之間的權衡，請參閱「[預留項目簡介](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw)」。
+* 如要瞭解依據容量計費的不同選項 (月約或年約)，請參閱「[管理工作負載承諾使用合約](https://docs.cloud.google.com/bigquery/docs/reservations-commitments?hl=zh-tw)」。
 * 如要建立以容量為基礎的運算單元集區 (稱為「運算單元預留項目」)，請參閱「[使用運算單元預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-tasks?hl=zh-tw)」。
-* 如要將運算單元預留項目分配給特定專案，請參閱「[使用預留項目指派作業](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw)」。
+* 如要將預留運算單元分配給特定專案，請參閱「[使用預留項目指派作業](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw)」。
 * 如要將管理專案的運算容量費用直接歸因於查詢消耗專案，請參閱「[運算費用歸因](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring?hl=zh-tw#reservation_cost_attribution)」([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages))。
 * 如要預估應分配給工作負載的運算單元數量，請參閱「[預估運算單元容量需求](https://docs.cloud.google.com/bigquery/docs/slot-estimator?hl=zh-tw)」。
 
@@ -165,7 +166,7 @@ Cloud Monitoring 提供監控 BigQuery 的資訊主頁。這個資訊主頁會�
 
 ### 監控保留項目
 
-您可以在Google Cloud 控制台的「Workload management」(工作負載管理) 頁面監控運算單元用量。您可以查看運算資源承諾使用合約，以及運算單元預留項目的指派位置。您也可以使用**運算單元估算工具** ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages))，根據歷來成效指標，預估組織的容量需求。
+您可以在Google Cloud 控制台的「Workload management」(工作負載管理) 頁面監控運算單元用量。您可以查看運算資源承諾使用合約，以及運算單元預留項目的指派位置。您也可以使用**運算單元估算工具** ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages))，根據歷來成效指標預估組織的容量需求。
 
 詳情請參閱「[監控 BigQuery 預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring?hl=zh-tw)」。
 
@@ -177,26 +178,26 @@ Google Cloud 會限制資源的使用，包括 BigQuery 資源，以確保共用
 
 ### 稽核記錄
 
-Cloud 稽核記錄會維護 Google Cloud 事件記錄，包括 BigQuery 事件。您可以使用**Logs Explorer**，查詢與 BigQuery 工作、資料集、移轉作業等相關事件的記錄。「**Logs Dashboard**」(記錄資訊主頁) 會顯示近期錯誤的相關資訊，您可以使用**記錄指標**計算符合特定篩選條件的記錄項目數量。
+Cloud 稽核記錄會保存 Google Cloud 事件的記錄，包括 BigQuery 事件。您可以使用**Logs Explorer**，查詢與 BigQuery 工作、資料集、移轉作業等相關事件的記錄。「Logs Dashboard」(記錄資訊主頁) 會顯示近期錯誤的相關資訊，您可以使用**記錄指標**計算符合特定篩選條件的記錄項目數量。
 
-詳情請參閱[Google Cloud 記錄說明文件](https://docs.cloud.google.com/logging/docs?hl=zh-tw)。
+詳情請參閱 [Google Cloud 記錄說明文件](https://docs.cloud.google.com/logging/docs?hl=zh-tw)。
 
 ## 最佳化工作負載
 
 您可以最佳化 BigQuery 設定，控管儲存空間和查詢處理費用。
 
-* 如需管理 BigQuery 儲存空間費用的協助，請參閱「[在 BigQuery 最佳化儲存空間](https://docs.cloud.google.com/bigquery/docs/best-practices-storage?hl=zh-tw)」。
+* 如需管理 BigQuery 儲存空間費用的協助，請參閱「[最佳化 BigQuery 儲存空間](https://docs.cloud.google.com/bigquery/docs/best-practices-storage?hl=zh-tw)」。
 * 如需管理 BigQuery 處理費用的協助，請參閱「[在 BigQuery 控管費用](https://docs.cloud.google.com/bigquery/docs/best-practices-costs?hl=zh-tw)」。
 * 如需最佳化 BigQuery 查詢的協助，請參閱「[最佳化查詢效能簡介](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview?hl=zh-tw)」。
 * 如需 BigQuery 費用的一般資訊，請參閱「[BigQuery 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw)」 和「[BigQuery 帳單問題](https://docs.cloud.google.com/bigquery/docs/billing-questions?hl=zh-tw)」。
 
 ## 可靠性指南
 
-本文將說明 BigQuery 的可靠性，包括可用性、耐用性、資料一致性、效能一致性和資料復原，並探討錯誤處理的注意事項。如要進一步瞭解可靠性和災難規劃，請參閱「[瞭解可靠性](https://docs.cloud.google.com/bigquery/docs/reliability-intro?hl=zh-tw)」。
+本文將協助您瞭解 BigQuery 的可靠性，包括 BigQuery 的可用性、耐用性、資料一致性、效能一致性和資料復原，以及錯誤處理注意事項。如要進一步瞭解可靠性和災難規劃，請參閱「[瞭解可靠性](https://docs.cloud.google.com/bigquery/docs/reliability-intro?hl=zh-tw)」。
 
 ## 疑難排解
 
-除了本文所述用於監控及管理組織 BigQuery 系統的功能外，您也可以使用下列資源排解可能發生的問題：
+除了本文所述用於監控及管理組織 BigQuery 系統的功能外，您也可以使用下列資源，排解可能發生的問題：
 
 * [BigQuery 錯誤訊息](https://docs.cloud.google.com/bigquery/docs/error-messages?hl=zh-tw)
 * [BigQuery 帳單問題](https://docs.cloud.google.com/bigquery/docs/billing-questions?hl=zh-tw)
@@ -220,11 +221,11 @@ Cloud 稽核記錄會維護 Google Cloud 事件記錄，包括 BigQuery 事件�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

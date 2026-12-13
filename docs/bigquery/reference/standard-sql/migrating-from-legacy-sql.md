@@ -202,5 +202,6 @@ WITH WashingtonStations AS (
 SELECT washington_stations.name,
   (SELECT COUNT(*)
    FROM `bigquery-public-data.noaa_gsod.gsod2015` AS weather
-   WHERE
+   WHERE washington_stations.station_id = weather.stn
+   AND max
 ```

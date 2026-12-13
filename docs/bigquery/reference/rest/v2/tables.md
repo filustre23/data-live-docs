@@ -79,6 +79,7 @@ Send feedback
   + [JSON representation](#BigLakeConfiguration.SCHEMA_REPRESENTATION)
 * [FileFormat](#FileFormat)
 * [TableFormat](#TableFormat)
+* [MetadataExportMode](#MetadataExportMode)
 * [Streamingbuffer](#Streamingbuffer)
   + [JSON representation](#Streamingbuffer.SCHEMA_REPRESENTATION)
 * [SnapshotDefinition](#SnapshotDefinition)
@@ -133,4 +134,3 @@ Send feedback
 | `materializedView` | `object (MaterializedViewDefinition)`  Optional. The materialized view definition. |
 | `materializedViewStatus` | `object (MaterializedViewStatus)`  Output only. The materialized view status. |
 | `externalDataConfiguration` | `object (ExternalDataConfiguration)`  Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. By defining these properties, the data source can then be queried as if it were a standard BigQuery table. |
-|  |

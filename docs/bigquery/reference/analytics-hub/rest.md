@@ -122,4 +122,4 @@ A [service endpoint](https://cloud.google.com/apis/design/glossary#api_service_e
 | Methods | |
 | --- | --- |
 | `delete` | `DELETE /v1/{name=projects/*/locations/*/subscriptions/*}`   Deletes a subscription. |
-| `get` | `GET /v1/{name=projects/*/locations/*/subscriptions/*}`   Gets the details of a Su |
+| `get` | `GET /v1/{name=projects/*/locations/*/subscriptions/*}`   Gets the details of |

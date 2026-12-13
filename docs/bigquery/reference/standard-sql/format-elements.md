@@ -172,5 +172,5 @@ SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
 format_clause:
   FORMAT format_model
 
-format_mod
+forma
 ```

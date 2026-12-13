@@ -21,15 +21,15 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 時間序列資料表
 
-時間序列是一連串資料點，每個資料點都包含時間和與該時間相關聯的值。時間序列通常也有專屬 ID。
+時間序列是一連串資料點，每個資料點都包含時間和與該時間相關聯的值。時間序列通常也有專屬的 ID。
 
 在關聯式資料庫中，時間序列會模擬為具有下列資料欄群組的資料表：
 
 * 時間欄
-* 可能含有分區資料欄，例如郵遞區號
+* 可能含有分區欄，例如郵遞區號
 * 一或多個值欄，或結合多個值的 `STRUCT` 類型，例如溫度和 AQI
 
-以下範例是以資料表形式建立的時間序列資料模型：
+以下是模擬為資料表的時序資料範例：
 
 ## 匯總時間序列
 
@@ -172,9 +172,9 @@ ORDER BY zip_code, time;
 
 ### 自訂對齊方式，平均 3 小時即可完成
 
-執行時間序列匯總時，您會隱含或明確地使用時間序列視窗的特定校正。上述查詢使用隱含對齊，產生的值區起始時間為 `00:00:00`、`03:00:00` 和 `06:00:00` 等。如要在 `TIMESTAMP_BUCKET` 函式中明確設定這個對齊方式，請傳遞指定原點的選用引數。
+執行時間序列匯總時，您會隱含或明確地使用時間序列視窗的特定校正。上述查詢使用隱含對齊，產生的值區開始時間為 `00:00:00`、`03:00:00` 和 `06:00:00` 等。如要在 `TIMESTAMP_BUCKET` 函式中明確設定這個對齊方式，請傳遞指定原點的選用引數。
 
-在下列查詢中，起點設為 `2020-01-01 02:00:00`。這會變更對齊方式，並產生從 `02:00:00`、`05:00:00` 和 `08:00:00` 等時間開始的值區：
+在下列查詢中，起點設為 `2020-01-01 02:00:00`。這會變更對齊方式，並產生在 `02:00:00`、`05:00:00` 和 `08:00:00` 等時間開始的值區：
 
 ```
 SELECT
@@ -212,13 +212,13 @@ ORDER BY zip_code, time;
 
 ## 匯總時間序列並填補缺口
 
-有時匯總時間序列後，資料可能會有缺口，需要填入一些值，才能進一步分析或呈現資料。填補這些缺漏的技術稱為「*填補缺漏*」。在 BigQuery 中，您可以使用 [`GAP_FILL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time-series-functions?hl=zh-tw#gap_fill) 資料表函式，填補時間序列資料中的缺口，並使用下列其中一種缺口填補方法：
+有時匯總時間序列後，資料可能會有缺口，需要填入一些值，才能進一步分析或呈現資料。填補這些缺口的方法稱為「填補缺口」。在 BigQuery 中，您可以使用 [`GAP_FILL`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time-series-functions?hl=zh-tw#gap_fill) 資料表函式，填補時間序列資料中的缺口，並使用下列其中一種缺口填補方法：
 
 * NULL，也稱為常數
-* LOCF (last observation carried forward)
+* LOCF (last observation carried forward，末次觀測值結轉法)
 * 線性，兩個相鄰資料點之間的線性插值
 
-針對本節中的查詢，請根據上一節使用的資料建立名為 `mydataset.environmental_data_hourly_with_gaps` 的資料表，但其中有缺漏。在實際情境中，資料可能會因為氣象站短暫故障而缺少資料點。
+針對本節中的查詢，請建立名為 `mydataset.environmental_data_hourly_with_gaps` 的資料表，該資料表是以先前章節中使用的資料為基礎，但其中有缺漏。在實際情境中，資料可能會因為氣象站短暫故障而遺失資料點。
 
 ```
 CREATE OR REPLACE TABLE mydataset.environmental_data_hourly_with_gaps AS
@@ -350,7 +350,7 @@ ORDER BY zip_code, time;
  +---------------------+----------+------+-------------*/
 ```
 
-輸出表格現在包含 `2020-09-08 12:00:00` 處郵遞區號 `60606` 的遺漏資料列，以及 `2020-09-08 15:00:00` 處郵遞區號 `94105` 的遺漏資料列，且對應的指標欄中含有 `NULL` 值。由於您未指定任何填補方法，`GAP_FILL` 使用了預設填補方法 NULL。
+輸出表格現在包含 `2020-09-08 12:00:00` 缺少郵遞區號 `60606` 的資料列，以及 `2020-09-08 15:00:00` 缺少郵遞區號 `94105` 的資料列，且對應的指標欄中含有 `NULL` 值。由於您未指定任何填補方法，`GAP_FILL` 使用了預設填補方法 NULL。
 
 ### 使用線性填補和 LOCF 填補法填補缺口
 
@@ -401,19 +401,19 @@ ORDER BY zip_code, time;
  +---------------------+----------+-----+-------------*/
 ```
 
-在這項查詢中，第一個填補缺口資料列的 `aqi` 值為 `36`，取自這個時間序列 (郵遞區號 `60606`) 在 `2020-09-08 09:00:00` 的前一個資料點。`temperature` 值 `62` 是資料點 `2020-09-08 09:00:00` 和 `2020-09-08 15:00:00` 之間線性內插的結果。另一個遺漏的資料列也是以類似方式建立：`aqi` 值 `125` 是從這個時間序列 (郵遞區號 `94105`) 的前一個資料點沿用而來，而溫度值 `65` 則是前一個和下一個可用資料點之間的線性內插結果。
+在這項查詢中，第一個填補缺漏值的資料列具有 `aqi` 值 `36`，這是取自這個時間序列 (郵遞區號 `60606`) 在 `2020-09-08 09:00:00` 的前一個資料點。`temperature` 值 `62` 是資料點 `2020-09-08 09:00:00` 和 `2020-09-08 15:00:00` 之間線性內插的結果。另一個遺漏的資料列也是以類似方式建立：`aqi` 值 `125` 是從這個時間序列的前一個資料點 (郵遞區號 `94105`) 沿用而來，而溫度值 `65` 則是前一個和下一個可用資料點之間的線性內插結果。
 
-## 使用缺口填補功能校正時間序列
+## 使用填補缺口功能校正時間序列
 
 時間序列可以對齊或不對齊。如果資料點只在固定時間間隔出現，時間序列就會對齊。
 
-在實際情況下，收集到的時間序列很少會對齊，通常需要進一步處理才能對齊。
+在現實世界中，收集時間序列時，時間序列很少會對齊，通常需要進一步處理才能對齊。
 
-舉例來說，假設 IoT 裝置每分鐘都會將指標傳送至集中式收集器。如果要求裝置在完全相同的時間點傳送指標，並不合理。通常，每部裝置都會以相同的頻率 (週期) 傳送指標，但時間偏移 (對齊) 不同。下圖說明這個範例。您可以看到每部裝置每隔一分鐘傳送資料，其中有些資料遺失 (裝置 3 於 `9:36:39`)，有些資料延遲 (裝置 1 於 `9:37:28`)。
+舉例來說，假設 IoT 裝置每分鐘都會將指標傳送至集中式收集器。我們不應預期裝置會在完全相同的時間點傳送指標。通常，每部裝置都會以相同的頻率 (週期) 傳送指標，但時間偏移 (校正) 不同。下圖說明這個範例。您可以看到每部裝置每隔一分鐘傳送資料，其中有些資料遺失 (裝置 3 於 `9:36:39`)，有些資料延遲 (裝置 1 於 `9:37:28`)。
 
 您可以使用[時間匯總](#aggregate_a_time_series)，對未對齊的資料執行*時間序列對齊*。如要變更時間序列的取樣週期，例如從原本的 1 分鐘取樣週期變更為 15 分鐘，這項功能就非常實用。您可以對齊資料，以便進一步處理時間序列 (例如彙整時間序列資料)，或用於顯示用途 (例如繪製圖表)。
 
-您可以使用 `GAP_FILL` 資料表函式，搭配 LOCF 或線性填補方法，執行時間序列對齊。這個做法是使用 `GAP_FILL`，並選取輸出週期和對齊方式 (由選用的原點引數控制)。作業結果會產生一個包含對齊時間序列的資料表，其中每個資料點的值都是從輸入時間序列衍生而來，並使用該特定值資料欄的缺口填補方法 (LOCF 或線性)。
+您可以使用 `GAP_FILL` 資料表函式，搭配 LOCF 或線性填補方法，執行時間序列對齊。這個做法是使用 `GAP_FILL`，並選取輸出週期和對齊方式 (由選用的原點引數控制)。作業結果會產生一個包含對齊時間序列的資料表，其中每個資料點的值都是從輸入時間序列衍生而來，並使用該特定值資料欄的填補方法 (LOCF 或線性)。
 
 建立資料表 `mydataset.device_data`，類似於上圖：
 
@@ -493,13 +493,13 @@ ORDER BY time, device_id;
  +---------------------+-----------+--------+----------*/
 ```
 
-輸出資料表包含每個裝置和值資料欄 (`signal` 和 `state`) 的對齊時間序列，這些資料欄是使用函式呼叫中指定的填補方法計算得出。
+輸出資料表包含每個裝置和值資料欄 (`signal` 和 `state`) 的對齊時間序列，並使用函式呼叫中指定的填補方法計算。
 
 ## 彙整時間序列資料
 
 您可以使用視窗化彙整或 `AS OF` 彙整，彙整時間序列資料。
 
-### 視窗化彙整
+### 視窗化 join
 
 有時您需要彙整兩個以上的時間序列資料表。請參考以下兩個表格：
 
@@ -564,7 +564,7 @@ SELECT * FROM mydataset.sensor_fuel_rates ORDER BY sensor_id, ts;
 
 如要查看各感應器回報溫度時的燃料消耗率，可以彙整兩個時間序列。
 
-雖然兩個時間序列中的資料未對齊，但取樣間隔相同 (15 秒)，因此這類資料適合用於視窗化彙整。使用[時間分桶函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time-series-functions?hl=zh-tw#datetime_bucket)，對齊做為彙整鍵的時間戳記。
+雖然兩個時間序列中的資料未對齊，但取樣間隔相同 (15 秒)，因此這類資料適合用於時間區間 join。使用[時間分桶函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time-series-functions?hl=zh-tw#datetime_bucket)，對齊做為彙整索引鍵的時間戳記。
 
 下列查詢說明如何使用 [`TIMESTAMP_BUCKET`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/time-series-functions?hl=zh-tw#timestamp_bucket) 函式，將每個時間戳記指派給 15 秒的時間範圍：
 
@@ -675,7 +675,7 @@ SELECT * FROM UNNEST(
 
 在這種情況下，您無法使用視窗化 join，因為溫度資料和位置資料的回報間隔不同。
 
-在 BigQuery 中，其中一種做法是使用 [`RANGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw#range) 資料類型，將時間戳記資料轉換為範圍。這個範圍代表資料列的時間有效性，提供資料列有效的開始和結束時間。
+在 BigQuery 中，其中一種做法是使用 [`RANGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw#range) 資料類型，將時間戳記資料轉換為範圍。範圍代表資料列的時間有效性，提供資料列的有效開始和結束時間。
 
 使用 [`LEAD`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/navigation_functions?hl=zh-tw#lead) 視窗函式，找出時間序列中相對於目前資料點的下一個資料點，這也是目前資料列時間有效性的結束邊界。下列查詢示範如何將位置資料轉換為有效範圍：
 
@@ -755,7 +755,7 @@ SELECT * FROM UNNEST(
 ]);
 ```
 
-對資料表執行下列查詢，會顯示多個重疊的範圍：
+對資料表執行下列查詢，會顯示多個重疊範圍：
 
 ```
 SELECT * FROM mydataset.sensor_metrics;
@@ -774,7 +774,7 @@ SELECT * FROM mydataset.sensor_metrics;
  +-----------+--------------------------------------------+------+-------*/
 ```
 
-部分重疊範圍的 `flow` 欄值相同。舉例來說，第 1 列和第 2 列重疊，且 `flow` 讀數相同。您可以合併這兩列，減少表格中的列數。您可以使用 `RANGE_SESSIONIZE` 資料表函式，找出與每個資料列重疊的範圍，並提供額外的 `session_range` 資料欄，其中包含所有重疊範圍的聯集。如要顯示每個資料列的工作階段範圍，請執行下列查詢：
+部分重疊範圍的 `flow` 欄值相同。舉例來說，第 1 列和第 2 列重疊，且 `flow` 讀數相同。您可以合併這兩列，減少資料表中的列數。您可以使用 `RANGE_SESSIONIZE` 資料表函式，找出與每個資料列重疊的範圍，並提供額外的 `session_range` 資料欄，其中包含所有重疊範圍的聯集範圍。如要顯示每個資料列的工作階段範圍，請執行下列查詢：
 
 ```
 SELECT sensor_id, session_range, flow
@@ -803,7 +803,7 @@ ORDER BY sensor_id, session_range;
  +-----------+--------------------------------------------+------*/
 ```
 
-請注意，如果 `sensor_id` 的值為 `2`，則第一列的結束邊界與第二列的開始邊界具有相同的日期時間值。不過，由於結束邊界不包含在內，因此不會重疊 (僅相交)，因此不在相同的會話群組範圍內。如要將這兩列放在同一個工作階段範圍內，請使用 [`MEETS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw#range_sessionize) 工作階段化模式。
+請注意，對於值為 `2` 的 `sensor_id`，第一列的結束邊界與第二列的開始邊界具有相同的日期時間值。不過，由於結束邊界不包含在內，因此不會重疊 (只會相交)，因此不在相同的工作階段範圍內。如要將這兩列放在同一個工作階段範圍，請使用 [`MEETS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/range-functions?hl=zh-tw#range_sessionize) 工作階段化模式。
 
 如要合併範圍，請依 `session_range` 和分區資料欄 (`sensor_id` 和 `flow`) 將結果分組：
 
@@ -853,7 +853,7 @@ ORDER BY sensor_id, session_range;
 
 ### 分割範圍資料
 
-您也可以將範圍分割成較小的範圍。在本範例中，請使用下列含有範圍資料的表格：
+您也可以將範圍分割成較小的範圍。在本範例中，請使用下列包含範圍資料的表格：
 
 ```
 /*-----------+--------------------------+------+-------+
@@ -903,7 +903,7 @@ FROM sensor_data, UNNEST(GENERATE_RANGE_ARRAY(duration, INTERVAL 3 MONTH)) AS ex
  +-----------+--------------------------+------+-------*/
 ```
 
-在先前的查詢中，每個原始範圍都會細分為較小的範圍，寬度設為 `INTERVAL 3 MONTH`。不過，3 個月的範圍並未對齊共同原點。如要將這些範圍對齊共同原點 `2020-01-01`，請執行下列查詢：
+在先前的查詢中，每個原始範圍都會細分為較小的範圍，寬度設為 `INTERVAL 3 MONTH`。不過，3 個月的範圍並未對齊共同原點。如要將這些範圍對齊共同來源 `2020-01-01`，請執行下列查詢：
 
 ```
 WITH sensor_data AS (
@@ -944,7 +944,7 @@ ON RANGE_OVERLAPS(duration, expanded_range);
  +-----------+--------------------------+------+-------*/
 ```
 
-在先前的查詢中，範圍為 `[2020-04-15, 2021-04-15)` 的資料列會分割為 5 個範圍，從 `[2020-04-01, 2020-07-01)` 開始。請注意，起始邊界現在會延伸至原始起始邊界之外，以便與共同原點對齊。如果不想讓起始邊界超出原始起始邊界，可以限制 `JOIN` 條件：
+在先前的查詢中，範圍為 `[2020-04-15, 2021-04-15)` 的資料列會分割為 5 個範圍，從 `[2020-04-01, 2020-07-01)` 開始。請注意，起始邊界現在會延伸到原始起始邊界之外，以便與共同原點對齊。如果不想讓起始邊界超出原始起始邊界，可以限制 `JOIN` 條件：
 
 ```
 WITH sensor_data AS (
@@ -999,11 +999,11 @@ ON RANGE_CONTAINS(duration, RANGE_START(expanded_range));
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

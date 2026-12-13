@@ -214,5 +214,5 @@ func main() {
 	}
 	defer bqResClient.Close()
 
-	s, err := reportCapacityCommitments(ctx, bqResClient, *projectID<
+	s, err := reportCapacityCommitments(ctx, bqResClient, *proje
 ```

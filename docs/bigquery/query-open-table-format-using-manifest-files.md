@@ -17,15 +17,15 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用資訊清單查詢開放式資料表格式
 
-BigQuery 可讓您使用資訊清單檔案，查詢及載入以開放資料表格式 (例如 [Apache Hudi](https://github.com/apache/hudi) 和 [Delta Lake](https://github.com/delta-io)) 儲存的資料。開放式資料表格式會將目前狀態匯出為一或多個資訊清單檔案，列出資料表中的資料檔案，讓您在 BigQuery 中分析這些資料表，而不必複製資料。
+BigQuery 可讓您使用資訊清單檔案，查詢及載入以開放資料表格式 (例如 [Apache Hudi](https://github.com/apache/hudi) 和 [Delta Lake](https://github.com/delta-io)) 儲存的資料。開放式資料表格式會將目前狀態匯出為一或多個資訊清單檔案，其中列出資料表中的資料檔案，讓您在 BigQuery 中分析這些資料表，而不必複製資料。
 
 ## 事前準備
 
-* 啟用 BigQuery Connection、BigQuery Reservation 和 BigLake API (如果尚未啟用)。
+* 啟用 BigQuery Connection、BigQuery Reservation 和 BigLake API (如有尚未啟用的 API)。
 
   **啟用 API 所需的角色**
 
-  您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過「擁有者」角色 (`roles/owner`) 取得這項權限。否則，您可以透過「Service Usage 管理員」角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+  如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
   [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigqueryconnection.googleapis.com%2Cbiglake.googleapis.com%2C%5Cnbigqueryreservation.googleapis.com&%3Bredirect=https%3A%2F%2Fconsole.cloud.google.com&hl=zh-tw)
 * 如要建立 BigLake 資料表，請使用下列任一方法執行 Spark 指令：
@@ -34,11 +34,11 @@ BigQuery 可讓您使用資訊清單檔案，查詢及載入以開放資料表�
   + 在 BigQuery 中使用 Spark 預存程序。請按照以下步驟操作：
 
     1. [建立 Spark 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-spark?hl=zh-tw#create-spark-connection)。
-    2. [設定該連線的存取控管機制](https://docs.cloud.google.com/bigquery/docs/connect-to-spark?hl=zh-tw#grant-access)。
+    2. [設定該連線的存取控管](https://docs.cloud.google.com/bigquery/docs/connect-to-spark?hl=zh-tw#grant-access)。
 * 如要將資訊清單檔案儲存在 Cloud Storage，請[建立 Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets?hl=zh-tw)。您必須連線至 Cloud Storage bucket，才能存取資訊清單檔案。請按照以下步驟操作：
 
   1. [建立 Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw#create-cloud-resource-connection)。
-  2. [設定該連線的存取權](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw#access-storage)。
+  2. [設定該連結的存取權](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw#access-storage)。
 
 ### 必要的角色
 
@@ -70,7 +70,7 @@ BigQuery 可讓您使用資訊清單檔案，查詢及載入以開放資料表�
 
 ## 查詢 Hudi 工作負載
 
-**重要事項：** 如要執行下列各節所述的操作，您必須使用 [Hudi-BigQuery 連接器](https://hudi.apache.org/docs/gcp_bigquery/) 0.14.0 以上版本，或 Managed Service for Apache Spark 2.1 中的 Hudi 元件，該元件已向後移植適當版本的連接器。在舊版中，連接器會建立資訊清單檔案的檢視表，但這並非最佳查詢效能。如果您使用的是舊版連接器，則必須捨棄代表 BigQuery 中 Hudi 資料表的現有檢視表，以免發生結構定義不符錯誤。
+**重要事項：**如要執行下列各節所述的操作，您必須使用 [Hudi-BigQuery 連接器](https://hudi.apache.org/docs/gcp_bigquery/) 0.14.0 以上版本，或 Managed Service for Apache Spark 2.1 中的 Hudi 元件，該元件已向後移植適當版本的連接器。在舊版中，連接器會建立資訊清單檔案的檢視表，但這並非最佳查詢效能。如果您使用的是舊版連接器，則必須捨棄代表 BigQuery 中 Hudi 資料表的現有檢視表，以免發生結構定義不符錯誤。
 
 如要[查詢 Hudi 資料](#query-biglake-external-table)，請按照下列步驟操作：
 
@@ -83,7 +83,7 @@ BigQuery 可讓您使用資訊清單檔案，查詢及載入以開放資料表�
 
 如要建立 Hudi 外部資料表，請按照下列步驟操作：
 
-1. 如要建立 Hudi 外部資料表，請[提交工作](https://docs.cloud.google.com/dataproc/docs/guides/submit-job?hl=zh-tw)至現有的 Managed Service for Apache Spark 叢集。建構 Hudi-BigQuery 連接器時，請啟用 `use-bq-manifest-file` 旗標，轉換為資訊清單檔案方法。這個旗標會以 BigQuery 支援的格式匯出資訊清單檔案，並使用該檔案建立外部資料表，名稱則由 `--table` 參數指定。
+1. 如要建立 Hudi 外部資料表，請[將工作提交](https://docs.cloud.google.com/dataproc/docs/guides/submit-job?hl=zh-tw)至現有的 Managed Service for Apache Spark 叢集。建構 Hudi-BigQuery 連接器時，請啟用 `use-bq-manifest-file` 旗標，轉換為資訊清單檔案方法。這個旗標會以 BigQuery 支援的格式匯出資訊清單檔案，並使用該檔案建立外部資料表，名稱則為 `--table` 參數中指定的名稱。
 
    ```
    spark-submit \
@@ -111,10 +111,10 @@ BigQuery 可讓您使用資訊清單檔案，查詢及載入以開放資料表�
    * `TABLE`：要建立的資料表名稱
 
      如果您是從舊版 Hudi-BigQuery 連接器 (0.13.0 以下版本) 轉換，且該連接器會在資訊清單檔案上建立檢視表，請務必使用相同的資料表名稱，以便保留現有的下游管道程式碼。
-   * `URI`：您建立用來儲存 Hudi 資訊清單檔案的 Cloud Storage URI
+   * `URI`：您建立的 Cloud Storage URI，用於儲存 Hudi 資訊清單檔案
 
      這個 URI 指向第一層分區，請務必加入分區索引鍵。例如 `gs://mybucket/hudi/mydataset/EventDate=*`。
-   * `URI_PREFIX`：Cloud Storage URI 路徑的前置字元，通常是 Hudi 資料表的路徑
+   * `URI_PREFIX`：Cloud Storage URI 路徑的前置字串，通常是 Hudi 資料表的路徑
    * `BASE_PATH`：Hudi 資料表的基本路徑
 
      例如 `gs://mybucket/hudi/mydataset/`。
@@ -135,9 +135,9 @@ Delta 資料表現已[原生支援](https://docs.cloud.google.com/bigquery/docs/
 2. 根據資訊清單檔案[建立 BigLake 資料表](#create-delta-lake-biglake-tables)。
 3. 設定適當的精細控制項，或啟用中繼資料快取來提升效能。如要執行這項操作，請參閱「[升級 BigLake 資料表](#upgrade-biglake-tables)」。
 
-### 產生資訊清單檔案
+### 生成資訊清單檔案
 
-BigQuery 支援 [`SymLinkTextInputFormat`](https://github.com/apache/hive/blob/master/ql/src/java/org/apache/hadoop/hive/ql/io/SymlinkTextInputFormat.java) 格式的資訊清單檔案，這是以換行符號分隔的 URI 清單。如要進一步瞭解如何產生資訊清單檔案，請參閱「[設定 Presto 至 Delta Lake 整合功能並查詢 Delta 資料表](https://docs.delta.io/latest/presto-integration.html#set-up-the-presto-trino-or-athena-to-delta-lake-integration-and-query-delta-tables)」。
+BigQuery 支援 [`SymLinkTextInputFormat`](https://github.com/apache/hive/blob/master/ql/src/java/org/apache/hadoop/hive/ql/io/SymlinkTextInputFormat.java) 格式的資訊清單檔案，也就是以換行符號分隔的 URI 清單。如要進一步瞭解如何產生資訊清單檔案，請參閱「[設定 Presto 至 Delta Lake 整合功能並查詢 Delta 資料表](https://docs.delta.io/latest/presto-integration.html#set-up-the-presto-trino-or-athena-to-delta-lake-integration-and-query-delta-tables)」。
 
 如要產生資訊清單檔案，請將[工作提交](https://docs.cloud.google.com/dataproc/docs/guides/submit-job?hl=zh-tw)至現有的 Managed Service for Apache Spark 叢集：
 
@@ -202,20 +202,21 @@ deltaTable.generate("symlink_format_manifest")
    更改下列內容：
 
    * `DATASET_NAME`：您建立的資料集名稱
-   * `TABLE_NAME`：您要為這個資料表指定的名稱
+   * `TABLE_NAME`：要為這個資料表指定的名稱
    * `REGION`：連線所在位置 (例如 `us-east1`)
-   * `CONNECTION_NAME`：您建立的連線名稱
+   * `CONNECTION_NAME`：您
+     建立的連線名稱
    * `DATA_FORMAT`：任何支援的[格式](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw) (例如 `PARQUET`)
    * `URI`：資訊清單檔案的路徑 (例如 `gs://mybucket/path`)
-   * `PATH_TO_DELTA_TABLE`：所有來源 URI 在分區鍵編碼開始前的共同前置字串
+   * `PATH_TO_DELTA_TABLE`：所有來源 URI 的通用前置字串，位於分區索引鍵編碼開頭之前
    * `STALENESS_INTERVAL`：指定對 BigLake 資料表執行的作業是否使用快取中繼資料，以及快取中繼資料必須有多新，作業才能使用。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/omni-introduction?hl=zh-tw#metadata_caching_for_performance)」。
 
      如要停用中繼資料快取功能，請指定 0。這是目前的預設做法。
 
-     如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `INTERVAL 4 HOUR`。如果中繼資料在過去 4 小時內重新整理過，系統會使用快取的中繼資料，對資料表執行作業。如果快取的中繼資料超過這個時間，作業就會改從 Delta Lake 擷取中繼資料。
+     如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `INTERVAL 4 HOUR`。如果中繼資料在過去 4 小時內重新整理過，系統會使用快取的中繼資料，對資料表執行作業。如果快取的中繼資料超過這個時間，作業就會改為從 Delta Lake 擷取中繼資料。
    * `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取的注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/omni-introduction?hl=zh-tw#metadata_caching_for_performance)」。
 
-     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的間隔重新整理，通常介於 30 到 60 分鐘之間。
+     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的時間間隔重新整理，通常介於 30 到 60 分鐘之間。
 
      如要按照指定時間表重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
 
@@ -238,7 +239,7 @@ deltaTable.generate("symlink_format_manifest")
 
 ## 升級 BigLake 資料表
 
-您也可以利用[中繼資料快取](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw#metadata_caching_for_performance)和[materialized view](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw#biglake)，[加快工作負載的執行速度](https://cloud.google.com/blog/products/data-analytics/deep-dive-on-how-biglake-accelerates-query-performance?hl=zh-tw)。如要使用中繼資料快取，可以同時指定相關設定。如要取得資料表詳細資料 (例如來源格式和來源 URI)，請參閱「[取得資料表資訊](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#get_table_information)」。
+您也可以利用[中繼資料快取](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw#metadata_caching_for_performance)和[具體化檢視表](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro?hl=zh-tw#biglake)，[加快工作負載的執行速度](https://cloud.google.com/blog/products/data-analytics/deep-dive-on-how-biglake-accelerates-query-performance?hl=zh-tw)。如要使用中繼資料快取，可以同時指定相關設定。如要取得資料表詳細資料 (例如來源格式和來源 URI)，請參閱「[取得資料表資訊](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#get_table_information)」。
 
 如要將外部資料表更新為 BigLake 資料表，或更新現有的 BigLake 資料表，請選取下列其中一個選項：
 
@@ -281,7 +282,7 @@ deltaTable.generate("symlink_format_manifest")
 
      您可以提供多個路徑，為 `uris` 選項指定多個 bucket。
 
-     以下範例顯示有效的 `uris` 值：
+     以下是有效的 `uris` 值範例：
 
      + `['gs://bucket/path1/myfile.csv']`
      + `['gs://bucket/path1/*.csv']`
@@ -296,12 +297,12 @@ deltaTable.generate("symlink_format_manifest")
 
      如要停用中繼資料快取功能，請指定 0。這是目前的預設做法。
 
-     如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `INTERVAL 4 HOUR`。如果中繼資料在過去 4 小時內重新整理過，系統會使用快取的中繼資料，對資料表執行作業。如果快取的中繼資料超過這個時間，作業就會改為從 Cloud Storage 擷取中繼資料。
+     如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `INTERVAL 4 HOUR`。如果中繼資料在過去 4 小時內重新整理過，系統會使用快取的中繼資料，對資料表執行作業。如果快取的中繼資料超過這個時間，作業會改為從 Cloud Storage 擷取中繼資料。
    * `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理
 
      如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw#metadata_caching_for_performance)」。
 
-     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的間隔重新整理，通常介於 30 到 60 分鐘之間。
+     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的時間間隔重新整理，通常介於 30 到 60 分鐘之間。
 
      如要按照指定時間表重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
 
@@ -331,9 +332,9 @@ deltaTable.generate("symlink_format_manifest")
    * `TABLE_FORMAT`：資料表使用的格式。更新資料表時無法變更這項設定。
    * `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw#metadata_caching_for_performance)」。
 
-     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的間隔重新整理，通常是 30 到 60 分鐘。
+     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的間隔重新整理，通常介於 30 到 60 分鐘之間。
 
-     如要按照您決定的排程重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
+     如要按照指定時間表重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
 
      如果 `STALENESS_INTERVAL` 設為大於 0 的值，則必須設定 `CACHE_MODE`。
    * `BUCKET_PATH`：Cloud Storage bucket 的路徑，其中包含外部資料表的資料，格式為 `gs://bucket_name/[folder_name/]file_name`。
@@ -342,7 +343,7 @@ deltaTable.generate("symlink_format_manifest")
 
      您可以提供多個路徑，為 `uris` 選項指定多個 bucket。
 
-     以下範例顯示有效的 `uris` 值：
+     以下是有效的 `uris` 值範例：
 
      + `gs://bucket/path1/myfile.csv`
      + `gs://bucket/path1/*.csv`
@@ -362,13 +363,14 @@ deltaTable.generate("symlink_format_manifest")
 
    更改下列內容：
 
-   * `STALENESS_INTERVAL`：指定對資料表執行的作業是否使用快取中繼資料，以及快取中繼資料必須有多新，作業才能使用。如要進一步瞭解中繼資料快取的注意事項，請參閱「[中繼資料快取可提升效能](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw#metadata_caching_for_performance)」。
+   * `STALENESS_INTERVAL`：指定對資料表執行的作業是否使用快取中繼資料，以及快取中繼資料必須有多新，作業才能使用。如要進一步瞭解中繼資料快取的注意事項，請參閱「[中繼資料快取，提升效能](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw#metadata_caching_for_performance)」。
 
      如要停用中繼資料快取功能，請指定 0。這是目前的預設做法。
 
-     如要啟用中繼資料快取功能，請使用[`INTERVAL`資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#interval_type)說明文件中所述的 `Y-M D H:M:S` 格式，指定 30 分鐘到 7 天之間的間隔值。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `0-0 0 4:0:0`。如果中繼資料在過去 4 小時內重新整理過，系統會使用快取的中繼資料，對資料表執行作業。如果快取的中繼資料超過這個時間，作業就會改從 Cloud Storage 擷取中繼資料。
+     如要啟用中繼資料快取，請指定 30 分鐘到 7 天之間的間隔值，並使用[`INTERVAL`資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#interval_type)說明文件中所述的 `Y-M D H:M:S` 格式。舉例來說，如要指定 4 小時的過時時間間隔，請指定 `0-0 0 4:0:0`。如果中繼資料在過去 4 小時內重新整理過，則對資料表執行的作業會使用快取的中繼資料。如果快取的中繼資料超過這個時間，作業就會改從 Cloud Storage 擷取中繼資料。
    * `DEFINITION_FILE`：您建立或更新的資料表定義檔案名稱。
-   * `PROJECT_ID`：資料表所在專案的名稱
+   * `PROJECT_ID`：：資料表所在
+     專案的名稱
    * `DATASET`：資料表所在資料集的名稱
    * `EXTERNAL_TABLE_NAME`：資料表名稱。
 
@@ -395,11 +397,11 @@ deltaTable.generate("symlink_format_manifest")
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

@@ -328,6 +328,5 @@ gcloud storage buckets create gs://${PROJECT}-tpch --location=us-central1
 運算式的格式為 *`database`*.*`table`*，可用萬用字元取代資料表名稱。Java 的萬用字元開頭為兩個句點 (.)，因此移轉 `tpch` 資料庫中所有資料表的運算式如下所示：
 
 ```
-tpch..*
-<
+tpch
 ```

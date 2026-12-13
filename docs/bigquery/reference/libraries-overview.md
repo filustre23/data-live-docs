@@ -358,4 +358,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * [API 參考文件](https://docs.cloud.google.com/go/docs/reference/cloud.google.com/go/bigquery/latest/datatransfer/apiv1?hl=zh-tw)
 * [原始碼](https://github.com/googleapis/google-cloud-go/tree/main/bigquery/datatransfer/apiv1)
 
-### Java <
+### J

@@ -132,4 +132,4 @@ This topic contains all functions supported by GoogleSQL for BigQuery.
 | [`FORMAT_TIMESTAMP`](/bigquery/docs/reference/standard-sql/timestamp_functions#format_timestamp) | Formats a `TIMESTAMP` value according to the specified format string. |
 | [`FORMAT`](/bigquery/docs/reference/standard-sql/string_functions#format_string) | Formats data and produces the results as a `STRING` value. |
 | [`FPE_DECRYPT`](/bigquery/docs/reference/standard-sql/fpe_functions#fpe_decrypt) | Decrypts an `ARRAY<INT64>` value that was encrypted with NIST FF1 format-preserving encryption. |
-| [`FPE_ENCRYPT`](/bigquery/docs/reference/standard-sql/fpe_functions#fpe_encrypt) | Encrypts an |
+| [`FPE_ENCRYPT`](/bigquery/docs/reference/standard-sql/fpe_functions#fpe_encrypt) |

@@ -231,4 +231,4 @@ JSON 檔案中的 `condition` 欄位支援下列值，每個值都有特定的 `
 
    * 在「Repeat frequency」(重複頻率) 清單選取選項，指定這項資料移轉作業的執行頻率。如要指定自訂重複頻率，請選取「Custom」(自訂)。如果選取「On-demand」(隨選)，這項移轉作業會在您[手動觸發](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)後執行。
    * 視情況選取「Start now」(立即開始) 或「Start at set time」(在所設時間開始執行)，並提供開始日期和執行時間。
-7. 在「Data source details」(資料來源詳細資料) 部分執行
+7. 在「Data source details」(資料來源詳細資料) 部分執

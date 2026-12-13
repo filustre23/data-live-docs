@@ -197,5 +197,5 @@ CREATE TABLE
     WHERE STATUS = '')
   );
 
-SELECT *</
+SELECT
 ```

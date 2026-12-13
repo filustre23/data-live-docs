@@ -691,6 +691,7 @@ RENAME TO mynewtable;
 * 如果複製作業會覆寫現有資料表，則會保留現有資料表的資料表層級存取權。來源資料表的[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)不會複製到覆寫的資料表，但現有資料表的標記會保留。不過，跨區域複製資料表時，現有資料表上的標記會遭到移除。
 * 如果複製作業會建立新資料表，則新資料表的資料表層級存取權，取決於建立新資料表的資料集存取權政策。此外，[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)也會從來源資料表複製到新資料表。
 * 將多個來源資料表複製到目的地資料表時，所有來源資料表都必須具有相同的標記。
+* 除非您附加至現有資料表，否則無法將具有[外鍵限制](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys?hl=zh-tw#limitations)的單一來源資料表複製到同一區域中的其他專案。如果將資料表複製到其他區域，BigQuery 會從目的地資料表捨棄外鍵限制。
 
 ### 必要的角色
 
@@ -1006,5 +1007,5 @@ public class CopyTable {
         return;
       }
       System.out.println("Table copied successfully.");
-    } catch (BigQueryException | InterruptedException
+    } catch (
 ```

@@ -35,8 +35,8 @@ BigQuery 的[工作階段](https://docs.cloud.google.com/bigquery/docs/sessions-
 2. 按一下 add\_box**Compose new query**。系統會開啟新的編輯器分頁。
 3. 依序點選「編輯」>「查詢設定」。系統隨即會顯示「Query settings」(查詢設定) 面板。
 4. 在「Session management」(工作階段管理) 部分，按一下「Use session mode」(使用工作階段模式)，啟用工作階段模式。
-5. 在**「Additional settings」(其他設定) > 「Data location」(資料位置)** 中，選取
-   位置。工作階段建立後，其中的所有查詢都會限制在這個位置，且無法變更。
+5. 在**「Additional settings」(其他設定) >「Data location」(資料位置)** 中，選取
+   位置。工作階段建立後，工作階段中的所有查詢都會限制在這個位置，且無法變更位置。
 6. 按一下「儲存」。
 7. [在編輯器分頁中編寫查詢](https://docs.cloud.google.com/bigquery/docs/sessions-write-queries?hl=zh-tw)並執行。執行這項查詢後，系統會建立新的工作階段。
 
@@ -76,7 +76,7 @@ bq query \
 * SQL\_STATEMENT：工作階段的第一個 SQL 陳述式。
 * SESSION\_LOCATION：將工作階段繫結至[實體位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。將工作階段中的所有查詢限制在這個位置。選填。
 
-回應主體大致如下：
+回應主體應類似下列內容：
 
 ```
 {
@@ -117,7 +117,7 @@ bq query \
 
 其中：
 
-* SESSION\_ID：請替換成要使用的[工作階段 ID](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#get-id)。
+* SESSION\_ID：請替換成要處理的[工作階段 ID](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#get-id)。
 * SQL\_STATEMENT：要在工作階段中執行的 SQL 陳述式。
 
 查詢結果後面會顯示工作階段 ID。
@@ -169,7 +169,7 @@ bq query \
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 找出含有工作階段的編輯器分頁，然後關閉。工作階段終止。
+2. 找出含有工作階段的編輯器分頁，然後關閉。工作階段已終止。
 
 ### SQL
 
@@ -189,7 +189,7 @@ bq query \
 
 ### 依 ID 終止工作階段
 
-您可以使用工作階段 ID 終止工作階段。您不必加入工作階段，就能透過這種方式終止工作階段。
+您可以使用工作階段 ID 終止工作階段。您不必進入工作階段，就能透過這種方式終止工作階段。
 
 [取得工作階段 ID](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#get-id)，然後執行下列陳述式：
 
@@ -199,13 +199,13 @@ CALL BQ.ABORT_SESSION(SESSION_ID);
 
 將 SESSION\_ID 替換為要終止的工作階段 ID。
 
-## 取得目前活動時段的 ID
+## 取得有效活動時段的 ID
 
 在某些情況下，您需要參照工作階段，才能繼續在其中工作。舉例來說，如果您使用 Cloud Shell，每次執行該工作階段的指令時，都必須加入工作階段 ID。
 
 ### 控制台
 
-在 Google Cloud 控制台的工作階段中執行新查詢時，不必提供工作階段 ID。只要繼續在包含工作階段的編輯器分頁中操作即可。不過，如果您想在 Cloud Shell 或 API 呼叫中參照工作階段，就必須知道在控制台中建立的工作階段 ID。
+在 Google Cloud 控制台的工作階段中執行新查詢時，不需要提供工作階段 ID。只要繼續在包含工作階段的編輯器分頁中操作即可。不過，如要在 Cloud Shell 或 API 呼叫中參照工作階段，則須知道在控制台建立的工作階段 ID。
 
 完成這些步驟之前，請確認您已在有效工作階段中執行至少一項查詢。
 
@@ -213,7 +213,7 @@ CALL BQ.ABORT_SESSION(SESSION_ID);
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 按一下包含工作階段的編輯器分頁。
-3. 在「Query results」(查詢結果) 中，按一下「Job information」(工作資訊)。
+3. 在「查詢結果」中，按一下「工作資訊」。
 4. 在「Job information」(工作資訊) 清單中，搜尋工作階段 ID：
 
    ```
@@ -222,7 +222,7 @@ CALL BQ.ABORT_SESSION(SESSION_ID);
 
 ### bq
 
-如要在 Cloud Shell 的工作階段中執行查詢指令，您必須在指令中加入工作階段 ID。[建立工作階段](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#create-session)或[列出工作階段](#list-sessions)時，即可取得工作階段 ID。
+如要在 Cloud Shell 的工作階段中執行查詢指令，您必須在指令中加入工作階段 ID。您可以在[建立工作階段](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#create-session)時取得工作階段 ID，也可以[列出工作階段](#list-sessions)來取得。
 
 使用 Cloud Shell 建立工作階段時，傳回的工作階段 ID 會與下列內容類似：
 
@@ -232,7 +232,7 @@ In session: CgwKCmZhbGl1LXRlc3QQARokMDAzYjI0OWQtZ
 
 ### API
 
-如要透過 API 呼叫將 SQL 指令傳遞至工作階段，您必須在 API 呼叫中加入工作階段 ID。[建立工作階段](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#create-session)或[列出工作階段](#list-sessions)時，即可取得工作階段 ID。
+如要透過 API 呼叫將 SQL 指令傳遞至工作階段，您必須在 API 呼叫中加入工作階段 ID。您可以在[建立工作階段](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#create-session)時取得工作階段 ID，也可以[列出工作階段](#list-sessions)來取得。
 
 使用 API 呼叫建立工作階段時，回應中的工作階段 ID 會類似下列內容：
 
@@ -257,7 +257,7 @@ sessionId: CgwKCmZhbGl1LXRlc3QQARokMDAzYjI0OWQtZ
 
    * 如要顯示近期工作的資訊，請按一下「個人記錄」。
    * 如要顯示專案中近期工作的資訊，請按一下「Project history」(專案記錄)。
-5. 在「Session ID」欄中，您可以查看工作的階段 ID。
+5. 在「Session ID」(工作階段 ID) 欄中，您可以查看工作的工作階段 ID。
 
 ### SQL
 
@@ -299,7 +299,7 @@ sessionId: CgwKCmZhbGl1LXRlc3QQARokMDAzYjI0OWQtZ
 
 ## 查看工作階段記錄
 
-工作階段會擷取一段時間內的 SQL 活動。這項資訊會儲存在工作階段記錄中。工作階段記錄可讓您追蹤工作階段中的變更。無論工作成功或失敗，都會記錄在工作階段記錄中，方便您日後查看。
+工作階段會擷取特定時間範圍內的 SQL 活動。這項資訊會儲存在工作階段的記錄中。工作階段記錄可讓您追蹤工作階段中的變更。無論工作成功或失敗，都會記錄在工作階段歷史記錄中，方便您日後查看。
 
 ### 控制台
 
@@ -385,11 +385,11 @@ WHERE
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

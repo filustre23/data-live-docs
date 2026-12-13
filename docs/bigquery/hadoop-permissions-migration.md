@@ -220,4 +220,4 @@ gcs:
 
    替换以下内容：
 
-   * `PATH`：生成的 `permissions.yaml<`
+   * `PATH`：生成的 `permissions.`

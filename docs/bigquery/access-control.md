@@ -161,5 +161,3 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 | BigQuery Migration Service Agent (`roles/bigquerymigration.serviceAgent`)  Access required for the BigQuery Migration Service to perform data discovery, metadata registration, and manage data transfers.   **Warning:** Do not grant service agent roles to any principals except [service agents](https://docs.cloud.google.com/iam/docs/service-agents?hl=zh-tw). | `resourcemanager.projects.get` |
 
 ### BigQuery Omni 角色
-
-下表列出 BigQuery Omni 的預先定義 IAM 角色和權限。如要搜尋所有角色和權限，請參閱

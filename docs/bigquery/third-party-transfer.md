@@ -30,14 +30,14 @@ BigQuery 資料移轉服務的第三方移轉功能，可讓您自動安排及�
 
 建立第三方資料移轉作業之前：
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * [建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存資料。
 * 請參閱第三方資料來源的說明文件，以確保您已設定啟用移轉所需的任何權限。
 * 如果您想要為 Pub/Sub 設定移轉作業執行通知，您必須擁有`pubsub.topics.setIamPolicy` 權限。如果您只想設定電子郵件通知，則不需要擁有 Pub/Sub 權限。詳情請參閱 [BigQuery 資料移轉服務執行通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)一文。
 
 ### 必要的 BigQuery 角色
 
-如要取得建立 BigQuery 資料移轉服務資料移轉作業所需的權限，請要求管理員授予您專案的 [BigQuery 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.admin)  (`roles/bigquery.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得建立 BigQuery 資料移轉服務資料移轉作業所需的權限，請要求管理員授予您專案的 [BigQuery 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.admin) (`roles/bigquery.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備建立 BigQuery 資料移轉服務資料移轉作業所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -92,15 +92,15 @@ BigQuery 資料移轉服務的第三方移轉功能，可讓您自動安排及�
      + 針對「Select a Cloud Pub/Sub topic」(選取 Cloud Pub/Sub 主題)，請選擇您的[主題](https://docs.cloud.google.com/pubsub/docs/overview?hl=zh-tw#types)名稱，或是按一下 [Create a topic] (建立主題) 來建立主題。此選項會設定移轉作業的 Pub/Sub 執行[通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)。
 6. 按一下 [Connect Source] (與來源連線)。
 
-   **注意：** 如果未選取目的地資料集，點選「Connect Source」(連結來源) 會產生下列錯誤：`A selected destination dataset is
+   **注意：**如果未選取目的地資料集，點選「Connect Source」(連結來源) 會產生下列錯誤：`A selected destination dataset is
    required before connecting to the source.`
-7. 出現提示時，按一下「Accept」(接受)，授予 BigQuery 資料移轉服務權限，以便連線至資料來源，並管理 BigQuery 中的資料。
+7. 出現提示時，按一下「Accept」(接受)，授予 BigQuery 資料移轉服務權限，允許其連線至資料來源，並管理 BigQuery 中的資料。
 8. 依照後續頁面中的說明，設定與外部資料來源的連線。
 9. 完成設定步驟之後，按一下 [Save] (儲存)。
 
 ## 排解第三方移轉設定問題
 
-如果您無法順利設定移轉作業，請洽詢適當的第三方供應商。聯絡資訊可在 Google Cloud Marketplace 的移轉作業說明文件頁面中找到。
+如果您無法順利設定移轉作業，請洽詢適當的第三方供應商。您可以在 Google Cloud Marketplace 的移轉作業說明文件頁面中找到聯絡資訊。
 
 ## 查詢資料
 
@@ -110,7 +110,7 @@ BigQuery 資料移轉服務的第三方移轉功能，可讓您自動安排及�
 
 ## 後續步驟
 
-* 如要瞭解 BigQuery 資料移轉服務，請參閱「[BigQuery 資料移轉服務簡介](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)」。
+* 如需 BigQuery 資料移轉服務的總覽，請參閱「[BigQuery 資料移轉服務簡介](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)」。
 * 如要瞭解如何使用移轉作業，包括取得移轉設定、列出移轉設定以及查看移轉設定的執行記錄，請參閱[使用移轉功能](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw)一文。
 
 
@@ -121,11 +121,11 @@ BigQuery 資料移轉服務的第三方移轉功能，可讓您自動安排及�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

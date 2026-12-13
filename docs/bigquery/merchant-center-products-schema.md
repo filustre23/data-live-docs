@@ -116,5 +116,5 @@ WHERE
 GROUP BY
   date
 ORDER BY
-  date D
+  date
 ```

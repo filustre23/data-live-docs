@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 查詢 Blob 儲存體 BigLake 資料表
 
-BigQuery 可讓您使用 BigQuery Omni，對儲存在 [Azure Blob 儲存體 BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-external-table?hl=zh-tw)中的資料執行 GoogleSQL 查詢。查詢 Blob Storage BigLake 資料表，即可分析 Blob Storage 中的資料，並與其他資料表彙整，不必複製或移動基礎檔案。
+BigQuery 可讓您使用 BigQuery Omni，對儲存在 [Azure Blob Storage BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-external-table?hl=zh-tw)中的資料執行 GoogleSQL 查詢。查詢 Blob Storage BigLake 資料表，即可分析 Blob Storage 中的資料，並與其他資料表彙整，不必複製或移動基礎檔案。
 
 ## 事前準備
 
@@ -31,7 +31,7 @@ BigQuery 可讓您使用 BigQuery Omni，對儲存在 [Azure Blob 儲存體 BigL
 * BigQuery 資料檢視者 (`roles/bigquery.dataViewer`)
 * BigQuery 使用者 (`roles/bigquery.user`)
 
-呼叫端可以是您的帳戶或 [Blob 儲存體連線服務帳戶](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-connection?hl=zh-tw#create_an_azure_connection)。視權限而定，您可以將這些角色授予自己，或要求管理員授予。如要進一步瞭解如何授予角色，請參閱「[查看可針對資源授予的角色](https://docs.cloud.google.com/iam/docs/viewing-grantable-roles?hl=zh-tw)」。
+呼叫端可以是您的帳戶或 [Blob Storage 連線服務帳戶](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-connection?hl=zh-tw#create_an_azure_connection)。視權限而定，您可以將這些角色授予自己，或要求管理員授予。如要進一步瞭解如何授予角色，請參閱「[查看可針對資源授予的角色](https://docs.cloud.google.com/iam/docs/viewing-grantable-roles?hl=zh-tw)」。
 
 如要查看查詢 Blob Storage BigLake 資料表所需的確切權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -115,7 +115,7 @@ BigQuery 會建立臨時資料表來儲存查詢結果。如要從臨時資料�
 * `DATASET`  是儲存永久外部資料表的資料集名稱
 * `TABLE_NAME` 是永久外部資料表的名稱
 
-如果查詢在 `_FILE_NAME` 虛擬資料欄上有篩選器述詞，BigQuery 會嘗試略過讀取不符合篩選條件的檔案。使用 `_FILE_NAME` 虛擬資料欄建構查詢述詞時，建議做法與[使用虛擬資料欄查詢擷取時間分區資料表](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw#query_an_ingestion-time_partitioned_table)類似。
+如果查詢在 `_FILE_NAME` 虛擬資料欄上有篩選器述詞，BigQuery 會嘗試略過讀取不符合篩選條件的檔案。使用 `_FILE_NAME` 虛擬資料欄建構查詢述詞時，適用與[使用虛擬資料欄查詢擷取時間分區資料表](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw#query_an_ingestion-time_partitioned_table)類似的建議。
 
 ## 後續步驟
 
@@ -131,11 +131,11 @@ BigQuery 會建立臨時資料表來儲存查詢結果。如要從臨時資料�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

@@ -91,4 +91,4 @@ Snowflake and BigQuery.
 
 | **Snowflake** | BigQuery |
 | --- | --- |
-| `DROP FUNCTION [IF EXISTS]`  `function_name`  `([arg_data_type, ... ])` | `DROP FUNCTION [IF EXISTS] dataset_name.function_` |
+| `DROP FUNCTION [IF EXISTS]`  `function_name`  `([arg_data_type, ... ])` | `DROP FUNCTION [IF EXISTS] dataset_name.func` |

@@ -357,6 +357,4 @@ uses a custom `anomaly_prob_threshold` value of `0.6`:
 SELECT
   *
 FROM
-  ML.DETECT_ANOMALIES (
-   MODEL `mydataset.my arima_plus_xreg_model`
 ```

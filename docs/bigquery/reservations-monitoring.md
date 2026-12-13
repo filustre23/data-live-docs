@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 監控 BigQuery 預留項目
 
-BigQuery 管理員可以查看專案和預留項目運算單元用量，監控專案中的預留項目，以及查看依據容量計算的帳單。
+BigQuery 管理員可以查看專案和預留項目的運算單元用量，監控專案中的預留項目，以及查看依用量計費的帳單。
 
 ## 查看專案和預留項目運算單元用量
 
@@ -28,23 +28,23 @@ BigQuery 管理員可以查看專案和預留項目運算單元用量，監控�
   `INFORMATION_SCHEMA.JOBS*` 檢視表中的 [`reservation_id`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw#schema) 欄位包含預留項目名稱。
 * **Google Cloud 控制台。** Google Cloud 控制台包含顯示運算單元用量的圖表。詳情請參閱「[使用管理資源圖表](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts?hl=zh-tw)」。
 * **工作探索工具**。您可以使用[工作探索工具](https://docs.cloud.google.com/bigquery/docs/admin-jobs-explorer?hl=zh-tw#group-jobs)，依預留項目將整個組織的工作分組，並查看摘要統計資料，包括運算單元時間、進行中的工作和排入佇列的工作。
-* **稽核記錄。**使用[稽核記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw)查看運算單元用量指標。
+* **稽核記錄。**使用 [BigQuery Reservation API 稽核記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation?hl=zh-tw)，追蹤預留項目、容量承諾和指派項目變更，以便進行安全性和管理稽核 (稽核記錄不會回報運算單元用量指標)。
 * **`Jobs` 方法。**使用 [`Jobs` API 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs?hl=zh-tw)，查看工作的運算單元用量指標。
-* **Cloud Monitoring**：您可以使用 [Cloud Monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard?hl=zh-tw) 建立資訊主頁，監控分配到的運算單元。透過 Cloud Monitoring 資訊主頁，您可以查看預留項目中所有專案的各項預留項目和工作類型的運算單元用量。如要查看所有使用預留項目的專案運算單元用量指標，您必須明確將這些使用專案新增至監控指標的專案[指標範圍](https://docs.cloud.google.com/monitoring/settings?hl=zh-tw)。如要進一步瞭解 Cloud Monitoring 資訊主頁提供的指標，請參閱「[可視化的指標](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard?hl=zh-tw#metrics)」。
+* **Cloud Monitoring**：您可以使用 [Cloud Monitoring](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard?hl=zh-tw) 建立資訊主頁，監控分配到的運算單元。您可以使用 Cloud Monitoring 資訊主頁，查看預留項目中所有專案的各項預留項目和工作類型的運算單元用量。如要查看所有使用預留項目的專案運算單元用量指標，您必須明確將這些專案新增至監控指標的專案[指標範圍](https://docs.cloud.google.com/monitoring/settings?hl=zh-tw)。如要進一步瞭解 Cloud Monitoring 資訊主頁提供的指標，請參閱「[可視化的指標](https://docs.cloud.google.com/bigquery/docs/monitoring-dashboard?hl=zh-tw#metrics)」。
 
-**注意：**由於 BigQuery 為預留項目佈建資源的方式，使用中的運算單元數量可能會高於預留項目運算單元數量。如果運算單元數量超過預留項目，您不需支付費用。
+**注意：**由於 BigQuery 為預留項目佈建資源的方式，使用中的運算單元數量可能會高於預留項目運算單元數量。超出預留運算單元數量的運算單元不會計費。
 
 ## 瞭解運算單元指標
 
 如要有效監控及管理 BigQuery 運算資源，請務必區分「分配到的運算單元」和「已使用的運算單元」：
 
 分配到的運算單元
-:   透過基準運算單元和有效運算資源承諾使用合約，專門提供給專案的運算資源。*分配到的運算單元會影響配額和帳單*。
+:   透過基準運算單元和有效容量承諾使用合約，專門用於專案的容量。*分配到的運算單元會影響配額和帳單*。
 
 已使用的運算單元
 :   執行查詢時，執行中工作實際耗用的運算資源。已使用的運算單元會顯示在[資源使用率圖表](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts?hl=zh-tw#view-resource-utilization)中。
 
-基準運算單元是專用資源，因此即使沒有主動執行的查詢，配額系統也會回報為「已使用」。因此，「配額與系統限制」頁面回報的配額用量，可能會高於「監控」頁面顯示的實際運算單元用量。
+基準運算單元是專用資源，因此即使沒有執行中的查詢，配額系統也會將其回報為「已使用」。因此，「Quotas & System Limits」(配額和系統限制) 頁面回報的配額用量，可能會高於「Monitoring」(監控) 頁面顯示的實際運算單元用量。
 
 ### 運算單元指標比較
 
@@ -52,16 +52,16 @@ BigQuery 管理員可以查看專案和預留項目運算單元用量，監控�
 
 | Google Cloud 控制台頁面 | 顯示的指標 | 計算內容 | 差異來源 |
 | --- | --- | --- | --- |
-| [配額與系統限制](https://console.cloud.google.com/iam-admin/quotas?service=bigqueryreservation.googleapis.com&hl=zh-tw) | 已使用的配額 (**運算單元總數**；請參閱[配額用量圖表](https://docs.cloud.google.com/docs/quotas/view-manage?hl=zh-tw#charts)) | 分配到的運算單元：預留項目基準運算單元和有效承諾使用合約。 | 包括閒置的基準運算單元，以及次要區域中未啟用的容錯移轉預留項目。不計入自動調度資源運算單元。 |
-| [監控](https://console.cloud.google.com/bigquery/admin/monitoring?hl=zh-tw) | 運算單元用量 ([資源使用率圖表](https://console.cloud.google.com/bigquery/admin/monitoring/resource-utilization?hl=zh-tw)) | 已使用的運算單元：執行中的工作主動耗用的運算單元。 | 包括主動處理工作的自動調度資源。不含閒置的基準運算單元和未啟用的容錯移轉預留項目。 |
+| [配額與系統限制](https://console.cloud.google.com/iam-admin/quotas?service=bigqueryreservation.googleapis.com&hl=zh-tw) | 已使用的配額 (**運算單元總數**；請參閱[配額用量圖表](https://docs.cloud.google.com/docs/quotas/view-manage?hl=zh-tw#charts)) | 分配到的運算單元：預留項目基準運算單元和有效的承諾使用合約。 | 包括次要區域中的閒置基準運算單元和非使用中容錯移轉預留項目。不計入自動調度資源運算單元。 |
+| [監控](https://console.cloud.google.com/bigquery/admin/monitoring?hl=zh-tw) | 運算單元用量 ([資源使用率圖表](https://console.cloud.google.com/bigquery/admin/monitoring/resource-utilization?hl=zh-tw)) | 已使用的運算單元：執行中工作主動耗用的運算單元。 | 包括主動處理工作的自動調度資源爆發。不含閒置的基準運算單元和未啟用的容錯移轉預留項目。 |
 
 ### 運算單元用量不一致的常見原因
 
 在「**配額與系統限制**」頁面和「**Monitoring**」頁面之間核對運算單元指標時，請考量下列常見的差異原因：
 
-* **閒置基準運算單元**：您已預留基準運算單元，但未主動執行任何查詢。由於基準運算單元是專屬運算資源，配額系統會將其視為已使用，但使用率圖表只會顯示正在執行工作負載的運算單元。
+* **閒置基準運算單元**：您預留的基準運算單元未主動執行任何查詢。由於基準運算單元是專屬運算資源，配額系統會將其視為已使用，但使用率圖表只會顯示正在執行工作負載的運算單元。
 * **容錯移轉預留項目**：如果您設定代管災難復原，系統會在次要區域分配容錯移轉預留項目的基準運算單元。即使預留項目處於閒置狀態且未發生容錯移轉，這些運算單元仍會顯示為次要區域中的已用配額。詳情請參閱「[容錯移轉預留項目的配額注意事項](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery?hl=zh-tw#quota_considerations_for_failover_reservations)」。
-* **自動調度資源高載**：資源使用率圖表包含正在處理工作的自動調度資源運算單元。相較之下，「**配額與系統限制**」頁面只會反映靜態分配的容量 (基準和承諾使用合約)，不會計入自動調度資源運算單元。
+* **自動調度資源爆發**：資源使用率圖表包含正在處理工作的自動調度資源運算單元。相較之下，「**配額與系統限制**」頁面只會反映靜態分配的容量 (基準和承諾使用合約)，不會計入自動調度資源的運算單元。
 
 ## 查看依容量計費的帳單
 
@@ -74,22 +74,23 @@ BigQuery 管理員可以查看專案和預留項目運算單元用量，監控�
 3. 前往「Reports」(報表) 部分，然後在「Filters」(篩選器) 部分執行下列操作：
 
    1. 從「Services」(服務) 清單中選取「BigQuery」，然後選取所有適用項目。
-   2. 從「SKU」清單中選取「All SKUs」。
+   2. 從「SKU」清單中選取「所有 SKU」。
 
-**注意：**BigQuery 一年期和三年期承諾使用合約是以月計價。帳單費用不會因每月天數不同而有所變動。如果運算單元用量不變，每月費率也會維持不變。
+**注意：**BigQuery 一年期和三年期承諾使用合約是以月計價。帳單費用不會因每月天數不同而有所變動。
+如果運算單元用量不變，每月費率也會維持不變。
 
 ## 將運算費用歸因於個別專案
 
-根據預設，在 BigQuery 版本的運算資源計價模式中，所有運算費用都會計入管理預留項目和運算資源承諾使用合約的中央管理專案。
+根據預設，在 BigQuery 版本按處理能力計費模式中，所有運算費用都會計入管理預留項目和承諾使用合約的中央管理專案。
 
 為協助您預估專案層級預算及執行內部交易退單，BigQuery 提供兩種方法，可追蹤使用預留項目的個別查詢專案資源消耗量：
 
 * **資訊版位歸因 (預設)：**帳單報表中的資訊委刊項，顯示每項專案使用的版位時數。實際運算費用仍會向管理專案收取。
 * **已計費用歸因 ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages))：**這項功能可選擇加入，啟用後，系統會根據運算單元用量，將實際計費的運算費用從管理專案直接轉移至個別查詢專案。
 
-### 資訊版位歸因
+### 資訊型版位歸因
 
-根據預設，執行 SQL 工作的查詢專案會顯示 `$0` 的運算支出。不過，所有 [BigQuery Reservations API](https://docs.cloud.google.com/bigquery/docs/reservations-commitments?hl=zh-tw#enabling-reservations-api) 客戶的 Cloud Billing 資料中，都有「Analysis Slots Attribution」(分析運算單元歸因) 委刊項。這項明細項目會顯示在 Google Cloud 控制台的「帳單」頁面和 Cloud Billing 匯出內容中。
+根據預設，執行 SQL 工作的查詢專案會顯示 `$0` 的運算支出。不過，所有 [BigQuery Reservations API](https://docs.cloud.google.com/bigquery/docs/reservations-commitments?hl=zh-tw#enabling-reservations-api) 客戶的 Cloud Billing 資料中，都有「Analysis Slots Attribution」明細項目。這項明細項目會顯示在 Google Cloud 控制台的「帳單」頁面和 Cloud Billing 匯出內容中。
 
 這個明細項目會顯示每項專案使用的運算單元時數。這項服務不會產生費用，也不會影響月結單總額。
 
@@ -105,8 +106,8 @@ BigQuery 管理員可以查看專案和預留項目運算單元用量，監控�
 計費運算費用歸因會根據查詢消耗的運算單元時數，將實際運算費用從管理專案直接轉移至個別查詢專案 (也稱為*消耗專案*)。您可以使用計費運算成本歸因功能執行下列操作：
 
 * **追蹤專案層級費用：**直接在 Cloud Billing 帳單報表和資料匯出作業中，查看專案層級的用量 (`BigQuery` 服務 > `All SKUs`)。
-* **執行內部交易退單：**在各部門和團隊之間處理內部交易退單，不必建構自訂資料工程管道。
-* **屬性自動配置器用量：**根據自動配置器運算單元消耗量，按比例將自動配置器費用歸屬至特定專案。
+* **執行內部交易退單：**在各部門和團隊之間處理內部交易退單，不需建構自訂資料工程管道。
+* **歸屬自動配置器用量：**根據自動配置器運算單元消耗量，按比例將自動配置器費用歸屬至特定專案。
 
 #### 必要的 IAM 角色
 
@@ -138,20 +139,23 @@ BigQuery 管理員可以查看專案和預留項目運算單元用量，監控�
    * `LOCATION`：預留項目的位置。
 3. 按一下「play\_circle\_filled 執行」。
 
-啟用運算費用歸因功能後，費用分配的變化會在下一個帳單日開始顯示在個別查詢專案中 (帳單日從 `America/Los_Angeles` 時區的 00:00 開始)。這些變更也會在約一天內反映在每日 Cloud Billing 帳單報表中。
+啟用運算費用歸因功能後，費用分配的變化會在下一個帳單日開始顯示在個別查詢專案中 (帳單日從`America/Los_Angeles`時區的 00:00 開始)。這些變更也會在約一天內反映在每日 Cloud Billing 帳單報表中。
 
 #### 歸因規則和行為
 
-啟用運算成本歸因功能後，成本分配會遵循下列規則：
+啟用運算費用歸因功能後，費用分配會遵循下列規則：
 
-* **自動配置器分配：**自動配置器運算單元費用會嚴格歸因於在該時間範圍內觸發並耗用自動調度資源容量的查詢專案。如果專案執行的查詢只會耗用閒置的運算單元或基準承諾使用合約運算單元，則會產生 `$0` 的自動配置器費用。
-* **管理專案保留：**未使用的基準運算單元、未指派的運算單元承諾使用合約，以及未使用的自動調度資源運算單元 (來自 50 個運算單元的擴充增量和一分鐘的冷卻時間)，這些費用仍會歸入管理專案。
-* **單一帳單帳戶規定：**運算費用歸因功能要求管理專案和查詢專案必須屬於同一個 Cloud Billing 帳戶。如果查詢專案連結至其他帳單帳戶，其運算費用不會跨帳單帳戶轉移，而是會保留在管理專案中。
+* **自動配置器分配：**自動配置器運算單元費用，會嚴格歸因於在該時間範圍內觸發並耗用自動調度資源容量的查詢專案。如果專案執行的查詢只會耗用閒置的運算單元或基準承諾使用合約運算單元，則會產生 `$0` 的自動配置器費用。
+* **管理專案保留：**未使用的基準容量、未指派的容量承諾使用合約，以及未使用的自動配置器運算單元 (來自 50 個運算單元擴充增量和一分鐘冷卻時間範圍) 費用，仍會歸因於管理專案。
+* **單一 Cloud Billing 帳戶：**如要歸屬運算費用，管理專案和查詢專案必須屬於同一個 Cloud Billing 帳戶。如果查詢專案連結至其他帳單帳戶，其運算費用不會跨帳單帳戶轉移，而是會保留在管理專案中。
 * **儲存費用：**儲存費用會繼續直接向資料集所在的個別專案收取。
 
 ## 稽核記錄
 
-建立、刪除及更新與 [BigQuery 預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-concepts?hl=zh-tw)相關的資源時，系統會將這些動作記錄在專案擁有者的稽核記錄中。詳情請參閱「[稽核記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw#auditlog_format)」。
+建立、刪除及更新與 [BigQuery 預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-concepts?hl=zh-tw)相關的資源時，系統會將這些操作記錄在專案擁有者的稽核記錄中。
+
+* 如需預留項目專屬的稽核記錄方法和範例，請參閱「[BigQuery Reservation API 稽核記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation?hl=zh-tw)」。
+* 如需一般稽核記錄結構，請參閱「[`AuditLog` 訊息格式](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw#auditlog_format)」。
 
 ## 使用資訊結構定義監控自動調度資源
 
@@ -168,9 +172,9 @@ BigQuery 管理員可以查看專案和預留項目運算單元用量，監控�
 * 資料保留期限結束後，已刪除的預留項目和運算資源承諾使用合約會從資訊結構定義檢視表中移除。請指定不含已刪除預留項目和承諾使用合約的近期時間範圍，以取得正確結果。
 * 由於四捨五入誤差，指令碼的結果可能與帳單不完全相符。
 
-下列指令碼會依版本匯總自動擴充運算單元。
+下列指令碼會依版本匯總自動調度資源運算單元。
 
-#### 展開即可查看指令碼，用於計算各版本自動擴充運算單元秒數。
+#### 展開即可查看指令碼，計算各版本自動擴充運算單元秒數。
 
 ```
 SELECT
@@ -204,7 +208,7 @@ order by reservation_id
 
 下列指令碼會檢查特定版本承諾使用合約涵蓋的運算單元用量。
 
-#### 展開即可查看指令碼，計算承諾使用合約的運算單元秒數。
+#### 展開即可查看從承諾使用合約計算運算單元秒數的指令碼。
 
 ```
 DECLARE start_time,end_time TIMESTAMP;
@@ -473,7 +477,7 @@ GROUP BY
 
 下列指令碼會檢查特定版本未涵蓋在承諾使用合約中的運算單元用量。這項用量包含兩種運算單元：擴充運算單元和未涵蓋在承諾使用合約中的基準運算單元。
 
-#### 展開即可查看指令碼，計算未涵蓋在承諾使用合約中的運算單元秒數
+#### 展開即可查看指令碼，用於計算未涵蓋在承諾使用合約中的運算單元秒數
 
 ```
 /*
@@ -899,7 +903,7 @@ FROM
 如果資源圖表中的運算單元用量指標與 `INFORMATION_SCHEMA` 資料不一致，請嘗試下列做法：
 
 * **降低精細程度。**將圖表精細程度變更為 1 秒間隔，而非 1 小時間隔。
-* **調整匯總。**請務必使用資源圖表和 `INFORMATION_SCHEMA` 資料一致的匯總方法。舉例來說，如要更準確地反映資源圖表中的用量高峰，請將指標匯總方式一律變更為 p99 或 p90。
+* **對齊匯總。**請務必使用資源圖表和 `INFORMATION_SCHEMA` 資料一致的匯總方法。舉例來說，如要更準確地反映資源圖表中的用量高峰，請將指標匯總方式一律變更為 p99 或 p90。
 
 ### 停用閒置的運算單元時，會顯示借用的運算單元
 
@@ -909,19 +913,20 @@ FROM
 
 * **借給其他預留項目。**如果預留項目設為 `ignore_idle_slots=true`，則可將未使用的基準運算單元，借給相同管理專案、區域和版本中*允許*借用閒置的運算單元 (`ignore_idle_slots=false`) 的其他預留項目。如果管理專案、區域和版本中的所有預留項目都設為 `ignore_idle_slots=true`，則不會共用閒置的運算單元。
 
-  舉例來說，假設預留項目 A 有 100 個運算單元，用量為 0，並設有 `ignore_idle_slots=true`。預留項目 B 位於相同的管理專案、區域和版本，有 100 個運算單元，工作負載需要 150 個運算單元，並設定為 `ignore_idle_slots=false`。預留項目 B 可從預留項目 A 借用 50 個閒置的運算單元，以滿足需求。發生這種情況時，監控圖表會回報預留項目 A 的 50 `lent_slots` 和預留項目 B 的 50 `borrowed_slots`。
+  舉例來說，假設預留項目 A 有 100 個運算單元，用量為 0，且已設定 `ignore_idle_slots=true`。預留項目 B 位於相同的管理專案、區域和版本，有 100 個運算單元，工作負載需要 150 個運算單元，並設定為 `ignore_idle_slots=false`。預留項目 B 可從預留項目 A 借用 50 個閒置的運算單元，以滿足需求。發生這種情況時，監控圖表會回報預留項目 A 的 50 `lent_slots` 和預留項目 B 的 50 `borrowed_slots`。
 * **用量超過容量。**如果預留項目的運算單元用量暫時超過容量 (基準 + 自動調度運算單元)，監控圖表會將這項差異顯示為 `borrowed_slots`。即使預留項目含有 `ignore_idle_slots=true`，也可能發生這種情況。
 
-運算單元用量有時可能會超過基準和擴充運算單元的總和。如果運算單元用量超過基準加上擴充運算單元，您不需支付費用。
+運算單元用量有時可能會超過基準和調度運算單元的總和。如果運算單元用量超過基準加上擴充運算單元，您不需支付費用。
 
-### 預留項目用盡前，會先顯示借用的運算單元
+### 預留項目用盡前，就出現借用的運算單元
 
-監控資訊主頁會使用樣本資料，可能無法準確反映取樣間隔內運算單元用量的精確時間。
+Monitoring 資訊主頁會使用樣本資料，可能無法準確反映取樣間隔內運算單元用量的精確時間。
 
 如要更準確地分析運算單元用量，請查詢與閒置運算單元相關的資料欄，例如 [`INFORMATION_SCHEMA.RESERVATIONS_TIMELINE` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-reservation-timeline?hl=zh-tw#schema)中的 `borrowed_slots` 和 `lent_slots` 資料欄。
 
 ## 後續步驟
 
+* 在 [BigQuery Reservation API 稽核記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs/index-reservation?hl=zh-tw)中，稽核預留項目和承諾使用合約的變更。
 * 瞭解[容量承諾使用方案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)。
 * 瞭解如何[使用管理資源圖表](https://docs.cloud.google.com/bigquery/docs/admin-resource-charts?hl=zh-tw)。
 * 瞭解 [BigQuery 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw)。
@@ -934,11 +939,11 @@ FROM
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]

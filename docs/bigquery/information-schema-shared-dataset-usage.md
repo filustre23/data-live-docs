@@ -230,4 +230,5 @@ WHERE shared_resource_type = 'VIEW'
 ```
 SELECT
   project_id,
+  data
 ```

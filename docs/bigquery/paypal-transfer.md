@@ -22,7 +22,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 這項功能適用《[服務專屬條款](https://docs.cloud.google.com/terms/service-terms?hl=zh-tw#1)》中「一般服務條款」一節的《正式發布前產品條款》。正式發布前功能是依「原樣」提供，支援服務可能受限。
 詳情請參閱[推出階段說明](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
 
-**注意：**如要取得支援或提供這項功能的意見回饋，請傳送電子郵件至 [dts-preview-support@google.com](mailto:dts-preview-support@google.com)。
+**注意：**如要取得支援或提供這項功能的意見回饋，請與 [dts-preview-support@google.com](mailto:dts-preview-support@google.com) 聯絡。
 
 您可以透過 PayPal 連接器，使用 [BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/dts-introduction?hl=zh-tw)將資料從 PayPal 載入 BigQuery。使用 PayPal 連接器，即可排定週期性移轉工作，將 PayPal 的最新資料新增至 BigQuery。
 
@@ -89,15 +89,15 @@ PayPal 資料移轉作業有下列限制：
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
-### BigQuery 事前準備
+### BigQuery 必要條件
 
-* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要動作。
+* 確認您已完成[啟用 BigQuery 資料移轉服務](https://docs.cloud.google.com/bigquery/docs/enable-transfer-service?hl=zh-tw)的所有必要操作。
 * 請[建立 BigQuery 資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)來儲存您的資料。
 * 如要設定 Pub/Sub 的移轉作業執行通知，請確認您具備 `pubsub.topics.setIamPolicy` Identity and Access Management (IAM) 權限。如果只設定電子郵件通知，則不需要 Pub/Sub 權限。詳情請參閱 [BigQuery 資料移轉服務執行通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)一文。
 
 ## 設定 PayPal 資料移轉作業
 
-如要將 PayPal 資料新增至 BigQuery，請使用下列任一選項設定移轉設定：
+如要將 PayPal 資料新增至 BigQuery，請使用下列任一選項設定移轉作業：
 
 ### 控制台
 
@@ -108,14 +108,14 @@ PayPal 資料移轉作業有下列限制：
 3. 在「Source type」(來源類型) 部分，「Source」(來源) 請選取「PayPal」。
 4. 在「Data source details」(資料來源詳細資料) 部分執行下列操作：
 
-   * 在「Client Id」(用戶端 ID) 中，輸入 PayPal 用戶端 ID。詳情請參閱「[PayPal 必要條件](https://docs.cloud.google.com/bigquery/docs/paypal-transfer?hl=zh-tw#paypal-prerequisites)」。
+   * 在「Client Id」(用戶端 ID) 部分，輸入 PayPal 用戶端 ID。詳情請參閱「[PayPal 必要條件](https://docs.cloud.google.com/bigquery/docs/paypal-transfer?hl=zh-tw#paypal-prerequisites)」。
    * 在「Client Secret」(用戶端密鑰) 部分，輸入 PayPal 用戶端密鑰。詳情請參閱「[PayPal 必要條件](https://docs.cloud.google.com/bigquery/docs/paypal-transfer?hl=zh-tw#paypal-prerequisites)」。
    * 如果您使用的是沙箱 PayPal 帳戶，請選取「Is Sandbox」。
    * 在「Start Date」(開始日期) 中，以 `YYYY-MM-DD` 格式輸入日期。資料移轉作業會從這個日期開始載入 PayPal 資料。
      + 如果這個欄位留空，這項移轉作業預設會擷取過去 3 年的資料。
      + 如要瞭解哪些物件支援開始日期篩選器，請參閱「[支援的物件](https://docs.cloud.google.com/bigquery/docs/paypal-transfer?hl=zh-tw#supported_objects)」。
    * 在「PayPal objects to transfer」(要移轉的 PayPal 物件)，輸入要移轉的 PayPal 物件名稱，或是點選「Browse」(瀏覽) 並選取要移轉的物件。
-5. 在「Destination settings」(目的地設定) 部分，「Dataset」(資料集) 請選取您為了儲存資料而建立的資料集。
+5. 在「Destination settings」(目的地設定) 專區，「Dataset」(資料集)請選取您建立來儲存資料的資料集。
 6. 在「Transfer config name」(轉移設定名稱) 部分，「Display name」(顯示名稱) 請輸入資料移轉作業的名稱。
 7. 在「Schedule options」(排程選項) 部分執行下列操作：
 
@@ -143,7 +143,8 @@ bq mk
 
 其中：
 
-* PROJECT\_ID (選用)：您的 Google Cloud 專案 ID。如未提供 `--project_id` 來指定特定專案，系統會使用預設專案。
+* PROJECT\_ID (選用)：您的 Google Cloud 專案 ID。
+  如未提供 `--project_id` 來指定特定專案，系統會使用預設專案。
 * DATA\_SOURCE：資料來源 - `paypal`。
 * DISPLAY\_NAME：資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 * DATASET：移轉設定的目標資料集。
@@ -172,13 +173,13 @@ bq mk
 
 使用 bq 指令列工具建立資料移轉作業時，移轉設定會每 8 小時排定一次資料移轉作業。
 
-**附註：**如果使用 bq 指令列工具設定移轉設定，就無法設定通知。
+**注意：**如果使用 bq 指令列工具設定移轉設定，就無法設定通知。
 
 ### API
 
 請使用 [`projects.locations.transferConfigs.create` 方法](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw)，並提供 [`TransferConfig` 資源](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs?hl=zh-tw#TransferConfig)的例項。
 
-儲存移轉設定後，PayPal 連接器會根據您的排程選項，自動觸發移轉作業。每次執行移轉作業時，PayPal 連接器都會將 PayPal 中的所有可用資料移轉至 BigQuery。
+儲存移轉設定後，PayPal 連接器會根據您的排程選項，自動觸發移轉作業。每次執行移轉作業時，PayPal 連接器都會將 PayPal 中所有可用的資料移轉至 BigQuery。
 
 如要在排程時間以外手動執行資料移轉作業，可以啟動[補充執行作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)。
 
@@ -215,11 +216,11 @@ bq mk
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-11 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
