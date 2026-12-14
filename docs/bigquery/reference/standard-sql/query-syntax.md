@@ -273,5 +273,5 @@ In the following example, `SELECT DISTINCT` is used to produce distinct structs:
 
 ```
 WITH
-  PlayerStats AS (
+  PlayerStats AS
 ```

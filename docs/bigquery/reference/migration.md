@@ -201,5 +201,5 @@ func main() {
 		log.Fatalf("workflow execution failed: %v\n", err)
 	}
 
-	reportWorkflowStatus(
+	reportWorkflowStatus(workflow
 ```

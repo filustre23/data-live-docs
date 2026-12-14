@@ -25,7 +25,7 @@ BigQuery 可讓您將 Cloud Storage 中的 [Parquet](http://parquet.apache.org) 
 
 * BigQuery 不保證外部資料來源的資料一致性。如果基礎資料在查詢執行期間遭到變更，可能會導致非預期的行為。
 * BigQuery 不支援 [Cloud Storage 物件版本管理](https://docs.cloud.google.com/storage/docs/object-versioning?hl=zh-tw)。如果您在 Cloud Storage URI 中加入世代編號，載入工作就會失敗。
-* 如果要載入的檔案有不同的結構定義，就無法在 Cloud Storage URI 中使用萬用字元。只要資料欄位置不同，就視為不同的結構定義。
+* 如果要載入的檔案有不同的結構定義，就無法在 Cloud Storage URI 中使用萬用字元。只要資料欄位置有任何差異，即視為不同的結構定義。
 
 ## 輸入檔案規定
 
@@ -37,11 +37,11 @@ BigQuery 可讓您將 Cloud Storage 中的 [Parquet](http://parquet.apache.org) 
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限，並建立資料集來儲存資料。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件各項工作所需的權限，並建立資料集來儲存資料。
 
 ### 所需權限
 
-如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如要從 Cloud Storage 載入資料，您也需要 IAM 權限，才能存取含有資料的 bucket。
+如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如果您是從 Cloud Storage 載入資料，也需要 IAM 權限，才能存取含有資料的 bucket。
 
 #### 將資料載入 BigQuery 的權限
 
@@ -66,7 +66,7 @@ BigQuery 可讓您將 Cloud Storage 中的 [Parquet](http://parquet.apache.org) 
 
 ### 從 Cloud Storage 載入資料的權限
 
-如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備從 Cloud Storage bucket 載入資料所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -111,7 +111,7 @@ dataset.table \
 
 BigQuery 偵測到結構定義時，會將部分 Parquet 資料類型轉換為 BigQuery 資料類型，使其與 GoogleSQL 語法相容。詳情請參閱 [Parquet 轉換](#parquet_conversions)。
 
-如要提供資料表結構定義來建立外部資料表，請將 BigQuery API 中的 `referenceFileSchemaUri` 屬性或 bq 指令列工具中的   
+如要提供資料表架構來建立外部資料表，請將 BigQuery API 中的 `referenceFileSchemaUri` 屬性或 bq 指令列工具中的   
 `--reference_file_schema_uri` 參數設為參考檔案的網址。
 
 例如 `--reference_file_schema_uri="gs://mybucket/schema.parquet"`。
@@ -145,8 +145,8 @@ BigQuery 支援下列 Parquet 檔案內容壓縮轉碼器：
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
-5. 在「建立資料表」窗格中，指定下列詳細資料：
+4. 在「資料集資訊」部分，點選 add\_box「建立資料表」。
+5. 在「Create table」(建立資料表) 窗格中，指定下列詳細資料：
 
 1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Google Cloud Storage」。接著，按照下列步驟操作：
    1. 從 Cloud Storage bucket 選取檔案，或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且該資料集包含您要建立、附加或覆寫的資料表。
@@ -155,15 +155,15 @@ BigQuery 支援下列 Parquet 檔案內容壓縮轉碼器：
    1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
-3. 在「Schema」(結構定義) 區段中，無需採取任何行動。Parquet 檔案中的結構定義為自述式。
+3. 在「Schema」(結構定義) 區段中，無需採取任何行動。結構定義在 Parquet 檔案中會自行描述。
 4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
 5. 按一下「進階選項」，然後執行下列操作：
    * 讓「Write preference」(寫入偏好設定) 的 [Write if empty] (空白時寫入) 選項維持在已選取狀態。這個選項會建立新資料表，並將資料載入其中。
    * 如要忽略資料列中未出現在資料表結構定義的值，請選取「Unknown values」(不明的值)。
-   * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，即可使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
+   * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 6. 點選「建立資料表」。
 
-**注意：**使用Google Cloud 控制台將資料載入空白資料表時，無法新增標籤、說明、資料表到期日或分區到期日。  
+**注意：**使用Google Cloud 控制台將資料載入空白資料表時，您無法新增標籤、說明、資料表到期日或分區到期日。  
   
 資料表建立後，您可以更新資料表的到期時間、說明和標籤，但無法在使用 Google Cloud 控制台建立資料表後新增分區到期時間。詳情請參閱「[管理資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)」。
 
@@ -197,10 +197,10 @@ BigQuery 支援下列 Parquet 檔案內容壓縮轉碼器：
 * `--time_partitioning_type`：啟用資料表的時間分區功能，並設定分區類型。可能的值為 `HOUR`、`DAY`、`MONTH` 和 `YEAR`。建立依 `DATE`、`DATETIME` 或 `TIMESTAMP` 資料欄分區的資料表時，這個旗標為選用。時間分區的預設分區類型為 `DAY`。您無法變更現有資料表的分區規格。
 * `--time_partitioning_expiration`：這是一個整數，用來指定系統應在何時刪除時間分區 (以秒為單位)。到期時間的計算方式為分區的世界標準時間日期加上整數值。
 * `--time_partitioning_field`：用於建立分區資料表的 `DATE` 或 `TIMESTAMP` 欄。如果啟用時間分區，但未提供這個值，系統會建立擷取時間分區資料表。
-* `--require_partition_filter`：這個選項啟用後，系統會要求使用者加入 `WHERE` 子句，以指定要查詢的分區。規定必須使用分區篩選器，可降低費用並提高成效。詳情請參閱「[在查詢中要求分區篩選器](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw)」。
+* `--require_partition_filter`：這個選項啟用後，系統會要求使用者加入 `WHERE` 子句，以指定要查詢的分區。規定必須使用分區篩選器，可降低費用及提高成效。詳情請參閱「[在查詢中要求分區篩選器](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw)」。
 * `--clustering_fields`：以半形逗號分隔的清單，最多列出四個用於建立[分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)的資料欄名稱。
 * `--destination_kms_key`：用於加密資料表資料的 Cloud KMS 金鑰。
-* `--column_name_character_map`：定義資料欄名稱字元的範圍和處理方式，並可選擇啟用[彈性資料欄名稱](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet?hl=zh-tw#flexible-column-names)。詳情請參閱 [`load_option_list`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements?hl=zh-tw#load_option_list)。如要進一步瞭解支援和不支援的字元，請參閱「[彈性資料欄名稱](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet?hl=zh-tw#flexible-column-names)」。
+* `--column_name_character_map`：定義資料欄名稱字元的範圍和處理方式，並可選擇啟用[彈性資料欄名稱](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet?hl=zh-tw#flexible-column-names)。詳情請參閱「[`load_option_list`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements?hl=zh-tw#load_option_list)」。如要進一步瞭解支援和不支援的字元，請參閱「[彈性資料欄名稱](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet?hl=zh-tw#flexible-column-names)」。
 
   如要進一步瞭解分區資料表，請參閱：
 
@@ -229,7 +229,7 @@ PATH_TO_SOURCE
 * `FORMAT`: `PARQUET`.
 * `DATASET`：現有資料集。
 * `TABLE`：要載入資料的資料表名稱。
-* `PATH_TO_SOURCE`：完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
+* `PATH_TO_SOURCE`：完整 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
 
 範例：
 
@@ -242,7 +242,7 @@ PATH_TO_SOURCE
     gs://mybucket/mydata.parquet
 ```
 
-下列指令會將 `gs://mybucket/mydata.parquet` 中的資料，載入 `mydataset` 中名為 `mytable` 的新擷取時間分區資料表。
+下列指令會將 `gs://mybucket/mydata.parquet` 中的資料載入 `mydataset` 中名為 `mytable` 的新擷取時間分區資料表。
 
 ```
     bq load \
@@ -289,7 +289,7 @@ PATH_TO_SOURCE
 5. 如要檢查工作狀態，請呼叫 [`jobs.get(JOB_ID*)`](https://docs.cloud.google.com/bigquery/docs/reference/v2/jobs/get?hl=zh-tw)，並將 JOB\_ID 替換為初始要求傳回的工作 ID。
 
    * 如果是 `status.state = DONE`，代表工作已順利完成。
-   * 如果出現 `status.errorResult` 屬性，表示要求失敗，且該物件會包含錯誤資訊。如果要求執行失敗，系統就不會建立任何資料表，也不會載入任何資料。
+   * 如果出現 `status.errorResult` 屬性，表示要求失敗，且該物件包含說明錯誤原因的資訊。如果要求執行失敗，系統就不會建立任何資料表，也不會載入任何資料。
    * 如果沒有 `status.errorResult`，代表工作已順利完成，但可能發生一些非嚴重錯誤，例如匯入幾列資料時發生問題。非嚴重錯誤會列在傳回的工作物件 `status.errors` 屬性中。
 
 **API 附註：**
@@ -549,7 +549,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 如要將其他資料載入資料表，您可以指定來源檔案或附加查詢結果。
 
-在 Google Cloud 控制台中，使用「Write preference」(寫入偏好設定) 選項，指定從來源檔案或查詢結果載入資料時要採取的動作。
+在 Google Cloud 控制台，使用「Write preference」(寫入偏好設定) 選項，指定從來源檔案或查詢結果載入資料時要採取的動作。
 
 將額外資料載入資料表時，可以選擇下列選項：
 
@@ -557,11 +557,11 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 | --- | --- | --- | --- |
 | 空白時寫入 | 不支援 | `WRITE_EMPTY` | 資料表空白時才會寫入資料。 |
 | 附加到資料表 | `--noreplace` 或 `--replace=false`；如果未指定 `--[no]replace`，則預設動作為附加 | `WRITE_APPEND` | ([預設](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#JobConfigurationLoad.FIELDS.write_disposition)) 將資料附加至資料表結尾。 |
-| 覆寫資料表 | `--replace`或`--replace=true` | `WRITE_TRUNCATE` | 在寫入新資料前，清除資料表中的所有現有資料。 這項操作也會刪除資料表結構定義、資料列層級安全性，並移除所有 Cloud KMS 金鑰。 |
+| 覆寫資料表 | `--replace`或`--replace=true` | `WRITE_TRUNCATE` | 在寫入新資料前，清除資料表中的所有現有資料。這項操作也會刪除資料表結構定義、資料列層級安全性，並移除所有 Cloud KMS 金鑰。 |
 
 如果您將資料載入現有資料表，該載入工作可附加資料，或覆寫資料表。
 
-您可以使用下列任一方法附加或覆寫資料表：
+您可以使用下列任一方式附加或覆寫資料表：
 
 * Google Cloud 控制台
 * bq 指令列工具的 `bq load` 指令
@@ -579,8 +579,8 @@ print("Loaded {} rows.".format(destination_table.num_rows))
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
-5. 在「建立資料表」窗格中，指定下列詳細資料：
+4. 在「資料集資訊」部分，點選 add\_box「建立資料表」。
+5. 在「Create table」(建立資料表) 窗格中，指定下列詳細資料：
 
 1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Google Cloud Storage」。接著，按照下列步驟操作：
    1. 從 Cloud Storage bucket 選取檔案，或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且該資料集包含您要建立、附加或覆寫的資料表。
@@ -589,12 +589,12 @@ print("Loaded {} rows.".format(destination_table.num_rows))
    1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
-3. 在「Schema」(結構定義) 區段中，無需採取任何行動。Parquet 檔案中的結構定義為自述式。
-**注意：**附加或覆寫資料表時，可以修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。您無法透過附加或覆寫的方式，將資料表轉換為分區或分群資料表。 Google Cloud 控制台不支援在載入工作中附加或覆寫分區或分群資料表。
+3. 在「Schema」(結構定義) 區段中，無需採取任何行動。結構定義在 Parquet 檔案中會自行描述。
+**注意：**附加或覆寫資料表時，可以修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。您無法透過附加或覆寫的方式，將資料表轉換為分區或分群資料表。 Google Cloud 控制台不支援在載入工作中，附加或覆寫分區或分群資料表。
 5. 按一下「進階選項」，然後執行下列操作：
    * 在「Write preference」(寫入偏好設定) 部分，選擇「Append to table」(附加至資料表) 或「Overwrite table」(覆寫資料表)。
    * 如要忽略資料列中未出現在資料表結構定義的值，請選取「Unknown values」(不明的值)。
-   * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，即可使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
+   * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 6. 點選「建立資料表」。
 
 ### SQL
@@ -618,7 +618,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 ### bq
 
-如要覆寫資料表，請輸入 `bq load` 指令並加上 `--replace` 旗標。如要附加資料至資料表，使用 `--noreplace` 旗標。若未指定任何旗標，預設動作為附加資料。提供 `--source_format` 旗標，並將其設為 `PARQUET`。由於 Parquet 結構定義會自動從自我描述來源資料中擷取，因此您不需要提供結構定義定義。
+如要覆寫資料表，請輸入 `bq load` 指令並加上 `--replace` 旗標。如要附加資料至資料表，使用 `--noreplace` 旗標。若未指定任何旗標，預設動作為附加資料。提供 `--source_format` 旗標，並將其設為 `PARQUET`。Parquet 結構定義會自動從自我描述的來源資料中擷取，因此您不需要提供結構定義定義。
 
 **注意：**您可以在對資料表進行附加或覆寫作業時修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)一文。
 
@@ -643,7 +643,7 @@ PATH_TO_SOURCE
 * `format`: `PARQUET`.
 * `dataset`：現有資料集。
 * `table`：要載入資料的資料表名稱。
-* `path_to_source`：完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
+* `path_to_source`：完整 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
 
 範例：
 
@@ -964,9 +964,9 @@ BigQuery 支援載入儲存在 Cloud Storage 的 Hive 分區 Parquet 資料，�
 
 ## Parquet 轉換
 
-本節說明 BigQuery 如何在載入 Parquet 資料時剖析各種資料類型。
+本節說明 BigQuery 載入 Parquet 資料時，如何剖析各種資料類型。
 
-部分 Parquet 資料類型 (例如 `INT32`、`INT64`、`BYTE_ARRAY` 和 `FIXED_LEN_BYTE_ARRAY`) 可轉換為多種 BigQuery 資料類型。為確保 BigQuery 正確轉換 Parquet 資料類型，請在 Parquet 檔案中指定適當的資料類型。
+某些 Parquet 資料類型 (例如 `INT32`、`INT64`、`BYTE_ARRAY` 和 `FIXED_LEN_BYTE_ARRAY`) 可以轉換為多種 BigQuery 資料類型。為確保 BigQuery 正確轉換 Parquet 資料類型，請在 Parquet 檔案中指定適當的資料類型。
 
 舉例來說，如要將 Parquet `INT32` 資料類型轉換為 BigQuery `DATE` 資料類型，請指定下列內容：
 
@@ -988,3 +988,4 @@ BigQuery 會將 Parquet 資料類型轉換為 BigQuery 資料類型，詳情請�
 | `INT64` | 無，`INTEGER` (`UINT_64`，`INT_64`) | INT64 |
 | INT64 | [DECIMAL](#decimal_logical_type) | NUMERIC、BIGNUMERIC 或 STRING |
 | `INT64` | `TIME`，`precision=MICROS` (`TIME_MICROS`) | 時間 |
+| < |

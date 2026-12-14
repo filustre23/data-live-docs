@@ -187,5 +187,5 @@ bq mk \
 --transfer_config \
 --project_id=PROJECT_ID \
 --data_source=DATA_SOURCE \
---display_name=
+--display_name=NAME
 ```

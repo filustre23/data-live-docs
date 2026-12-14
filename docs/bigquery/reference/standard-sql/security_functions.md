@@ -315,4 +315,5 @@ For more information about identities, see
 SELECT SESSION_USER() as user;
 
 /*----------------------+
+ | user
 ```

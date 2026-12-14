@@ -277,5 +277,5 @@ hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
 
 ```
 hive> CREATE TABLE stage_employees LIKE corp.employees;
-hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31 22:15:04" and
+hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31 22:15:04"
 ```

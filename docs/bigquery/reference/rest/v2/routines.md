@@ -119,4 +119,4 @@ Input/output argument of a function or a stored procedure.
 | `name` | `string`  Optional. The name of this argument. Can be absent for function return argument. |
 | `argumentKind` | `enum (ArgumentKind)`  Optional. Defaults to FIXED\_TYPE. |
 | `mode` | `enum (Mode)`  Optional. Specifies whether the argument is input or output. Can be set for procedures only. |
-| `dataType` | `obj` |
+| `dataType` | `object (` |

@@ -210,7 +210,3 @@ bq mk
 ```
 
 在增量移轉期間指定多項資產時，`watermarkColumns` 和 `primaryKeys` 欄位的值會對應至 `assets` 欄位中的值位置。在以下範例中，`dep_id` 對應至資料表 `DB1/DEPARTMENT`，而 `report_by` 和 `report_title` 則對應至資料表 `DB1/EMPLOYEES`。
-
-```
-
-```

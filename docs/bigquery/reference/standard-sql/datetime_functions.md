@@ -283,5 +283,4 @@ SELECT
     '2014-12-30 00:00:00', ISOYEAR) AS isoyear_diff;
 
 /*-----------+--------------+
- | year_diff | isoyear_diff |
 ```
