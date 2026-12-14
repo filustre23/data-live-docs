@@ -264,5 +264,5 @@ SELECT
     item,
     COUNT(item, contribution_bounds_per_group => (0,100)) times_requested
 FROM professors
-GROUP BY
+GROUP BY item
 ```

@@ -361,4 +361,5 @@ SELECT
 ```
 
 In the following example, `TIME_DIFF` truncates the output rather than
-rounding it. Both 3 hours 54 minutes (3.9 hours) an
+rounding it. Both 3 hours 54 minutes (3.9 hours) and 3 hours 6 minutes (3.1
+hours) truncate to 3 ho

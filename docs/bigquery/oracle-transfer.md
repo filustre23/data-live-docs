@@ -214,5 +214,5 @@ bq mk
     --data_source=oracle
     --display_name='My Transfer'
     --params='{"assets":["DB1/USER1/DEPARTMENT","DB1/USER1/EMPLOYEES"],
-        "connector.authentication.username": "User1",
+        "connec
 ```

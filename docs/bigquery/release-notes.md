@@ -27,6 +27,25 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 14, 2026
+
+Feature
+
+The BigQuery
+[**Pipelines & Connections** page](/bigquery/docs/pipeline-connection-page)
+is generally available
+([GA](https://cloud.google.com/products#product-launch-stages)).
+This unified page permanently replaces the separate **Data transfers**,
+**Scheduling**, and **Scheduled queries** pages in the navigation menu to
+provide a centralized location for managing and monitoring your data
+integration assets.
+
+Feature
+
+You can now [create pipeline property graphs](/bigquery/docs/pipeline-property-graphs)
+to model relational tables and views as graph nodes and edges.
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
+
 ## December 10, 2026
 
 Feature
@@ -5150,8 +5169,4 @@ Libraries
 
 * Add null\_markers property to LoadJobConfig and CSVOptions ([#2239](https://github.com/googleapis/python-bigquery/issues/2239)) ([289446d](https://github.com/googleapis/python-bigquery/commit/289446dd8c356d11a0b63b8e6275629b1ae5dc08))
 * Add total slot ms to RowIterator ([#2233](https://github.com/googleapis/python-bigquery/issues/2233)) ([d44bf02](https://github.com/googleapis/python-bigquery/commit/d44bf0231e6e96369e4e03667a3f96618fb664e2))
-* Add UpdateMode to update\_dataset ([#2204](https://github.com/googleapis/python-bigquery/issues/2204)) ([eb9c2af](https://github.com/googleapis/python-bigquery/commit/eb9c2aff242c5107f968bbd8b6a9d30cecc877f6))
-* Adds dataset\_view parameter to get\_dataset method ([#2198](https://github.com/googleapis/python-bigquery/issues/2198)) ([28a5750](https://github.com/googleapis/python-bigquery/commit/28a5750d455f0381548df6f9b1f7661823837d81))
-* Adds date\_format to load job and external config ([#2231](https://github.com/googleapis/python-bigquery/issues/2231)) ([7d31828](https://github.com/googleapis/python-bigquery/commit/7d3182802deccfceb0646b87fc8d12275d0a569b))
-* Adds datetime\_format as an option ([#2236](https://github.com/googleapis/python-bigquery/issues/2236)) ([54d3dc6](https://github.com/googleapis/python-bigquery/commit/54d3dc66244d50a031e3c80d43d372d2743ecbc3))
-* Adds sourc
+* Add UpdateMode to update\_dataset (

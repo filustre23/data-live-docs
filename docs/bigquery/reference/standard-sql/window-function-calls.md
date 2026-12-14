@@ -321,4 +321,4 @@ Only aggregate analytic functions can use a window frame clause.
     key value to define a starting or ending range boundary for the
     window frame. In a range-based window frame, there must be exactly one
     expression in the `ORDER BY` clause, and the expression must have a
-    numeric type.**Tip:** If you want to use a range with a date, use `ORDER`
+    numeric type.**Tip:** If you want to use a range with

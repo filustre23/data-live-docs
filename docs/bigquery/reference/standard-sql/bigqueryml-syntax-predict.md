@@ -386,4 +386,4 @@ If you are running inference on image data from an
 [object table](/bigquery/docs/object-table-introduction), you must use the
 [`ML.DECODE_IMAGE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image)
 to convert image bytes to a multi-dimensional `ARRAY` representation. You can
-use `ML.DECODE_IMA`
+use `ML.DECODE_IMAGE` output directly in an

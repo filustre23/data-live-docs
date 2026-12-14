@@ -891,7 +891,4 @@ def update_transfer_config(
 
     transfer_config = bigquery_datatransfer_v1.types.TransferConfig(
         name=transfer_config_name,
-        display_name="My New Transfer Config display name",
-    )
-    update_mask <
 ```

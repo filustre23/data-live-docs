@@ -1131,5 +1131,5 @@ print(
 2. 在查詢編輯器中輸入下列陳述式：
 
    ```
-   CREATE
+   CREATE TABLE
    ```
