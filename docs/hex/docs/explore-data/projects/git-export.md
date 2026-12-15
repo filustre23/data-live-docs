@@ -9,6 +9,7 @@ info
 * Available on the Team and Enterprise [plans](https://hex.tech/pricing)
 * Users will need the Admin role to set up Git export repositories.
 * Users will need **Can Edit** [permissions](/docs/collaborate/sharing-and-permissions/sharing-permissions#what-permissions-are-there) or higher to enable Git export for a project.
+* Git export settings don't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so they don't appear in workspaces created on or after December 15, 2026.
 
 Hex projects and components can be exported to a Git repository. Hex projects are represented in Git repos as YAML files that describe the logic and configurations of each cell, as well as information about your app layout. You can read more about the file format [here](/docs/explore-data/projects/import-export).
 

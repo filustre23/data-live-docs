@@ -19,13 +19,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 **注意：**如果預留項目是以特定 BigQuery 版本建立，可能無法使用這項功能。如要進一步瞭解各版本啟用的功能，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
 
-BigQuery 透過*政策標記* (以 Data Catalog 為基礎) 或*資料治理標記* (以 Resource Manager 標記為基礎)，對機密資料欄提供精細的存取權限。您可以使用這些分類方法建立政策，在執行查詢時檢查使用者是否具備適當存取權。例如，政策可以強制執行存取權檢查，例如：
+BigQuery 的資料欄層級存取控管功能可讓您根據使用者身分和群組成員資格，限制機密資料表資料欄的存取權。您可以使用*政策標記* (透過 Data Catalog 管理) 或[資料治理標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw#data-governance-tags) (透過 Resource Manager 管理) 來分類資料欄，在查詢時強制執行精細的存取政策。舉例來說，您可以要求使用者必須屬於授權群組，才能查看含有身分證字號等機密 ID 的資料欄。
 
-* 您必須位於`group:high-access`，才能查看包含`TYPE_SSN`的資料欄。
-
-如要強化資料欄層級存取控管，您可以選擇使用[動態資料遮蓋](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro?hl=zh-tw)。資料遮蓋功能可讓您遮蓋機密資料，方法是以空值、預設值或雜湊內容取代資料欄的實際值。
-
-本文說明如何使用政策標記，控管資料欄層級的存取權。或者，您也可以使用[資料治理標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw#data-governance-tags)，這是用於資料欄層級存取控管和資料遮蓋的 Resource Manager 標記。
+您也可以將資料欄層級存取控管與[動態資料遮蓋](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro?hl=zh-tw)功能結合，對未經授權的使用者遮蓋機密資料值，而非完全封鎖存取權。本文著重於如何使用政策標記設定資料欄層級安全性。
 
 **注意：**您必須保持啟用 `datacatalog.googleapis.com` API，才能建立及管理用於資料遮蓋和資料欄層級安全性的 Data Catalog 政策標記和分類。雖然 Data Catalog 中繼資料搜尋和目錄功能已淘汰，並轉換至 Knowledge Catalog，但 Policy Tag Manager 服務 (分類和政策標記)、其 `datacatalog.googleapis.com` API 方法和稽核記錄，以及 `roles/datacatalog` Identity and Access Management (IAM) 角色並未淘汰。
 
@@ -33,10 +29,10 @@ BigQuery 透過*政策標記* (以 Data Catalog 為基礎) 或*資料治理標�
 
 如要限制資料欄層級的資料存取權，請按照下列步驟操作：
 
-1. **定義分類和政策標記**。建立及管理資料的分類和政策標記。如需相關指南，請參閱「[政策標記最佳做法](https://docs.cloud.google.com/bigquery/docs/best-practices-policy-tags?hl=zh-tw)」。
+1. **定義分類和政策標記**。建立及管理資料的分類和政策標記。如需相關指南，請參閱「[政策標記的最佳做法](https://docs.cloud.google.com/bigquery/docs/best-practices-policy-tags?hl=zh-tw)」。
 2. **將政策標記指派給 BigQuery 資料欄**。在 BigQuery 中，使用結構定義註解，為要限制存取權的每個資料欄指派政策標記。
 3. **對分類強制執行存取控管**。強制執行存取控管後，系統會套用分類中所有政策標記定義的存取限制。
-4. **管理政策標記的存取權**。使用 [IAM](https://docs.cloud.google.com/iam?hl=zh-tw) 政策限制各項政策標記的存取權。政策會對屬於政策標記的每個資料欄生效。
+4. **管理政策標記的存取權**。使用 [IAM](https://docs.cloud.google.com/iam?hl=zh-tw) 政策限制各個政策標記的存取權。政策會對屬於政策標記的每個資料欄生效。
 
 當使用者嘗試在查詢時存取資料欄資料，BigQuery 會檢查資料欄政策標記和其政策，確認使用者是否有權存取資料。
 
@@ -44,11 +40,11 @@ BigQuery 透過*政策標記* (以 Data Catalog 為基礎) 或*資料治理標�
 
 ## 找出需要加上標記的內容
 
-如要判斷您擁有的機密資料類型，以及哪些資料欄需要政策標記，請考慮使用 Sensitive Data Protection，產生整個組織、資料夾或專案的資料剖析檔。*資料剖析檔*包含資料表的指標和中繼資料，可協助您判斷[機密和高風險資料](https://docs.cloud.google.com/sensitive-data-protection/docs/sensitivity-risk-calculation?hl=zh-tw)的存放位置。Sensitive Data Protection 會在專案、資料表和資料欄層級回報這些指標。詳情請參閱「[機密資料探索總覽](https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles?hl=zh-tw)」。
+如要判斷您擁有的機密資料類型，以及哪些資料欄需要政策標記，建議您使用 Sensitive Data Protection，產生整個組織、資料夾或專案的資料剖析檔。*資料剖析檔*包含資料表的指標和中繼資料，可協助您判斷[機密和高風險資料](https://docs.cloud.google.com/sensitive-data-protection/docs/sensitivity-risk-calculation?hl=zh-tw)的存放位置。Sensitive Data Protection 會在專案、資料表和資料欄層級回報這些指標。詳情請參閱「[機密資料探索總覽](https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles?hl=zh-tw)」。
 
-下圖顯示資料欄資料剖析清單 (按一下即可放大)。資料風險值偏高的資料欄可能含有[高度機密資料](https://docs.cloud.google.com/sensitive-data-protection/docs/sensitivity-risk-calculation?hl=zh-tw#high-sensitivity)，且沒有資料欄層級存取控管機制。或者，這些資料欄可能含有中度或高度機密資料，且可供多人存取。
+下圖顯示資料欄資料剖析清單 (按一下即可放大)。資料風險值偏高的資料欄可能含有[高度機密資料](https://docs.cloud.google.com/sensitive-data-protection/docs/sensitivity-risk-calculation?hl=zh-tw#high-sensitivity)，且沒有資料欄層級的存取控管機制。或者，這些資料欄可能含有中度或高度機密資料，且可供多人存取。
 
-Sensitive Data Protection 中的資料欄剖析檔
+Sensitive Data Protection 中的資料欄資料剖析檔
 
 ## 用途範例
 
@@ -56,11 +52,11 @@ Sensitive Data Protection 中的資料欄剖析檔
 
 如要設定資料欄層級安全性，資料監管員必須具備[適當權限](#roles)，並按照下列步驟設定[資料分類階層](https://docs.cloud.google.com/bigquery/docs/best-practices-policy-tags?hl=zh-tw)。
 
-1. 資料監管員建立名為「業務重要性」的分類，分類包含節點，或「高」和「中」*政策標記*。
+1. 資料監管員建立名為「業務重要性」的分類，分類法包含節點或*政策標記*「高」和「中」。
 2. 資料管理員決定「高」節點的政策包含名為 **high-tier-access** 的群組存取權。
 3. 資料監管員在分類中建立更多層級的節點，位於「High」(高) 和「Medium」(中) 之下。最低層級的節點是葉節點，例如 *employee\_ssn* 葉節點。資料管理員可以為 *employee\_ssn* 葉節點建立不同的存取權政策，也可以不建立。
 4. 資料管理員會將政策標記指派給特定資料表資料欄。在本例中，資料管理員將「High」存取權政策指派給資料表中的「employee\_ssn」*employee\_ssn*欄。
-5. 在控制台的「Current schema」(目前結構定義) 頁面中，資料監管員可以查看控管特定資料欄的政策標記。在本例中，**employee\_ssn** 欄位於「High」政策標記下方，因此查看 **employee\_ssn** 的結構定義時，控制台會在 `Policy tags` 欄位中顯示分類名稱和政策標記：`Business criticality:High`。
+5. 在控制台的「Current schema」(目前結構定義) 頁面中，資料管理員可以查看控管特定資料欄的政策標記。在本例中，**employee\_ssn** 欄位於「High」政策標記下方，因此查看 **employee\_ssn** 的結構定義時，控制台會在 `Policy tags` 欄位中顯示分類名稱和政策標記：`Business criticality:High`。
 
    如要進一步瞭解如何使用控制台設定政策標記，請參閱「[設定資料欄的政策標記](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw#set_policy)」。
 
@@ -81,9 +77,9 @@ Sensitive Data Protection 中的資料欄剖析檔
    ]
    ```
 
-   如要進一步瞭解如何使用 `bq update` 指令設定政策標記，請參閱「[設定資料欄的政策標記](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw#set_policy)」。
+   如要進一步瞭解如何使用 `bq update` 指令設定政策標記，請參閱「[為資料欄設定政策標記](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw#set_policy)」。
 
-   **注意：** 每個資料欄只能指派一個政策標記。
+   **注意：**每個資料欄只能指派一個政策標記。
 6. 管理員對「Medium」政策標記執行類似步驟。
 
 有了這項精細的存取權，您只要控管少數資料分類政策標記，就能管理多個資料欄的存取權。
@@ -98,13 +94,13 @@ Sensitive Data Protection 中的資料欄剖析檔
 
 | 角色/ID | 權限 | 說明 |
 | --- | --- | --- |
-| Data Catalog 政策標記管理員 (`datacatalog.categoryAdmin`) | `datacatalog.categories.getIamPolicy`  `datacatalog.categories.setIamPolicy`  `datacatalog.taxonomies.create`  `datacatalog.taxonomies.delete`  `datacatalog.taxonomies.get`  `datacatalog.taxonomies.getIamPolicy`  `datacatalog.taxonomies.list`  `datacatalog.taxonomies.setIamPolicy`  `datacatalog.taxonomies.update`  `resourcemanager.projects.get`  `resourcemanager.projects.list` | 在專案層級套用。  這個角色可授予下列權限：   * 建立、讀取、更新及刪除分類和政策標記。 * 取得及設定政策標記的 IAM 政策。 |
+| Data Catalog 政策標記管理員 (`datacatalog.categoryAdmin`) | `datacatalog.categories.getIamPolicy`  `datacatalog.categories.setIamPolicy`  `datacatalog.taxonomies.create`  `datacatalog.taxonomies.delete`  `datacatalog.taxonomies.get`  `datacatalog.taxonomies.getIamPolicy`  `datacatalog.taxonomies.list`  `datacatalog.taxonomies.setIamPolicy`  `datacatalog.taxonomies.update`  `resourcemanager.projects.get`  `resourcemanager.projects.list` | 在專案層級套用。  這個角色可執行下列操作：   * 建立、讀取、更新及刪除分類和政策標記。 * 取得及設定政策標記的 IAM 政策。 |
 
 您必須具備 BigQuery 資料政策管理員、BigQuery 管理員或 BigQuery 資料擁有者角色，才能建立及管理資料政策。使用Google Cloud 控制台對分類強制執行存取控管時，服務會自動為您建立資料政策。
 
 | 角色/ID | 權限 | 說明 |
 | --- | --- | --- |
-| BigQuery 資料政策管理員 (`bigquerydatapolicy.admin`)    BigQuery 管理員 (`bigquery.admin`)    BigQuery 資料擁有者 (`bigquery.dataOwner`) | `bigquery.dataPolicies.create`  `bigquery.dataPolicies.delete`  `bigquery.dataPolicies.get`  `bigquery.dataPolicies.getIamPolicy`  `bigquery.dataPolicies.list`  `bigquery.dataPolicies.setIamPolicy`  `bigquery.dataPolicies.update` | `bigquery.dataPolicies.create` 和 `bigquery.dataPolicies.list` 權限適用於專案層級。其他權限則適用於資料政策層級。  這個角色可執行下列操作：   * 建立、讀取、更新及刪除資料政策。 * 取得及設定資料政策的身分與存取權管理政策。 |
+| BigQuery 資料政策管理員 (`bigquerydatapolicy.admin`)    BigQuery 管理員 (`bigquery.admin`)    BigQuery 資料擁有者 (`bigquery.dataOwner`) | `bigquery.dataPolicies.create`  `bigquery.dataPolicies.delete`  `bigquery.dataPolicies.get`  `bigquery.dataPolicies.getIamPolicy`  `bigquery.dataPolicies.list`  `bigquery.dataPolicies.setIamPolicy`  `bigquery.dataPolicies.update` | `bigquery.dataPolicies.create` 和 `bigquery.dataPolicies.list` 權限適用於專案層級。其他權限則在資料政策層級套用。  這個角色可執行下列操作：   * 建立、讀取、更新及刪除資料政策。 * 取得及設定資料政策的 IAM 政策。 |
 
 您也需要 `datacatalog.taxonomies.get` 權限，可從多個 [Data Catalog 預先定義角色](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog?hl=zh-tw)取得。
 
@@ -118,7 +114,7 @@ Sensitive Data Protection 中的資料欄剖析檔
 
 ## 寫入作業的影響
 
-如要讀取受資料欄層級存取控管保護的資料欄資料，使用者一律須具備資料欄政策標記的精細讀取權限。
+如要讀取受資料欄層級存取控管保護的資料欄資料，使用者一律須具備資料欄政策標記的精細讀取的權限。
 
 適用情況：
 
@@ -142,9 +138,9 @@ Sensitive Data Protection 中的資料欄剖析檔
 
 如果使用者有資料集存取權，且具備 Data Catalog 精細讀取者角色，就能存取資料欄資料。使用者照常執行查詢。
 
-如果使用者有資料集存取權，但沒有 Data Catalog 精細讀取者角色，就無法存取資料欄。如果這類使用者執行 `SELECT *`，就會收到錯誤訊息，列出無法存取的資料欄。如要解決這項錯誤，可以採取下列任一做法：
+如果使用者有資料集存取權，但沒有 Data Catalog 精細讀取者角色，則無法存取資料欄。如果這類使用者執行 `SELECT *`，就會收到錯誤訊息，列出使用者無法存取的資料欄。如要解決這項錯誤，可以採取下列任一做法：
 
-* 修改查詢，排除使用者無法存取的資料欄。舉例來說，如果使用者無法存取 `ssn` 資料欄，但可以存取其餘資料欄，則可執行下列查詢：
+* 修改查詢，排除使用者無法存取的資料欄。舉例來說，如果使用者無法存取 `ssn` 資料欄，但可以存取其餘資料欄，則可以執行下列查詢：
 
   ```
   SELECT * EXCEPT (ssn) FROM ...
@@ -155,7 +151,7 @@ Sensitive Data Protection 中的資料欄剖析檔
 
 ## 查詢檢視表
 
-資料欄層級安全性對檢視表的影響，與檢視表是否為授權檢視表無關。在這兩種情況下，系統都會以透明的方式強制執行資料欄層級安全性。
+資料欄層級安全性對檢視表的影響，與檢視表是否為授權檢視表無關。在這兩種情況下，資料欄層級安全性都會以透明的方式強制執行。
 
 「授權檢視表」是下列其中一項：
 
@@ -180,7 +176,7 @@ BigQuery 可讓您查詢資料表先前的狀態。這項功能可讓您查詢�
 
 在舊版 SQL 中，您可以使用資料表名稱上的[時間修飾詞](https://docs.cloud.google.com/bigquery/docs/table-decorators?hl=zh-tw#time_decorators)查詢歷來資料。在 GoogleSQL 中，您可以使用資料表的 [`FOR SYSTEM_TIME AS OF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#for_system_time_as_of) 子句查詢歷來資料。
 
-設定 [`max_staleness`](https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=zh-tw#max_staleness) 選項的 materialized view 會傳回過時時間間隔內的歷來資料。這項行為類似於在檢視表上次重新整理時使用 [`FOR SYSTEM_TIME AS OF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#for_system_time_as_of) 進行查詢，因為這可讓 BigQuery 查詢已刪除或更新的記錄。假設您在時間 *t* 查詢資料表的歷來資料。在這種情況下：
+如果 materialized view 設定了 [`max_staleness`](https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=zh-tw#max_staleness) 選項，就會傳回過時時間間隔內的歷來資料。這項行為與在檢視表上次重新整理時使用 [`FOR SYSTEM_TIME AS OF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#for_system_time_as_of) 進行查詢類似，因為這可讓 BigQuery 查詢已刪除或更新的記錄。假設您在時間 *t* 查詢資料表的歷來資料。在這種情況下：
 
 * 如果時間 *t* 的結構定義與資料表目前的結構定義相同，或是其子集，BigQuery 會根據目前資料表最新的資料欄層級安全性進行檢查。如果使用者可以讀取目前的資料欄，就能查詢這些資料欄的歷來資料。如要刪除或遮蓋受資料欄層級安全性保護的資料欄機密資料，請先清理機密資料，並等待[設定的時間旅行時間範圍](https://docs.cloud.google.com/bigquery/docs/time-travel?hl=zh-tw#configure_the_time_travel_window)結束，再放寬資料欄層級安全性。
 * 如果時間 *t* 的結構定義與查詢中資料欄的目前結構定義不同，查詢就會失敗。
@@ -191,7 +187,7 @@ BigQuery 可讓您查詢資料表先前的狀態。這項功能可讓您查詢�
 
 自動刪除政策標記的一般原則如下：
 
-* 除非提供含有政策標記的新結構定義，否則使用 [`WRITE_TRUNCATE` 寫入配置](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#JobConfigurationLoad.FIELDS.write_disposition)的作業一律會覆寫目的地資料表上的任何現有政策標記。
+* 除非提供含有政策標記的新結構定義，否則使用 [`WRITE_TRUNCATE` 寫入配置](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#JobConfigurationLoad.FIELDS.write_disposition)的作業，一律會覆寫目的地資料表上的任何現有政策標記。
 * 如果作業的寫入配置為 `WRITE_APPEND`，系統會保留目的地資料表目前的政策標記。
 
 具體來說，政策標記會在下列情況下隱含移除：
@@ -241,14 +237,14 @@ TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-s
 * BigQuery 僅支援 [BigLake 資料表](https://docs.cloud.google.com/bigquery/docs/biglake-intro?hl=zh-tw)、[BigQuery 資料表](https://docs.cloud.google.com/bigquery/docs/tables-intro?hl=zh-tw)和 [BigQuery Omni 資料表](https://docs.cloud.google.com/bigquery/docs/omni-introduction?hl=zh-tw)的資料欄層級存取控管。
 * 一個資料欄只能有一個政策標記。
 * 一個資料表最多可有 1,000 個不重複的政策標記。
-* 每個專案在各位置最多只能有 40 個分類。
+* 每個專案在每個位置最多可有 40 個分類。
 * 一個分類最多可以有 100 個政策標記。
 * 分類名稱或政策標記名稱以 UTF-8 編碼時，長度不得超過 200 個位元組。
 * 如果啟用資料欄層級存取控管，就無法使用舊版 SQL。如果目標資料表有任何政策標記，系統會拒絕任何舊版 SQL 查詢。
 * 政策標記階層從根節點到最低層級子標記，最多只能有五個層級，如以下螢幕截圖所示：
 * 機構內所有專案的分類名稱不得重複。
 * 如果啟用了資料欄層級或資料列層級存取控管，就無法跨區域複製資料表。如果來源資料表有任何政策標記，則跨區域複製資料表會遭到拒絕。
-* 如要瞭解政策標記和分類的配額與限制，請參閱「[資料政策](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#data-policy-management)」。
+* 如要瞭解政策標記和分類配額與限制，請參閱「[資料政策](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#data-policy-management)」。
 
 ## 定價
 
@@ -261,7 +257,7 @@ TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-s
 
 讀取含有政策標記的資料表資料時，我們會將參照的政策標記儲存在 Cloud Logging 中。不過，政策標記檢查與觸發檢查的查詢無關。
 
-透過 Cloud Logging，稽核人員可以瞭解哪些人員具備何種存取權，可存取哪些類別的機密資料。詳情請參閱「[稽核政策標記](https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags?hl=zh-tw)」。
+稽核人員可透過 Cloud Logging 瞭解哪些人員具備何種存取權，可存取哪些類別的機密資料。詳情請參閱「[稽核政策標記](https://docs.cloud.google.com/bigquery/docs/auditing-policy-tags?hl=zh-tw)」。
 
 如要進一步瞭解 BigQuery 的記錄功能，請參閱「[BigQuery 監控功能簡介](https://docs.cloud.google.com/bigquery/docs/monitoring?hl=zh-tw)」。
 
@@ -269,7 +265,7 @@ TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-s
 
 ## 後續步驟
 
-* 如要進一步瞭解如何使用資料欄層級存取控管機制，請參閱「[使用資料欄層級存取控管機制限制存取權](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw)」。
+* 如要進一步瞭解如何使用資料欄層級存取控管，請參閱「[使用資料欄層級存取控管限制存取權](https://docs.cloud.google.com/bigquery/docs/column-level-security?hl=zh-tw)」。
 * 如要瞭解政策標記的最佳做法，請參閱「[BigQuery 最佳做法：使用政策標記](https://docs.cloud.google.com/bigquery/docs/best-practices-policy-tags?hl=zh-tw)」。
 
 
@@ -280,11 +276,11 @@ TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-s
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-14 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]

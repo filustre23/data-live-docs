@@ -184,4 +184,4 @@ bq mk \
 
 **注意：**您無法使用指令列工具設定通知。
 
-舉例來說，下列指令會使用 `s3://mybucket/myfile/*.csv` 的 `data_path` 值、目標資料集 `mydataset` 和 `file_format` `CSV`
+舉例來說，下列指令會使用 `s3://mybucket/myfile/*.csv` 的 `data_path` 值、目標資料集 `mydataset` 和 `file_format`

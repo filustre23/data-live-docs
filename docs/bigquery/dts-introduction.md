@@ -17,13 +17,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # BigQuery 資料移轉服務簡介
 
-BigQuery 資料移轉服務可讓您自動執行排定的代管資料移轉作業，將資料移轉至 [BigQuery](https://docs.cloud.google.com/bigquery/docs/introduction?hl=zh-tw)。設定資料移轉作業後，BigQuery 資料移轉服務會定期自動將資料載入 BigQuery。您也可以主動執行資料補充作業，以填補任何中斷或缺漏、[複製資料集](https://docs.cloud.google.com/bigquery/docs/copying-datasets?hl=zh-tw)，以及執行[排定的查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)。您無法使用 BigQuery 資料移轉服務將資料從 BigQuery 移轉出去。
+BigQuery 資料移轉服務可讓您自動安排及管理資料移轉至 [BigQuery](https://docs.cloud.google.com/bigquery/docs/introduction?hl=zh-tw) 的作業。設定資料移轉作業後，BigQuery 資料移轉服務會定期自動將資料載入 BigQuery。您也可以主動執行資料補充作業，以填補任何中斷或缺漏、執行[資料集複製](https://docs.cloud.google.com/bigquery/docs/copying-datasets?hl=zh-tw)，以及執行[排定的查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)。您無法使用 BigQuery 資料移轉服務將資料從 BigQuery 移轉出去。
 
-如要設定及管理移轉作業，可以使用 [Google Cloud 控制台](https://docs.cloud.google.com/bigquery/docs/bigquery-web-ui?hl=zh-tw)、[bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw)或 [BigQuery 資料移轉服務 API](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest?hl=zh-tw)。「Pipelines & Connections」(管道與連線) 頁面也提供[簡化的工作流程](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page?hl=zh-tw) ([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages))，可用於建立移轉作業。如要接收服務更新，請訂閱 [BigQuery DTS 公告群組](https://groups.google.com/g/bigquery-dts-announcements?hl=zh-tw)。
+如要設定及管理移轉作業，可以使用 [Google Cloud 控制台](https://docs.cloud.google.com/bigquery/docs/bigquery-web-ui?hl=zh-tw)、[bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw)或 [BigQuery 資料移轉服務 API](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest?hl=zh-tw)。「Pipelines & Connections」(管道與連線) 頁面也提供[簡化的工作流程](https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page?hl=zh-tw)，方便您建立移轉作業。如要接收服務更新，請訂閱 [BigQuery DTS 公告群組](https://groups.google.com/g/bigquery-dts-announcements?hl=zh-tw)。
 
 ## 支援的資料來源
 
-BigQuery 資料移轉服務支援從下列資料來源載入資料：
+BigQuery 資料移轉服務可讓你從下列資料來源載入資料：
 
 | 類別 | 資料來源 |
 | --- | --- |
@@ -39,7 +39,7 @@ BigQuery 資料移轉服務支援從下列資料來源載入資料：
 | 資料庫和資料倉儲 | [Snowflake](https://docs.cloud.google.com/bigquery/docs/migration/snowflake-transfer?hl=zh-tw) |
 | 資料庫和資料倉儲 | [Teradata](https://docs.cloud.google.com/bigquery/docs/migration/teradata?hl=zh-tw) |
 | Google 服務 | [Campaign Manager](https://docs.cloud.google.com/bigquery/docs/doubleclick-campaign-transfer?hl=zh-tw) |
-| Google 服務 | [購物比較服務 (CSS) 中心](https://docs.cloud.google.com/bigquery/docs/css-center-transfer?hl=zh-tw) ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)) |
+| Google 服務 | [購物比較服務 (CSS) Center](https://docs.cloud.google.com/bigquery/docs/css-center-transfer?hl=zh-tw) ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)) |
 | Google 服務 | [Display & Video 360](https://docs.cloud.google.com/bigquery/docs/display-video-transfer?hl=zh-tw) |
 | Google 服務 | [Google Ad Manager](https://docs.cloud.google.com/bigquery/docs/doubleclick-publisher-transfer?hl=zh-tw) |
 | Google 服務 | [Google Ads](https://docs.cloud.google.com/bigquery/docs/google-ads-transfer?hl=zh-tw) |
@@ -64,7 +64,7 @@ BigQuery 資料移轉服務支援從下列資料來源載入資料：
 
 [資料傳送服務等級目標](https://cloud.google.com/bigquery/sla?e=48754805&hl=zh-tw)適用於使用 BigQuery 資料移轉服務，從 Google Cloud內來源自動排定的資料移轉作業。
 
-如果資料移轉作業涉及第三方或非Google Cloud 來源，這些來源的服務中斷可能會影響 BigQuery 資料移轉服務的效能。因此，資料傳送服務等級目標不適用於從非Google Cloud 來源移轉 BigQuery 資料移轉服務資料。
+如果資料移轉涉及第三方或非Google Cloud 來源，這些來源的服務中斷可能會影響 BigQuery 資料移轉服務的效能。因此，資料傳遞服務等級目標不適用於從非Google Cloud 來源移轉 BigQuery 資料移轉服務資料。
 
 ## 支援的地區
 
@@ -74,16 +74,16 @@ BigQuery 資料移轉服務支援從下列資料來源載入資料：
 
 BigQuery 資料移轉服務支援從任何資料儲存區域，將資料移轉至目的地資料集所在的任何位置。
 
-如要進一步瞭解 BigQuery 資料移轉服務的移轉作業和區域相容性，請參閱「[資料集位置和移轉作業](https://docs.cloud.google.com/bigquery/docs/dts-locations?hl=zh-tw)」。如要瞭解 BigQuery 支援的區域，請參閱「[資料集位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#supported_locations)」。
+如要進一步瞭解 BigQuery 資料移轉服務的移轉作業和區域相容性，請參閱「[資料集位置和移轉作業](https://docs.cloud.google.com/bigquery/docs/dts-locations?hl=zh-tw)」。如要瞭解 BigQuery 支援的地區，請參閱「[資料集位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#supported_locations)」。
 
-## 使用預留運算單元移轉資料
+## 使用預留運算單元進行資料移轉
 
 只有在專案、資料夾或組織指派給具有下列任一[工作類型](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)的預留項目時，BigQuery 資料移轉服務觸發的工作才會使用預留項目運算單元：
 
 * 使用 `QUERY` 查詢工作
 * 使用 `PIPELINE` 載入工作
 
-[複製資料集](https://docs.cloud.google.com/bigquery/docs/managing-datasets?hl=zh-tw#copy-datasets)的工作不會使用預留運算單元。
+[複製資料集](https://docs.cloud.google.com/bigquery/docs/managing-datasets?hl=zh-tw#copy-datasets)的工作不會使用預留項目運算單元。
 
 ## 定價
 
@@ -111,11 +111,11 @@ BigQuery 資料移轉服務支援從任何資料儲存區域，將資料移轉�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-14 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]

@@ -9,6 +9,7 @@ info
 * Fully available on the Team and Enterprise [plans](https://hex.tech/pricing).
 * The Professional plan can share up to three components with members of their workspace.
 * Users will need the Editor or Admin role to create and manage components.
+* Components are not yet available in [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so they aren't available in workspaces created on or after December 15, 2026.
 
 Components are reusable groups of cells that can be imported across projects, making it easy for your team to implement [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) practices in your Hex workflows. Changes to a component can be made once, and then propagate down into projects that rely on it. Create components from [within projects](#create-components-from-within-projects) or from the **Components** tab in your [home page](#create-components-from-the-home-page).
 

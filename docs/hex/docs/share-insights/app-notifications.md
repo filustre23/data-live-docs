@@ -10,6 +10,10 @@ info
 * Users with **Can Edit** or higher [project permissions](/docs/collaborate/sharing-and-permissions/project-sharing#project-permissions) can manage all notifications on a project.
 * Users with **Can Explore** project permissions can set up notifications for themselves.
 
+tip
+
+In [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0) projects, notifications are part of tasks. See [Tasks](/docs/hex-4-0/tasks-in-hex-4-0#send-notifications).
+
 There are two types of app notifications that can be created:
 
 * **Subscriptions**: Get notified when a scheduled run completes (with optional file attachments), or be notified if the scheduled run errors.

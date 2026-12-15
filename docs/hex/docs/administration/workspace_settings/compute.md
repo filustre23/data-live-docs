@@ -8,6 +8,7 @@ info
 
 * Advanced compute is available on Team and Enterprise [plans](https://hex.tech/pricing).
 * Only workspace Admins can configure these settings.
+* The **Compute** settings page doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 ## What is advanced compute?[​](#what-is-advanced-compute "Direct link to What is advanced compute?")
 

@@ -21,6 +21,10 @@ Your Hex workspace provides a robust search engine that allows you to locate pro
 
 ## Creating a new project[​](#creating-a-new-project "Direct link to Creating a new project")
 
+info
+
+In workspaces created on or after December 15, 2026, classic projects are replaced by [Hex 4.0 projects](/docs/hex-4-0/projects-in-hex-4-0).
+
 You can create projects in Hex from scratch or import them from `.ipynb` or `.yaml` files.
 
 ### Create a project from scratch[​](#create-a-project-from-scratch "Direct link to Create a project from scratch")

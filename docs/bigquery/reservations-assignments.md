@@ -265,7 +265,7 @@ SET OPTIONS (
 * `NEW_MAX_CONCURRENCY`：專案允許同時執行的查詢
   數量上限
 
-如要移除排程政策設定，請將值設為 `NULL`。如要移除所有排程政策設定，請刪除指派作業。
+如要移除排程政策設定，請將其值設為 `NULL`。如要移除所有排程政策設定，請刪除指派作業。
 
 如要查看有效的排程政策覆寫，請查看 `INFORMATION_SCHEMA.ASSIGNMENTS` 檢視畫面中的 `scheduling_policy` 和 `assignment_type` 欄。
 
@@ -419,7 +419,7 @@ resource "google_bigquery_reservation_assignment" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -454,7 +454,7 @@ resource "google_bigquery_reservation_assignment" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -464,13 +464,13 @@ resource "google_bigquery_reservation_assignment" "default" {
 
 **注意：**在單一區域中，一項專案最多只能指派給一個預留項目。
 
-### 使用者專屬指派項目
+### 使用者專屬作業
 
 您可以將預留項目指派給特定主體，例如專案、資料夾或組織中的使用者或服務帳戶。這項功能可將特定使用者的工作負載轉送至專屬預留項目。
 
-決定要用於工作的預留項目時，BigQuery 會按照下列順序評估指派項目：
+決定要將哪項預留項目用於工作時，BigQuery 會按照下列順序評估指派項目：
 
-1. 評估資源階層，從專案開始，然後是上層資料夾，最後是機構。
+1. 評估資源階層，從專案開始，接著是上層資料夾，然後是機構。
 2. 在階層的每個層級，BigQuery 會先檢查是否有與執行工作的委託人相符的指派項目。
 3. 如果沒有任何指派項目與該層級的主體相符，請檢查是否有不含主體的一般指派項目。
 4. 如果找不到指派項目，請移至階層中的下一個層級。
@@ -644,7 +644,7 @@ resource "google_bigquery_reservation_assignment" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -679,7 +679,7 @@ resource "google_bigquery_reservation_assignment" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -1011,7 +1011,7 @@ BigQuery 工作啟動時，BigQuery 會依序評估下列條件，選取預留�
 
 ### bq
 
-條件式指派旗標需要 [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install?hl=zh-tw) `581.0.0` 以上版本 (請使用 `gcloud version` 檢查版本)。您可以個別指定條件欄位 (`--condition_expression`、`--condition_title`、`--condition_description`)，也可以使用 `--condition` 傳遞單一 JSON 字串。`--condition` 無法與個別條件旗標合併使用。
+`--condition` 和 `--precedence` 旗標需要 [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install?hl=zh-tw) `583.0.0` 以上版本，個別條件旗標 (`--condition_expression`、`--condition_title` 和 `--condition_description`) 則需要 `593.0.0` 以上版本 (請使用 `gcloud version` 檢查版本)。您可以個別指定條件欄位，也可以使用 `--condition` 傳遞單一 JSON 字串。您無法將 `--condition` 與個別條件旗標合併使用。
 
 * **建立條件式指派：**
 
@@ -1186,7 +1186,7 @@ bq query \
 | 平台 | 預先發布版功能狀態 | 附註 |
 | --- | --- | --- |
 | SQL DDL | 支援 | 使用 `CREATE ASSIGNMENT`、`ALTER ASSIGNMENT` 和 `DROP ASSIGNMENT` 建立、更新、清除及捨棄條件式或優先指派項目。 |
-| bq 指令列工具 (`581.0.0` 以上版本) | 支援 | 建立、更新、列出及刪除條件式或優先指派項目。 |
+| bq 指令列工具 (`583.0.0` 以上版本) | 支援 | 建立、更新、列出及刪除條件式或優先指派項目。 `--condition` 和 `--precedence` 必須使用 Google Cloud CLI `583.0.0` 以上版本，`--condition_expression`、`--condition_title` 和 `--condition_description` 則須使用 `593.0.0` 以上版本。 |
 | BigQuery Reservation API (`v1`) | 支援 | 建立、列出、在階層中搜尋、移動、更新及刪除指派作業，並設定條件和優先順序。 |
 | Google Cloud 控制台 | 非預先發布版 | 在預先發布版期間，請使用 SQL DDL、bq 指令列工具或 BigQuery Reservation API。 |
 | 工作記錄 (`INFORMATION_SCHEMA.JOBS`) | 支援 | 顯示每項已完成或執行中工作的已解析預留項目和標籤。 |
@@ -1350,7 +1350,7 @@ bq update \
 
 如要從預留項目中移除專案，請刪除預留項目指派作業。如果專案未指派給任何預留項目，則會沿用上層資料夾或組織中的任何指派項目；如果沒有上層指派項目，則會採用隨選計價模式。
 
-刪除預留項目指派作業時，使用該預留項目運算單元執行的工作會繼續執行，直到完成為止。
+刪除預留項目指派作業時，使用該預留項目中運算單元執行的工作會繼續執行，直到完成為止。
 
 ### 所需權限
 
@@ -1433,11 +1433,11 @@ bq rm \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

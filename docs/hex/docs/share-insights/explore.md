@@ -16,6 +16,7 @@ info
 * Exploring from a published app or directly on a data object is available on Teams and Enterprise [plans](https://hex.tech/pricing/).
 * Users need an Explorer [role](/docs/collaborate/sharing-and-permissions/roles) or higher to use explore features.
 * Users need **Can explore** [permissions](/docs/collaborate/sharing-and-permissions/project-sharing#can-explore) or higher on a project in order to explore from the published app.
+* Explorations are not yet available in [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so they aren't available in workspaces created on or after December 15, 2026.
 
 ## Where to use Explore[​](#where-to-use-explore "Direct link to Where to use Explore")
 

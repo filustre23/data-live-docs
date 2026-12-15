@@ -6,6 +6,10 @@ Every Hex project is a launchpad to explore, transform, visualize, and operation
 
 ## Add a project[​](#add-a-project "Direct link to Add a project")
 
+info
+
+In workspaces created on or after December 15, 2026, classic projects are replaced by [Hex 4.0 projects](/docs/hex-4-0/projects-in-hex-4-0).
+
 ### Create a project from scratch[​](#create-a-project-from-scratch "Direct link to Create a project from scratch")
 
 The most common way to add a project to your Hex workspace is to create a new project from scratch. Simply click the **New project** button from your workspace Home.

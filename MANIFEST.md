@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-14T17:54+00:00_
+_Generated 2026-12-15T15:17+00:00_
 
-**9 sources, 5102 topics total**
+**9 sources, 5131 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1126 topics_
+_1155 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -250,6 +250,7 @@ _1126 topics_
 - `anthropic-sdk/api/beta/organization/analytics/users`
 - `anthropic-sdk/api/beta/organization/analytics/users/list`
 - `anthropic-sdk/api/beta/organization/api_keys`
+- `anthropic-sdk/api/beta/organization/api_keys/delete`
 - `anthropic-sdk/api/beta/organization/api_keys/list`
 - `anthropic-sdk/api/beta/organization/api_keys/retrieve`
 - `anthropic-sdk/api/beta/organization/api_keys/update`
@@ -387,7 +388,7 @@ _1126 topics_
 - `anthropic-sdk/api/beta/organization/plugins/installation_settings`
 - `anthropic-sdk/api/beta/organization/plugins/installation_settings/list`
 - `anthropic-sdk/api/beta/organization/plugins/installation_settings/remove`
-- `anthropic-sdk/api/beta/organization/plugins/installation_settings/set`
+- `anthropic-sdk/api/beta/organization/plugins/installation_settings/update`
 - `anthropic-sdk/api/beta/organization/plugins/list`
 - `anthropic-sdk/api/beta/organization/plugins/retrieve`
 - `anthropic-sdk/api/beta/organization/plugins/shares`
@@ -686,6 +687,7 @@ _1126 topics_
 - `anthropic-sdk/api/organization/analytics/users`
 - `anthropic-sdk/api/organization/analytics/users/list`
 - `anthropic-sdk/api/organization/api_keys`
+- `anthropic-sdk/api/organization/api_keys/delete`
 - `anthropic-sdk/api/organization/api_keys/list`
 - `anthropic-sdk/api/organization/api_keys/retrieve`
 - `anthropic-sdk/api/organization/api_keys/update`
@@ -721,6 +723,29 @@ _1126 topics_
 - `anthropic-sdk/api/organization/invites/delete`
 - `anthropic-sdk/api/organization/invites/list`
 - `anthropic-sdk/api/organization/invites/retrieve`
+- `anthropic-sdk/api/organization/plugin_marketplaces`
+- `anthropic-sdk/api/organization/plugin_marketplaces/list`
+- `anthropic-sdk/api/organization/plugin_marketplaces/retrieve`
+- `anthropic-sdk/api/organization/plugin_marketplaces/update`
+- `anthropic-sdk/api/organization/plugin_marketplaces/validate_archive`
+- `anthropic-sdk/api/organization/plugin_marketplaces/validate_repository`
+- `anthropic-sdk/api/organization/plugins`
+- `anthropic-sdk/api/organization/plugins/create`
+- `anthropic-sdk/api/organization/plugins/delete`
+- `anthropic-sdk/api/organization/plugins/installation_settings`
+- `anthropic-sdk/api/organization/plugins/installation_settings/list`
+- `anthropic-sdk/api/organization/plugins/installation_settings/remove`
+- `anthropic-sdk/api/organization/plugins/installation_settings/update`
+- `anthropic-sdk/api/organization/plugins/list`
+- `anthropic-sdk/api/organization/plugins/retrieve`
+- `anthropic-sdk/api/organization/plugins/shares`
+- `anthropic-sdk/api/organization/plugins/shares/list`
+- `anthropic-sdk/api/organization/plugins/update`
+- `anthropic-sdk/api/organization/plugins/versions`
+- `anthropic-sdk/api/organization/plugins/versions/create`
+- `anthropic-sdk/api/organization/plugins/versions/download`
+- `anthropic-sdk/api/organization/plugins/versions/list`
+- `anthropic-sdk/api/organization/plugins/versions/retrieve`
 - `anthropic-sdk/api/organization/rate_limits`
 - `anthropic-sdk/api/organization/rate_limits/list`
 - `anthropic-sdk/api/organization/rbac_groups`
@@ -976,6 +1001,7 @@ _1126 topics_
 - `anthropic-sdk/manage-claude/opentelemetry/sdk`
 - `anthropic-sdk/manage-claude/organization-webhooks`
 - `anthropic-sdk/manage-claude/plugins-api`
+- `anthropic-sdk/manage-claude/plugins-api/troubleshooting`
 - `anthropic-sdk/manage-claude/project-tags`
 - `anthropic-sdk/manage-claude/project-tags/project-ids`
 - `anthropic-sdk/manage-claude/project-tags/rules-and-limits`
@@ -983,6 +1009,9 @@ _1126 topics_
 - `anthropic-sdk/manage-claude/rate-limits-api`
 - `anthropic-sdk/manage-claude/spend-limits-api`
 - `anthropic-sdk/manage-claude/usage-cost-analytics-api`
+- `anthropic-sdk/manage-claude/usage-cost-analytics-api/projects-and-project-tags`
+- `anthropic-sdk/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits`
+- `anthropic-sdk/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting`
 - `anthropic-sdk/manage-claude/usage-cost-api`
 - `anthropic-sdk/manage-claude/user-management`
 - `anthropic-sdk/manage-claude/user-profiles`
@@ -2653,7 +2682,7 @@ _1497 topics_
 
 Upstream: <https://code.claude.com/docs/en/>
 
-_227 topics_
+_226 topics_
 
 - `claude-code/accessibility`
 - `claude-code/admin-setup`
@@ -2738,7 +2767,6 @@ _227 topics_
 - `claude-code/code-review-troubleshooting`
 - `claude-code/commands`
 - `claude-code/common-workflows`
-- `claude-code/communications-kit`
 - `claude-code/computer-use`
 - `claude-code/context-window`
 - `claude-code/corporate-launcher`
@@ -2887,7 +2915,7 @@ _227 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1187 topics_
+_1188 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -3555,6 +3583,7 @@ _1187 topics_
 - `dbt-core/faqs/Snapshots/snapshot-target-is-not-a-snapshot-table`
 - `dbt-core/faqs/Snapshots/snapshotting-freshness-for-one-source`
 - `dbt-core/faqs/State/data-storage`
+- `dbt-core/faqs/State/ephemeral-models`
 - `dbt-core/faqs/State/incremental-models`
 - `dbt-core/faqs/State/last-updated-timestamp`
 - `dbt-core/faqs/State/model-change-calculation`
@@ -4536,7 +4565,6 @@ _414 topics_
 - `hex/docs/explore-data/projects/project-execution/run-modes-and-cell-staleness`
 - `hex/docs/explore-data/projects/project-execution/run-stats`
 - `hex/docs/explore-data/projects/projects-introduction`
-- `hex/docs/explore-data/tasks`
 - `hex/docs/explore-data/threads`
 - `hex/docs/find-and-organize-content`
 - `hex/docs/getting-started`
@@ -4551,6 +4579,7 @@ _414 topics_
 - `hex/docs/hex-4-0/knowledge-engine`
 - `hex/docs/hex-4-0/projects-in-hex-4-0`
 - `hex/docs/hex-4-0/semantic-models-in-hex-4-0`
+- `hex/docs/hex-4-0/tasks-in-hex-4-0`
 - `hex/docs/hex-4-0/what-is-hex-4-0`
 - `hex/docs/legal`
 - `hex/docs/legal/aup`

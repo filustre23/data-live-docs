@@ -86,6 +86,10 @@ Because the Endorsed data option relies on statuses, keep endorsements up to dat
 
 ## Library[​](#library "Direct link to Library")
 
+info
+
+The Library is not yet available in [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it isn't available in workspaces created on or after December 15, 2026.
+
 The Library is a homepage view that organizes the knowledge created by your team for wider consumption.
 
 It only displays published apps with an Endorsed status, ensuring that only content vetted by Admins or Managers is rendered in this view.

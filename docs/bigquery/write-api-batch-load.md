@@ -599,4 +599,6 @@ public class WritePendingStream {
       public AppendCompleteCallback(DataWriter parent) {
         this.parent = parent;
       }
+
+      public void
 ```

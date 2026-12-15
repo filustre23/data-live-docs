@@ -114,3 +114,7 @@ behavior:
 | [`ST_Y`](/bigquery/docs/reference/standard-sql/geography_functions#st_y) | Gets the latitude from a point `GEOGRAPHY` value. |
 
 ## `S2_CELLIDFROMPOINT`
+
+```
+S2_CELLIDFROMPOINT
+```

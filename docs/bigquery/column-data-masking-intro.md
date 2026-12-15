@@ -19,11 +19,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 **注意：**如果預留項目是以特定 BigQuery 版本建立，可能無法使用這項功能。如要進一步瞭解各版本啟用的功能，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
 
-BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw)功能，您能針對不同使用者群組，選擇性地掩蓋特定資料欄的資料，但這些使用者還是能正常使用該資料欄。資料遮罩功能是以[資料欄層級存取控管](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw)為基礎，因此請先熟悉該功能，再繼續操作。
+BigQuery 的動態資料遮蓋功能可讓您選擇性地遮蓋特定使用者群組的機密資料欄，同時仍允許這些使用者查詢該資料欄。資料遮蓋功能以[資料欄層級存取控管](https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=zh-tw)為基礎，可讓您為不同角色設定分級瀏覽權限 (例如完整存取權、遮蓋值或無存取權)，而不必修改基礎查詢。舉例來說，您可以授予會計團隊原始稅務 ID 的完整存取權，同時向資料分析師顯示遮蓋的值。
 
-將資料遮蓋與資料欄層級存取控管功能搭配使用時，您可以根據不同使用者群組的需求，設定資料欄資料的存取權範圍，從完整存取權到無存取權。舉例來說，對於稅號資料，您可能想授予會計群組完整存取權、分析師群組遮罩存取權，以及銷售群組無存取權。
-
-本文說明如何使用政策標記遮蓋資料。或者，您也可以使用[資料治理標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw#data-governance-tags)，這是用於資料遮蓋和資料欄層級存取控管的 Resource Manager 標記。
+本文著重說明如何使用政策標記設定資料遮蓋。或者，您也可以使用以 Resource Manager 標記為基礎的[資料治理標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw#data-governance-tags)。
 
 **注意：**您必須保持啟用 `datacatalog.googleapis.com` API，才能建立及管理用於資料遮蓋和資料欄層級安全性的 Data Catalog 政策標記和分類。雖然 Data Catalog 中繼資料搜尋和目錄功能已淘汰，並轉換至 Knowledge Catalog，但 Policy Tag Manager 服務 (分類和政策標記)、其 `datacatalog.googleapis.com` API 方法和稽核記錄，以及 `roles/datacatalog` Identity and Access Management (IAM) 角色並未淘汰。
 
@@ -34,25 +32,25 @@ BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bi
 * 簡化資料共用程序。您可以遮蓋機密資料欄，以便與更多人共用資料表。
 * 與資料欄層級存取控管不同，您不必排除使用者無法存取的資料欄，即可修改現有查詢。設定資料遮蓋功能後，現有查詢會根據使用者獲派的角色，自動遮蓋資料欄資料。
 * 您可以大規模套用資料存取政策。您可以編寫資料政策、將其與政策標記建立關聯，並將政策標記套用至任意數量的資料欄。
-* 可啟用屬性式存取控管。附加至資料欄的政策標記會提供情境資料存取權，這項權限由資料政策和與該政策標記相關聯的主體決定。
+* 可啟用屬性式存取控管。附加至資料欄的政策標記會提供情境資料存取權，這項權限是由資料政策和與該政策標記相關聯的主體決定。
 
 ## 資料遮蓋工作流程
 
 如要遮蓋資料，您可以建立分類和政策標記，然後在政策標記上設定資料政策。或者，您也可以採取下列任一做法：
 
-* **直接在資料欄上設定資料政策。**將資料遮蓋規則對應至資料，不必處理政策標記或建立額外分類。
+* **直接在資料欄上設定資料政策。**將資料遮蓋規則對應至資料，不必處理政策標記或建立其他分類。
 * **使用資料治理標記。**使用[資料治理標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw#data-governance-tags) (預先發布版) 進行資料欄層級存取控管和資料遮蓋。
 
-### 直接在資料欄設定資料政策
+### 直接在資料欄上設定資料政策
 
 您可以直接在資料欄設定動態資料遮蓋。如要這樣做，請按照下列步驟操作：
 
 1. [建立資料政策](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw#create-data-policies-on-column)。
-2. [將資料政策指派](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw#assign-to-column)給資料欄。
+2. 將[資料政策指派](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw#assign-to-column)給資料欄。
 
 ### 使用政策標記遮蓋資料
 
-圖 1 顯示設定資料遮蓋的工作流程：
+圖 1 顯示設定資料遮罩的工作流程：
 
 **圖 1.** 資料遮蓋元件。
 
@@ -63,7 +61,7 @@ BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bi
 
    使用 Google Cloud 控制台[建立資料政策](https://docs.cloud.google.com/bigquery/docs/column-data-masking?hl=zh-tw#create_data_policies)時，您可以在一個步驟中建立資料遮蓋規則並指定主體。使用 BigQuery Data Policy API 建立資料政策時，您可以在一個步驟中建立資料政策和資料遮蓋規則，並在第二個步驟中指定資料政策的主體。
 3. 將政策標記指派給 BigQuery 資料表中的資料欄，即可套用資料政策。
-4. 將應有遮蓋資料存取權的使用者指派給 BigQuery 遮蓋讀取者角色。最佳做法是在資料政策層級指派 BigQuery 遮蓋資料讀取者角色。在專案層級或更高層級指派角色，會授予使用者專案下所有資料政策的使用者授權，這可能會導致權限過多而引發問題。
+4. 將應有遮蓋資料存取權的使用者指派給 BigQuery 遮蓋讀取者角色。最佳做法是在資料政策層級指派 BigQuery 遮蓋讀取者角色。在專案層級或更高層級指派角色，會授予使用者專案下所有資料政策的使用者授權，這可能會導致權限過多而引發問題。
 
    與資料政策相關聯的政策標記，也可用於資料欄層級存取控管。在這種情況下，政策標記也會與一或多個主體建立關聯，這些主體會獲得 Data Catalog 精細讀取者角色。這樣一來，這些主體就能存取原始、未遮蓋的資料欄資料。
 
@@ -82,7 +80,7 @@ BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bi
 * **自訂遮蓋常式**。對資料欄套用[使用者定義函式 (UDF)](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw#custom-mask) 後，傳回資料欄的值。必須具備[常式權限](https://docs.cloud.google.com/bigquery/docs/routines?hl=zh-tw#permissions)，才能管理遮蓋規則。這項規則支援所有 [BigQuery 資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw)，但 `STRUCT` 資料類型除外。不過，對 `STRING` 和 `BYTES` 以外資料類型的支援有限。輸出內容取決於定義的函式。
 
   如要進一步瞭解如何為自訂遮蓋常式建立 UDF，請參閱「[建立自訂遮蓋常式](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw#custom-mask)」。
-* **日期年份遮罩**。將資料欄的值截斷至年份，並將值的所有非年份部分設為年初，然後傳回該值。這項規則只能用於採用 `DATE`、`DATETIME` 和 `TIMESTAMP` 資料類型的資料欄。例如：
+* **日期年份遮罩**。將值截斷至年份，並將值的所有非年份部分設為年初，然後傳回資料欄的值。這項規則只能用於採用 `DATE`、`DATETIME` 和 `TIMESTAMP` 資料類型的資料欄。例如：
 
   | 類型 | 原始 | 遮罩 |
   | --- | --- | --- |
@@ -112,7 +110,7 @@ BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bi
   | `ARRAY` | [] |
   | `STRUCT` | NOT\_APPLICABLE  政策標記無法套用至使用 `STRUCT` 資料類型的資料欄，但可與這類資料欄的葉欄位建立關聯。 |
   | `JSON` | null |
-* **電子郵件遮罩**。將有效電子郵件地址的使用者名稱替換為 `XXXXX`，然後傳回資料欄的值。如果資料欄的值不是有效的電子郵件地址，則會傳回經過 [SHA-256](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/hash_functions?hl=zh-tw#sha256) 雜湊函式處理後的資料欄值。這項規則只能用於採用 `STRING` 資料類型的資料欄。例如：
+* **電子郵件遮罩**。將有效電子郵件地址的使用者名稱替換為 `XXXXX` 後，傳回資料欄的值。如果資料欄的值不是有效的電子郵件地址，則會傳回經過 [SHA-256](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/hash_functions?hl=zh-tw#sha256) 雜湊函式處理後的資料欄值。這項規則只能用於採用 `STRING` 資料類型的資料欄。例如：
 
   | 原始 | 遮罩 |
   | --- | --- |
@@ -132,7 +130,7 @@ BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bi
   + **加入控制項：**
     - 只有在*同一個查詢中*，才能對以 `RANDOM_HASH` 遮蓋的資料欄執行 join 作業。
     - 由於每個查詢都有隨機鹽，因此無法跨不同查詢進行彙整。
-    - 只有在套用至資料欄的資料政策屬於*相同 Google Cloud 專案*時，才支援 join。方法是在雜湊輸入中加入資料政策的專案 ID。
+    - 只有在套用至資料欄的資料政策屬於*相同 Google Cloud 專案*時，才支援 join。系統會在雜湊輸入內容中加入資料政策的專案 ID，強制執行這項規定。
   + **限制：**
     - 隨機雜湊僅支援在資料欄上設定的資料政策，不支援政策標記。
 * **最後四個字元**。傳回資料欄值的最後 4 個字元，並將字串的其餘部分替換為 `XXXXX`。如果資料欄的值長度等於或小於 4 個字元，則會傳回經過 [SHA-256](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/hash_functions?hl=zh-tw#sha256) 雜湊函式處理後的資料欄值。這項規則只能用於採用 `STRING` 資料類型的資料欄。
@@ -140,7 +138,7 @@ BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bi
 
 ### 資料遮蓋規則比較
 
-下表比較 BigQuery 中可用的不同資料遮蓋選項，考量其在 join 中的使用能力和相對安全性強度：
+下表比較 BigQuery 中可用的不同資料遮蓋選項，並考量這些選項在彙整中的使用能力，以及相對安全性強度：
 
 * **可彙整性：**指遮蓋的資料是否可用於 SQL `JOIN` 作業。您可以使用遮蓋方法，為特定輸入內容產生一致的輸出內容 (在彙整範圍內具有確定性)，並保留足夠的獨特性。
 * **安全性強度：**表示防止原始資料去匿名化或反向工程的保護等級。這是相對比較。
@@ -148,15 +146,15 @@ BigQuery 支援資料欄層級的[資料遮蓋](https://docs.cloud.google.com/bi
 | 遮蓋選項 | 類型 | 可加入性 | 安全強度 |
 | --- | --- | --- | --- |
 | 失效 | 預先定義 | 否 | **最高：**將資料替換為 `NULL`。不會洩漏原始值的相關資訊。 |
-| 預設遮蓋值 | 預先定義 | 否 | **最高：**根據資料類型，以預設值取代資料。不會洩漏原始值的相關資訊。 |
-| 電子郵件遮罩 | 預先定義 | 否 | **中度：**遮蓋使用者名稱 (例如 `user@example.com` 變成 `XXXXX@example.com`)，但網域名稱仍會顯示。未遮罩的網域可能會透露組織隸屬關係，因此可能屬於機密資訊。這項資訊可能會與其他資料建立關聯，用於去匿名化。如果網域內潛在個體的數量較少，這項遮罩技術的效果就會降低，更容易推斷出原始使用者。如果值不是有效的電子郵件地址，系統會使用 SHA-256 進行雜湊處理 (**中等**安全性強度)。 |
-| 前四個字元 | 預先定義 | 否 | **低到中：**傳回前 4 個字元，其餘字元則以 `XXXXX` 取代。如果字串長度不超過 4 個字元，則會使用 SHA-256 進行雜湊處理。如果對這些短字串使用 SHA-256，安全性會**非常低**，因為輸入空間有限 (1 到 4 個字元)，很容易就能計算出所有可能輸入內容的彩虹表，進而進行反向查詢。 |
-| 最後四個字元 | 預先定義 | 否 | **低到中：**傳回最後 4 個字元，並在前面加上 `XXXXX` 來取代其餘字元。如果字串長度不超過 4 個字元，則會使用 SHA-256 進行雜湊處理。與「前四個字元」類似，在短字串上使用 SHA-256 時，由於容易反向查詢，安全性會**非常低**。 |
+| 預設遮蓋值 | 預先定義 | 否 | **最高：**根據資料類型，以預設值取代資料。不會洩漏原始值的資訊。 |
+| 電子郵件遮罩 | 預先定義 | 否 | **中度：**遮蓋使用者名稱 (例如 `user@example.com` 變成 `XXXXX@example.com`)，但網域名稱仍會顯示。未遮罩的網域可能會洩漏組織隸屬關係，因此可能屬於機密資訊。這項資訊可能會與其他資料建立關聯，用於去匿名化。如果網域內潛在個體的數量較少，這項遮罩技術的效果就會降低，更容易推斷出原始使用者。如果值不是有效的電子郵件地址，系統會使用 SHA-256 進行雜湊處理 (**中等**安全性強度)。 |
+| 前四個字元 | 預先定義 | 否 | **低到中：**傳回前 4 個字元，其餘字元則以 `XXXXX` 取代。如果字串長度不超過 4 個字元，則會使用 SHA-256 進行雜湊處理。如果對這些短字串使用 SHA-256，安全性會**非常低**，因為輸入空間有限 (1 到 4 個字元)，所以很容易計算出所有可能輸入內容的彩虹表，進而進行反向查詢。 |
+| 最後四個字元 | 預先定義 | 否 | **低到中：**傳回最後 4 個字元，並在前面加上 `XXXXX` 取代其餘字元。如果字串長度不超過 4 個字元，則會使用 SHA-256 進行雜湊處理。與「前四個字元」類似，如果對短字串使用 SHA-256，由於容易進行反向查詢，安全性會是「非常低」。 |
 | 日期年份遮罩 | 預先定義 | 否 | **中度：**只顯示年份，截斷其餘日期 (例如 `2030-07-17` 變成 `2030-01-01`)。會洩漏部分資訊，且容易受到統計分析。 |
-| 隨機雜湊 | 預先定義 | 是 (在同一查詢中) | **高：**在雜湊運算中，服務會*針對每次查詢執行*，使用不重複的隨機密鑰。這可有效防範預先計算資料表攻擊 (例如彩虹表)。*只有在同一個查詢執行作業中*，相同輸入值的輸出內容才會一致。由於每次查詢的鹽值都會變更，因此無法跨不同查詢執行彙整作業。 |
+| 隨機雜湊 | 預先定義 | 是 (在同一查詢中) | **高：**在雜湊計算中，服務會*針對每次查詢執行*，使用不重複的隨機密鑰。這可有效防範預先計算資料表攻擊 (例如彩虹表)。*只有在同一個查詢執行作業中*，相同輸入值的輸出內容才會一致。由於每個查詢的鹽值都會變更，因此無法跨不同查詢執行彙整。 |
 | 雜湊 (SHA-256) | 預先定義 | 是 | **中等：**雖然 SHA-256 在密碼學上提供強大的*抗碰撞性*，但在這種遮蓋情境下，容易受到各種攻擊。由於是確定性雜湊，因此容易受到彩虹表攻擊、已知明文攻擊和統計分析。您可以在這裡彙整不同查詢執行作業。 |
 | 自訂遮蓋常式 – SHA-256 | 自訂 | 是 | **中等：**安全性屬性與預先定義的 SHA-256 相同。提供強大的*抗碰撞*能力，但由於其確定性，容易受到彩虹表、已知明文和統計分析攻擊。 |
-| 自訂遮蓋常式：加鹽 SHA-256 | 自訂 | 是 | **高 (取決於適當的鹽保護)：**在自訂 UDF 定義中，使用*一致的秘密*鹽硬式編碼，安全性高於標準 SHA-256。安全性取決於鹽的保密性。必須限制 UDF 定義的存取權。BigQuery 會從執行詳細資料中遮蓋常數，有助於防止鹽值外洩。與 `RANDOM_HASH` 不同的是，使用這個「特定」UDF 的查詢中，鹽會保持一致，支援跨查詢彙整。 |
+| 自訂遮蓋常式 – 加鹽 SHA-256 | 自訂 | 是 | **高 (取決於適當的鹽保護)：**在自訂 UDF 定義中，使用*一致的秘密*鹽硬式編碼，安全性比標準 SHA-256 更高。安全性取決於鹽的保密性。必須限制 UDF 定義的存取權。BigQuery 會從執行詳細資料中遮蓋常數，有助於防止鹽值外洩。與 `RANDOM_HASH` 不同的是，使用這個「特定」UDF 的查詢中，鹽會保持一致，支援跨查詢彙整。 |
 | 自訂遮蓋處理常式 - AEAD 加密 | 自訂 | 是 | **高 (取決於金鑰管理是否得當)：**可提供強大的安全性和可彙整性。  **重要注意事項：**如要搭配使用 AEAD 加密和 KMS 包裝金鑰組，查詢使用者通常需要具備 KMS 金鑰的 `cloudkms.cryptoKeyVersions.useToDecryptViaDelegation` 權限。這項權限可讓使用者將包裝金鑰組用於加密*和*解密。因此，*包裝的金鑰集*必須受到保護。如果使用者有權存取*包裝金鑰*，就能解密 (取消遮蓋) 機密資料欄資料。 |
 
 ### 雜湊衝突和彙整完整性
@@ -179,7 +177,7 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 8. 預設遮蓋值
 9. 失效
 
-舉例來說，使用者 A 同時是員工和會計群組的成員。使用者 A 執行查詢，其中包含已套用 `confidential` 政策標記的 `sales_total` 欄位。`confidential` 政策標記有兩項相關聯的資料政策：一項以員工角色為主體，並套用無效資料遮蓋規則；另一項以會計角色為主體，並套用雜湊 (SHA-256) 資料遮蓋規則。在這種情況下，雜湊 (SHA-256) 資料遮蓋規則的優先順序高於無效資料遮蓋規則，因此雜湊 (SHA-256) 規則會套用至使用者 A 查詢中的 `sales_total` 欄位值。
+舉例來說，使用者 A 同時是員工和會計群組的成員。使用者 A 執行查詢，其中包含已套用 `confidential` 政策標記的 `sales_total` 欄位。`confidential` 政策標記有兩項相關聯的資料政策：一項以員工角色為主體，並套用無效資料遮蓋規則；另一項以會計角色為主體，並套用雜湊 (SHA-256) 資料遮蓋規則。在這種情況下，雜湊 (SHA-256) 資料遮罩規則的優先順序高於無效資料遮罩規則，因此雜湊 (SHA-256) 規則會套用至使用者 A 查詢中的 `sales_total` 欄位值。
 
 圖 3 說明瞭這種情況：
 
@@ -193,7 +191,7 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 
 | 角色/ID | 權限 | 說明 |
 | --- | --- | --- |
-| Data Catalog 政策標記管理員 (`datacatalog.categoryAdmin`) | `datacatalog.categories.getIamPolicy`  `datacatalog.categories.setIamPolicy`  `datacatalog.taxonomies.create`  `datacatalog.taxonomies.delete`  `datacatalog.taxonomies.get`  `datacatalog.taxonomies.getIamPolicy`  `datacatalog.taxonomies.list`  `datacatalog.taxonomies.setIamPolicy`  `datacatalog.taxonomies.update`  `resourcemanager.projects.get`  `resourcemanager.projects.list` | 在專案層級套用。  這個角色可授予下列權限：   * 建立、讀取、更新及刪除分類和政策標記。 * 取得及設定政策標記的 IAM 政策。 |
+| Data Catalog 政策標記管理員 (`datacatalog.categoryAdmin`) | `datacatalog.categories.getIamPolicy`  `datacatalog.categories.setIamPolicy`  `datacatalog.taxonomies.create`  `datacatalog.taxonomies.delete`  `datacatalog.taxonomies.get`  `datacatalog.taxonomies.getIamPolicy`  `datacatalog.taxonomies.list`  `datacatalog.taxonomies.setIamPolicy`  `datacatalog.taxonomies.update`  `resourcemanager.projects.get`  `resourcemanager.projects.list` | 在專案層級套用。  這個角色可執行下列操作：   * 建立、讀取、更新及刪除分類和政策標記。 * 取得及設定政策標記的 IAM 政策。 |
 
 ### 建立及管理資料政策的角色
 
@@ -201,7 +199,7 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 
 | 角色/ID | 權限 | 說明 |
 | --- | --- | --- |
-| BigQuery 資料政策管理員 (`bigquerydatapolicy.admin`)    BigQuery 管理員 (`bigquery.admin`)    BigQuery 資料擁有者 (`bigquery.dataOwner`) | `bigquery.dataPolicies.create`  `bigquery.dataPolicies.delete`  `bigquery.dataPolicies.get`  `bigquery.dataPolicies.getIamPolicy`  `bigquery.dataPolicies.list`  `bigquery.dataPolicies.setIamPolicy`  `bigquery.dataPolicies.update` | `bigquery.dataPolicies.create` 和 `bigquery.dataPolicies.list` 權限適用於專案層級。其他權限則適用於資料政策層級。  這個角色可執行下列操作：   * 建立、讀取、更新及刪除資料政策。 * 取得及設定資料政策的身分與存取權管理政策。 |
+| BigQuery 資料政策管理員 (`bigquerydatapolicy.admin`)    BigQuery 管理員 (`bigquery.admin`)    BigQuery 資料擁有者 (`bigquery.dataOwner`) | `bigquery.dataPolicies.create`  `bigquery.dataPolicies.delete`  `bigquery.dataPolicies.get`  `bigquery.dataPolicies.getIamPolicy`  `bigquery.dataPolicies.list`  `bigquery.dataPolicies.setIamPolicy`  `bigquery.dataPolicies.update` | `bigquery.dataPolicies.create` 和 `bigquery.dataPolicies.list` 權限適用於專案層級。其他權限則在資料政策層級套用。  這個角色可執行下列操作：   * 建立、讀取、更新及刪除資料政策。 * 取得及設定資料政策的 IAM 政策。 |
 
 您也需要 `datacatalog.taxonomies.get` 權限，可從多個 [Data Catalog 預先定義角色](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog?hl=zh-tw)取得。
 
@@ -217,23 +215,23 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 | --- | --- | --- |
 | 經過遮蓋的讀取者 (`bigquerydatapolicy.maskedReader`) | `bigquery.dataPolicies.maskedGet` | 這個角色只能授予 Resource Manager 資源 (專案、資料夾和組織)。  這個角色可授予權限，查看與資料政策相關聯的資料欄遮蓋資料。  此外，使用者必須具備適當權限，才能查詢資料表。詳情請參閱「[必要權限](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#required_permissions)」。 |
 
-### 「遮蓋資料讀取者」和「精細讀取者」角色的互動方式
+### 遮蓋資料讀取者和精細讀取者角色的互動方式
 
 資料遮罩是以資料欄層級存取控管為基礎。對於特定資料欄，有些使用者可能具備 BigQuery 遮蓋讀取者角色，可讀取遮蓋資料；有些使用者可能具備 Data Catalog 精細讀取者角色，可讀取未遮蓋資料；有些使用者可能同時具備這兩種角色，有些使用者則不具備任何角色。這些角色的互動方式如下：
 
-* 同時具備「精細讀取者」和「遮蓋讀取者」角色的使用者：使用者看到的內容取決於各角色在政策標記階層中的授予位置。詳情請參閱「[政策標記階層中的授權沿用](#auth-inheritance)」。
+* 同時具備「精細讀取者」和「遮蓋讀取者」角色的使用者：使用者看到的內容取決於各角色在政策標記階層中的授予位置。詳情請參閱「[政策標記階層中的授權繼承](#auth-inheritance)」。
 * 具備「精細讀取者」角色的使用者：可查看未遮蓋 (未模糊處理) 的資料欄資料。
-* 具備「遮蓋資料讀取者」角色的使用者：可查看遮蓋 (模糊處理) 的資料欄資料。
+* 具備「遮蓋讀取者」角色的使用者：可查看遮蓋 (模糊處理) 的資料欄資料。
 * 不具備上述任一角色的使用者：權限遭拒。
 
 如果資料表的資料欄受到保護，或受到保護且遮蓋，使用者必須是適當群組的成員，才能對該資料表執行 `SELECT * FROM` 陳述式，這樣他們才能獲得所有這些資料欄的遮蓋讀取者或精細讀取者角色。
 
-如果使用者未獲派這些角色，則必須在 `SELECT` 陳述式中指定他們有權存取的資料欄，或使用 `SELECT * EXCEPT
+如果使用者未獲派這些角色，則必須在 `SELECT` 陳述式中，僅指定有權存取的資料欄，或使用 `SELECT * EXCEPT
 (restricted_columns) FROM` 排除受保護或遮蓋的資料欄。
 
 ### 政策標記階層中的授權繼承
 
-系統會從與資料欄相關聯的政策標記開始評估角色，然後在分類的每個遞增層級檢查，直到確定使用者具備適當權限，或達到政策標記階層的頂端。
+系統會先評估與資料欄相關聯的政策標記，然後檢查分類中的每個遞增層級，直到確定使用者具備適當權限，或達到政策標記階層的頂端為止。
 
 舉例來說，請參考圖 4 所示的政策標記和資料政策設定：
 
@@ -249,9 +247,9 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 
 **圖 5.** 政策標記和資料政策設定。
 
-您的情況與圖 4 相同，但使用者在政策標記階層的較高層級獲得「精細讀取者」角色，在政策標記階層的較低層級獲得「經過遮蓋的讀取者」角色。因此，查詢會傳回這位使用者的遮蓋資料欄資料。即使使用者在標記階層中獲得更上層的精細讀取者角色，也會發生這種情況，因為服務在政策標記階層中向上移動時，會使用遇到的第一個指派角色來檢查使用者存取權。
+您的情況與圖 4 相同，但使用者在政策標記階層的較高層級獲得「精細讀取者」角色，在政策標記階層的較低層級獲得「經過遮蓋的讀取者」角色。因此，查詢會傳回這位使用者的遮蓋資料欄資料。即使使用者在標記階層中獲得更高級別的精細讀取者角色，也會發生這種情況，因為服務在提升政策標記階層以檢查使用者存取權時，會使用遇到的第一個指派角色。
 
-如要建立單一資料政策，並套用至政策標記階層的多個層級，可以將資料政策設定在代表最高階層層級的政策標記上。舉例來說，假設分類結構如下：
+如要建立單一資料政策，並套用至政策標記階層的多個層級，可以將資料政策設定在代表應套用最高階層層級的政策標記上。舉例來說，假設分類結構如下：
 
 * 政策標記 1
   + 政策標記 1a
@@ -264,7 +262,7 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 
 ## 資料遮蓋功能與不相容的功能
 
-當您使用[與資料遮蓋不相容的 BigQuery 功能](#compatibility)時，服務會將遮蓋的資料欄視為受保護的資料欄，且僅授予具備 Data Catalog 精細讀取者角色的使用者存取權。
+如果您使用[與資料遮蓋功能不相容的 BigQuery 功能](#compatibility)，服務會將遮蓋的資料欄視為受保護的資料欄，且只會向具備 Data Catalog 精細讀取者角色的使用者授予存取權。
 
 舉例來說，請參考圖 6 所示的政策標記和資料政策設定：
 
@@ -320,16 +318,16 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
   | 空值 | "" | GhwTwq6Ynm= | 2009 年 12 月 29 日 | 空值 |
   | 空值 | "" | B6y7dsgaT9= | 2021 年 7 月 14 日 | 空值 |
   | 空值 | "" | Uh02hnR1sg= | 1997 年 5 月 5 日 | 空值 |
-* **所有其他使用者**：不屬於上述任何群組的使用者，會收到存取遭拒錯誤，因為他們未獲派 Data Catalog 精細讀取者或 BigQuery 遮蓋讀取者角色。如要查詢 `Accounts` 資料表，他們必須在 `SELECT * EXCEPT
+* **所有其他使用者**：任何不屬於上述群組的使用者，都會收到存取遭拒錯誤，因為他們未獲派 Data Catalog 精細讀取者或 BigQuery 遮蓋讀取者角色。如要查詢 `Accounts` 資料表，他們必須在 `SELECT * EXCEPT
   (restricted_columns) FROM Accounts` 中僅指定有權存取的資料欄，以排除受保護或遮蓋的資料欄。
 
 ## 費用注意事項
 
-資料遮蓋可能會間接影響處理的位元組數，進而影響查詢費用。如果使用者查詢的資料欄已透過「Nullify」或「Default Masking Value」規則遮蓋，系統就不會掃描該資料欄，因此處理的位元組數會減少。
+資料遮蓋可能會間接影響處理的位元組數，進而影響查詢費用。如果使用者查詢的資料欄已透過「Nullify」或「Default Masking Value」規則遮蓋，系統就不會掃描該資料欄，因此處理的位元組數量會減少。
 
 ## 規定與限制
 
-以下各節說明資料遮蓋適用的限制和限制類別。
+以下各節說明資料遮蓋功能受到的限制和限制類別。
 
 ### 資料政策管理
 
@@ -340,10 +338,10 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 ### 政策標記
 
 * 含有政策標記分類的專案必須屬於某個組織。
-* 政策標記分類的範圍限定為機構。如果將專案遷移至其他組織，專案將無法存取原始 Data Catalog 分類。過時的政策標記可能仍會顯示在結構定義編輯器的資料表資料欄中，但會從 Google Cloud 控制台的政策標記 UI 中移除，且無法套用至新資料表。如要將專案遷移至新組織，請務必執行下列操作：
+* 政策標記分類的範圍限於機構。如果將專案遷移至其他組織，專案將無法存取原始 Data Catalog 分類。過時的政策標記可能仍會顯示在結構定義編輯器的資料表資料欄中，但會從 Google Cloud 控制台的政策標記 UI 中移除，且無法套用至新資料表。如要將專案遷移至新組織，請務必執行下列操作：
   + 在目標組織的專案中，手動重新建立政策標記分類、政策標記和相關聯的資料政策。
   + 在目的地組織中，明確授予資料夾層級的 BigQuery 管理員 (`roles/bigquery.admin`) 和 Data Catalog 管理員 (`roles/datacatalog.admin` 或 `roles/datacatalog.categoryAdmin`) 角色。
-  + 更新已遷移專案中的資料表資料欄，參照目的地組織中新建立的政策標記。
+  + 更新遷移專案中的資料表資料欄，參照目的地組織中新建立的政策標記。
 * 政策標記階層從根節點到最低層級子標記，最多只能有五個層級，如以下螢幕截圖所示：
 
 ### 設定存取控管機制
@@ -368,7 +366,7 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 
 * 自訂資料遮蓋功能支援所有 [BigQuery 資料類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw)，但 `STRUCT` 除外，因為資料遮蓋功能只能套用至 `STRUCT` 資料類型的葉欄位。
 * 刪除自訂遮蓋常式不會刪除使用該常式的所有資料政策。不過，使用已刪除遮蓋常式的資料政策，會留下空白的遮蓋規則。如果使用者在其他資料政策中具備「遮蓋資料讀取者」角色，且該政策具有相同標記，則可查看遮蓋資料。其他人會看到以下訊息：
-  `Permission denied.` 懸置參照指向空白遮罩規則，可能會在七天後由自動化程序清除。
+  `Permission denied.` 系統可能會在七天後，透過自動化程序清除指向空白遮罩規則的懸空參照。
 * 每個政策標記只能有一個自訂遮蓋處理常式。
 
 ## 與其他 BigQuery 功能的相容性
@@ -407,7 +405,7 @@ SHA-256 和隨機雜湊等雜湊技術，在理論上存在[雜湊衝突](https:
 
 ### 資料列層級安全性
 
-僅適用於具有非子查詢資料列存取政策的查詢。資料遮罩會套用至資料列層級安全性。舉例來說，如果資料列存取權政策套用至 `location = "US"`，且 `location` 經過遮蓋，使用者就能看到 `location = "US"` 的資料列，但結果中的位置欄位會經過遮蓋。
+僅適用於具有非子查詢資料列存取政策的查詢。資料遮罩會套用至資料列層級安全性。舉例來說，如果 `location = "US"` 套用了資料列存取權政策，且 `location` 經過遮蓋，使用者就能看到 `location = "US"` 的資料列，但結果中的位置欄位會經過遮蓋。
 
 如果查詢涉及子查詢資料列存取政策，則必須具備資料列存取政策所參照資料欄的精細讀取者存取權。
 
@@ -427,7 +425,7 @@ SELECT * FROM myDataset.Customers WHERE SEARCH(Email, "sg172y34shw94fujaweu");
 SELECT * FROM myDataset.Customers WHERE SEARCH(Email, "jane.doe@example.com");
 ```
 
-如果您具備資料欄的遮蓋讀取者存取權，且該資料欄使用的資料遮蓋規則為「無效」或「預設遮蓋值」，則搜尋功能可能不太實用。這是因為您用來做為搜尋條件的遮罩結果 (例如 `NULL` 或 `""`) 不夠獨特，無法發揮作用。
+如果您具備資料欄的「遮蓋讀取者」存取權，且該資料欄使用的資料遮蓋規則為「設為空值」或「預設遮蓋值」，則搜尋功能可能不太實用。這是因為您用來做為搜尋條件的遮罩結果 (例如 `NULL` 或 `""`) 不夠獨特，無法發揮作用。
 
 搜尋已套用資料遮蓋的索引資料欄時，只有在您具備該資料欄的 Fine-Grained Reader 存取權時，系統才會使用搜尋索引。
 
@@ -447,7 +445,7 @@ SELECT * FROM myDataset.Customers WHERE SEARCH(Email, "jane.doe@example.com");
 
 部分相容。BigQuery 會[快取查詢結果](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw)約 24 小時，但如果在此之前資料表資料或結構定義有所變更，快取就會失效。在下列情況下，即使使用者未獲派資料欄的 Data Catalog 精細讀取者角色，仍可能在執行查詢時看到資料欄資料：
 
-1. 使用者已獲得資料欄的 Data Catalog 精細讀取者角色。
+1. 使用者已獲得資料欄的 Data Catalog 細微讀取者角色。
 2. 使用者執行包含受限制資料欄的查詢，系統會快取資料。
 3. 在步驟 2 的 24 小時內，使用者會獲得 BigQuery 遮蓋讀取者角色，並撤銷 Data Catalog 精細讀取者角色。
 4. 在步驟 2 的 24 小時內，使用者執行相同的查詢，系統會傳回快取資料。
@@ -468,11 +466,11 @@ SELECT * FROM myDataset.Customers WHERE SEARCH(Email, "jane.doe@example.com");
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-14 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]

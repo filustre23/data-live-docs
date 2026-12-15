@@ -7,6 +7,16 @@ hide:
 
 ## Latest Changes
 
+### Translations
+
+* 🌐 Update translations for ru (remove-removable). PR [#16940](https://github.com/fastapi/fastapi/pull/16940) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+
+## 0.168.1 (2026-12-14)
+
+### Docs
+
+* 📝 Add an upgrade guide to the FastAPI skill. PR [#16915](https://github.com/fastapi/fastapi/pull/16915) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.168.0 (2026-12-11)
 
 ### Features

@@ -178,7 +178,7 @@ POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATI
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 如要查看資料集詳細資料，請按一下資料集名稱。
-3. 依序點選「person\_add 共用」>「發布為產品資訊」。
+3. 依序點選「person\_add 共用」>「發布為清單」。
 
    「建立產品資訊」對話方塊隨即開啟。
 4. 選取要發布產品項目的資料交換。資料交換必須與資料集位於相同區域。如要進一步瞭解如何建立資料交換，請參閱「[建立交換作業並設定權限](https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-exchanges?hl=zh-tw)」。
@@ -201,7 +201,7 @@ POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATI
     * **資料相依性**：指定用於發布資料的區域。這項位置設定可讓訂閱者從相同區域讀取資料，盡可能降低或避免 Pub/Sub 網路輸出費用。如要進一步瞭解輸出費用，請參閱「[資料移轉費用](https://cloud.google.com/pubsub/pricing?hl=zh-tw#egress_costs)」。
     * **圖示**：上傳商店資訊的圖示。支援 PNG 和 JPEG 檔案格式。圖示必須小於 512 KiB，最大尺寸為 512 x 512 像素。
     * **說明**：輸入產品資訊的簡短說明。訂閱者可以依說明文字[搜尋清單](https://docs.cloud.google.com/bigquery/docs/analytics-hub-view-subscribe-listings?hl=zh-tw#discover-listings)。
-    * **公開曝光度**：開啟這項設定，即可在 BigQuery 共用目錄中公開顯示清單。如果啟用這個選項，請將 Analytics Hub 檢視者角色 (`roles/analyticshub.viewer`) 授予 `allUsers` 或 `allAuthenticatedUsers`。詳情請參閱「[授予清單角色](https://docs.cloud.google.com/bigquery/docs/analytics-hub-grant-roles?hl=zh-tw#grant-role-listing)」。如果交換項目已[公開](https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-exchanges?hl=zh-tw#make-data-exchange-public)，清單會沿用這些權限，您不需要採取進一步行動。
+    * **公開曝光度**：開啟這項設定，即可在 BigQuery 共用目錄中公開顯示清單。如果啟用這個選項，請將 Analytics Hub 檢視者角色 (`roles/analyticshub.viewer`) 授予 `allUsers` 或 `allAuthenticatedUsers`。詳情請參閱「[授予清單角色](https://docs.cloud.google.com/bigquery/docs/analytics-hub-grant-roles?hl=zh-tw#grant-role-listing)」。如果交換作業已[公開](https://docs.cloud.google.com/bigquery/docs/analytics-hub-manage-exchanges?hl=zh-tw#make-data-exchange-public)，產品資訊會沿用這些權限，您不需採取進一步行動。
 
       由於權限繼承，公開可搜尋的交換庫不能有私人清單項目，但私人交換庫可以有公開清單項目。如要建立公開產品資訊，含有該產品資訊的專案必須有相關聯的組織和帳單帳戶。如果您建立[與 Cloud Marketplace 整合的商業產品資訊](https://docs.cloud.google.com/bigquery/docs/analytics-hub-cloud-marketplace?hl=zh-tw)，建議開啟公開搜尋功能。
     * **訂閱者電子郵件記錄**：開啟這項功能，即可記錄訂閱者在該清單連結資料集上執行工作和查詢的[主體 ID](https://docs.cloud.google.com/iam/docs/principal-identifiers?hl=zh-tw)，適用於日後所有訂閱項目。啟用這個選項後，只有新建立的訂閱項目會記錄主體 ID。記錄的資料會顯示在 [`INFORMATION_SCHEMA.SHARED_DATASET_USAGE` 檢視畫面](https://docs.cloud.google.com/bigquery/docs/information-schema-shared-dataset-usage?hl=zh-tw)的 `job_principal_subject` 欄中。
@@ -236,7 +236,7 @@ POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATI
 
 使用 BigQuery 資料集建立產品時，您可以共用 [SQL 預存程序](https://docs.cloud.google.com/bigquery/docs/procedures?hl=zh-tw)。由於預存程序可以建立、刪除及操控資料表，並叫用其他預存程序，因此共用預存程序需要額外授權。
 
-共用 SQL 預存程序會嚴格按照附加至授權程序的 IAM 角色權限執行，而非呼叫者的憑證。即使呼叫端對資料集或資料表擁有更廣泛的 IAM 權限，程序也無法使用這些權限。
+對於支援的操作，共用 SQL 預存程序會使用附加至授權程序的 IAM 角色權限執行，而非呼叫者的憑證。即使呼叫者對資料集或資料表具備更廣泛的 IAM 權限，程序仍須取得專屬授權，才能存取這些資源。
 
 ### 訂閱者授權
 
@@ -262,7 +262,7 @@ POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATI
 訂閱及授權共用 SQL 預存程序前，請注意下列安全性事項：
 
 * **信任發布者**：僅訂閱及授權您信任的發布者提供的共用預存程序。共用預存程序可以讀取及寫入您授權的資料集，因此 BigQuery 共用功能本身無法防止資料竊取。
-* **遵循最小權限原則**：僅在程序所需的資料集上，附加最精確的預先定義常式角色，例如 [BigQuery 常式資料檢視者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.routineDataViewer) (`roles/bigquery.routineDataViewer`) 唯讀存取權。
+* **遵循最小權限原則**：一律指定最精細的預先定義常式角色，例如 [BigQuery 常式資料檢視者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.routineDataViewer) (`roles/bigquery.routineDataViewer`) 唯讀存取權，且僅限程序所需的資料集。授權預存程序時，請勿省略角色，否則會授予資料集廣泛的預設權限，包括資料表讀取、寫入、建立和刪除存取權。
 * **使用 Cloud 稽核記錄監控活動**：查看 [Cloud 稽核記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw)，確認共用預存程序修改了哪些資源。
 * **使用 VPC Service Controls 控管資料竊取**：如需額外防範資料竊取，請將專案置於 VPC Service Controls service perimeter，並設定必要的[輸入和輸出規則](https://docs.cloud.google.com/bigquery/docs/analytics-hub-vpc-sc-rules?hl=zh-tw)。VPC Service Controls 有助於防止未經授權的資料移動，但無法完全消除所有側錄竊取行為，因此信任發布者仍是關鍵。
 
@@ -601,11 +601,11 @@ DELETE https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-14 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]

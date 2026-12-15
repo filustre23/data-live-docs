@@ -49,6 +49,7 @@ info
 * Available on the Team and Enterprise [plans](https://hex.tech/pricing/).
 * Users must be an **Admin** to connect and configure Git packages.
 * Users need **Can Edit** permission on a project to import a Git package.
+* This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 tip
 
@@ -148,6 +149,7 @@ Once you have successfully added a repository and package to Hex, Editors will b
 info
 
 * Available on the Professional, Team, and Enterprise [plans](https://hex.tech/pricing/).
+* This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 Admins can create workspace-level access to external storage services. To do so, navigate to the **Integrations** tab under the "Workspace" header and click the **Connect** button under the "External file integrations" section. From here, a storage service can be selected. Once the connection is created, users with access can [import the available files into their project](/docs/explore-data/projects/environment-configuration/files#external-files).
 

@@ -1023,5 +1023,4 @@ func createTableAndWidenQuery(projectID, datasetID, tableID string) error {
 		{Name: "age", Type: bigquery.IntegerFieldType, Required: true},
 	}
 	original := &bigquery.TableMetadata{
-		Schema: sampleSchema,
 ```

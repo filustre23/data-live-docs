@@ -19,7 +19,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 BigQuery 標籤可讓您將鍵/值中繼資料附加至資源。這類中繼資料可協助您整理工作負載、篩選資產，以及追蹤各項專案的已計費用。
 
-您可以為[資料集](#adding_dataset_labels)、[資料表和檢視表](#adding_table_and_view_labels)、[工作](#job-label)、[工作工作階段](#adding-label-to-session)和[預留項目](#reservation)新增標籤。如要進一步瞭解 BigQuery 中的標籤，請參閱「[標籤簡介](https://docs.cloud.google.com/bigquery/docs/labels-intro?hl=zh-tw)」。
+您可以為[資料集](#adding_dataset_labels)、[資料表和檢視表](#adding_table_and_view_labels)、[工作](#job-label)、[工作工作階段](#adding-label-to-session)和[預留項目](#reservation)新增標籤。使用 BigQuery Storage Write API (gRPC) 擷取資料時，無法套用 BigQuery 標籤。如要進一步瞭解 BigQuery 中的標籤，請參閱「[標籤簡介](https://docs.cloud.google.com/bigquery/docs/labels-intro?hl=zh-tw)」。
 
 ## 事前準備
 
@@ -27,9 +27,9 @@ BigQuery 標籤可讓您將鍵/值中繼資料附加至資源。這類中繼資�
 
 ## 為資料集新增標籤
 
-使用 bq 指令列工具的 `bq mk` 指令，或呼叫 [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert?hl=zh-tw) API 方法，即可在建立 BigQuery 資料集時新增標籤。使用 Google Cloud 控制台建立資料集時，無法為資料集新增標籤。不過，您可以在建立資料集後新增標籤。如要進一步瞭解如何建立資料集，請參閱「[建立資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)」。
+您可以使用 bq 指令列工具的 `bq mk` 指令，或呼叫 [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert?hl=zh-tw) API 方法，在建立 BigQuery 資料集時新增標籤。使用 Google Cloud 控制台建立資料集時，無法為資料集新增標籤。不過，您可以在建立資料集後新增標籤。如要進一步瞭解如何建立資料集，請參閱「[建立資料集](https://docs.cloud.google.com/bigquery/docs/datasets?hl=zh-tw)」。
 
-將標籤新增至資料集時，標籤不會傳播至資料集內的資源。資料表或檢視表不會沿用資料集標籤。此外，當您在資料集新增標籤時，該標籤會包含在儲存空間帳單資料中，但不會包含在工作相關帳單資料中。
+將標籤新增至資料集時，標籤不會傳播至資料集內的資源。資料表或檢視表不會沿用資料集標籤。此外，當您在資料集中新增標籤時，該標籤會包含在儲存空間帳單資料中，但不會包含在工作相關帳單資料中。
 
 如要進一步瞭解標籤格式，請參閱[標籤規定](https://docs.cloud.google.com/bigquery/docs/labels-intro?hl=zh-tw#requirements)。
 
@@ -49,9 +49,9 @@ BigQuery 標籤可讓您將鍵/值中繼資料附加至資源。這類中繼資�
 
 ### 控制台
 
-1. 在 Google Cloud 控制台選取資料集。
+1. 在 Google Cloud 控制台中選取資料集。
 2. 按一下「Details」(詳細資料) 分頁標籤，然後點選 mode\_edit「Edit details」(編輯詳細資料)。
-3. 在「Labels」(標籤) 區段中，按一下「Add labels」(新增標籤)，然後在「Key」(鍵) 和「Value」(值) 欄位中輸入鍵和值。如要套用其他標籤，請按一下「Add labels」(新增標籤)。每個鍵在每個資料集中只能使用一次，但您可以在相同專案的不同資料集裡使用同一個鍵。
+3. 在「Labels」(標籤) 專區中，按一下「Add labels」(新增標籤)，然後在「Key」(鍵) 和「Value」(值) 欄位中輸入鍵和值。如要套用其他標籤，請按一下「Add labels」(新增標籤)。每個鍵在每個資料集中只能使用一次，但您可以在相同專案的不同資料集裡使用同一個鍵。
 4. 按一下「儲存」。
 
 ### SQL
@@ -74,7 +74,7 @@ BigQuery 標籤可讓您將鍵/值中繼資料附加至資源。這類中繼資�
 
 ### bq
 
-如要為現有資料集新增標籤，請使用 `bq update` 指令並加上 `set_label` 旗標。如要新增多個標籤，請重複使用旗標。
+如要為現有資料集新增標籤，請使用 `bq update` 指令並加上 `set_label` 旗標。如要新增多個標籤，請重複使用這個旗標。
 
 如果資料集位於預設專案以外的專案，請以下列格式指定專案 ID：`PROJECT_ID:DATASET`。
 
@@ -267,7 +267,7 @@ print("Labels added to {}".format(dataset_id))
 
 #### 所需權限
 
-必須具備下列權限，才能為現有資料表或檢視表新增標籤：
+您必須具備下列權限，才能為現有資料表或檢視表新增標籤：
 
 * `bigquery.tables.update`
 * `bigquery.tables.get`
@@ -284,12 +284,12 @@ print("Labels added to {}".format(dataset_id))
 
 1. 在 Google Cloud 控制台中，選取資料表或檢視表。
 2. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
-3. 在「Labels」(標籤) 區段中，按一下「Add labels」(新增標籤)，然後在「Key」(鍵) 和「Value」(值) 欄位中輸入鍵和值。如要套用其他標籤，請按一下「Add labels」(新增標籤)。每個鍵在每個資料表或檢視表中只能使用一次，但您可以在不同資料表或檢視表中使用同一個鍵。
+3. 在「Labels」(標籤) 專區中，按一下「Add labels」(新增標籤)，然後在「Key」(鍵) 和「Value」(值) 欄位中輸入鍵和值。如要套用其他標籤，請按一下「Add labels」(新增標籤)。每個鍵在每個資料表或檢視表中只能使用一次，但您可以在不同資料表或檢視表中使用同一個鍵。
 4. 按一下「儲存」。
 
 ### SQL
 
-使用 [`ALTER TABLE SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_set_options_statement)設定現有資料表的標籤，或使用 [`ALTER VIEW SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_view_set_options_statement)設定現有檢視表的標籤。這項操作會覆寫資料表或檢視表上的任何現有標籤。以下範例會在 `mytable` 資料表上設定兩個標籤：
+使用 [`ALTER TABLE SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_set_options_statement)設定現有資料表的標籤，或使用 [`ALTER VIEW SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_view_set_options_statement)設定現有檢視表的標籤。這項操作會覆寫資料表或檢視表中的任何現有標籤。以下範例會在 `mytable` 資料表上設定兩個標籤：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -307,7 +307,7 @@ print("Labels added to {}".format(dataset_id))
 
 ### bq
 
-如要為現有資料表或檢視表新增標籤，請使用 `bq update` 指令並加上 `set_label` 旗標。如要新增多個標籤，請重複使用旗標。
+如要為現有資料表或檢視表新增標籤，請使用 `bq update` 指令並加上 `set_label` 旗標。如要新增多個標籤，請重複使用這個旗標。
 
 如果資料表或檢視表位於預設專案以外的專案，請使用下列格式指定專案 ID：`PROJECT_ID:DATASET`。
 
@@ -321,7 +321,7 @@ PROJECT_ID:DATASET.TABLE_OR_VIEW
 
 * `KEY:VALUE`：要新增的標籤鍵/值組合。鍵不得重複。鍵和值只能使用小寫字母、數字字元、底線和連字號。所有字元都必須使用 UTF-8 編碼，且可使用國際字元。
 * `PROJECT_ID`：您的專案 ID。
-* `DATASET`：包含要加上標籤的資料表或檢視表的資料集。
+* `DATASET`：資料集，其中包含您要加上標籤的資料表或檢視表。
 * `TABLE_OR_VIEW`：要加上標籤的資料表或檢視表名稱。
 
 範例：
@@ -513,7 +513,7 @@ print(f"Added {table.labels} to {table_id}.")
 
 在工作中加入標籤後，標籤就會納入您的帳單資料中。
 
-**注意：**如果採用按處理能力計費模式，您無法在 Cloud Billing 帳單報表中使用工作標籤歸因工作費用，因為這些費用是在預留項目層級歸因。
+**注意：**如果採用按處理能力計費模式，您無法在 Cloud Billing 帳單報表中使用工作標籤歸因工作費用，因為這些費用是在預留層級歸因。
 
 ### 必要的 IAM 角色
 
@@ -525,13 +525,13 @@ print(f"Added {table.labels} to {table_id}.")
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
-### 為工作加上標籤
+### 為工作新增標籤
 
 如何在工作中加入標籤：
 
 ### bq
 
-如要為查詢工作新增標籤，請使用 `bq query` 指令並加上 `--label` 旗標。如要新增多個標籤，請重複使用這個旗標。這個旗標表示查詢使用 GoogleSQL 語法。
+如要為查詢工作新增標籤，請使用 `bq query` 指令並加上 `--label` 旗標。如要新增多個標籤，請重複使用標記。這個旗標表示查詢使用 GoogleSQL 語法。
 
 ```
 bq query --label KEY:VALUE  'QUERY'
@@ -622,7 +622,7 @@ print(f"Added {job.labels} to {job_id}.")
 
 ### API
 
-如要在[使用 API 呼叫執行查詢](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#run-queries)時，為工作階段中的查詢工作新增標籤，請呼叫 [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 方法，並填入 [`connectionProperties`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/ConnectionProperty?hl=zh-tw) [工作設定](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobconfiguration)的 `query_label` 屬性。
+如要在[使用 API 呼叫執行查詢](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#run-queries)時，為工作階段中的查詢工作新增標籤，請呼叫 [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 方法，並填入[`connectionProperties`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/ConnectionProperty?hl=zh-tw)[工作設定](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#jobconfiguration)的 `query_label` 屬性。
 
 將查詢標籤與工作階段建立關聯，並在該工作階段中執行查詢後，即可收集這些查詢的稽核記錄。詳情請參閱「[BigQuery 稽核記錄參考資料](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw)」。
 
@@ -630,7 +630,7 @@ print(f"Added {job.labels} to {job_id}.")
 
 為預留項目新增標籤後，該標籤就會納入帳單資料。您可以使用標籤，篩選 Cloud Billing 資料中的 Analysis Slots Attribution SKU。
 
-Analysis Slots Attribution SKU 只會記錄運算單元用量。不會記錄 BigQuery Reservation API SKU 的費用。即使啟用[運算費用歸因](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring?hl=zh-tw#reservation_cost_attribution)，預留項目標籤也只適用於 Analysis Slots Attribution SKU，不支援做為 BigQuery Reservation API SKU 的篩選器。
+「Analysis Slots Attribution」SKU 只會記錄運算單元用量。不會記錄 BigQuery Reservation API SKU 的費用。即使啟用[運算費用歸因](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring?hl=zh-tw#reservation_cost_attribution)，預留標籤也只適用於 Analysis Slots Attribution SKU，不支援做為 BigQuery Reservation API SKU 的篩選器。
 
 如要進一步瞭解如何在帳單資料中使用標籤，請參閱「[使用**篩選器**精細調整資料](https://docs.cloud.google.com/billing/docs/how-to/reports?hl=zh-tw#filter-by-labels)」。
 
@@ -656,14 +656,14 @@ Analysis Slots Attribution SKU 只會記錄運算單元用量。不會記錄 Big
 4. 找出要更新的預訂。
 5. 展開more\_vert「Actions」(動作) 選項。
 6. 按一下 [編輯]。
-7. 如要展開「Advanced settings」(進階設定) 部分，請按一下expand\_more「expander arrow」(展開箭頭)。
+7. 按一下expand\_more「展開箭頭」，展開「Advanced settings」(進階設定) 部分。
 8. 按一下「新增標籤」。
 9. 在適當欄位中輸入鍵/值組合。如要套用其他標籤，請按一下「Add label」(新增標籤)。
 10. 按一下「儲存」。
 
 ### SQL
 
-如要為預留項目新增標籤，請使用 [`ALTER RESERVATION SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_reservation_set_options_statement)。這項操作會覆寫預留項目現有的所有標籤。以下範例會為 `myreservation` 預留項目設定標籤：
+如要為預留項目新增標籤，請使用 [`ALTER RESERVATION SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_reservation_set_options_statement)。這項操作會覆寫預留項目中的任何現有標籤。以下範例會為 `myreservation` 預留項目設定標籤：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -690,12 +690,12 @@ bq update --set_label KEY:VALUE --location LOCATION --reservation RESERVATION_NA
 更改下列內容：
 
 * `KEY:VALUE`：要新增至預留項目的標籤鍵/值組合。鍵不得重複。鍵和值只能使用小寫字母、數字字元、底線和連字號。所有字元都必須使用 UTF-8 編碼，且可使用國際字元。如要為預留項目新增多個標籤，請重複 `--set_label` 旗標，並為每個標籤指定專屬鍵。
-* `LOCATION`：預留項目的位置。`location` 旗標不能放在指令最後，否則會傳回 `FATAL Flags positioning` 錯誤。
+* `LOCATION`：預留項目的位置。`location` 旗標不能放在指令的最後，否則會傳回 `FATAL Flags positioning` 錯誤。
 * `RESERVATION_NAME`：預留項目名稱。
 
 ## 新增不含值的標籤
 
-如果標籤的鍵值為空白，有時會稱為標記。請勿與[標記資源](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)混淆。詳情請參閱「[標籤和標記](https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview?hl=zh-tw)」。您可以建立不含值的新標籤，或移除現有標籤鍵的值。
+如果標籤的鍵值為空白，有時會稱為標記。請勿與[標記資源](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)混淆。詳情請參閱「[標籤和標記](https://docs.cloud.google.com/resource-manager/docs/tags/tags-overview?hl=zh-tw)」。您可以建立不含值的新標籤，或從現有標籤鍵中移除值。
 
 如果想為資源加上標籤，但不需要鍵/值格式，則可使用不含值的標籤。舉例來說，如果資料表包含多個群組 (例如支援或開發) 使用的測試資料，您可以在資料表中新增 `test_data` 標籤來識別。
 
@@ -709,8 +709,8 @@ bq update --set_label KEY:VALUE --location LOCATION --reservation RESERVATION_NA
    * 在資料集頁面中，依序點選「Details」(詳細資料) 分頁標籤和 mode\_edit「Edit details」(編輯詳細資料)。
    * 如為資料表或檢視表，請在詳細資料窗格中，依序點選
      **「Edit」(編輯) >「Edit details」(編輯詳細資料)**。
-3. 在「標籤」部分，按一下「新增標籤」。
-4. 在「Key」欄位中輸入鍵，並將「Value」欄位留空。如要套用其他標籤，請按一下「Add labels」(新增標籤)，然後重複上述步驟。
+3. 在「Labels」(標籤) 部分，按一下「Add labels」(新增標籤)。
+4. 在「Key」(鍵) 欄位中輸入鍵，並將「Value」(值) 欄位留空。如要套用其他標籤，請按一下「Add labels」(新增標籤)，然後重複上述步驟。
 5. 按一下「儲存」。
 
 ### SQL
@@ -775,11 +775,11 @@ bq update --set_label test_data: mydataset
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

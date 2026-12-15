@@ -10,7 +10,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 透過 Gemini Enterprise Agent Platform 上的遠端模型進行預測 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-在本教學課程中，您會在 BigQuery 將 Gemini Enterprise Agent Platform 端點註冊為遠端模型。接著，您可以使用 [`ML.PREDICT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw)，透過遠端模型進行預測。
+在本教學課程中，您會將 Gemini Enterprise Agent Platform 端點註冊為 BigQuery 中的遠端模型。接著，您可以使用 [`ML.PREDICT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw)，透過遠端模型進行預測。
 
 如果模型過大，無法匯入 BigQuery，您可以使用遠端模型。如想針對線上、批次和微批次用途使用單一推論點，這項功能也相當實用。
 
@@ -26,7 +26,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您會使用下列 Google Cloud計費元件：
+在本文件中，您將使用下列 Google Cloud計費元件：
 
 * [BigQuery](https://cloud.google.com/bigquery/pricing?hl=zh-tw)
 * [BigQuery ML](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bqml)
@@ -120,7 +120,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 3. 按一下person\_add「Grant access」(授予存取權)。
 4. 在「New principals」(新增主體) 欄位中，輸入您的使用者 ID。
    這通常是指 Google 帳戶的電子郵件地址。
-5. 按一下「請選擇角色」，然後搜尋角色。
+5. 按一下「Select a role」(選取角色)，然後搜尋角色。
 6. 如要授予其他角色，請按一下add「Add another role」(新增其他角色)，然後新增其他角色。
 7. 按一下「Save」(儲存)。
 
@@ -132,7 +132,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 這個模型是 TensorFlow 模型，名為 `saved_model.pb`。這個自訂情緒分析模型是以純文字 IMDB 電影評論資料微調 BERT 模型而成。模型會使用電影評論的文字輸入內容，並傳回介於 0 和 1 之間的情緒分數。將模型匯入 Model Registry 時，您會使用預先建構的 TensorFlow 容器。
 
-**注意：**如需建立範例模型的教學課程，請參閱 TensorFlow 說明文件中的「[使用 BERT 分類文字](https://www.tensorflow.org/text/tutorials/classify_text_with_bert?hl=zh-tw)」一文。
+**注意：**如需建立範例模型的教學課程，請參閱 TensorFlow 說明文件中的「[使用 BERT 分類文字](https://www.tensorflow.org/text/tutorials/classify_text_with_bert?hl=zh-tw)」。
 
 請按照下列步驟匯入模型。
 
@@ -147,13 +147,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    3. 在「Description」(說明) 中輸入 `BQML tutorial model`。
    4. 「區域」請選取「`us-central1`」。由於 Cloud Storage bucket 位於 `US` 多區域位置，因此您必須選擇美國境內的區域。
    5. 按一下「繼續」。
-4. 在「步驟二：模型設定」部分，執行下列操作：
+4. 在「步驟 2：模型設定」部分，執行下列操作：
 
-   1. 選取「將模型構件匯入新的預建容器」。
+   1. 選取「Import model artifacts into a new prebuilt container」(將模型構件匯入新的預建容器)。
    2. 在「Prebuilt container settings」(預先建構的容器設定) 部分，執行下列操作：
 
       1. 在「Model framework」(模型架構) 部分，選擇「TensorFlow」。
-      2. 在「Model framework version」(模型架構版本) 中，選取「2.15」。
+      2. 在「Model framework version」(模型架構版本) 中，選擇「2.15」。
       3. 在「Accelerator type」(加速器類型) 部分，選擇「GPU」。
       4. 在「Model artifact location」(模型構件位置) 中輸入 `gs://cloud-samples-data/bigquery/ml/remote_model_tutorial/`。
       5. 其餘選項均保留預設值，然後點選「Import」(匯入)。
@@ -173,18 +173,18 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 5. 在步驟一「定義端點」中，執行下列操作：
 
    1. 按一下「Create new endpoint」(建立新端點)。
-   2. 在「端點名稱」部分，輸入 **`bert sentiment endpoint`**。
+   2. 在「Endpoint name」(端點名稱) 部分，輸入 **`bert sentiment endpoint`**。
    3. 其餘設定均保留預設值，然後點選「繼續」。
 6. 在第二個步驟「Model settings」(模型設定) 中，請執行下列操作：
 
-   1. 在「Compute settings」(運算設定) 區段中，在「Minimum number of compute nodes」(運算節點數量下限) 部分輸入 `1`。這是模型隨時需要可用的節點數量。
+   1. 在「Compute settings」(運算設定) 區段中，在「Minimum number of compute nodes」(運算節點數量下限) 輸入 `1`。這是模型隨時需要可用的節點數量。
 
-      **注意：**在實際工作環境中，您應設定運算節點數量上限。這個選項會啟用 Gemini Enterprise Agent Platform 的自動調度資源功能，當 BigQuery 資料表有大量資料列時，端點就能處理更多要求。
-   2. 在「Advanced scaling options」(進階資源調度選項) 區段中，「Machine type」(機器類型) 請選擇「Standard (n1-standard-2)」(標準 (n1-standard-2))。由於您在匯入模型時選擇 GPU 做為加速器類型，因此選擇機器類型後，系統會自動設定加速器類型和加速器數量。
+      **注意：**在正式環境中，您應設定運算節點數量上限。這個選項會啟用 Gemini Enterprise Agent Platform 的自動調度資源功能，當 BigQuery 資料表有大量資料列時，端點就能處理更多要求。
+   2. 在「Advanced scaling options」(進階資源調度選項) 區段中，「Machine type」(機器類型) 請選擇「Standard (n1-standard-2)」(標準 (n1-standard-2))。由於您在匯入模型時選擇 GPU 做為加速器類型，因此在選擇機器類型後，加速器類型和加速器數量會自動設定。
    3. 其餘設定均保留預設值，然後點選「部署」。
 
       模型部署至端點後，狀態會變更為 `Active`。
-   4. 複製「ID」欄中的數字端點 ID，以及「Region」(區域) 欄中的值。稍後會用到。
+   4. 複製「ID」欄中的數值端點 ID，以及「Region」(區域) 欄中的值。稍後會用到。
 
 ## 建立資料集
 
@@ -205,7 +205,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -247,10 +247,10 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 1. 前往「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 點選左側窗格中的「資料庫」「Data Explorer」：
+2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「資料」窗格中，點選「新增資料」圖示 add。
+3. 在「Explorer」窗格中，點選「add 新增資料」。
 
    「Add data」(新增資料) 對話方塊隨即開啟。
 4. 在「篩選依據」窗格的「資料來源類型」部分，選取「資料庫」。
@@ -265,7 +265,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 11. 按一下視窗底部的「前往連線」。或者，在
     「**Explorer**」窗格中，依序點選「**Connections**」(連線) 和
     「**`us.bqml_tutorial`**」。
-12. 在「連線資訊」窗格，複製服務帳戶 ID，設定連線權限時，會需要這個 ID。建立連線資源時，BigQuery 會建立專屬的系統服務帳戶，並與連線建立關聯。
+12. 在「連線資訊」窗格中，複製服務帳戶 ID，設定連線權限時，會需要這個 ID。建立連線資源時，BigQuery 會建立專屬的系統服務帳戶，並與連線建立關聯。
 
 ### bq
 
@@ -302,7 +302,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 將 Agent Platform 使用者角色授予 Cloud 資源連結的服務帳戶。您必須在建立遠端模型端點的專案中授予這個角色。
 
-**注意：**如果連線位於其他專案，系統會傳回下列錯誤：`bqcx-1234567890-xxxx@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access
+**注意：**如果連線位於其他專案，系統會傳回以下錯誤：`bqcx-1234567890-xxxx@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access
 resource`。
 
 如要授予角色，請按照下列步驟操作：
@@ -311,7 +311,7 @@ resource`。
 
    [前往「IAM & Admin」(IAM 與管理) 頁面](https://console.cloud.google.com/project/_/iam-admin?hl=zh-tw)
 2. 按一下person\_add「Grant Access」(授予存取權)。
-3. 在「New principals」(新增主體) 欄位中，輸入先前複製的 Cloud 資源連結服務帳戶 ID。
+3. 在「新增主體」欄位，輸入先前複製的 Cloud 資源連結服務帳戶 ID。
 4. 在「選取角色」欄位中，依序選擇「Vertex AI」和「Agent Platform 使用者」。
 5. 按一下「儲存」。
 
@@ -319,9 +319,9 @@ resource`。
 
 您可以使用 `CREATE MODEL` 陳述式和 `REMOTE WITH CONNECTION` 子句，建立 BigQuery ML 遠端模型。如要進一步瞭解 `CREATE MODEL` 陳述式，請參閱「[自訂模型上遠端模型的 CREATE MODEL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https?hl=zh-tw)」。
 
-您在 `US` 多區域位置建立模型。在 BigQuery 多區域 (`US`、`EU`) 資料集中，您只能建立遠端模型，連線至部署在相同多區域位置 (`US`、`EU`) 內區域的端點。
+您在 `US` 多區域位置建立模型。在 BigQuery 多區域 (`US`、`EU`) 資料集中，您只能建立遠端模型，連線至部署在相同多區域位置 (`US`、`EU`) 內某個區域的端點。
 
-建立遠端模型時，您需要[將模型部署](#deploy-model)至 Gemini Enterprise Agent Platform 時產生的端點 ID。此外，輸入和輸出欄位的名稱和類型，必須與 Gemini Enterprise Agent Platform 模型的輸入和輸出完全相同。在這個範例中，輸入內容是文字 `STRING`，輸出內容則是 `FLOAT64` 類型的 `ARRAY`。
+建立遠端模型時，您需要[將模型部署](#deploy-model)至 Gemini Enterprise Agent Platform 時產生的端點 ID。此外，輸入和輸出欄位的名稱和類型，必須與 Gemini Enterprise Agent Platform 模型的輸入和輸出內容完全相同。在這個範例中，輸入內容是文字 `STRING`，輸出內容則是 `FLOAT64` 類型的 `ARRAY`。
 
 ### 控制台
 
@@ -348,7 +348,7 @@ resource`。
 
    新模型會顯示在「Resources」(資源) 面板中。模型會標有模型圖示：。
 
-   在「Resources」(資源) 面板中選取新模型後，「Query editor」(查詢編輯器) 下方會顯示模型相關資訊。
+   在「Resources」(資源) 面板中選取新模型後，模型相關資訊會顯示在「Query editor」(查詢編輯器) 下方。
 
 ### bq
 
@@ -385,15 +385,15 @@ resource`。
 
 您可以使用 `ML.PREDICT` 函式，從遠端模型取得情緒預測。輸入內容是文字欄 (`review`)，包含 `bigquery-public-data.imdb.reviews` 資料表中的電影評論。
 
-在這個範例中，系統選取了 10,000 筆記錄並傳送預測。遠端模型預設為每項要求 128 個執行個體的批次大小。
+在這個範例中，系統選取了 10,000 筆記錄並傳送進行預測。遠端模型預設為每批次 128 個執行個體。
 
 ### 控制台
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在「Create new」(新建) 專區，點選「SQL query」(SQL 查詢)。
-3. 在查詢編輯器中，輸入使用 `ML.PREDICT` 函式的查詢，然後點選「執行」。
+2. 在「Create new」(新建) 區段，點選「SQL query」(SQL 查詢)。
+3. 在查詢編輯器中，輸入使用 `ML.PREDICT` 函式的查詢，然後點選「Run」(執行)。
 
    ```
    SELECT *
@@ -407,7 +407,7 @@ resource`。
    )
    ```
 
-   查詢結果應與下方類似：
+   查詢結果應與下方示例類似：
 
 ### bq
 
@@ -464,7 +464,7 @@ gcloud projects delete PROJECT_ID
 
 ### 刪除個別資源
 
-或者，如要移除本教學課程使用的個別資源，請按照下列步驟操作：
+或者，您也可以移除本教學課程中使用的個別資源：
 
 1. [刪除模型](https://docs.cloud.google.com/bigquery/docs/deleting-models?hl=zh-tw)。
 2. 選用：[刪除資料集](https://docs.cloud.google.com/bigquery/docs/managing-datasets?hl=zh-tw#delete-datasets)。
@@ -474,8 +474,8 @@ gcloud projects delete PROJECT_ID
 
 ## 後續步驟
 
-* 如要瞭解 BigQuery ML，請參閱「[簡介：在 BigQuery 使用 AI 與機器學習](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
-* 如要進一步瞭解如何使用`CREATE MODEL`陳述式建立遠端模型，請參閱「[透過自訂模型建立遠端模型的 CREATE MODEL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https?hl=zh-tw)」。
+* 如要瞭解 BigQuery ML，請參閱「[BigQuery ML 的 AI 和機器學習簡介](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
+* 如要進一步瞭解如何使用`CREATE MODEL`陳述式建立遠端模型，請參閱「[CREATE MODEL statement for remote models over custom models](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-https?hl=zh-tw)」(CREATE MODEL 陳述式：建立遠端模型而非自訂模型)。
 * 如要進一步瞭解如何使用 BigQuery 筆記本，請參閱「[筆記本簡介](https://docs.cloud.google.com/bigquery/docs/programmatic-analysis?hl=zh-tw)」。
 * 如要進一步瞭解 BigQuery 區域和多區域，請參閱「[支援的位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#supported_locations)」頁面。
 * 如要進一步瞭解如何在 Gemini Enterprise Agent Platform Model Registry 匯入模型，請參閱「[將模型匯入 Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/import-model?hl=zh-tw)」。
@@ -490,11 +490,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

@@ -5,6 +5,7 @@ On this page
 info
 
 * Available on select Enterprise [plans](https://hex.tech/pricing). Contact [sales@hex.tech](mailto:sales@hex.tech) to request access.
+* Custom images and image repository settings don't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so they don't appear in workspaces created on or after December 15, 2026.
 
 By default, Hex is set up with images for multiple versions of Python, each of which contain many pre-installed packages. These images are often sufficient for most projects, and are designed to get users off the ground quickly.
 

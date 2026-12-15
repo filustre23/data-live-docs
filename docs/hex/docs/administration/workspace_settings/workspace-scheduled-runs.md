@@ -8,6 +8,7 @@ info
 
 * Available on the Team and Enterprise [plans](https://hex.tech/pricing).
 * Users will need the Admin workspace role.
+* The **Scheduled runs** settings page doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 Workspace Admins can edit, disable, enable, or delete any [scheduled run](/docs/share-insights/scheduled-runs) created in their workspace. To view and manage your workspace's scheduled runs, go to **Settings > Scheduled Runs**.
 

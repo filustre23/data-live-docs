@@ -320,5 +320,5 @@ SELECT
   city,
   AI.GENERATE_DOUBLE(('What is the population of ', city, ' in millions?'),
     model_params => JSON '{"generation_config":{"thinking_config": {"thinking_budget": 0}}}')
-FROM
+FROM<
 ```

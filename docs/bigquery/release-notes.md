@@ -27,6 +27,16 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 15, 2026
+
+Change
+
+In
+[BigQuery Studio](/bigquery/docs/bigquery-web-ui#studio-overview),
+the **Classic Explorer** tab has been restored in place of the **Data** tab in
+the left pane, and the **Add data** button has been moved back to the
+**Explorer** tab.
+
 ## December 14, 2026
 
 Feature
@@ -44,7 +54,16 @@ Feature
 
 You can now [create pipeline property graphs](/bigquery/docs/pipeline-property-graphs)
 to model relational tables and views as graph nodes and edges.
-This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+Feature
+
+[Custom constraints](/bigquery/docs/custom-constraints) for BigQuery
+routines, models, row access policies, and data policies are
+[generally available](https://cloud.google.com/products#product-launch-stages).
+Data policy custom constraints are supported only in the v1 API.
 
 ## December 10, 2026
 
@@ -5160,13 +5179,3 @@ Libraries
 * Update maven format command ([#3877](https://github.com/googleapis/java-bigquery/issues/3877)) ([d2918da](https://github.com/googleapis/java-bigquery/commit/d2918da844cd20ca1602c6fcf9fa1df685f261fc))
 
 Libraries
-
-### Python
-
-#### [3.35.0](https://github.com/googleapis/python-bigquery/compare/v3.34.0...v3.35.0) (2025-07-15)
-
-##### Features
-
-* Add null\_markers property to LoadJobConfig and CSVOptions ([#2239](https://github.com/googleapis/python-bigquery/issues/2239)) ([289446d](https://github.com/googleapis/python-bigquery/commit/289446dd8c356d11a0b63b8e6275629b1ae5dc08))
-* Add total slot ms to RowIterator ([#2233](https://github.com/googleapis/python-bigquery/issues/2233)) ([d44bf02](https://github.com/googleapis/python-bigquery/commit/d44bf0231e6e96369e4e03667a3f96618fb664e2))
-* Add UpdateMode to update\_dataset (

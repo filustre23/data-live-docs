@@ -25,6 +25,10 @@ When off, new Threads are private to their creator until they are shared with sp
 
 ### Share projects to web[​](#share-projects-to-web "Direct link to Share projects to web")
 
+info
+
+This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
+
 When on, users with **Full Access** and **Can Edit** project permissions will have the option to turn on [**Share to web**](/docs/collaborate/sharing-and-permissions/sharing-permissions#public-share-permissions) at the project level. When enabled in the project, anyone with the link to the project would be able to navigate to and interact with the project.
 
 ### Export apps as PDFs[​](#export-apps-as-pdfs "Direct link to Export apps as PDFs")
@@ -33,9 +37,17 @@ When on, users can include a screenshot of published apps (including data and vi
 
 ### Allow Notion link preview[​](#allow-notion-link-preview "Direct link to Allow Notion link preview")
 
+info
+
+This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
+
 When on, workspace users can embed Hex project info including individual cells or full apps in Notion. Embedded project details can be viewed by anyone with access to the Notion page. For more information, see Hex's [embedding documentation](/docs/share-insights/embedding/public-and-private-embedding).
 
 ### Generate app links with current inputs[​](#generate-app-links-with-current-inputs "Direct link to Generate app links with current inputs")
+
+info
+
+This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 When on, workspace users can generate a link to the Published app which includes the current inputs in the URL as query parameters. Inputs are represented as plaintext in the generated URL, so use caution if inputs include sensitive information. For more information, see Hex's [publishing documentation](/docs/share-insights/apps/publish-and-share-apps#current-inputs).
 
@@ -61,7 +73,8 @@ Due to the flexibility that Python cells provide, users that are editing project
 
 info
 
-Teams on the Enterprise or Team [plan](https://hex.tech/pricing) can export to Google Sheets and disable this setting.
+* Teams on the Enterprise or Team [plan](https://hex.tech/pricing) can export to Google Sheets and disable this setting.
+* This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 By default, Hex provides a convenient way for users to send tabular data that they can see (and have access to) directly to Google Sheets from published apps, notebooks, and during scheduled runs. Users with Explorer roles or higher can send tabular data from published apps, notebooks, and scheduled runs to Google sheets.
 
@@ -87,7 +100,8 @@ Note that disabling this feature will only prevent new files from being uploaded
 
 info
 
-Teams on the Enterprise [plan](https://hex.tech/pricing) can disable this setting.
+* Teams on the Enterprise [plan](https://hex.tech/pricing) can disable this setting.
+* This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 By default, users with **Can Edit** access to a project can reveal the value of a secret by clicking the eye icon next to the secret.
 
@@ -99,7 +113,8 @@ Note that this is **not** a failsafe method to prevent a user from accessing thi
 
 info
 
-Teams on the Enterprise [plan](https://hex.tech/pricing) can disable this setting.
+* Teams on the Enterprise [plan](https://hex.tech/pricing) can disable this setting.
+* This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 By default, users with the Editor role can create [project data connections](/docs/connect-to-data/data-connections/introduction#project-and-workspace-data-connections) that are scoped to the project they are created in.
 

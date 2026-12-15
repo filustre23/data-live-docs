@@ -10,7 +10,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用地理空間數據分析繪製颶風路徑 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-使用 BigQuery 的地理空間分析功能，可以分析地理資料並以圖表呈現，例如繪製暴風雨隨時間變化的軌跡。您可以將原始經緯度座標轉換為地理點，查詢颶風的時間路徑，並使用整合式視覺化工具繪製結果。
+在 BigQuery 中使用地理空間分析功能，即可分析地理資料並以圖表呈現，例如繪製暴風雨隨時間變化的軌跡。您可以將原始經緯度座標轉換為地理點，查詢颶風的時間路徑，並使用整合式視覺化工具繪製結果。
 
 ## 目標
 
@@ -21,7 +21,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 費用
 
-BigQuery 是付費產品，您在本教學課程中會產生 BigQuery 用量。BigQuery 的部分資源在一定限度內可無須支付費用使用。詳情請參閱「[BigQuery 免費作業和免費方案](https://cloud.google.com/bigquery/pricing?hl=zh-tw#free)」。
+BigQuery 是付費產品，您在本教學課程中會產生 BigQuery 用量。BigQuery 的部分資源在一定限度內可無須支付費用。詳情請參閱「[BigQuery 免費作業和免費方案](https://cloud.google.com/bigquery/pricing?hl=zh-tw#free)」。
 
 ## 事前準備
 
@@ -72,15 +72,15 @@ BigQuery 是付費產品，您在本教學課程中會產生 BigQuery 用量。B
 
    **啟用 API 所需的角色**
 
-   您必須具備 `serviceusage.services.enable` 權限，才能啟用 API。如果您建立了專案，可能已透過「擁有者」角色 (`roles/owner`) 取得這項權限。否則，您可以透過「Service Usage 管理員」角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery&hl=zh-tw)
-2. 選用：[啟用專案計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw)。如果您不想啟用計費功能或提供信用卡，仍可按照本文件中的步驟操作。BigQuery 提供沙箱，方便您執行步驟。詳情請參閱「[啟用 BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw#setup)」。
+2. 選用：為專案[啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw)。如果您不想啟用計費功能或提供信用卡，仍可按照本文件中的步驟操作。BigQuery 提供沙箱，可讓您執行這些步驟。詳情請參閱「[啟用 BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw#setup)」。
    **注意：**如果專案有帳單帳戶，而您想使用 BigQuery 沙箱，請[停用專案的計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw#disable_billing_for_a_project)。
 
 ## 匯出樣本資料
 
-本教學課程使用的資料集可透過[Google Cloud 公開資料集計畫](https://cloud.google.com/datasets?hl=zh-tw)取得。公開資料集是儲存在 BigQuery 中且可供一般大眾使用的任何資料集。公開資料集是在 BigQuery 託管的資料集，讓您能夠存取及整合到應用程式中。Google 會支付這些資料集的儲存費用，並透過[專案](https://docs.cloud.google.com/bigquery/docs/projects?hl=zh-tw)提供資料的公開存取權。您只需支付對資料執行的查詢費用 (每月前 1 TB 免費，詳情請參閱[查詢定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#analysis_pricing_models))。
+本教學課程使用的資料集可透過[Google Cloud 公開資料集計畫](https://cloud.google.com/datasets?hl=zh-tw)取得。公開資料集是儲存在 BigQuery 中且可供一般大眾使用的任何資料集。公開資料集是在 BigQuery 託管的資料集，讓您能夠存取及整合到應用程式中。Google 會支付這些資料集的儲存費用，並透過專案提供資料的公開存取權。您只需為對資料執行的查詢付費 (每月前 1 TiB 免付費，詳情請參閱[查詢定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#analysis_pricing_models))。
 
 ### 全球颶風軌跡 (IBTrACS) 資料集
 
@@ -90,7 +90,7 @@ BigQuery 是付費產品，您在本教學課程中會產生 BigQuery 用量。B
 
 IBTrACS 收集各地國際監測中心回報的 TC 資料。國際監測中心負責預測和回報 TC 資訊，也包含部分重要歷史資料集。IBTrACS 包含 9 個不同國家/地區的資料。歷史上，描述這些系統的資料已涵蓋了軌跡和強度的最佳預測資料 (因此有「最佳軌跡」之說)。
 
-您可以查看 `hurricanes` 資料表的詳細資料，開始在 Google Cloud 控制台探索這項資料：
+您可以查看 `hurricanes` 資料表的詳細資料，開始在 Google Cloud 控制台中探索這項資料：
 
 [前往颶風結構定義](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=noaa_hurricanes&%3Bt=hurricanes&%3Bpage=table&hl=zh-tw)
 
@@ -142,7 +142,7 @@ ORDER BY
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在「查詢編輯器」文字區域中，輸入下列 GoogleSQL 查詢。
+2. 在「Query editor」(查詢編輯器) 文字區域中，輸入下列 GoogleSQL 查詢。
 
    ```
    SELECT
@@ -177,7 +177,7 @@ ORDER BY
 2. 在「資料欄」部分，選取「`usa_wind`」。
 
    地圖上會顯示颶風位置隨時間變化的點，並以顏色漸層表示風速。
-3. 選用：如要調整資料點的顯示設定，請將「Min」(最小值) 設為 0，然後從「Color」(顏色) 清單中選取其他顏色漸層。
+3. 選用：如要調整點的可見度，請將「Min」(最小值) 設為 0，然後從「Color」(顏色) 清單中選取其他顏色漸層。
 
 ## 在 Geo Viz 中將查詢結果視覺化
 
@@ -245,7 +245,7 @@ ORDER BY
    3. 在「Field」(欄位) 部分，選擇 **`usa_wind`**。
    4. 針對「Domain」(領域)，分別在第一個和第二個方塊中輸入 **`0`** 和 **`150`**。
    5. 針對「Range」(範圍)，按一下第一個方塊，然後在「Hex」方塊中輸入 **`#0006ff`**；按一下第二個方塊，然後輸入 **`#ff0000`**。資料點的顏色就會因風速不同而改變。藍色代表風速較弱，紅色代表風速較強。
-4. 查看您的地圖。如果將滑鼠游標懸停在其中一個點上，系統會顯示該點的天氣資料。
+4. 查看您的地圖。將滑鼠游標懸停在其中一個點上，系統就會顯示該點的天氣資料。
 5. 按一下 [fillOpacity]。
 6. 在「Value」(值) 欄位中，輸入 **.5**。
 7. 查看您的地圖。資料點的填充顏色目前為半透明。
@@ -296,11 +296,11 @@ ORDER BY
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-14 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]

@@ -270,5 +270,5 @@ EXECUTE IMMEDIATE
 -- Add a row for Middlemarch, using an expression.
 EXECUTE IMMEDIATE
   CONCAT(
-    "INSERT INTO Books (title, publish_date)", "VALUES('Middlemarch', 1871)"
+    "INSERT INTO Books (title, publish_date)",
 ```

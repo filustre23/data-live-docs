@@ -818,5 +818,5 @@ table = client.get_table(table_id)  # Make an API request.
 # Write a schema file to schema_path with the schema_to_json method.
 client.schema_to_json(table.schema, schema_path)
 
-with
+with open(schema_path
 ```

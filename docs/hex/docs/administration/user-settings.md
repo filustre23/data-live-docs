@@ -16,6 +16,10 @@ On the preferences panel, you can customize Hex with options specific to you.
 
 ### Behavior[​](#behavior "Direct link to Behavior")
 
+info
+
+The full width cells, word wrap, line numbers, and Vim key bindings settings don't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so they don't appear in workspaces created on or after December 15, 2026.
+
 * Enable AI inline completions in code cells.
 * Allow cells to occupy the full width of your notebook.
 * Customize word-wrap and line-wrap settings for different cell types.
@@ -28,7 +32,7 @@ On the preferences panel, you can customize Hex with options specific to you.
 
 ## Notifications[​](#notifications "Direct link to Notifications")
 
-Manage your notification preferences for different Hex interactions.
+Manage your notification preferences for different Hex interactions via **Settings** -> **Notifications**.
 
 All email notifications are on by default. You can authenticate with your Slack account in order to customize notification preferences in Slack.
 

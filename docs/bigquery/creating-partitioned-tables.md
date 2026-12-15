@@ -1129,7 +1129,3 @@ print(
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在查詢編輯器中輸入下列陳述式：
-
-   ```
-   CREATE TABLE
-   ```

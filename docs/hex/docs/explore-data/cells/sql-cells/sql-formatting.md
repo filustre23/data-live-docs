@@ -20,6 +20,10 @@ tip
 
 This feature is available for workspaces on Professional, Teams, & Enterprise plans.
 
+info
+
+The workspace **SQL formatting** setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
+
 It is possible to use a custom linter to format your workspace’s SQL queries whenever “Format code” is triggered.
 
 Hex accepts [SQLFluff](https://docs.sqlfluff.com/en/stable/index.html) configs to format your queries. In a data connection’s settings, simply upload a SQLFluff config; then the config’s rules will be used each time a query using that data connection is formatted. The uploaded file can be of any type, although `.sqlfluff` is considered the standard practice.

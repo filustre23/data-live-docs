@@ -987,5 +987,4 @@ BigQuery 會將 Parquet 資料類型轉換為 BigQuery 資料類型，詳情請�
 | `INT32` | `TIME`，`precision=MILLIS` (`TIME_MILLIS`) | 時間 |
 | `INT64` | 無，`INTEGER` (`UINT_64`，`INT_64`) | INT64 |
 | INT64 | [DECIMAL](#decimal_logical_type) | NUMERIC、BIGNUMERIC 或 STRING |
-| `INT64` | `TIME`，`precision=MICROS` (`TIME_MICROS`) | 時間 |
-| < |
+| `INT64` |  |

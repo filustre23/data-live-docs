@@ -19,7 +19,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 BigQuery 中的 Amazon Simple Storage Service (Amazon S3) [連線](https://docs.cloud.google.com/bigquery/docs/connections-api-intro?hl=zh-tw)可讓資料分析師[查詢儲存在 Amazon S3 bucket 中的資料](https://docs.cloud.google.com/bigquery/docs/omni-aws-create-external-table?hl=zh-tw)，並[將查詢結果從 BigQuery 匯出至 Amazon S3](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)。您可以建立連線，讓 [BigQuery Omni](https://docs.cloud.google.com/bigquery/docs/omni-introduction?hl=zh-tw) 安全存取 Amazon S3 資料。
 
-每個連線都有專屬的 Amazon Web Services (AWS) Identity and Access Management (IAM) 使用者。您可透過 AWS IAM 角色授予該使用者權限，其政策會決定 BigQuery 可透過各連線存取的資料。
+每個連線都有專屬的 Amazon Web Services (AWS) Identity and Access Management (IAM) 使用者。您可以透過 AWS IAM 角色授予該使用者權限，其政策會決定 BigQuery 可透過各連線存取的資料。
 
 ## 事前準備
 
@@ -42,7 +42,7 @@ BigQuery 中的 Amazon Simple Storage Service (Amazon S3) [連線](https://docs.
 * 設定 AWS 政策，禁止透過 HTTP 存取 Amazon S3 bucket。
 * 設定 AWS 政策，禁止公開存取 Amazon S3 儲存貯體。
 * 使用 Amazon S3 伺服器端加密。
-* 只授予 Google 帳戶必要的最低權限。
+* 只授予 Google 帳戶最低必要權限。
 * 設定 CloudTrail 並啟用 Amazon S3 資料事件。
 
 如要建立 AWS IAM 政策，請使用 AWS 控制台或 Terraform：
@@ -52,8 +52,8 @@ BigQuery 中的 Amazon Simple Storage Service (Amazon S3) [連線](https://docs.
 1. 前往 AWS IAM 主控台。確認您登入的帳戶擁有要存取的 Amazon S3 儲存貯體。
 
    [前往 AWS IAM 主控台](https://console.aws.amazon.com/iam/home)
-2. 依序選取**「政策」>「建立政策」**(在新分頁中開啟)。
-3. 按一下「JSON」，然後將下列內容貼到編輯器中：
+2. 依序選取**「政策」>「建立政策」** (在新分頁中開啟)。
+3. 點選「JSON」，並將下列內容貼到編輯器中：
 
    ```
    {
@@ -86,12 +86,12 @@ BigQuery 中的 Amazon Simple Storage Service (Amazon S3) [連線](https://docs.
    更改下列內容：
 
    * `BUCKET_NAME`：您要讓 BigQuery 存取的 Amazon S3 bucket。
-   * `EXPORT_PERM` (選用)：如要[將資料匯出至 Amazon S3 bucket](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)，則需具備額外權限。以 `"s3:PutObject"` 取代
-     + 如要區分匯出存取權控管，建議您使用其他 AWS IAM 角色建立另一個連線，並授予該角色唯寫存取權。如要進一步控管存取權，也可以限制角色只能存取 bucket 的特定路徑。**注意：**如果將 JSON 貼到編輯器後發生錯誤，請使用 JSON 編輯器設定 JSON 文字格式。
+   * `EXPORT_PERM` (選用)：如要[將資料匯出至 Amazon S3 bucket](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)，則需具備這項額外權限。以 `"s3:PutObject"` 取代
+     + 如要區分匯出存取控管，建議您使用不同的 AWS IAM 角色建立另一個連線，並授予該角色唯寫存取權。如要進一步控管存取權，也可以限制角色只能存取 bucket 的特定路徑。**注意：**如果將 JSON 貼到編輯器後收到錯誤訊息，請使用 JSON 編輯器設定 JSON 文字格式。
 4. 在「Name」(名稱) 欄位中輸入政策名稱，例如 `bq_omni_read_only`。
 5. 點選「建立政策」。
 
-建立政策時，系統會採用下列格式的 Amazon Resource Name (ARN)：
+建立政策時，系統會產生 Amazon Resource Name (ARN)，格式如下：
 
 ```
 arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
@@ -99,7 +99,7 @@ arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 
 更改下列內容：
 
-* `AWS_ACCOUNT_ID`：連線 AWS IAM 使用者的 ID 號碼。
+* `AWS_ACCOUNT_ID`：連線的 AWS IAM 使用者 ID 號碼。
 * `POLICY_NAME`：您選擇的政策名稱。
 
 ### AWS CLI
@@ -139,11 +139,11 @@ arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 更改下列內容：
 
 * `POLICY_NAME`：要建立的政策名稱。
-* `BUCKET_NAME`：您希望 BigQuery 存取的 Amazon S3 bucket。
+* `BUCKET_NAME`：您要讓 BigQuery 存取的 Amazon S3 bucket。
 * `EXPORT_PERM` (選用)：如要[將資料匯出至 Amazon S3 bucket](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)，則需具備這項額外權限。以 `"s3:PutObject"` 取代
-  + 如要區分匯出存取權控管，建議您使用其他 AWS IAM 角色建立另一個連線，並授予該角色唯寫存取權。如要進一步控管存取權，也可以限制角色只能存取 bucket 的特定路徑。
+  + 如要區分匯出存取控管，建議您使用不同的 AWS IAM 角色建立另一個連線，並授予該角色唯寫存取權。如要進一步控管存取權，也可以限制角色只能存取 bucket 的特定路徑。
 
-建立政策時，系統會採用下列格式的 Amazon Resource Name (ARN)：
+建立政策時，系統會產生 Amazon Resource Name (ARN)，格式如下：
 
 ```
 arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
@@ -151,7 +151,7 @@ arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 
 更改下列內容：
 
-* `AWS_ACCOUNT_ID`：連線 AWS IAM 使用者的 ID 號碼。
+* `AWS_ACCOUNT_ID`：連線的 AWS IAM 使用者 ID 號碼。
 * `POLICY_NAME`：您選擇的政策名稱。
 
 ### Terraform
@@ -190,7 +190,7 @@ arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 更改下列內容：
 
 * `BUCKET_NAME`：您要讓 BigQuery 存取的 Amazon S3 bucket。
-* `EXPORT_PERM` (選用)：如要[將資料匯出至 Amazon S3 bucket](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)，則需具備額外權限。以 `"s3:PutObject"` 取代
+* `EXPORT_PERM` (選用)：如要[將資料匯出至 Amazon S3 bucket](https://docs.cloud.google.com/bigquery/docs/omni-aws-export-results-to-s3?hl=zh-tw)，則需具備這項額外權限。以 `"s3:PutObject"` 取代
   + 如要區分匯出存取控管，建議您使用其他 AWS IAM 角色建立另一個連線，並授予該角色唯寫存取權。如要進一步控管存取權，也可以限制角色只能存取 bucket 的特定路徑。
 
 ## 為 BigQuery 建立 AWS IAM 角色
@@ -291,7 +291,7 @@ arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 
 更改下列內容：
 
-* `AWS_ACCOUNT_ID`：連線 AWS IAM 使用者的 ID 號碼。
+* `AWS_ACCOUNT_ID`：連線的 AWS IAM 使用者 ID 號碼。
 * `POLICY_NAME`：您選擇的政策名稱。
 
 ## 建立連線
@@ -300,38 +300,39 @@ arn:aws:iam::AWS_ACCOUNT_ID:policy/POLICY_NAME
 
 ### 控制台
 
-**重點：**請在 Google Cloud 專案中建立連線，該專案應包含您要查詢的 Amazon S3 執行個體。
+**重點提示：**請在 Google Cloud 專案中建立連線，該專案應包含您要查詢的 Amazon S3 執行個體。
 
 1. 前往「BigQuery」頁面
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在「資料」窗格中，點選「新增資料」圖示 add。
+2. 點選左側窗格中的 explore「Explorer」。
+3. 在「Explorer」窗格中，點選「add 新增資料」。
 
    「Add data」(新增資料) 對話方塊隨即開啟。
-3. 在「篩選依據」窗格的「資料來源類型」部分，選取「儲存空間/資料湖泊」。
+4. 在「篩選依據」窗格的「資料來源類型」部分，選取「儲存空間/資料湖泊」。
 
    或者，您也可以在「Search for data sources」(搜尋資料來源) 欄位中輸入 `aws` 或 `Amazon S3`。
-4. 在「精選資料來源」部分，點選「Amazon S3」。
-5. 按一下「Amazon S3 Omni: BigQuery Federation」解決方案資訊卡。
-6. 在「外部資料來源」窗格，輸入下列資訊：
+5. 在「精選資料來源」部分，點選「Amazon S3」。
+6. 按一下「Amazon S3 Omni: BigQuery Federation」解決方案資訊卡。
+7. 在「外部資料來源」窗格，輸入下列資訊：
 
    * 「連線類型」請選取「BigLake on AWS (via BigQuery Omni)」。
    * 在「Connection ID」(連線 ID) 專區中輸入連線資源的 ID。您可以使用英文字母、數字、連字號和底線。
    * 在「Region」(區域) 部分，選取要建立連線的位置。
    * (選用) 在「好記名稱」輸入使用者容易使用的連線名稱，例如 `My connection resource`。這可以是任何值，只要日後需修改時能輕鬆識別即可。
    * 選用：在「說明」部分，輸入這項連線資源的說明。
-   * 在「AWS role id」(AWS 角色 ID) 部分，輸入您建立的完整 IAM 角色 ID，格式如下：
+   * 在「AWS 角色 ID」部分，輸入您建立的完整 IAM 角色 ID，格式如下：
 
      ```
      arn:aws:iam::AWS_ACCOUNT_ID:role/ROLE_NAME
      ```
-7. 點選「建立連線」。
-8. 點選「前往連線」。
-9. 在「連線資訊」窗格中，複製「BigQuery Google 身分」。這是 Google 針對每個連線採取的原則。範例：
+8. 點選「建立連線」。
+9. 點選「前往連線」。
+10. 在「連線資訊」窗格中，複製「BigQuery Google 身分」。這是 Google 針對每個連線採取的原則。範例：
 
-   ```
-     BigQuery Google identity: IDENTITY_ID
-   ```
+    ```
+      BigQuery Google identity: IDENTITY_ID
+    ```
 
 ### Terraform
 
@@ -383,12 +384,11 @@ CONNECTION_ID
 
 輸出內容包含下列項目：
 
-* `IDENTITY_ID`：Google 主體， Google Cloud
-  控管每個連線。
+* `IDENTITY_ID`：Google 主體， Google Cloud控管每個連線。
 
-記下 `IDENTITY_ID` 值。
+請記下 `IDENTITY_ID` 值。
 
-**注意：**如要覆寫預設專案，請使用 `--project_id=PROJECT_ID` 參數。將 `PROJECT_ID` 替換為您的Google Cloud 專案 ID。
+**注意：**如要覆寫預設專案，請使用 `--project_id=PROJECT_ID` 參數。將 `PROJECT_ID` 替換為Google Cloud 專案 ID。
 
 ### Java
 
@@ -447,7 +447,7 @@ public class CreateAwsConnection {
 
 ## 為 AWS 角色新增信任關係
 
-BigQuery Omni 提供兩種方法，可安全存取 Amazon S3 中的資料。您可以將 AWS 角色的存取權授予 Google Cloud 服務帳戶，或者，如果您的 AWS 帳戶有`accounts.google.com`的[自訂識別資訊提供者](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html)，則必須將 Google Cloud 服務帳戶新增為提供者的目標對象：
+BigQuery Omni 提供兩種方法，可安全存取 Amazon S3 的資料。您可以將 AWS 角色的存取權授予 Google Cloud 服務帳戶，或者，如果您的 AWS 帳戶有`accounts.google.com`的[自訂識別資訊提供者](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html)，則必須將 Google Cloud 服務帳戶新增為提供者的目標對象：
 
 * [將信任政策新增至 AWS 角色](#add-trust-policy)。
 * [設定自訂 AWS 識別資訊提供者](#configuring-custom-idp)。
@@ -469,8 +469,7 @@ BigQuery Omni 提供兩種方法，可安全存取 Amazon S3 中的資料。您�
 
    1. 將「Maximum 工作階段持續時間」設為「12 hours」。每項查詢最多可執行六小時，這段時間可讓系統再重試一次。即使將工作階段持續時間延長至超過 12 小時，也不會增加重試次數。詳情請參閱「[查詢/多重陳述式查詢執行時間限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#query_script_execution_time_limit)」。
    2. 按一下 [儲存變更]。
-5. 選取「Trust Relationships」，然後點選「Edit trust relationship」。
-   將政策內容替換為下列內容：
+5. 選取「Trust Relationships」，然後點選「Edit trust relationship」。將政策內容替換為下列內容：
 
    ```
    {
@@ -542,7 +541,7 @@ BigQuery Omni 提供兩種方法，可安全存取 Amazon S3 中的資料。您�
 
 更改下列內容：
 
-* `IDENTITY_ID`：**BigQuery Google 身分**值，可在 Google Cloud 控制台的[所建立連線](#creating-aws-connection)中找到。
+* `IDENTITY_ID`：**BigQuery Google 身分**值，您可以在 Google Cloud 控制台的[所建立連線](#creating-aws-connection)中找到。
 
 ### Terraform
 
@@ -592,11 +591,11 @@ BigQuery Omni 提供兩種方法，可安全存取 Amazon S3 中的資料。您�
 
 連線已可供使用。
 
-## 與使用者共用連結
+## 與使用者共用連線
 
 您可以授予下列角色，讓使用者查詢資料及管理連結：
 
-* `roles/bigquery.connectionUser`：可讓使用者透過連線與外部資料來源連結，並對這些來源執行查詢。
+* `roles/bigquery.connectionUser`：可讓使用者透過連線連結外部資料來源，並對這些來源執行查詢。
 * `roles/bigquery.connectionAdmin`：可讓使用者管理連線。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
@@ -609,7 +608,7 @@ BigQuery Omni 提供兩種方法，可安全存取 Amazon S3 中的資料。您�
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 
-   連線會列在專案中名為「連線」的群組。
+   專案中的連線會列在「連線」群組中。
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
@@ -625,7 +624,7 @@ BigQuery Omni 提供兩種方法，可安全存取 Amazon S3 中的資料。您�
 
 ### API
 
-使用 BigQuery Connections REST API 參考資料區段中的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
+使用 BigQuery Connections REST API 參考資料部分的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
 
 ### Java
 
@@ -693,11 +692,11 @@ public class ShareConnection {
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

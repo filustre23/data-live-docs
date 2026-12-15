@@ -12,19 +12,21 @@ Hex 4.0 is the next major version of Hex, built to embrace AI agents and code, w
 
 Under the hood, 4.0 projects are defined entirely by code. The code lives in a file directory, which both the Hex agent and external agents read from and write to. You don't need to interface with these files of code to use 4.0 projects - we've built a beautiful UI to help you understand and update the logic the agent generates. See [Projects in Hex 4.0](/docs/hex-4-0/projects-in-hex-4-0) to learn how to build, review, and edit a 4.0 project.
 
-## Create a 4.0 project[​](#create-a-4-0-project "Direct link to Create a 4.0 project")
+## Choose who starts defaulting to 4.0 projects[​](#choose-who-starts-defaulting-to-40-projects "Direct link to Choose who starts defaulting to 4.0 projects")
 
-To create a new 4.0 project, select **New 4.0 project** from the **+** menu on the home page.
+info
 
-While in the beta stage, users with Editor roles or higher can create 4.0 projects.
+Users need the **Admin** or **Manager** role to see and change this setting.
 
-Prompt the Hex agent to ask a data question or build an app. You can also start from one of our pre-built templates, such as a dashboard, data story, data explorer, what-if analysis, or slides.
+Choose the users whose new projects are 4.0 projects by default, so you can roll out the new experience one team at a time. Head to **Settings** -> **Hex 4.0 Rollout** and add the users or groups whose new projects should use Hex 4.0 by default, or turn on **All users** to roll out to everyone.
 
-tip
+This is a temporary setting. It will be removed once Hex starts defaulting all users' new projects to 4.0 projects.
 
-4.0 projects can also be created using an external agent, such as Claude, Codex, and Cursor, connected through the [Hex MCP server](/docs/api-integrations/mcp-server). See [Work with external agents via the MCP](#work-with-external-agents-via-the-mcp).
+* **Opted-in users:** Their new projects default to Hex 4.0. They can still create and work in 3.0 projects.
+* **All other users:** Their new projects continue to default to Hex 3.0. They can still create and work in 4.0 projects.
+* **In Slack:** Opted-in users also get 4.0 when they @Hex.
 
-Once your project is created, see [Projects in Hex 4.0](/docs/hex-4-0/projects-in-hex-4-0) to work with the Hex agent, review its logic, and make manual edits.
+All existing 3.0 projects are unaffected by this setting. They continue to run, render, and be editable by all users, regardless of whether those users are opted in to 4.0 as their new default.
 
 ## Work with external agents via the MCP[​](#work-with-external-agents-via-the-mcp "Direct link to Work with external agents via the MCP")
 
@@ -76,7 +78,7 @@ info
 
 #### On this page
 
-* [Create a 4.0 project](#create-a-4-0-project)
+* [Choose who starts defaulting to 4.0 projects](#choose-who-starts-defaulting-to-40-projects)
 * [Work with external agents via the MCP](#work-with-external-agents-via-the-mcp)
   + [Claude](#claude)
   + [Codex](#codex)

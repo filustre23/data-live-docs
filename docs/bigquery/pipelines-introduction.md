@@ -28,6 +28,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * [Notebooks](https://docs.cloud.google.com/bigquery/docs/programmatic-analysis?hl=zh-tw)
 * [SQL 查詢](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw)
 * [資料準備](https://docs.cloud.google.com/bigquery/docs/data-prep-introduction?hl=zh-tw)
+* [屬性圖](https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs?hl=zh-tw) ([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages))
 * SQLX 工作，包括資料表、檢視表、來源和資料品質測試
 
 您可以使用管道，排定程式碼資產的執行時間。舉例來說，您可以排定每日執行 SQL 查詢，並使用最新的來源資料更新資料表，然後將資料表用於資訊主頁。
@@ -44,7 +45,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您可以在管道中執行下列操作：
 
-* [建立新項目或匯入現有項目](https://docs.cloud.google.com/bigquery/docs/create-pipelines?hl=zh-tw#add_a_pipeline_task)：將 SQL 查詢、筆記本、資料準備或 SQLX 工作匯入管道。
+* [建立新項目或匯入現有項目](https://docs.cloud.google.com/bigquery/docs/create-pipelines?hl=zh-tw#add_a_pipeline_task)：將 SQL 查詢、筆記本、資料準備、屬性圖或 SQLX 工作匯入管道。
 * [排定管道](https://docs.cloud.google.com/bigquery/docs/schedule-pipelines?hl=zh-tw)，在指定時間和頻率自動執行。
 * 與指定的使用者或群組[共用管道](https://docs.cloud.google.com/bigquery/docs/create-pipelines?hl=zh-tw#share_a_pipeline)。
 * [分享管道連結](https://docs.cloud.google.com/bigquery/docs/create-pipelines?hl=zh-tw#share_a_link_to_a_pipeline)。
@@ -104,11 +105,11 @@ BigQuery 管道須遵守 [Dataform 配額和限制](https://docs.cloud.google.co
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-14 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]

@@ -7,11 +7,8 @@ This list is a preview of parity features we're bringing from classic projects i
 [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0) is in beta, and some Hex features you may be familiar with aren't available yet. Here's what's in progress, up next, and recently landed for that parity work.
 
 You can also open this list in Hex from the **Help** menu in any 4.0 project.  
-*Last updated December 8, 2026.*
+*Last updated December 14, 2026.*
 
-* In progress
-
-  Scheduled runs & TasksRerun a project on a schedule or schedule an agent thread.
 * In progress
 
   SecretsKeep your sensitive values, like API tokens or passwords, secret.
@@ -51,6 +48,11 @@ You can also open this list in Hex from the **Help** menu in any 4.0 project.
 
 ---
 
+* Shipped
+
+  [Tasks](https://learn.hex.tech/docs/hex-4-0/tasks-in-hex-4-0)Rerun a project on a schedule or schedule an agent thread.
+
+  Dec 15
 * Shipped
 
   App view statsSee how many people view a published app, and who viewed it recently.

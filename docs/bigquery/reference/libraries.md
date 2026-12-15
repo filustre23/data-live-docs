@@ -170,5 +170,5 @@ public class BigQueryQuery
         string projectId = "your-project-id"
     )
     {
-        BigQueryClient client = BigQueryClient.Create(
+        BigQueryClient client = BigQueryClient.Create(projectId)
 ```

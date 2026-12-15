@@ -321,5 +321,5 @@ stored in a publicly available Cloud Storage bucket:
 ```
 CREATE SCHEMA IF NOT EXISTS bqml_tutorial;
 
-CREATE OR REPLACE
+CREATE OR REPLACE EXTERNAL
 ```

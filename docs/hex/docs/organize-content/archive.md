@@ -20,6 +20,7 @@ info
 
 * Auto-archiving is available on the **Team** and **Enterprise** [plans](https://hex.tech/pricing/).
 * Users will need the Admin role to set up auto-archive rules.
+* This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 Admins can set up rules to automatically archive projects, based on when a project was last **edited**, or last **viewed**.
 

@@ -1084,7 +1084,7 @@ Copy
 | connectViaSsh | boolean |
 | description | string |
 | connectionDetails required | object or object or object or object or object or object or object (CreateConnectionDetails) |
-| type required | string (DataConnectionApiType)  Enum: "alloydb" "athena" "bigquery" "clickhouse" "cloudsql\_\_mysql" "cloudsql\_\_postgres" "cloudsql\_\_sqlserver" "databricks" "dremio" "mariadb" "materialize" "motherduck" "mysql" "postgres" "prestodb" "rds\_\_mysql" "rds\_\_postgres" "redshift" "snowflake" "sqlserver" "starburst" "transform" "trino" |
+| type required | string (DataConnectionApiType)  Enum: "alloydb" "athena" "bigquery" "clickhouse" "cloudsql\_\_mysql" "cloudsql\_\_postgres" "cloudsql\_\_sqlserver" "databricks" "mariadb" "motherduck" "mysql" "postgres" "prestodb" "rds\_\_mysql" "rds\_\_postgres" "redshift" "snowflake" "sqlserver" "starburst" "transform" "trino" |
 | name required | string (Name)   non-empty |
 
 ### Responses
@@ -2627,4 +2627,6 @@ Internal server error
 
 patch/v1/cells/{cellId}
 
-https://app.
+https://app.hex.tech/api/v1/cells/{cellId}
+
+### Request samples

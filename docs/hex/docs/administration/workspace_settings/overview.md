@@ -100,11 +100,19 @@ The target timezone is also represented in the `hex_timezone` [built-in variable
 
 ### Workspace SQL caching[​](#workspace-sql-caching "Direct link to Workspace SQL caching")
 
+info
+
+The caching timeouts don't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so they don't appear in workspaces created on or after December 15, 2026. The switch to turn SQL caching on or off still appears.
+
 Admins can adjust the default SQL caching policies for their workspace, with separate timeouts for developing logic and published apps. The default values defined here can be overridden at the project level. See our [docs on SQL caching](/docs/explore-data/cells/sql-cells/query-caching) for more information.
 
 Admins can disable this setting in order to prevent any user from using SQL caching in any of their projects.
 
 ### Python Kernel Settings[​](#python-kernel-settings "Direct link to Python Kernel Settings")
+
+info
+
+This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 Admins can set the default Python version that all newly created projects will use at creation.
 

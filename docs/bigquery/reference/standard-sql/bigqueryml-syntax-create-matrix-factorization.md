@@ -513,4 +513,4 @@ the input value to two decimal places.
 **Description**
 
 The name of the column to use to sort input data into the training,
-evaluation,
+evaluation, or test set. Use when you are specifying

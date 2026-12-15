@@ -10,9 +10,7 @@ A 4.0 project is defined entirely by code, which both the Hex agent and external
 
 ## How to create a 4.0 project[​](#how-to-create-a-40-project "Direct link to How to create a 4.0 project")
 
-To create a new 4.0 project, select **New 4.0 project** from the **+** menu on the home page.
-
-While in the beta stage, users with Editor roles or higher can create 4.0 projects.
+To create a new 4.0 project, select **New 4.0 project** from the **+** menu on the home page. While in the beta stage, users with Editor roles or higher can create 4.0 projects.
 
 Prompt the Hex agent to ask a data question or build an app. You can also start from one of our pre-built templates, such as a dashboard, data story, data explorer, what-if analysis, or slides.
 
@@ -53,6 +51,8 @@ As with our existing generative apps, you can prompt the main agent for sweeping
 Use **Preview** mode to preview any interactivity you've built into your app before publishing.
 
 Prompt the Hex agent to make charts, tables, and anything else visible in the published app downloadable in any file format you specify. Workspace admins can disable this capability via the [Download and copy CSVs from tables](/docs/administration/workspace_settings/workspace-security#download-and-copy-csvs-from-tables) setting.
+
+Once your app is published, use [Tasks](/docs/hex-4-0/tasks-in-hex-4-0) to refresh it on a schedule and notify your team.
 
 ## Inspect agent outputs[​](#inspect-agent-outputs "Direct link to Inspect agent outputs")
 

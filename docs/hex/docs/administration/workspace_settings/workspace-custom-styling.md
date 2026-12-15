@@ -23,6 +23,10 @@ Currently, Hex supports only one version of your logo. Be sure to preview how it
 
 ## Custom chart color palettes[​](#custom-chart-color-palettes "Direct link to Custom chart color palettes")
 
+info
+
+This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
+
 Standardize data visualizations colors in your workspace with custom color palettes. Head to **Settings**, then **Styling**, and add a custom palette under the **Color palette** subheading.
 
 ### Create a color palette[​](#create-a-color-palette "Direct link to Create a color palette")
@@ -125,6 +129,7 @@ info
 
 * **Team** customers are limited to 1 custom app theme.
 * **Enterprise** customers can create up to 5 custom app themes.
+* This setting doesn't yet apply to [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0), so it doesn't appear in workspaces created on or after December 15, 2026.
 
 Custom app themes allow Admins to select a custom font, color palette, background color and accent color that can be applied to published Apps in your workspace.
 

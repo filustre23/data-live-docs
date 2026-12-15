@@ -953,6 +953,5 @@ extract_job.result()  # Waits for job to complete.
      OPTIONS (
        uri = 'gs://BUCKET/staging/RUN_ID/data_*.csv',
        format = 'CSV',
-       overwrite = false)
-   AS
+       overwrite =
    ```

@@ -74,4 +74,3 @@ Represents a BigQuery dataset.
 | `linkedDatasetMetadata` | `object (LinkedDatasetMetadata)`  Output only. Metadata about the LinkedDataset. Filled out when the dataset type is LINKED. |
 | `externalDatasetReference` | `object (ExternalDatasetReference)`  Optional. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. |
 | `externalCatalogDatasetOptions` | `object (ExternalCatalogDatasetOptions)`  Optional. Options defining open source compatible datasets living in the BigQuery catalog. Contains metadata of open source database, schema or namespace represented by the current dataset. |
-|  |

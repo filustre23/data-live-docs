@@ -8,6 +8,10 @@ In Hex 4.0, projects are defined entirely in code, so you can build them with an
 
 1 item](/docs/hex-4-0/projects-in-hex-4-0)
 
+[## 📄️Tasks
+
+Use Tasks to refresh a published 4.0 project or run a prompt on a schedule, then send the results to a Slack channel or by email.](/docs/hex-4-0/tasks-in-hex-4-0)
+
 [## 📄️Beta roadmap
 
 A preview of classic Hex features we're bringing to 4.0. This is not the full product roadmap.](/docs/hex-4-0/beta-roadmap)

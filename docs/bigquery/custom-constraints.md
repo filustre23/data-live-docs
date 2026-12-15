@@ -18,12 +18,12 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 # 使用組織政策對 BigQuery 資源套用自訂限制
 
 **預先發布版
-：資料表、模型、資料存取政策、資料列存取政策、常式、預留項目、指派項目、容量承諾和 BI 預留項目的限制**
+：資料表、預留項目、指派作業、運算資源承諾使用合約和 BI 預留項目的限制**
 
 這項功能適用《[服務專屬條款](https://docs.cloud.google.com/terms/service-terms?hl=zh-tw#1)》中「一般服務條款」一節的《正式發布前產品條款》。正式發布前功能是依「原樣」提供，支援服務可能受限。
 詳情請參閱[推出階段說明](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)。
 
-如要強制執行管理機制，並限制對 BigQuery 資源執行特定作業，可以使用組織政策服務自訂限制。本文說明如何建立限制，並套用至資料集、資料表和預留項目等資源。資源限制非常精細。可套用至專案、資料夾或組織層級。
+如要強制執行管理機制，並限制對 BigQuery 資源執行特定作業，可以使用組織政策服務自訂限制。本文說明如何建立限制，並套用至資料集、資料表和預留項目等資源。資源限制非常精細。您可以在專案、資料夾或組織層級套用這些政策。
 
 如要進一步瞭解組織政策，請參閱「[自訂組織政策](https://docs.cloud.google.com/organization-policy/overview?hl=zh-tw#custom-organization-policies)」。
 
@@ -40,6 +40,7 @@ Google Cloud 組織政策服務可讓您透過程式輔助，集中控管組織�
 ## 限制
 
 * 如果因資料集以外資源的自訂限制而遭拒存取，[`PolicyViolationInfo`](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Audit/latest/Google.Cloud.Audit.PolicyViolationInfo?hl=zh-tw) 不會發布至 [BigQuery 稽核記錄](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw)。錯誤訊息會提供拒絕作業的 `constraintId`。
+* BigQuery 資料政策的自訂限制 (`bigquerydatapolicy.googleapis.com/DataPolicy`) 僅適用於 v1 API。
 
 ## 事前準備
 
@@ -116,7 +117,7 @@ Google Cloud 組織政策服務可讓您透過程式輔助，集中控管組織�
 
 ## BigQuery 支援的資源
 
-下表列出可在自訂限制中參照的 BigQuery 資源。
+下表列出自訂限制中可參照的 BigQuery 資源。
 
 | 資源 | 欄位 |
 | --- | --- |
@@ -196,7 +197,7 @@ Google Cloud 組織政策服務可讓您透過程式輔助，集中控管組織�
 5. 在「Constraint ID」(限制 ID) 方塊中，輸入新自訂限制的 ID。自訂限制只能包含英文字母 (包括大小寫) 或數字，例如 `custom.enforceDatasetId`。這個欄位最多可包含 70 個字元，不含前置字元 (`custom.`)，例如 `organizations/123456789/customConstraints/custom`。請勿在限制 ID 中輸入 PII 或機密資料，因為錯誤訊息可能會顯示上述資訊。
 6. 在「Description」(說明) 方塊中，輸入人類可讀的限制說明。違反政策時，系統會將這段說明做為錯誤訊息顯示。請詳細說明違反政策的原因，以及解決方法。請勿在說明中輸入 PII 或機密資料，因為錯誤訊息可能會顯示上述資訊。這個欄位最多可包含 2000 個字元。
 7. 在「Resource type」(資源類型) 方塊中，選取包含要限制的物件和欄位的 Google Cloud REST 資源名稱，例如 `container.googleapis.com/Cluster`。大多數資源類型最多支援 20 項自訂限制。如果嘗試建立更多自訂限制，作業會失敗。
-8. 在「Enforcement method」(強制執行方法) 下方，選取要對 REST `CREATE` 方法強制執行限制，還是對 `CREATE` 和 `UPDATE` 方法強制執行限制。如果使用 `UPDATE` 方法對違反限制的資源強制執行限制，組織政策會禁止對該資源進行變更，除非變更可解決違規問題。
+8. 在「Enforcement method」(強制執行方法) 下方，選取要對 REST `CREATE` 方法強制執行限制，還是對 `CREATE` 和 `UPDATE` 方法強制執行限制。如果使用 `UPDATE` 方法對違反限制的資源強制執行限制，組織政策會封鎖對該資源的變更，除非變更可解決違規問題。
 
 如要查看各項服務支援的方法，請在「[支援自訂限制的服務](https://docs.cloud.google.com/organization-policy/reference/custom-constraint-supported-services?hl=zh-tw)」中找到該服務。
 
@@ -205,9 +206,9 @@ Google Cloud 組織政策服務可讓您透過程式輔助，集中控管組織�
 1. 在「Add condition」(新增條件) 面板中，建立參照支援服務資源的 CEL 條件，例如 `resource.autopilot.enabled == false`。這個欄位最多可輸入 1,500 個字元。如要進一步瞭解 CEL 的用法，請參閱[一般運算語言](https://docs.cloud.google.com/resource-manager/docs/organization-policy/creating-managing-custom-constraints?hl=zh-tw#common_expression_language)。如要進一步瞭解可在自訂限制中使用的服務資源，請參閱「[支援自訂限制的服務](https://docs.cloud.google.com/resource-manager/docs/organization-policy/custom-constraint-supported-services?hl=zh-tw)」。
 2. 按一下 [儲存]。
 
-10. 在「Action」下方，選取是否要在符合條件時允許或拒絕評估的方法。
+10. 在「Action」下方，選取在符合條件時，要允許或拒絕評估的方法。
 
-「拒絕」動作是指如果條件評估為 true，系統就會禁止建立或更新資源。
+「拒絕」動作是指如果條件評估結果為 true，系統就會禁止建立或更新資源。
 
 「允許」動作代表只有在條件評估為 true 時，才允許建立或更新資源。除了條件中明確列出的情況外，其他所有情況都會遭到封鎖。
 
@@ -236,7 +237,7 @@ description: DESCRIPTION
 * `ORGANIZATION_ID`：組織 ID，例如 `123456789`。
 * `CONSTRAINT_NAME`：新自訂限制的名稱。自訂限制只能包含英文字母 (包括大小寫) 或數字，例如 `custom.enforceDatasetId`。這個欄位最多可包含 70 個字元，不含前置字元 (`custom.`)，例如 `organizations/123456789/customConstraints/custom`。請勿在限制 ID 中輸入 PII 或機密資料，因為錯誤訊息可能會顯示上述資訊。
 * `RESOURCE_NAME`：內含要限制的物件和欄位的 Google Cloud資源完整名稱，例如：`bigquery.googleapis.com/Dataset`。大多數資源類型最多支援 20 項自訂限制。如果嘗試建立更多自訂限制，作業就會失敗。
-* `methodTypes`：強制執行限制的 REST 方法。可以是 `CREATE`，或同時為 `CREATE` 和 `UPDATE`。如果使用 `UPDATE` 方法對違反限制的資源強制執行限制，組織政策會禁止變更該資源，除非變更可解決違規問題。
+* `methodTypes`：強制執行限制的 REST 方法。可以是 `CREATE`，或同時為 `CREATE` 和 `UPDATE`。如果使用 `UPDATE` 方法對違反限制的資源強制執行限制，組織政策會禁止對該資源進行變更，除非變更可解決違規問題。
 
 如要查看各項服務支援的方法，請在「[支援自訂限制的服務](https://docs.cloud.google.com/organization-policy/reference/custom-constraint-supported-services?hl=zh-tw)」中找到該服務。
 
@@ -269,7 +270,7 @@ gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
-請將 `ORGANIZATION_ID` 替換成組織資源的 ID。
+將 `ORGANIZATION_ID` 替換為組織資源 ID。
 
 詳情請參閱「[查看組織政策](https://docs.cloud.google.com/resource-manager/docs/organization-policy/creating-managing-policies?hl=zh-tw#viewing_organization_policies)」。
 
@@ -313,7 +314,7 @@ dryRunSpec:
 * `PROJECT_ID`：要強制執行限制的專案。
 * `CONSTRAINT_NAME`：要為自訂限制定義的名稱，例如：`custom.enforceDatasetId`。
 
-2. 如要在[模擬測試模式](https://docs.cloud.google.com/organization-policy/test-policies?hl=zh-tw)中強制執行組織政策，請使用 `dryRunSpec` 旗標執行下列指令：
+2. 如要在[模擬測試模式](https://docs.cloud.google.com/organization-policy/test-policies?hl=zh-tw)中強制執行組織政策，請執行下列指令並加上 `dryRunSpec` 旗標：
 
 ```
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
@@ -333,7 +334,7 @@ gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 
 下列範例會建立自訂限制和政策，禁止特定專案中所有新的資料集 ID 以 `test` 開頭。
 
-開始之前，您必須具備下列項目：
+開始之前，請務必備妥下列項目：
 
 * 組織 ID
 * 專案 ID
@@ -358,7 +359,7 @@ gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 
    請將 `ORGANIZATION_ID` 替換成組織 ID。
 
-   這會定義一項限制，如果資料集名稱開頭為「test」，就無法建立新的資料集。
+   這項限制會禁止建立名稱開頭為「test」的新資料集。
 2. 套用限制：
 
    ```
@@ -437,9 +438,9 @@ Operation denied by custom org policies: ["customConstraints/custom.enforceDatas
 | --- | --- |
 | 拒絕名稱含有「model」的新模型。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceModelId     resourceTypes:     - bigquery.googleapis.com/Model     methodTypes:     - CREATE     - UPDATE     condition: "resource.modelReference.modelId.contains('test')"     actionType: DENY     displayName: Reject models with names that contain 'model'.     description: Deny new models with names that contain 'model'. ``` |
 | 拒絕名稱開頭為「test」的新資料表。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceTableId     resourceTypes:     - bigquery.googleapis.com/Table     methodTypes:     - CREATE     condition: "resource.tableReference.tableId.startsWith('test')"     actionType: DENY     displayName: Reject test tables.     description: Deny new table names that begin with 'test'. ``` |
-| 拒絕名稱開頭為「test」的新資料列存取政策。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRowAccessPolicyId     resourceTypes:     - bigquery.googleapis.com/RowAccessPolicies     methodTypes:     - CREATE     condition: "resource.rowAccessPolicyReference.policyId.startsWith('test')"     actionType: DENY     displayName: Reject 'test' row access policies.     description: Deny new row access policies with names that begin with 'test'. ``` |
-| 拒絕以「SHA256」(安全雜湊演算法 256 位元) 開頭的預先定義運算式建立新的資料存取政策。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforcePredefinedExpression     resourceTypes:     - bigquerydatapolicy.googleapis.com/DataPolicy     methodTypes:     - CREATE     condition: "resource.dataMaskingPolicy.predefinedExpression.startsWith('SHA256')"     actionType: DENY     displayName: Reject SHA256 data policies.     description: Deny new data access policies with predefined expressions that     begin with 'SHA256'.     expression. ``` |
-| 拒絕名稱開頭為「test」的新日常安排。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRoutineId     resourceTypes:     - bigquery.googleapis.com/Routine     methodTypes:     - CREATE     condition: "resource.routineReference.routineId.startsWith('test')"     actionType: DENY     displayName: Reject test routines.     description: Deny new routines with names that begin with 'test'. ``` |
+| 拒絕名稱開頭為「test」的新資料列存取政策。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRowAccessPolicyId     resourceTypes:     - bigquery.googleapis.com/RowAccessPolicy     methodTypes:     - CREATE     condition: "resource.rowAccessPolicyReference.policyId.startsWith('test')"     actionType: DENY     displayName: Reject 'test' row access policies.     description: Deny new row access policies with names that begin with 'test'. ``` |
+| 拒絕以「SHA256」(安全雜湊演算法 256 位元) 開頭的預先定義運算式建立新的資料存取政策。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforcePredefinedExpression     resourceTypes:     - bigquerydatapolicy.googleapis.com/DataPolicy     methodTypes:     - CREATE     condition: "resource.dataMaskingPolicy.predefinedExpression.startsWith('SHA256')"     actionType: DENY     displayName: Reject SHA256 data policies.     description: Deny new data access policies with predefined expressions that     begin with 'SHA256'. ``` |
+| 拒絕名稱開頭為「test」的新常式。 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.enforceRoutineId     resourceTypes:     - bigquery.googleapis.com/Routine     methodTypes:     - CREATE     condition: "resource.routineReference.routineId.startsWith('test')"     actionType: DENY     displayName: Reject test routines.     description: Deny new routines with names that begin with 'test'. ``` |
 | 拒絕超過 200 個運算單元的 BigQuery 預留項目 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.bqReservationLimitSlots     resourceTypes:     - bigquery.googleapis.com/Reservation     methodTypes:     - CREATE     - UPDATE     condition: "resource.slotCapacity > 200"     actionType: DENY     displayName: Deny BigQuery reservations with more than 200     slots.     description: Deny BigQuery reservations with more than 200     slots. ``` |
 | 不允許管道工作使用預留項目 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.bqAssignmentDenyPipelineJobs     resourceTypes:     - bigquery.googleapis.com/ReservationAssignment     methodTypes:     - CREATE     condition: "resource.jobType == 'PIPELINE'"     actionType: DENY     displayName: Deny jobs of type PIPELINE from using BigQuery     reservations.     description: Deny the creation of BigQuery reservation     assignments for jobs that are of type PIPELINE. ``` |
 | 僅允許年約容量承諾使用合約 | ```     name: organizations/ORGANIZATION_ID/customConstraints/custom.bqCapacityCommitmentAnnualOnly     resourceTypes:     - bigquery.googleapis.com/CapacityCommitment     methodTypes:     - CREATE     - UPDATE     condition: "resource.plan == 'ANNUAL' && resource.renewalPlan == 'ANNUAL'"     actionType: ALLOW     displayName: Only allow BigQuery capacity commitments with an     annual commitment plan and renewal cadence.     description: Only allow the creation of BigQuery capacity     commitments when there is an annual commitment plan and renewal cadence. ``` |
@@ -459,11 +460,11 @@ Operation denied by custom org policies: ["customConstraints/custom.enforceDatas
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-14 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]
