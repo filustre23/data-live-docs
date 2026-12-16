@@ -110,9 +110,4 @@ Configuration parameters to establish connection with an external data source, e
 | Union field `properties`. Properties specific to the underlying data source. `properties` can be only one of the following: | |
 | `cloud_sql` | `CloudSqlProperties`  Cloud SQL properties. |
 
-## ConnectionCredential
-
-Credential to use with a connection.
-
-| Fields | |
-| --- | --- |
+## ConnectionCredentia

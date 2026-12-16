@@ -106,7 +106,7 @@ Hex then:
 
 By default, Hex suggests the lowest folder access among the projects being moved. If anyone can only view a project, or has no access to one, the suggestion is **Can view**. People who could only view the App, or had no access, may be marked as an upgrade, because a folder can't grant **Can View App**. People who could edit or fully manage every project may be marked as a **possible downgrade**: the folder would give them less than the collection does. They may still have that access from another grant or group. Collection access itself stays until you disable collections.
 
-**Projects that are already in a folder aren't moved.** They stay where they are, and the **Change** column doesn't count them.
+**Projects that are already in a folder aren't moved.** They stay where they are, and the **Change** column doesn't count them. To list them in the new folder too, [add a shortcut](/docs/organize-content/folders#add-shortcuts) to each.
 
 ### Set up folders and move projects[​](#set-up-folders-and-move-projects "Direct link to Set up folders and move projects")
 

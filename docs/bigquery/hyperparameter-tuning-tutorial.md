@@ -10,15 +10,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 透過超參數調整提升模型效能 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-本教學課程說明如何使用 BigQuery ML 的[超參數調整](https://docs.cloud.google.com/bigquery/docs/hp-tuning-overview?hl=zh-tw)功能，調整機器學習模型並提升效能。
-
-如要調整超參數，請指定 `CREATE MODEL` 陳述式的 [`NUM_TRIALS` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create?hl=zh-tw#num_trials)，並搭配其他模型專屬選項。設定這些選項後，BigQuery ML 會訓練多個版本或「試驗」模型，每個版本的參數略有不同，並傳回成效最佳的試驗。
-
-本教學課程使用公開的 [`tlc_yellow_trips_2018` 範例資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=new_york_taxi_trips&%3Bt=tlc_yellow_trips_2018&%3Bpage=table&hl=zh-tw)，其中包含 2018 年紐約市計程車行程的相關資訊。
+您可以系統化搜尋參數設定，最佳化 BigQuery ML 中的機器學習 (ML) 模型。本教學課程說明如何使用[超參數調整](https://docs.cloud.google.com/bigquery/docs/hp-tuning-overview?hl=zh-tw)訓練及評估多個模型試驗，然後使用公開的 [`tlc_yellow_trips_2018` 範例資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=new_york_taxi_trips&%3Bt=tlc_yellow_trips_2018&%3Bpage=table&hl=zh-tw)產生預測，其中包含 2018 年紐約市計程車行程的相關資訊。
 
 ## 目標
-
-本教學課程會逐步引導您完成下列工作：
 
 * 使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-glm?hl=zh-tw)建立基準線性迴歸模型。
 * 使用 [`ML.EVALUATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate?hl=zh-tw)評估基準模型。
@@ -126,7 +120,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -340,7 +334,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    +----------+---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
    ```
 
-   最佳模型 (試驗 7) 的 `r2_score` 值為 `0.66521103056591446`，比基準模型大幅改善。
+   最佳模型 (試驗 7) 的 `r2_score` 值為 `0.66521103056591446`，比基準模型大幅提升。
 
 您可以在 `ML.EVALUATE` 函式中指定 `TRIAL_ID` 引數，評估特定試驗。
 
@@ -396,7 +390,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 刪除專案將移除專案中所有的資料集與資料表。若您希望重新使用專案，您可以刪除本教學課程中所建立的資料集。
 
-1. 如有需要，請在Google Cloud 控制台開啟 BigQuery 頁面。
+1. 如有需要，請在Google Cloud 控制台中開啟 BigQuery 頁面。
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在導覽面板中，點選您建立的 **bqml\_tutorial** 資料集。
@@ -434,11 +428,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-16 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]

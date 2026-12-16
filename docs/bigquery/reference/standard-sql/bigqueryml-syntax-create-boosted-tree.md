@@ -472,4 +472,4 @@ once for every tree constructed.
 **Arguments**
 
 If you aren't running hyperparameter tuning, then you can specify a `FLOAT64`
-value between
+value between `0` and

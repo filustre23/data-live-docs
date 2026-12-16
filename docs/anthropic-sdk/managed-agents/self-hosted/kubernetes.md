@@ -262,12 +262,14 @@ The folder `kubernetes/chart/examples/` in the archive has a complete values fil
 
 ## Free a session’s volume
 
-By the chart’s defaults, each session has a 10 GiB volume for `/workspace`. The volume stays after the session’s pod goes away, so the session’s next message finds its files.
+By the chart’s defaults, each session has a 10 GiB volume for `/workspace`. The volume stays after the session’s pod goes away, so the session’s next message finds its files. If an error ends a session, the dispatcher usually deletes that session’s volume within about 5 minutes.
+
+With `dispatcher.retentionDays` set, the dispatcher can delete a volume once its session’s sandbox has been stopped for that many days. The session’s next sandbox then starts without the session’s files in `/workspace`, apart from new clones of its repositories. The dispatcher can keep a volume longer, so archive a session whose files must go.
 
 | To free | Do this |
 | ----- | ----- |
 | One session’s volume | Archive the session after its turn ends. The dispatcher usually deletes the volume within about 5 minutes. |
-| The volumes of sessions that nobody archives | Set `dispatcher.retentionDays` in `cma-values.yaml`. The dispatcher then deletes a volume once its session has been idle for that many days, and the session’s next message starts with an empty `/workspace`. The chart’s default, `0`, keeps every volume. |
+| The volumes of sessions that nobody archives | Set `dispatcher.retentionDays` in `cma-values.yaml`. Days that a sandbox was stopped before you set the value also count, so deletion can start within about 5 minutes after you apply it. The chart’s default, `0`, turns this off. |
 
 Deleting a session also frees its volume, usually within 20 minutes. The dispatcher frees no volumes while it can’t reach your server or while the server refuses its environment key.
 

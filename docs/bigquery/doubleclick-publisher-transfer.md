@@ -180,4 +180,4 @@ bq mk --transfer_config \
   + `network_code`：聯播網代碼
   + `load_match_tables`：是否載入對照表。預設為 `True`
 * data\_source 是資料來源：`dfp_dt` (Google Ad Manager)。
-* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用的 `project_id` 擁有，且應具備所有
+* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用的 `projec`

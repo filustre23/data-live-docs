@@ -604,22 +604,7 @@ For the other events that a session sends, and how to reconnect without missing 
 
 ## Move data in and out of a session
 
-Data reaches a session and leaves it through the worker’s working directory.
-
-On the quickstart stack, each session’s container starts with an empty `/workspace` directory, apart from clones of the session’s repositories. By default, about a minute after a turn ends, the container exits, and Docker deletes it together with that directory. Anything a session must keep has to leave through a tool call, such as an upload or a `git push`, before then.
-
-A container also exits about an hour after it starts, even in the middle of a turn. No setting changes that. The turn continues in a new container, usually after a minute or two, and your client gets no event for the switch. The switch has two costs:
-
-* **Commands:** Everything that runs in the old container stops, and nothing restarts a command that the agent left running in the background. The new container runs the interrupted tool call again from the start.
-* **Files:** The new container’s `/workspace` is empty again, apart from fresh clones of the session’s repositories.
-
-In a long turn, have the agent upload or push its work as it goes, and avoid commands that cause harm if they run twice.
-
-On Kubernetes, a session keeps one pod for about an hour at most, and the turn continues in the same way. Two things differ: the new pod finds the session’s files in `/workspace`, and it starts about 6 minutes after the old pod stops.
-
-For workers that you start yourself, put input files in the working directory before you send the message that needs them. Read output files from it afterward.
-
-When you start a container for each session yourself, mount a directory that holds the session’s input files as the container’s working directory. Collect the output files from it after the container exits. See [Stage files for a session](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session#stage-files-for-a-session).
+Data reaches a session and leaves it through the sandbox’s working directory. [Sandbox files and time limit](https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files) explains how to move files and how long they last.
 
 ## Find more examples in the hosted guides
 

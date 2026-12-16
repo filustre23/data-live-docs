@@ -472,4 +472,3 @@ If you are running hyperparameter tuning, use one of the following options:
   `SUBSAMPLE = HPARAM_RANGE(0, 0.6)`.
 * The `HPARAM_CANDIDATES` keyword and an array of `FLOAT64` values
   that provide discrete values to use for the hyperparameter. For example,
-  `SUBSAMPLE = HPARAM_CANDIDATES([0, 0.1, 0.`

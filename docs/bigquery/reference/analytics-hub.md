@@ -226,5 +226,5 @@ func main() {
 
 	// Instantiate the client.
 	ctx := context.Background()
-	ahubClient, err
+	ahubClient,
 ```

@@ -13,22 +13,59 @@ Stay organized with collections
 
 Save and categorize content based on your preferences.
 
-# Audit logs migration guide
+# Migrate BigQuery audit logs
 
 BigQuery provides two versions of audit logs: an older
-version that uses `AuditData` payload, and a new version that uses
-`BigQueryAuditMetadata`. This document describes migrating logs interface
-filters, BigQuery exports, and changes in queries over the
-exported logs from the old format to the new format.
+version that uses the `AuditData` payload, and a newer version that uses
+`BigQueryAuditMetadata`. This document describes how to migrate logs interface
+filters, BigQuery log exports, and SQL queries over
+exported logs from the older format to the newer format.
+
+For an introduction to BigQuery audit logging, see
+[Introduction to auditing data compliance](/bigquery/docs/introduction-audit-workloads).
+For instructions on creating log sinks and running modern analysis queries, see
+[Audit data access](/bigquery/docs/audit-data-access).
+
+## Key differences between message formats
+
+The following table summarizes the structural differences between
+[`AuditData`](/bigquery/docs/reference/auditlogs/rest/Shared.Types/AuditData)
+(v1) and
+[`BigQueryAuditMetadata`](/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata)
+(v2):
+
+| Attribute | `AuditData` (v1, older) | `BigQueryAuditMetadata` (v2, newer) |
+| --- | --- | --- |
+| **Payload field** | `protoPayload.serviceData` | `protoPayload.metadata` |
+| **Exported column** | `protopayload_auditlog.servicedata_v1_bigquery` | `protopayload_auditlog.metadataJson` (`STRING` holding JSON) |
+| **Resource type** | `bigquery_resource` | `bigquery_project` (jobs) or `bigquery_dataset` (tables and datasets) |
+| **Event focus** | Request and response payloads | Resource state transitions and granular interactions |
+| **Feature support** | Legacy operations only (basic dataset, table, and job operations) | All features (including table and column data access, policy tags, and session reads) |
+
+BigQuery provides two primary message formats for audit logs:
+
+* **`BigQueryAuditMetadata` (newer format)**: provides fine-grained, structured
+  JSON records of events and resource interactions in the `protoPayload.metadata`
+  field. It reports dataset and table modifications, job lifecycle transitions,
+  table and column data access, and scheduled table expiration. The
+  `resource.type` is set to either `bigquery_project` (for jobs and project-level
+  actions) or `bigquery_dataset` (for dataset and table operations). Google
+  recommends using `BigQueryAuditMetadata` for all new auditing workflows.
+* **`AuditData` (older format)**: reports request and response payloads in the
+  `protoPayload.serviceData` field, with `resource.type` set to
+  `bigquery_resource`. The `AuditData` format is retained for backwards
+  compatibility but is not populated for newer BigQuery
+  features.
 
 ## Logs interface filters
 
-Changing filters might require changing the paths to the fields you want to
-filter on. [BigQuery audit logs overview](/bigquery/docs/reference/auditlogs)
-lists the changes between the old logs and the new logs. The
-changes include the `resource`, `resourceName`, and `methodName` fields.
+Updating filters requires changing the paths to the fields that you want to
+filter on. The changes include the `resource.type`, `resourceName`, and
+`methodName` fields.
 
-For example, the filter to select all the BigQuery-related records changes from:
+### Resource type filters
+
+To select all BigQuery-related records, update the filter from:
 
 ```
 resource.type = "bigquery_resource"
@@ -40,10 +77,12 @@ to:
 resource.type = ("bigquery_project" OR "bigquery_dataset")
 ```
 
-For the filter table inserts on the method name, the filter changes from:
+### Table modification filters
+
+To filter table inserts on the method name, update the filter from:
 
 ```
-protoPayload.methodName="tableservice.insert"
+protoPayload.methodName = "tableservice.insert"
 ```
 
 to:
@@ -52,7 +91,7 @@ to:
 protoPayload.methodName = "google.cloud.bigquery.v2.TableService.InsertTable"
 ```
 
-You can also easily select all table inserts regardless of the method:
+You can also select all table inserts regardless of the method:
 
 ```
 protoPayload.metadata.tableCreation.reason != ""
@@ -64,56 +103,40 @@ Or filter on a specific reason for a table creation:
 protoPayload.metadata.tableCreation.reason = "JOB"
 ```
 
-New logs have separate method names for patch and update, so
-
-```
-protoPayload.methodName = "tableservice.update"
-```
-
-changes to:
+New logs have separate method names for patch and update operations:
 
 ```
 protoPayload.methodName = ("google.cloud.bigquery.v2.TableService.UpdateTable" OR "google.cloud.bigquery.v2.TableService.PatchTable")
 ```
 
-However, you can find all the table updates by using the
+However, you can find all table updates by using the
 `protoPayload.metadata.tableChange.reason` field.
 
-Finally, with the new logs you can find all the records for a specific table
-by using the `protoPayload.methodName` field. For example:
+### Resource name and job filters
+
+With the newer logs, you can find all records for a specific table by using the
+`protoPayload.resourceName` field. For example:
 
 ```
 protoPayload.resourceName = "projects/myproject/datasets/mydataset/tables/mytable"
 ```
 
-If you're using a `resourceName` filter with the old logs to find all the side
-effects for a specific job ID, with the new logs you'll need to filter on a
-specific event instead. To find all the source tables read records for a
-specific job:
+If you use a `resourceName` filter with older logs to find all events for a
+specific job ID, with newer logs filter on the specific event instead. To find
+all source tables read for a specific job:
 
 ```
 protoPayload.metadata.tableDataRead.jobName = "projects/myproject/jobs/myjob"
 ```
 
-Or to find the destination table change:
+To find destination table modifications for a specific job:
 
 ```
 protoPayload.metadata.tableChange.jobName = "projects/myproject/jobs/myjob"
 ```
 
-Resources representations, such as Job or Table, in the new logs have the
-structure similar to the old logs. However, new logs represent events while the
-old logs focus more on the request and response.
-
-You can compare the new
-[BigQueryAuditMetadata](/bigquery/docs/reference/auditlogs/rest/Shared.Types/BigQueryAuditMetadata)
-and the old
-[AuditData](/bigquery/docs/reference/auditlogs/rest/Shared.Types/AuditData)
-formats. BigQuery-specific information moved from the
-`serviceData` to the `metadata` field.
-
-For example, to migrate a filter that finds all completed
-"CREATE TABLE AS SELECT" DDL jobs, change the filter from:
+To migrate a filter that finds all completed "CREATE TABLE AS SELECT" DDL jobs,
+update the filter from:
 
 ```
 protoPayload.serviceData.jobCompletedEvent.job.jobConfiguration.query.statementType = "CREATE_TABLE_AS_SELECT"
@@ -128,8 +151,8 @@ protoPayload.metadata.jobChange.job.jobConfig.queryConfig.statementType = "CREAT
 
 ## Logs routing (exports)
 
-For exporting all records for core BigQuery operations, use the metadata type
-filter:
+To export all records for core BigQuery operations, use the
+metadata type filter in your logging sink:
 
 ```
 protoPayload.metadata."@type"="type.googleapis.com/google.cloud.audit.BigQueryAuditMetadata"
@@ -137,73 +160,85 @@ protoPayload.metadata."@type"="type.googleapis.com/google.cloud.audit.BigQueryAu
 
 ## Querying logs exported to BigQuery
 
-In addition to the basic structure changes described earlier, there
-are additional changes in the exported data structure that need to be addressed.
-The `metadata` field is exported as a single JSON column. To query the contents,
-you must use
+In addition to the filter changes, there are structural differences in exported
+tables. In `BigQueryAuditMetadata`, the `metadata` field is exported as a single
+JSON string column (`protopayload_auditlog.metadataJson`). To query the
+contents, use
 [BigQuery JSON functions](/bigquery/docs/reference/standard-sql/json_functions).
 
 ### Example: DDL queries
 
-For the previous example of filtering all the "CREATE TABLE AS SELECT" DDL jobs,
-the query over the old logs to count the number of jobs might look like this:
+The following examples compare counting completed "CREATE TABLE AS SELECT" DDL
+jobs across formats.
+
+#### Older format (`AuditData`)
 
 ```
-  #standardSQL
-  SELECT COUNT(*)
-  FROM
-    `MYPROJECTID.MYDATASETID.cloudaudit_googleapis_com_data_access_YYYYMMDD`
-  WHERE
-    protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.job.jobConfiguration.query.statementType = "CREATE_TABLE_AS_SELECT"
+SELECT
+  COUNT(*)
+FROM
+  `PROJECT_ID.DATASET_NAME.cloudaudit_googleapis_com_data_access_YYYYMMDD`
+WHERE
+  protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.job.jobConfiguration.query.statementType = "CREATE_TABLE_AS_SELECT";
 ```
 
-The same query over the new logs might look like this:
+#### Newer format (`BigQueryAuditMetadata`)
 
 ```
-  SELECT
-    COUNT(*)
-  FROM
-    `MYPROJECTID.MYDATASETID.cloudaudit_googleapis_com_data_access_YYYYMMDD`
-  WHERE
-    JSON_EXTRACT_SCALAR(protopayload_auditlog.metadataJson,
-      "$.jobChange.job.jobConfig.queryConfig.statementType") = "CREATE_TABLE_AS_SELECT"
+SELECT
+  COUNT(*)
+FROM
+  `PROJECT_ID.DATASET_NAME.cloudaudit_googleapis_com_data_access_YYYYMMDD`
+WHERE
+  JSON_VALUE(protopayload_auditlog.metadataJson, '$.jobChange.after') = 'DONE'
+  AND JSON_VALUE(protopayload_auditlog.metadataJson, '$.jobChange.job.jobConfig.queryConfig.statementType') = "CREATE_TABLE_AS_SELECT";
 ```
 
 ### Example: Hourly cost breakdown
 
-Old query:
+The following examples compare calculating estimated query costs grouped by hour.
+
+#### Older format (`AuditData`)
 
 ```
-  #standardSQL
-  SELECT
-    TIMESTAMP_TRUNC(protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.job.jobStatistics.endTime, HOUR) AS time_window,
-    FORMAT('%9.2f',5.0 * (SUM(protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.job.jobStatistics.totalBilledBytes)/POWER(2, 40))) AS Estimated_USD_Cost
-  FROM
-    `MYPROJECTID.MYDATASETID.cloudaudit_googleapis_com_data_access_YYYYMMDD`
-  WHERE
-    protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.eventName = 'query_job_completed'
-  GROUP BY time_window
-      ORDER BY time_window DESC
+SELECT
+  TIMESTAMP_TRUNC(protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.job.jobStatistics.endTime, HOUR) AS time_window,
+  FORMAT('%9.2f', 5.0 * (SUM(protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.job.jobStatistics.totalBilledBytes) / POWER(2, 40))) AS Estimated_USD_Cost
+FROM
+  `PROJECT_ID.DATASET_NAME.cloudaudit_googleapis_com_data_access_YYYYMMDD`
+WHERE
+  protopayload_auditlog.servicedata_v1_bigquery.jobCompletedEvent.eventName = 'query_job_completed'
+GROUP BY
+  time_window
+ORDER BY
+  time_window DESC;
 ```
 
-New query:
+#### Newer format (`BigQueryAuditMetadata`)
 
 ```
-  SELECT
-    TIMESTAMP_TRUNC(TIMESTAMP(JSON_EXTRACT_SCALAR(protopayload_auditlog.metadataJson,
-          "$.jobChange.job.jobStats.endTime")), HOUR) AS time_window,
-    FORMAT('%9.2f',5.0 * (SUM(CAST(JSON_EXTRACT_SCALAR(protopayload_auditlog.metadataJson,
-              "$.jobChange.job.jobStats.queryStats.totalBilledBytes") AS INT64))/POWER(2, 40))) AS Estimated_USD_Cost
-  FROM
-    `MYPROJECTID.MYDATASETID.cloudaudit_googleapis_com_data_access_YYYYMMDD`
-  WHERE
-    JSON_EXTRACT_SCALAR(protopayload_auditlog.metadataJson,
-      "$.jobChange.job.jobConfig.type") = "QUERY"
-  GROUP BY
-    time_window
-  ORDER BY
-    time_window DESC
+SELECT
+  TIMESTAMP_TRUNC(TIMESTAMP(JSON_VALUE(protopayload_auditlog.metadataJson, '$.jobChange.job.jobStats.endTime')), HOUR) AS time_window,
+  FORMAT('%9.2f', 5.0 * (SUM(CAST(JSON_VALUE(protopayload_auditlog.metadataJson, '$.jobChange.job.jobStats.queryStats.totalBilledBytes') AS INT64)) / POWER(2, 40))) AS Estimated_USD_Cost
+FROM
+  `PROJECT_ID.DATASET_NAME.cloudaudit_googleapis_com_data_access_YYYYMMDD`
+WHERE
+  JSON_VALUE(protopayload_auditlog.metadataJson, '$.jobChange.after') = 'DONE'
+  AND JSON_VALUE(protopayload_auditlog.metadataJson, '$.jobChange.job.jobConfig.type') = "QUERY"
+GROUP BY
+  time_window
+ORDER BY
+  time_window DESC;
 ```
+
+## What's next
+
+* For modern query examples including table and column access tracking, see
+  [Audit data access](/bigquery/docs/audit-data-access).
+* For schema references and API definitions, see the
+  [BigQuery audit logs reference](/bigquery/docs/reference/auditlogs).
+* To troubleshoot issues with audit logs, see
+  [Troubleshoot BigQuery audit logs](/bigquery/docs/troubleshoot-audit-logs).
 
 
 
@@ -213,11 +248,11 @@ Send feedback
 
 Except as otherwise noted, the content of this page is licensed under the [Creative Commons Attribution 4.0 License](https://creativecommons.org/licenses/by/4.0/), and code samples are licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). For details, see the [Google Developers Site Policies](https://developers.google.com/site-policies). Java is a registered trademark of Oracle and/or its affiliates.
 
-Last updated 2026-12-10 UTC.
+Last updated 2026-12-16 UTC.
 
 
 
 
 Need to tell us more?
 
-[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-10 UTC."],[],[]]
+[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-16 UTC."],[],[]]

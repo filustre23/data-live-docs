@@ -29,16 +29,24 @@ reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 
 ## December 16, 2026
 
-Change
+Feature
 
-Newly created
-[data clean rooms](/bigquery/docs/data-clean-rooms)
-restrict subscriber data access to approved
-[query templates](/bigquery/docs/query-templates)
-by default, hiding shared tables and views from subscribers' linked datasets.
-To let subscribers run ad hoc SQL queries directly against shared tables or
-views, you can opt out of query restrictions when you create a data clean room.
-Existing data clean rooms aren't affected.
+You can now use the single query syntax when you call the
+[`VECTOR_SEARCH` function](/bigquery/docs/reference/standard-sql/search_functions#vector_search)
+to improve query performance when you search for a single vector. This feature
+is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
+Feature
+
+[Conversational analytics](/bigquery/docs/conversational-analytics)
+now supports the
+[`ML.METRICS` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-metrics)
+to compute evaluation metrics for machine learning classification or regression
+tasks on any table or query that contains actual and predicted values. This
+function is in
+[Preview](https://cloud.google.com/products#product-launch-stages).
 
 ## December 15, 2026
 
@@ -5189,7 +5197,4 @@ Libraries
 
 * Load jobs preserve ascii control characters configuration ([#3876](https://github.com/googleapis/java-bigquery/issues/3876)) ([5cfdf85](https://github.com/googleapis/java-bigquery/commit/5cfdf855fa0cf206660fd89743cbaabf3afa75a3))
 
-##### Dependencies
-
-* Update dependency com.google.api.grpc:proto-google-cloud-bigqueryconnection-v1 to v2.69.0 ([#3870](https://github.com/googleapis/java-bigquery/issues/3870)) ([a7f1007](https://github.com/googleapis/java-bigquery/commit/a7f1007b5242da2c0adebbb309a908d7d4db5974))
-* Update dependency com.google.apis:google-api-services-bigquery to v2-rev20250615-2.0.0 ([#3872](https://github.com/googleapis/java-bigquery/issues/3872)) (
+##### Depen

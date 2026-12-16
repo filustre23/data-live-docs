@@ -85,4 +85,4 @@ Disaster Recovery(DR) replication status of the reservation.
 
 | Methods | |
 | --- | --- |
-| `create` |  |
+|  |

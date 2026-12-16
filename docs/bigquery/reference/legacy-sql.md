@@ -27,7 +27,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 `SELECT` 子句會指定要計算的運算式清單。`SELECT` 子句中的運算式可包含欄位名稱、常值和[函式呼叫](#functions) (包括[匯總函式](#aggfunctions)和[視窗函式](#windowfunctions))，以及這三者的組合。運算式清單以半形逗號分隔。
 
-如要為運算式指定別名，請在運算式後方加上空格和 ID。您也可選擇在運算式和別名之間加上 `AS` 關鍵字來提升可讀性。在 `SELECT` 子句中定義的別名，可以在查詢的 `GROUP BY`、`HAVING` 和 `ORDER BY` 子句中參照，但不能由 `FROM`、`WHERE` 或 `OMIT RECORD IF` 子句參照，也不能由相同 `SELECT` 子句中的其他運算式參照。
+只要在運算式後方加上空格和 ID，即可為每個運算式指定別名。您也可選擇在運算式和別名之間加上 `AS` 關鍵字來提升可讀性。在 `SELECT` 子句中定義的別名，可以在查詢的 `GROUP BY`、`HAVING` 和 `ORDER BY` 子句中參照，但不能由 `FROM`、`WHERE` 或 `OMIT RECORD IF` 子句參照，也不能由相同 `SELECT` 子句中的其他運算式參照。
 
 **注意：**
 
@@ -61,7 +61,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
   GROUP BY
     word; /* Fails because corpus is not aggregated nor is it a group key. */
   ```
-* 您可以使用方括號逸出[保留字詞](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#reserved_keywords)，以便將其做為欄位名稱和別名。舉例來說，如果資料欄名稱為「partition」(BigQuery 語法中的保留字詞)，參照該欄位的查詢會失敗，並顯示模糊的錯誤訊息，除非您使用方括號逸出該欄位：
+* 您可以使用方括號逸出[保留字詞](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#reserved_keywords)，以便將其做為欄位名稱和別名。舉例來說，如果資料欄名稱為「partition」(BigQuery 語法中的保留字詞)，參照該欄位的查詢就會失敗，並顯示模糊的錯誤訊息，除非您使用方括號逸出該欄位：
 
   ```
   SELECT [partition] FROM ...
@@ -92,11 +92,11 @@ aggregate_function WITHIN RECORD [ [ AS ] alias ]
 
 `WITHIN` 關鍵字會使匯總函式匯總每筆記錄中的重複值。且只會為每項輸入記錄產生一個匯總結果。這類匯總稱為「範圍匯總」。由於範圍匯總會為每筆記錄產生輸出內容，因此您可以選取非匯總運算式和範圍匯總運算式，而不必使用 `GROUP BY` 子句。
 
-使用限定範圍匯總時，最常使用 `RECORD` 範圍。如果您有非常複雜的巢狀重複結構定義，就可能需要在子記錄範圍中執行匯總作業，只要將上述語法中的 `RECORD` 關鍵字，替換成結構定義中要執行匯總的節點名稱，即可完成這項操作。如要進一步瞭解這項進階行為，請參閱「[處理資料](https://docs.cloud.google.com/bigquery/docs/data?hl=zh-tw#within)」。
+使用限定範圍匯總時，最常使用 `RECORD` 範圍。如果您有非常複雜的巢狀重複結構定義，就可能需要在子記錄範圍中執行匯總作業，只要將上述語法中的 `RECORD` 關鍵字替換為結構定義中要執行匯總的節點名稱，即可完成這項操作。如要進一步瞭解這項進階行為，請參閱「[處理資料](https://docs.cloud.google.com/bigquery/docs/data?hl=zh-tw#within)」。
 
 ##### 範例
 
-這個範例會執行範圍 `COUNT` 匯總，然後依匯總值篩選及排序記錄。
+這個範例會執行限定範圍的 `COUNT` 匯總，然後依匯總值篩選及排序記錄。
 
 ```
 #legacySQL
@@ -136,7 +136,7 @@ FROM
 
 如要為資料表設定別名，請在資料表名稱後方依序加上空格和 ID。您可以在 *tableId* 和別名之間加入選用的 `AS` 關鍵字，提高可讀性。
 
-參照資料表中的資料欄時，您可以使用簡單的資料欄名稱，也可以在資料欄名稱前面加上別名 (如有指定)，或加上 *datasetId* 和 *tableId* (只要未指定 *project\_name* 即可)。*project\_name* 不得包含在資料欄前置字元中，因為欄位名稱不得使用冒號字元。
+參照資料表中的資料欄時，您可以使用簡單的資料欄名稱，也可以在資料欄名稱前面加上別名 (如有指定)，或加上 *datasetId* 和 *tableId* (前提是未指定 *project\_name*)。*project\_name* 不得包含在資料欄前置字串中，因為欄位名稱不得使用冒號字元。
 
 ##### 範例
 
@@ -160,7 +160,7 @@ FROM
   samples.shakespeare;
 ```
 
-這個範例會在資料欄名稱前加上資料表別名。
+這個範例會在資料欄名稱前面加上資料表別名。
 
 ```
 #legacySQL
@@ -172,9 +172,9 @@ FROM
 
 #### 整數範圍分區資料表
 
-舊版 SQL 支援使用資料表修飾符，在整數範圍分區資料表中指定特定分區。範圍分區的定址鍵是範圍的起點。
+Legacy SQL 支援使用資料表修飾符，在整數範圍分區資料表中指定特定分區。範圍分區的定址鍵是範圍的起點。
 
-以下範例查詢以 30 開頭的範圍分區：
+下列範例會查詢以 30 開頭的範圍分區：
 
 ```
 #legacySQL
@@ -184,7 +184,7 @@ FROM
   dataset.table$30;
 ```
 
-請注意，您無法使用舊版 SQL 查詢整個整數範圍分區資料表。而是傳回錯誤訊息，如下所示：
+請注意，您無法使用舊版 SQL 查詢整個整數範圍分區資料表。而是傳回類似下列的錯誤訊息：
 
 `Querying tables partitioned on a field is not supported in Legacy SQL`
 
@@ -194,9 +194,9 @@ FROM
 
 子查詢可用於計算匯總和其他運算式。且您可以在當中使用所有的 SQL 運算子。這表示子查詢本身可包含其他子查詢，且能夠執行聯結和分組匯總等作業。
 
-#### 逗號為`UNION ALL`
+#### 逗號 (`UNION ALL`)
 
-與 GoogleSQL 不同，舊版 SQL 使用逗號做為 `UNION ALL` 運算子，而非 `CROSS JOIN` 運算子。這是舊版行為，因為 BigQuery 過去不支援 `CROSS JOIN`，而 BigQuery 使用者經常需要編寫 `UNION ALL` 查詢。在 GoogleSQL 中，執行聯集的查詢特別冗長。而使用逗號做為聯結運算子可讓使用者更有效率地撰寫這類查詢。舉例來說，這項查詢可用於對多天的記錄執行單一查詢。
+與 GoogleSQL 不同，舊版 SQL 使用逗號做為 `UNION ALL` 運算子，而非 `CROSS JOIN` 運算子。這是舊版行為，因為過去 BigQuery 不支援 `CROSS JOIN`，而 BigQuery 使用者經常需要編寫 `UNION ALL` 查詢。在 GoogleSQL 中，執行聯集的查詢特別冗長。而使用逗號做為聯結運算子可讓使用者更有效率地撰寫這類查詢。舉例來說，這項查詢可用於對多天的記錄執行單一查詢。
 
 ```
 #legacySQL
@@ -212,11 +212,11 @@ WHERE
   NOT event.source_ip.is_internal;
 ```
 
-一般來說，合併大量資料表的查詢，執行速度會比從單一資料表處理相同資料量的查詢慢。兩者的效能差異最高可達每個額外資料表 50 毫秒。單一查詢最多可聯集 1,000 個資料表。
+與從單一資料表處理相同資料量的查詢相比，聯集大量資料表的查詢通常執行速度較慢。兩者的效能差異最高可達每個額外資料表 50 毫秒。單一查詢最多可聯集 1,000 個資料表。
 
 #### 表格萬用字元函式
 
-「表格萬用字元函式」一詞是指 BigQuery 獨有的一種特殊函式。這些函式用於 `FROM` 子句，可使用多種類型的篩選器之一，比對一組資料表名稱。例如，`TABLE_DATE_RANGE` 函式可用於僅查詢一組特定的每日資料表。如要進一步瞭解這些函式，請參閱「[表格萬用字元函式](#tablewildcardfunctions)」。
+「表格萬用字元函式」一詞是指 BigQuery 獨有的一種特殊函式。這些函式用於 `FROM` 子句，可使用多種篩選器之一比對資料表名稱集合。舉例來說，`TABLE_DATE_RANGE` 函式可用於僅查詢一組特定的每日資料表。如要進一步瞭解這些函式，請參閱「[表格萬用字元函式](#tablewildcardfunctions)」。
 
 #### FLATTEN 運算子
 
@@ -225,8 +225,8 @@ WHERE
 (FLATTEN((subquery), field_to_be_flattened))
 ```
 
-與一般 SQL 處理系統不同，BigQuery 專為處理重複資料而設計。因此，BigQuery 使用者有時會需要撰寫操弄重複記錄結構的查詢，其中一個方法是使用 `FLATTEN` 運算子。
+與一般的 SQL 處理系統不同，BigQuery 專為處理重複資料而設計。因此，BigQuery 使用者有時會需要撰寫操弄重複記錄結構的查詢，其中一個方法是使用 `FLATTEN` 運算子。
 
-`FLATTEN` 會將結構定義中的一個節點從重複型式轉換成選用型式。如果記錄中有一或多個重複欄位值，`FLATTEN` 會建立多筆記錄，每筆記錄對應重複欄位中的一個值。系統會在每個新的輸出記錄中，複製記錄中所有其他已選取的欄位。`FLATTEN` 可重複套用，以移除多個重複層級。
+`FLATTEN` 會將結構定義中的一個節點從重複型式轉換成選用型式。如果記錄的重複欄位有一或多個值，`FLATTEN` 會建立多筆記錄，每筆記錄對應重複欄位中的一個值。系統會在每個新的輸出記錄中，複製記錄中所有其他已選取的欄位。`FLATTEN` 可重複套用，以移除多個重複層級。
 
-如需更多資訊和範例，請參閱「
+如需更多資訊和範例，請參閱「[處理資料](https://docs.cloud.google.com/bigquery/docs/data?hl=zh-tw#flatten)」

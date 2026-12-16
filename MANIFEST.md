@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-16T11:28+00:00_
+_Generated 2026-12-16T22:34+00:00_
 
-**9 sources, 5152 topics total**
+**9 sources, 5199 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1156 topics_
+_1203 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -39,6 +39,34 @@ _1156 topics_
 - `anthropic-sdk/agents-and-tools/agent-skills/overview`
 - `anthropic-sdk/agents-and-tools/agent-skills/quickstart`
 - `anthropic-sdk/agents-and-tools/mcp-connector`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/add-a-server`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/apply-a-change`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/certificate-requirements`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/certificates`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/check-a-tunnel`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/configuration`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/correct-a-domain-or-id`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/forward-proxy`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/limits`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/maintain`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/manage-your-certificates`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/migration`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/network-requirements`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/oauth`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/overview`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/releases`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/remove-a-tunnel`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/repairs`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/replace-a-connect-token`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/replace-the-ca`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/respond-to-a-compromise`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/respond-to-a-leak`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/security`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/setup`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/setup-docker-compose`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/several-installs`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-enterprise/troubleshooting`
+- `anthropic-sdk/agents-and-tools/mcp-tunnels/claude-platform/overview`
 - `anthropic-sdk/agents-and-tools/mcp-tunnels/concepts`
 - `anthropic-sdk/agents-and-tools/mcp-tunnels/console`
 - `anthropic-sdk/agents-and-tools/mcp-tunnels/deploy-compose`
@@ -952,6 +980,7 @@ _1156 topics_
 - `anthropic-sdk/manage-claude/compliance-faq`
 - `anthropic-sdk/manage-claude/compliance-integration-patterns`
 - `anthropic-sdk/manage-claude/compliance-org-data`
+- `anthropic-sdk/manage-claude/compliance-security-posture/attestation-retention`
 - `anthropic-sdk/manage-claude/compliance-security-posture/check-events-against-results`
 - `anthropic-sdk/manage-claude/compliance-security-posture/detect-changes`
 - `anthropic-sdk/manage-claude/compliance-security-posture/events-reference`
@@ -997,6 +1026,15 @@ _1156 topics_
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/test-and-publish`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/what-your-customers-see`
 - `anthropic-sdk/manage-claude/oauth-apps/overview`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-from-your-connector`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-from-your-connector-test`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-with-claude`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-with-claude-button`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-with-claude-connections`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-with-claude-flow`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-with-claude-id-token-signatures`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-with-claude-scopes-tokens-and-claims`
+- `anthropic-sdk/manage-claude/oauth-apps/sign-in-with-claude-setup`
 - `anthropic-sdk/manage-claude/opentelemetry`
 - `anthropic-sdk/manage-claude/opentelemetry/api`
 - `anthropic-sdk/manage-claude/opentelemetry/sdk`
@@ -1090,19 +1128,28 @@ _1156 topics_
 - `anthropic-sdk/managed-agents/self-hosted/console`
 - `anthropic-sdk/managed-agents/self-hosted/differences`
 - `anthropic-sdk/managed-agents/self-hosted/email`
+- `anthropic-sdk/managed-agents/self-hosted/git-repositories`
 - `anthropic-sdk/managed-agents/self-hosted/inference-provider`
+- `anthropic-sdk/managed-agents/self-hosted/inference-provider/feature-support`
 - `anthropic-sdk/managed-agents/self-hosted/keep-a-pause-through-a-database-restore`
 - `anthropic-sdk/managed-agents/self-hosted/kubernetes`
+- `anthropic-sdk/managed-agents/self-hosted/mcp-servers`
 - `anthropic-sdk/managed-agents/self-hosted/pause-an-agent`
 - `anthropic-sdk/managed-agents/self-hosted/quickstart`
+- `anthropic-sdk/managed-agents/self-hosted/restore-a-backup`
 - `anthropic-sdk/managed-agents/self-hosted/risk-detection`
 - `anthropic-sdk/managed-agents/self-hosted/risk-detection/investigate-a-flagged-agent`
 - `anthropic-sdk/managed-agents/self-hosted/risk-detection/pricing`
 - `anthropic-sdk/managed-agents/self-hosted/risk-detection/settings-and-limits`
 - `anthropic-sdk/managed-agents/self-hosted/risk-detection/setup`
 - `anthropic-sdk/managed-agents/self-hosted/risk-detection/troubleshooting`
+- `anthropic-sdk/managed-agents/self-hosted/roll-back`
+- `anthropic-sdk/managed-agents/self-hosted/sandbox-files`
 - `anthropic-sdk/managed-agents/self-hosted/stop-a-sandbox`
+- `anthropic-sdk/managed-agents/self-hosted/troubleshooting`
 - `anthropic-sdk/managed-agents/self-hosted/upgrade`
+- `anthropic-sdk/managed-agents/self-hosted/upgrade/special-cases`
+- `anthropic-sdk/managed-agents/self-hosted/web-tools`
 - `anthropic-sdk/managed-agents/self-hosted/workload-authorization-grants`
 - `anthropic-sdk/managed-agents/session-observability`
 - `anthropic-sdk/managed-agents/session-operations`

@@ -100,4 +100,4 @@ Oracle 和 BigQuery 比較運算子符合 ANSI SQL:2011 規範。下表中的比
 | --- | --- |
 | `"="` | [Equal](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#comparison_operators) |
 | `<>` | [不等於](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#comparison_operators) |
-| `!=` | [不等於](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#comparison_operators) |
+| `!=` |  |

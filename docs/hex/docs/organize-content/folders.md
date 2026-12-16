@@ -54,7 +54,7 @@ Users with access to a nested folder or project can still see the names of its p
 
 ## Move projects, components, and folders[​](#move-projects-components-and-folders "Direct link to Move projects, components, and folders")
 
-Projects and components can be moved into, out of, or between folders. You can initiate these actions from **Projects**, **Components**, or **Folders**. Each project or component can belong to only one folder at a time.
+Projects and components can be moved into, out of, or between folders. You can initiate these actions from **Projects**, **Components**, or **Folders**. Each project or component can belong to only one folder at a time. To show it in other folders too, [add a shortcut](#add-shortcuts).
 
 ### Move an item to a folder[​](#move-an-item-to-a-folder "Direct link to Move an item to a folder")
 
@@ -70,7 +70,35 @@ To move an item:
 
 **Admins** can remove any project or component from a folder. Other users must own the item, have **Full access** to it, and **Can edit** access to its current folder.
 
-To remove a project or component from a folder, open its action menu and select **Remove from folder**.
+To remove a project or component from a folder, open its action menu and select **Remove from folder**. This also deletes its shortcuts, including any in **Trash**.
+
+## Add shortcuts[​](#add-shortcuts "Direct link to Add shortcuts")
+
+A shortcut shows a project, component, or folder in another folder without moving it. The item stays in its folder and keeps its permissions. The shortcut takes the item's name and opens it. Its icon has an arrow, so you can tell a shortcut from the item itself.
+
+A project or component must be in a folder before it can have shortcuts. Folders can have shortcuts wherever they are.
+
+**Admins** can add a shortcut to any folder. Other users need permission to share a project or component, or **Full access** to a folder, plus **Can edit** access to the destination folder.
+
+To add a shortcut:
+
+1. Open the item's action menu
+2. Select **Add shortcut...**
+3. Select a destination folder and select **Add**
+
+Shortcuts don't change who can access an item. Anyone who opens a shortcut still needs access to the item itself.
+
+An item can have up to 20 shortcuts, including shortcuts in **Trash**. A folder can't hold both an item and a shortcut to it.
+
+### Shortcuts and permissions[​](#shortcuts-and-permissions "Direct link to Shortcuts and permissions")
+
+Shortcuts don't grant access. Access to a folder doesn't extend to the items its shortcuts point to, so share the item itself with anyone who needs it. The item's share dialog shows its **Location**, the folder it lives in.
+
+People who can't open an item see its shortcut grayed out, with **No access** in the **Your access** column. The shortcut keeps the item's name. Hover over the row and select **Request access** to ask for access.
+
+### Move or remove a shortcut[​](#move-or-remove-a-shortcut "Direct link to Move or remove a shortcut")
+
+To move a shortcut, open its action menu and select **Move to folder...**. To remove one, select **Remove shortcut**. Removing a shortcut doesn't change the item it points to. The shortcut goes to **Trash**, where you can restore it.
 
 ## Rename a folder[​](#rename-a-folder "Direct link to Rename a folder")
 
@@ -108,7 +136,7 @@ When a user has multiple permission grants, the most permissive permission appli
 
 **Admins** or users with **Full access** can trash, restore, and permanently delete folders.
 
-Trashing a folder also trashes its contents, including nested folders, projects, and components. Restoring the folder restores its contents. Permanently deleting a folder is only possible from **Trash**. Items in **Trash** are automatically deleted after 30 days.
+Trashing a folder also trashes its contents, including nested folders, projects, and components. Restoring the folder restores its contents. Shortcuts to a trashed folder or its contents are hidden until it's restored. Permanently deleting a folder is only possible from **Trash**. Items in **Trash** are automatically deleted after 30 days.
 
 To trash a folder:
 
@@ -135,6 +163,9 @@ To restore a folder:
 * [Move projects, components, and folders](#move-projects-components-and-folders)
   + [Move an item to a folder](#move-an-item-to-a-folder)
   + [Remove an item from a folder](#remove-an-item-from-a-folder)
+* [Add shortcuts](#add-shortcuts)
+  + [Shortcuts and permissions](#shortcuts-and-permissions)
+  + [Move or remove a shortcut](#move-or-remove-a-shortcut)
 * [Rename a folder](#rename-a-folder)
 * [Share a folder and manage permissions](#share-a-folder-and-manage-permissions)
   + [Understand inherited permissions](#understand-inherited-permissions)

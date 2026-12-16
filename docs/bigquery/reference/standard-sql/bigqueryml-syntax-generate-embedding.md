@@ -293,4 +293,4 @@ ML.GENERATE_EMBEDDING(
   contains the resource.
 * `MODEL_NAME`: the name of
   a remote model over an Gemini Enterprise Agent Platform model.
-  Supported models include `multimodalembedding@001` and
+  Supported models include

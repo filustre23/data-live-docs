@@ -345,5 +345,4 @@ transformation:
 * `instance_weight_col`
 
 If these columns are returned by `query_statement`, you must reference them in
-`select_list` by column name outside of any expression, or by using `*`. You
-can&#39
+`select_list` by column name outside of any expression, or by using

@@ -257,5 +257,5 @@ SELECT ["coffee", "tea", "milk"][6] AS item_offset
 
 ```
 -- Error. Array index 6 is out of bounds.
-SELECT ["coffee", "tea", "milk"][OFFSET(6)] AS item_offset
+SELECT ["coffee", "tea", "milk"][OFFSET(6)] AS
 ```

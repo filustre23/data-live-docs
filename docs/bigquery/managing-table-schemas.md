@@ -1022,6 +1022,5 @@ func createTableAndWidenQuery(projectID, datasetID, tableID string) error {
 		{Name: "full_name", Type: bigquery.StringFieldType, Required: true},
 		{Name: "age", Type: bigquery.IntegerFieldType, Required: true},
 	}
-	original := &bigquery.TableMetadata{
-		S
+	original := &bigquery.
 ```

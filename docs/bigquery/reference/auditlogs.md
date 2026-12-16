@@ -15,12 +15,11 @@ Save and categorize content based on your preferences.
 
 # BigQuery audit logs overview
 
-Cloud Audit Logs are a collection of logs provided by Google Cloud
-that provide insight into operational concerns related to your use of
-Google Cloud services. This page provides details about
-BigQuery specific log information, and it demonstrates how
-to use BigQuery to analyze logged activity. For more information, see
-[Introduction to audit logs in BigQuery](/bigquery/docs/introduction-audit-workloads).
+Cloud Audit Logs provide audit trails of operational and security activity across
+Google Cloud services. This reference document describes the log formats, event
+schemas, and exported columns for BigQuery, and explains how to query
+audit records. For conceptual guidance on compliance workflows, see
+[Introduction to auditing data compliance](/bigquery/docs/introduction-audit-workloads).
 
 Cloud Audit Logs for BigQuery let you track administrative and
 data-access operations on your resources to help you monitor access and
@@ -402,4 +401,4 @@ The following audit logs are associated with methods belonging to
 ### `google.iam.v1.IAMPolicy`
 
 The following audit logs are associated with methods belonging to
-`google.i`
+`google.iam.v1.IAMPolicy`

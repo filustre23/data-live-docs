@@ -238,4 +238,4 @@ bq mk
 
 | Salesforce Marketing Cloud 資料類型 | BigQuery 資料類型 |
 | --- | --- |
-| `Boolean` |  |
+| `Boolean` | `BOO` |

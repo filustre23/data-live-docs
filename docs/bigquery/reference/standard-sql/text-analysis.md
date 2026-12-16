@@ -469,5 +469,5 @@ results, `2` and `PIEs` is retained because `②` is normalized to `2`
 and `PIEs` is normalized to `pies` after the stop words token filter is applied:
 
 ```
-SELECT TEXT_ANALYZE(
+SELECT TEXT_ANALYZE
 ```

@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 16, 2026: [Signing in with Claude](https://platform.claude.com/docs/en/release-notes/overview#sign-in-with-claude) — We’ve launched support for signing in with Claude in beta.
+  * December 16, 2026: [Self-serve apps for signing in with Claude](https://platform.claude.com/docs/en/release-notes/overview#sign-in-with-claude-self-serve) — You can now create an app for signing in with Claude in the Claude Console without requesting access.
   * December 16, 2026: [OpenTelemetry spans for advisor calls](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-advisor-call-spans) — API tracing now covers the advisor tool’s calls to its model.
   * December 16, 2026: [OpenTelemetry spans for compactions](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-compaction-spans) — API tracing now covers compactions in Managed Agents sessions.
   * December 15, 2026: [Claude API calls from limited sandboxes](https://platform.claude.com/docs/en/release-notes/overview#managed-agents-limited-sandbox-api-calls) — The Claude API has started to reject more calls from Claude Managed Agents cloud sandboxes with limited network access, such as calls with another organization’s API key or token.
-  * December 15, 2026: [OpenTelemetry API tracing on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-api-tracing-google-cloud) — API tracing is now available on Claude Models on Google Cloud (Anthropic managed).
-  * December 15, 2026: [OpenTelemetry spans for the OpenAI-compatible endpoint](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-chat-completions-spans) — API tracing now covers requests to the OpenAI-compatible endpoint, POST /v1/chat/completions, with an anthropic.chat.completions.create span.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

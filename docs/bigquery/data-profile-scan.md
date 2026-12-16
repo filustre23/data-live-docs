@@ -989,4 +989,4 @@ func main() {
 
 在試用這個範例之前，請先按照「[使用用戶端程式庫的 Knowledge Catalog 快速入門導覽課程](https://docs.cloud.google.com/knowledge-catalog/docs/reference/libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [Knowledge Catalog Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-dataplex/latest/overview?hl=zh-tw)。
 
-如要向 Knowledge Catalog 進行驗證，請設定應用程式預設憑證。詳情請參閱「[為本機開發環境設定驗證機制](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)」。
+如要向 Knowledge Catalog 進行驗證，請設定應用程式預設憑證。詳情請參閱「[為本機開發環境設定驗證](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment?hl=zh-tw)

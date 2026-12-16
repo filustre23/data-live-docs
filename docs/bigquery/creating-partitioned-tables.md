@@ -1126,6 +1126,3 @@ print(
 以下範例會建立依 `transaction_date` 資料欄分區的資料表：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
-
-   [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在查詢編輯器中輸入下列陳述式：

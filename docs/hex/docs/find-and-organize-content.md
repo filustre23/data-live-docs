@@ -10,7 +10,7 @@ Organize your workspace by updating projects individually or in bulk](/docs/orga
 
 [## 📄️Folders
 
-Organize projects and components into nested folders and manage access with folder permissions](/docs/organize-content/folders)
+Organize projects and components into nested folders, add shortcuts, and manage access with folder permissions](/docs/organize-content/folders)
 
 [## 🗃Collections
 

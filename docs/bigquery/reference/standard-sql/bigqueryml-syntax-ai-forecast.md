@@ -415,5 +415,4 @@ support multiple targets:
     upper bound of the prediction interval for each forecasted point. For
     historical points, the value is `NULL`.
 * `time_series_type`: a
-  `STRING` value that contains a value of either `history` or `forecast`. Rows
-  that have a value of
+  `STRING` value that contains a value of either `history` or `forecast`

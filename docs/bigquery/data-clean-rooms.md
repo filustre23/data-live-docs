@@ -54,6 +54,15 @@ BigQuery 資料無塵室採用 BigQuery 資料的發布和訂閱模式。BigQuer
 
 資料無塵室是共用機密資料的環境，可防止原始資料存取，並強制執行查詢限制。只有新增為資料無塵室訂閱者的使用者或群組，才能訂閱共用資料。資料無塵室擁有者可以在 BigQuery sharing 中建立任意數量的資料無塵室。
 
+根據預設，BigQuery 資料無塵室會限制訂閱者資料存取權，僅限核准的[查詢範本](https://docs.cloud.google.com/bigquery/docs/query-templates?hl=zh-tw)。
+
+建立資料無塵室並啟用查詢限制時，會發生下列行為：
+
+* 新增至資料無塵室的資料表和檢視表，會自動從訂閱者連結的資料集隱藏。`allowOnlyMetadataSharing` 欄位已設為 `true`，無法清除。查詢範本等例行清單仍會顯示。
+* 訂閱者無法直接對連結資料集中的共用資料表或檢視表執行臨時 SQL 查詢。訂閱者只能執行您在查詢範本中定義並核准的查詢。
+
+如需訂閱者對共用資料表或檢視表執行臨時 SQL 查詢，您可以在建立資料無塵室時停用這項設定。資料無塵室建立後，就無法變更這項設定。
+
 ### 共用資源
 
 共用資源是資料無塵室中的資料共用單位。資源必須是 BigQuery 資料表、檢視表或常式 (資料表值函式)。資料提供者會在專案中建立或使用現有的 BigQuery 資源，與資料無塵室訂閱者共用。
@@ -172,12 +181,15 @@ gcloud services enable analyticshub.googleapis.com
 
    **注意：**啟用並儲存電子郵件記錄功能後，就無法編輯這項設定。
    如要停用電子郵件記錄功能，請刪除資料無塵室，然後重新建立，但不要點選「Subscriber Email Logging」(訂閱者電子郵件記錄) 切換鈕。
-6. 按一下「建立資料無塵室」。
-7. 選用：在「Clean Room Permissions」(資料無塵室權限) 區段中，新增其他資料無塵室擁有者、資料貢獻者或資料無塵室訂閱者。
+6. 在「Query restrictions」(查詢限制) 部分，系統預設會勾選「Restrict data access to approved query templates」(僅允許使用已核准的查詢範本存取資料) 核取方塊。請保持選取這個選項，限制訂閱者只能使用已核准的查詢範本存取資料。
+
+   只有在您想讓訂閱者對共用資料表或檢視表執行特定 SQL 查詢時，才應取消勾選這個核取方塊。
+7. 按一下「建立資料無塵室」。
+8. 選用：在「Clean Room Permissions」(資料無塵室權限) 區段中，新增其他資料無塵室擁有者、資料貢獻者或資料無塵室訂閱者。
 
 ### API
 
-請使用 [`projects.locations.dataExchanges.create` 方法](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges/create?hl=zh-tw)，並將[共用環境](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges?hl=zh-tw#sharingenvironmentconfig)設為 `dcrExchangeConfig`。
+請使用 [`projects.locations.dataExchanges.create` 方法](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges/create?hl=zh-tw)，並將[共用環境](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges?hl=zh-tw#sharingenvironmentconfig)設為 `dcrExchangeConfig`。根據預設，`secureDcrEnabled` 欄位為 `true`，這會隱藏訂閱者連結資料集中的資料表和檢視表清單，並限制只能使用已核准的查詢範本查詢。如要允許訂閱者對共用資料表或檢視表執行臨時 SQL 查詢，請將 `secureDcrEnabled` 欄位設為 `false`。資料無塵室建立後，您就無法更新「`secureDcrEnabled`」欄位。
 
 以下範例說明如何使用 `curl` 指令呼叫 `projects.locations.dataExchanges.create` 方法：
 
@@ -185,7 +197,11 @@ gcloud services enable analyticshub.googleapis.com
   curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" -L -X POST https://analyticshub.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/dataExchanges?dataExchangeId=CLEAN_ROOM_ID -d \
   '{
     "displayName": "CLEAN_ROOM_NAME",
-    "sharingEnvironmentConfig": {"dcrExchangeConfig": {}}
+    "sharingEnvironmentConfig": {
+      "dcrExchangeConfig": {
+        "secureDcrEnabled": true
+      }
+    }
   }'
 ```
 
@@ -463,6 +479,8 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Ty
 * `VIEW_ID`：檢視表 ID。您新增至資料無塵室的檢視表，必須是已設定[數據分析規則](https://docs.cloud.google.com/bigquery/docs/analysis-rules?hl=zh-tw)的[授權檢視表](https://docs.cloud.google.com/bigquery/docs/authorized-views?hl=zh-tw)。
 
 在資料無塵室中列出資源，即代表您授予所有目前和未來的資料無塵室訂閱者存取權，可存取共用資源中的資料。
+
+如果資料無塵室啟用查詢限制，BigQuery 會自動隱藏您從訂閱者連結資料集新增的所有資料表和檢視表清單。訂閱者只能透過核准的[查詢範本](https://docs.cloud.google.com/bigquery/docs/query-templates?hl=zh-tw)，查詢這些共用資源。在Google Cloud 控制台中，啟用「Restrict data access to approved query templates」(僅限透過核准的查詢範本存取資料) 選項後，「Hide listing on linked dataset」(隱藏連結資料集上的清單) 核取方塊會自動選取並鎖定。在 API 中，當 `secureDcrEnabled` 欄位為 `true` 時，`allowOnlyMetadataSharing` 欄位會設為 `true`，且無法變更。
 
 如果您建立的清單包含沒有分析規則的共用資源，系統會顯示警告，指出訂閱者可以存取該資源的原始資料。確認警告後，您仍可建立產品資訊。
 
@@ -742,11 +760,11 @@ do [ "$(bq show -d --project_id $PROJECT $dataset | grep -E LINKED)" ] \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-15 (世界標準時間)。
+上次更新時間：2026-12-16 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]

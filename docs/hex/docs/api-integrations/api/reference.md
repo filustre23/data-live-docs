@@ -59,6 +59,18 @@
 * postDeactivateUser
 * getListTopics
 * getListDraftGuides
+* postCreateFolderEntry
+* getGetFolderEntryRoot
+* delDeleteFolderEntry
+* getGetFolderEntry
+* getListFolderEntryChildren
+* postListFolderEntryGrants
+* postMoveFolderEntry
+* postRemoveFolderEntryFromFolder
+* postRestoreFolderEntry
+* putSetFolderEntryGrant
+* delRevokeFolderEntryGrant
+* postTransferFolderOwnership
 
 [API docs by Redocly](https://redocly.com/redoc/)
 
@@ -1086,7 +1098,7 @@ Copy
 | connectViaSsh | boolean |
 | description | string |
 | connectionDetails required | object or object or object or object or object or object or object (CreateConnectionDetails) |
-| type required | string (DataConnectionApiType)  Enum: "alloydb" "athena" "bigquery" "clickhouse" "cloudsql\_\_mysql" "cloudsql\_\_postgres" "cloudsql\_\_sqlserver" "databricks" "mariadb" "motherduck" "mysql" "postgres" "prestodb" "rds\_\_mysql" "rds\_\_postgres" "redshift" "snowflake" "sqlserver" "starburst" "transform" "trino" |
+| type required | string (DataConnectionApiType)  Enum: "alloydb" "athena" "bigquery" "clickhouse" "cloudsql\_\_mysql" "cloudsql\_\_postgres" "cloudsql\_\_sqlserver" "databricks" "mariadb" "motherduck" "mysql" "postgres" "prestodb" "rds\_\_mysql" "rds\_\_postgres" "redshift" "snowflake" "sqlserver" "starburst" "trino" |
 | name required | string (Name)   non-empty |
 
 ### Responses
@@ -2600,35 +2612,5 @@ This endpoint is subject to the following rate limits:
 
 ##### Request Body schema: application/json required
 
-|  |  |
-| --- | --- |
-| dataConnectionId | string or null  Data connection to attach to a SQL cell. Pass null to detach the existing data connection. |
-| contents | object |
-
-### Responses
-
-**200** 
-
-Successful response
-
-**400** 
-
-Invalid input data
-
-**401** 
-
-Authorization not provided
-
-**403** 
-
-Insufficient access
-
-**404** 
-
-Not found
-
-**500** 
-
-Internal server error
-
-patch/v1/cells/{cellId}
+|
+|  |

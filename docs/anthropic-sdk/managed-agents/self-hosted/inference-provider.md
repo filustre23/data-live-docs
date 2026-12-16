@@ -132,10 +132,11 @@ inference:
 
 * In the Compose stack, [pass the variable](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack) to the server.
 
-* On Kubernetes, the server chart can’t pass a variable of your own. It does pass `ANTHROPIC_AUTH_TOKEN`, which it reads from the `cma-server-upstream` Secret, so use that name:
+* On Kubernetes, put the key in the `cma-server-upstream` Secret before you run `helm install` or `helm upgrade`, because a new server pod doesn’t start while the Secret lacks it:
 
-  1. Set `env: { var: ANTHROPIC_AUTH_TOKEN }`.
-  2. Put the gateway’s key in the `cma-server-upstream` Secret, under the name `ANTHROPIC_AUTH_TOKEN`. With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
+  * With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
+  * Store the key under the name that `env` gives. In this sample, that’s `LLM_GATEWAY_KEY`. The server chart then passes that variable to the servers.
+  * The name takes capital letters, digits, and underscores. The chart refuses a name that it or the server uses for something else, such as `HTTPS_PROXY`.
 
 For `format: anthropic-messages`, replace the `gateway` block with this one:
 

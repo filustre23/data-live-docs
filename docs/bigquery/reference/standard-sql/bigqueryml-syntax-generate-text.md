@@ -451,4 +451,4 @@ STRUCT(
 
 * `TABLE`: the name of the BigQuery
   table that contains the prompt data. The text in the column that's named
-  `prompt`
+  `promp`

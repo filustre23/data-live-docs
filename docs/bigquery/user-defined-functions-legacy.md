@@ -15,13 +15,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您可以依據偏好儲存及分類內容。
 
-# 舊版 SQL 中的使用者定義函式
+# 舊版 SQL 中的 user-defined functions
 
-本文件詳述，如何在舊版 SQL 查詢語法中使用 JavaScript 使用者定義函式。建議在 BigQuery 中使用[GoogleSQL 語法](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw)，建立使用者定義函式。詳情請參閱[舊版 SQL 功能適用情形](https://docs.cloud.google.com/bigquery/docs/legacy-sql-feature-availability?hl=zh-tw)。
+本文詳細說明如何在舊版 SQL 查詢語法中使用 JavaScript user-defined function。在 BigQuery 中，使用者定義函式偏好的查詢語法是 [GoogleSQL 語法](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw)。詳情請參閱「[舊版 SQL 功能可用性](https://docs.cloud.google.com/bigquery/docs/legacy-sql-feature-availability?hl=zh-tw)」。
 
-BigQuery 的舊版 SQL 支援以 JavaScript 編寫的使用者定義函式 (UDF)。UDF 與 MapReduce 中的「Map」函式類似，也就是把單一資料列當做輸入內容，然後產生至少零個資料列來做為輸出內容。輸出內容的結構定義可能會和輸入內容的不同。
+BigQuery 舊版 SQL 支援以 JavaScript 編寫的 user-defined function (UDF)。UDF 與 MapReduce 中的「Map」函式類似，也就是把單一資料列當做輸入內容，然後產生至少零個資料列來做為輸出內容。輸出內容的結構定義可能會和輸入內容的不同。
 
-如要瞭解 GoogleSQL 中的使用者定義函式，請參閱[GoogleSQL 的使用者定義函式](https://docs.cloud.google.com/bigquery/sql-reference/user-defined-functions?hl=zh-tw)。
+如要瞭解 GoogleSQL 中的 user-defined function，請參閱「[GoogleSQL 中的 user-defined function](https://docs.cloud.google.com/bigquery/sql-reference/user-defined-functions?hl=zh-tw)」。
 
 ## UDF 範例
 
@@ -199,7 +199,7 @@ bigquery.defineFunction(
 );
 ```
 
-#### 處理錯誤
+#### 錯誤處理
 
 如果系統在處理 UDF 的過程中擲回例外狀況或錯誤，整個查詢作業將會失敗。您可以使用 try-catch 區塊來處理錯誤。例如：
 

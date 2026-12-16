@@ -31,7 +31,7 @@ CALL BQ.ABORT_SESSION([session_id]);
 
 終止目前的工作階段。
 
-您可以視需要指定[工作階段 ID](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#get-id)，以便在系統程序並非從該工作階段呼叫時，終止工作階段。
+您可以視需要指定[工作階段 ID](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#get-id)，以便在系統程序並非從該工作階段呼叫時終止工作階段。
 
 詳情請參閱「[終止工作階段](https://docs.cloud.google.com/bigquery/docs/sessions?hl=zh-tw#terminate-session)」。
 
@@ -47,7 +47,7 @@ CALL BQ.JOBS.CANCEL(job);
 
 取消正在執行的工作。
 
-以 `'[project_id.]job_id'` 格式的字串指定工作。如果您從與工作不同的專案執行這項系統程序，則必須提供專案 ID。您必須在工作所在位置執行程序。
+請以 `'[project_id.]job_id'` 格式的字串指定工作。如果您從與工作不同的專案執行這項系統程序，則必須提供專案 ID。您必須在工作所在位置執行程序。
 
 詳情請參閱「[取消工作](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#cancel_jobs)」。
 
@@ -92,7 +92,7 @@ CALL BQ.REFRESH_EXTERNAL_METADATA_CACHE(table_name [, [subdirectory_uri, …]]);
 
 如要執行這項系統程序，您必須具備 `bigquery.tables.update` 和 `bigquery.tables.updateData` 權限。
 
-請以 `'[project_id.]dataset.table'` 格式的字串指定資料表名稱。如果您從與資料表不同的專案執行這項系統程序，則必須加入專案 ID。
+以 `'[project_id.]dataset.table'` 格式的字串指定資料表名稱。如果您從與資料表不同的專案執行這項系統程序，則必須加入專案 ID。
 
 如果是 BigLake 資料表，您可以選擇在 Cloud Storage 中，以 `'gs://table_data_directory/subdirectory/.../'` 格式指定資料表資料目錄的一或多個子目錄。如要讓選擇性重新整理功能正常運作，Cloud Storage 路徑參數必須包含特定路徑或萬用字元。詳情請參閱「[Cloud Storage URI 的萬用字元支援](https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage?hl=zh-tw#wildcard-support)」。這樣一來，您只需重新整理這些子目錄中的資料表中繼資料，避免不必要的中繼資料處理作業。
 
@@ -112,7 +112,7 @@ CALL BQ.REFRESH_EXTERNAL_METADATA_CACHE('myproject.test_db.test_table', ['gs://s
 
 **限制**
 
-* 如果資料表是由連結資料集透過外部資料集參照，則不支援中繼資料快取重新整理功能。
+* 如果資料表是由連結資料集透過外部資料集參照，則不支援中繼資料快取重新整理。
 * 中繼資料快取重新整理不應在[多重陳述式交易](https://docs.cloud.google.com/bigquery/docs/transactions?hl=zh-tw)中使用。
 
 ## BQ.REFRESH\_MATERIALIZED\_VIEW
@@ -198,11 +198,11 @@ SELECT schema;
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-16 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]

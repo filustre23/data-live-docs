@@ -634,6 +634,7 @@ The following capabilities are not currently available on Claude Platform on AWS
 * **Claude Code workspace and Claude Code Analytics API:** The Claude Code workspace with automatic rate limits is not available. Claude Code usage appears in the general usage view rather than a dedicated screen.
 * **OAuth authentication:** Not supported. Use SigV4 or API key authentication.
 * **Fast mode:** Not available on Claude Platform on AWS.
+* **Signing in with Claude (beta):** To support [signing in with Claude](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude), create your app in an organization on the first-party Claude API instead.
 * **OpenAI-compatible API endpoints:** Not available on Claude Platform on AWS.
 * **MCP tunnels:** Only MCP servers exposed over the public internet are supported.
 * **Linked billing (beta):** [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing) is not available on Claude Platform on AWS.

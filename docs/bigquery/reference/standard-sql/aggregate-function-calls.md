@@ -241,6 +241,5 @@ inside the function call:
 ```
 SELECT
   COUNT(*) AS total_rows,
-  COUNT(* WHERE x IS NOT NULL) AS filtered_rows,
-  AVG(</
+  COUNT(* WHERE x
 ```
