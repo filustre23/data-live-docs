@@ -54,27 +54,28 @@ BigQuery 中的 Apache Spark [連線](https://docs.cloud.google.com/bigquery/doc
 1. 前往「BigQuery」頁面
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在「資料」窗格中，點選「新增資料」圖示 add。
+2. 點選左側窗格中的 explore「Explorer」。
+3. 在「Explorer」窗格中，點選「add 新增資料」。
 
    「Add data」(新增資料) 對話方塊隨即開啟。
-3. 在「篩選依據」窗格的「資料來源類型」部分，選取「業務應用程式」。
+4. 在「篩選依據」窗格的「資料來源類型」部分，選取「業務應用程式」。
 
    或者，您也可以在「Search for data sources」(搜尋資料來源) 欄位中輸入 `Spark`。
-4. 在「精選資料來源」部分，按一下「Apache Spark」。
-5. 按一下「Apache Spark: BigQuery Federation」解決方案卡。
-6. 在「外部資料來源」窗格，輸入下列資訊：
+5. 在「精選資料來源」部分，按一下「Apache Spark」。
+6. 點選「Apache Spark: BigQuery Federation」解決方案資訊卡。
+7. 在「外部資料來源」窗格，輸入下列資訊：
 
    * 在「Connection type」(連線類型) 清單中，選取「Apache Spark」。
    * 在「Connection ID」(連線 ID) 欄位中，輸入連線名稱，例如 `spark_connection`。
    * 在「Data location」(資料位置) 清單中選取區域。
 
-   您可以在[支援 BigQuery 的區域和多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)建立連線。詳情請參閱「[位置考量](#location-considerations)」。
+   您可以在[支援 BigQuery 的區域和多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)中建立連線。詳情請參閱「[位置考量](#location-considerations)」。
 
    * 選用：從「Metastore service」(Metastore 服務) 清單中，選取 [Dataproc Metastore](https://docs.cloud.google.com/dataproc-metastore/docs/overview?hl=zh-tw)。
    * 選用：在「History server cluster」(記錄伺服器叢集) 欄位中，輸入 [Managed Service for Apache Spark 永久記錄伺服器](https://docs.cloud.google.com/dataproc/docs/concepts/jobs/history-server?hl=zh-tw#create_a_phs_cluster)。
-7. 點選「建立連線」。
-8. 點選「前往連線」。
-9. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
+8. 點選「建立連線」。
+9. 點選「前往連線」。
+10. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
 
 ### bq
 
@@ -136,18 +137,18 @@ BigQuery 中的 Apache Spark [連線](https://docs.cloud.google.com/bigquery/doc
 
 如要讓 Apache Spark 預存程序存取 Google Cloud資源，您必須為與預存程序連線相關聯的服務帳戶，授予必要的 IAM 權限。或者，您也可以使用[自訂服務帳戶](https://docs.cloud.google.com/bigquery/docs/spark-procedures?hl=zh-tw#use_a_custom_service_account)存取資料。
 
-* 如要讀取及寫入 BigQuery 資料，您必須將下列 IAM 權限授予服務帳戶：
+* 如要從 BigQuery 讀取資料及將資料寫入 BigQuery，您必須將下列 IAM 權限授予服務帳戶：
 
-  + BigQuery 資料表上的`bigquery.tables.*`
+  + 在 BigQuery 資料表上`bigquery.tables.*`
   + 專案的`bigquery.readsessions.*`
 
   `roles/bigquery.admin` IAM 角色包含服務帳戶所需的權限，可從 BigQuery 讀取資料及寫入資料。
 
-  **注意：**如果預存程序將資料寫入臨時 Cloud Storage bucket，然後[將 Cloud Storage 資料載入 BigQuery](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw)，則您必須為服務帳戶授予專案的 `bigquery.jobs.create` 權限。如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[使用 IAM 控管存取權](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
-* 如要讀取及寫入 Cloud Storage 的資料，您必須為服務帳戶授予 Cloud Storage 物件的 `storage.objects.*` 權限。
+  **注意：**如果預存程序將資料寫入暫時 Cloud Storage bucket，然後[將 Cloud Storage 資料載入 BigQuery](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw)，則您必須在專案中授予服務帳戶 `bigquery.jobs.create` 權限。如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[使用 IAM 控管存取權](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
+* 如要從 Cloud Storage 讀取資料及將資料寫入 Cloud Storage，您必須為服務帳戶授予 Cloud Storage 物件的 `storage.objects.*` 權限。
 
   `roles/storage.objectAdmin` IAM 角色包含服務帳戶所需的權限，可從 Cloud Storage 讀取資料及寫入資料。
-* 如果您在建立連線時指定 Dataproc Metastore，則必須在 Dataproc Metastore 上授予服務帳戶 `metastore.services.get` 權限，BigQuery 才能擷取 metastore 設定的詳細資料。
+* 如果您在建立連線時指定 Dataproc Metastore，則必須在 Dataproc Metastore 上，將 `metastore.services.get` 權限授予服務帳戶，BigQuery 才能擷取 metastore 設定的詳細資料。
 
   預先定義的 `roles/metastore.metadataViewer` 角色包含服務帳戶所需的權限，可擷取 metastore 設定的詳細資料。
 
@@ -159,11 +160,11 @@ BigQuery 中的 Apache Spark [連線](https://docs.cloud.google.com/bigquery/doc
 
   詳情請參閱「[Managed Service for Apache Spark Persistent History Server](https://docs.cloud.google.com/dataproc/docs/concepts/jobs/history-server?hl=zh-tw#create_a_phs_cluster)」和「[Managed Service for Apache Spark 角色和權限](https://docs.cloud.google.com/dataproc/docs/concepts/iam/iam?hl=zh-tw)」。
 
-## 與使用者共用連結
+## 與使用者共用連線
 
 您可以授予下列角色，讓使用者查詢資料及管理連結：
 
-* `roles/bigquery.connectionUser`：可讓使用者透過連線與外部資料來源連結，並對這些來源執行查詢。
+* `roles/bigquery.connectionUser`：可讓使用者透過連線連結外部資料來源，並對這些來源執行查詢。
 * `roles/bigquery.connectionAdmin`：可讓使用者管理連線。
 
 如要進一步瞭解 BigQuery 的 IAM 角色和權限，請參閱「[預先定義的角色和權限](https://docs.cloud.google.com/bigquery/access-control?hl=zh-tw)」。
@@ -176,7 +177,7 @@ BigQuery 中的 Apache Spark [連線](https://docs.cloud.google.com/bigquery/doc
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 
-   連線會列在專案中名為「連線」的群組。
+   專案中的連線會列在「連線」群組中。
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
@@ -192,7 +193,7 @@ BigQuery 中的 Apache Spark [連線](https://docs.cloud.google.com/bigquery/doc
 
 ### API
 
-使用 BigQuery Connections REST API 參考資料區段中的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
+使用 BigQuery Connections REST API 參考資料部分的 [`projects.locations.connections.setIAM` 方法](https://docs.cloud.google.com/bigquery/docs/reference/bigqueryconnection/rest/v1/projects.locations.connections?hl=zh-tw#methods)，並提供 `policy` 資源的執行個體。
 
 ### Java
 
@@ -257,11 +258,11 @@ public class ShareConnection {
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

@@ -6,7 +6,7 @@ A self-learning, graph-based context system for Hex 4.0.
 
 info
 
-* The Knowledge Engine is in **beta** and is available to select workspaces as part of the Hex 4.0 public beta.
+* The Knowledge Engine is available to Team and Enterprise workspaces in the [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0) public beta.
 * Workspace **Admins** and **Managers** can browse workspace knowledge in the [Context Studio](https://learn.hex.tech/docs/agent-management/context-studio).
 
 The Knowledge Engine is a self-learning system – picking up knowledge from all your context and agent conversations to form an agent-facing graph. This graph then serves as the primary search interface for all context retrieval and analytics work in Hex.
@@ -26,7 +26,7 @@ Turning off either setting does not delete the graph or change existing thread r
 
 ## How knowledge is created[​](#how-knowledge-is-created "Direct link to How knowledge is created")
 
-Every night, a background Curator Agent reviews your workspace and adds any new learnings into your graph. It builds from two sources:
+A background Curator Agent reviews your workspace and adds any new learnings into your graph. It builds from two sources:
 
 * **What you’ve defined**
 
@@ -58,6 +58,8 @@ This reconciliation process means each unit of knowledge receives a status that 
 | **Contested** | Sources disagree, e.g. a guide vs. a semantic model, or agents across different threads | Investigates, and asks or discloses which interpretation to use |
 | **Debunked** | Shown to be wrong | Kept as a cautionary graph record and left out of search |
 
+Changes to your workspace context will be reflected in your verified knowledge shortly after you make them, while learnings from projects and threads are consolidated nightly.
+
 ## How knowledge is used[​](#how-knowledge-is-used "Direct link to How knowledge is used")
 
 The Knowledge Engine is Hex 4.0’s new interface to workspace context. Instead of searching through all of your raw context (like guides, semantic models, repos, and endorsed projects) the agent now searches the graph to find and reuse existing knowledge, returning to the raw context or warehouse only when it needs to discover or validate something no agent in your workspace has done before. This means not only fewer tool calls, but also fewer opportunities for agents to make conflicting analytical choices.
@@ -80,7 +82,7 @@ Select a unit of knowledge to view its statement, resources, and other metadata.
 
 To edit or delete a knowledge unit, open it and select **Edit** or **Delete** in the top right. When editing a unit, you can change its title or statement. Edits apply to the unit immediately.
 
-Verified knowledge comes directly from your workspace context and can't be edited or deleted in **Knowledge**. If it's incorrect or out of date, update the underlying context resources. The change will then be consolidated during later curation runs.
+Verified knowledge comes directly from your workspace context and can't be edited or deleted in **Knowledge**. If it's incorrect or out of date, update the underlying context resources. The change will then be reflected in your verified knowledge.
 
 ## Permissions[​](#permissions "Direct link to Permissions")
 
@@ -99,7 +101,7 @@ At the start of a curation run, Hex removes knowledge units linked to deleted gu
 **How should I expect to interact with my workspace's knowledge?**  
 You actually don't *need* to do anything!
 
-If you’re using Hex 4.0, the Hex Knowledge Engine will run every night and it will start powering your threads automatically. You’ll see knowledge powering agent thinking, and your threads will be faster.
+If you’re using Hex 4.0, the Hex Knowledge Engine will run in the background and start powering your threads automatically. You’ll see knowledge powering agent thinking, and your threads will be faster.
 
 As graph usage builds up, use the newfound visibility to guide your decisions on where to invest in context management.
 

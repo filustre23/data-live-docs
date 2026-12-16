@@ -1,7 +1,13 @@
-December 8, 2026
+December 15, 2026
 
-### Start your Evals from the questions your team already asks
+### Enable 4.0 by default, build app templates, get more intelligence for your dollar, and more
 
-Create Evals from Context Studio, the Hex Agent, or a team thread, with rubrics that check the agent's reasoning, not just its answer.
+We've reimagined our platform to be the best place for humans and agents to collaborate with data.
 
-⚖️ Create Evals with the Hex Agent
+🚀 Making Hex 4.0 the default for users
+
+🧩 Create new starting points with templates
+
+🔀 Maximize intelligence per dollar with auto-routing
+
+✅ Bringing parity to 4.0

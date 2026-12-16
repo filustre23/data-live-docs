@@ -113,11 +113,28 @@ In order to view a Thread that has been shared with you, you must have at least 
 
 The **Model & Effort Picker** is an optional control in the Threads prompt bar that lets you choose which underlying model powers your thread and how much reasoning depth it applies.
 
+info
+
+* **Auto** (currently in **Beta**) and **Recommended** models are available in Hex 4.0 Threads as part of the [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0) public beta.
+* Hex selects **Auto** and **Recommended** models based on [DataBench](https://hex.tech/blog/databench-agentic-analytics-benchmark/), our benchmark for realistic analytical work with agents.
+
+### Auto[​](#auto "Direct link to Auto")
+
+**Auto** is Hex's auto router that selects the best model to use for each prompt submitted to the agent. Simple tasks are routed to low cost models, while complex tasks are routed to high intelligence models.
+
+Hex chooses the best model on every turn of the conversation, so you get the best answers on hard questions and use fewer credits on easy ones.
+
+### Recommended models[​](#recommended-models "Direct link to Recommended models")
+
+Hex recommends specific models to optimize for intelligence or cost based on their performance in our latest evaluations, as published on [DataBench](https://hex.tech/blog/databench-agentic-analytics-benchmark/).
+
+### Default model[​](#default-model "Direct link to Default model")
+
+Admins can set a default model for the whole workspace from **Settings > AI & Agents**. This default model will apply across all agent surfaces (including Threads, Notebook Agent, Chat with App) and entrypoints (including Slack, MCP, CLI).
+
 ### Model selection[​](#model-selection "Direct link to Model selection")
 
-By default, Threads runs on **Auto**. Hex does not do model routing — Auto defaults to a single model Hex chooses to optimize for speed, cost, and quality. Auto is the right choice for most day-to-day analytics questions. If you need a smarter or cheaper model for a task, select it from the model picker. Your model selection is stored per thread, so reopening a thread restores your last-used model and effort. New threads always start on Auto.
-
-Admins can also set a default model for the whole workspace from **Settings > AI & Agents**. This default model will apply across all agent surfaces (including Threads, Notebook Agent, Chat with App) and entrypoints (including Slack, MCP, CLI).
+If you need a smarter or cheaper model for a task, select it from the model picker. Your model selection is stored per thread, so reopening a thread restores your last-used model and effort. New threads always start from the default model in your workspace.
 
 If you specify a model, that model will only be applied to the main agent. Model selection does not apply to subagents that are built for purpose specific tasks such as visualizations.
 
@@ -125,9 +142,10 @@ If you specify a model, that model will only be applied to the main agent. Model
 
 Effort is only available when you've selected a specific model (not on Auto). The effort levels available in Hex map directly to the effort levels exposed by the underlying AI provider for that model. For guidance on how each level behaves and when to use it, refer to the provider's documentation: [Anthropic effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels) and [OpenAI reasoning effort](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
 
-For information on how model and effort choices affect credit consumption, see [Credits](/docs/administration/credits).
+tip
 
-Check out our [Model picker best practices](/tutorials/ai-best-practices/model-picker-best-practices) for more on making the most of the Model & Effort Picker.
+* For information on how model and effort choices affect credit consumption, see [Credits](/docs/administration/credits).
+* Check out our [Model picker best practices](/tutorials/ai-best-practices/model-picker-best-practices) for more on making the most of the Model & Effort Picker.
 
 ## Uploading files[​](#uploading-files "Direct link to Uploading files")
 
@@ -213,6 +231,9 @@ Workspace Managers and Admins can curate context in the workspace to continually
   + [Web search](#web-search)
   + [Projects as context](#projects-as-context)
 * [Choosing a model and effort](#choosing-a-model-and-effort)
+  + [Auto](#auto)
+  + [Recommended models](#recommended-models)
+  + [Default model](#default-model)
   + [Model selection](#model-selection)
   + [Effort levels](#effort-levels)
 * [Uploading files](#uploading-files)

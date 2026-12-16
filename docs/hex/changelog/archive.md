@@ -37,6 +37,7 @@
 * [November 19 - The Knowledge Engine: A new self-learning, graph-based context system for Hex 4.0](/changelog/2026-11-19)
 * [November 24 - Folders are here (and yes, you can nest them)](/changelog/2026-11-24)
 * [December 8 - Start your Evals from the questions your team already asks](/changelog/2026-12-08)
+* [December 15 - Enable 4.0 by default, build app templates, get more intelligence for your dollar, and more](/changelog/2026-12-15)
 
 ### 2025[​](#2025 "Direct link to 2025")
 

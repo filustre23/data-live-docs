@@ -133,7 +133,7 @@ FROM
   + `INT64`
 * `HORIZON`: an `INT64` value that specifies the number of
   forecasted time points to evaluate. The default value is `1024`. The valid
-  input range is `[1, 10,000]`.
+  input range is `[1, 10000]`.
 * `CONTEXT_WINDOW`: an `INT64` value that specifies the
   context window length used by BigQuery ML's built-in TimesFM model.
   The context window length determines how many of the most recent data points
@@ -144,17 +144,17 @@ FROM
   | **Model name** | **Supported context window length** |
   | --- | --- |
   | `TimesFM 2.5` | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
-  | `TimesFM 3.0` | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | `TimesFM 3.0` | An integer in the range `[64, 14336]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value, `AI.EVALUATE` automatically
-  chooses the smallest supported length greater than or equal to the number
-  of historical data points in each time series. The maximum length is
-  15,360 for `TimesFM 2.5` and 2,048 for `TimesFM 3.0`.
+  If you don't specify a `CONTEXT_WINDOW` value:
 
-  For `TimesFM 3.0`, the selected length is a multiple of 32 in the range
-  `[64, 2048]`. For `TimesFM 2.5`, the following table shows the
-  relationship between the number of time series data points and the
-  selected context window length:
+  + For `TimesFM 3.0`, `AI.EVALUATE` uses all available historical data
+    points in each time series, up to 14,336 points.
+  + For `TimesFM 2.5`, `AI.EVALUATE` automatically chooses the smallest
+    supported length greater than or equal to the number of historical data
+    points in each time series, up to 15,360 points. The following table
+    shows the relationship between the number of time series data points and
+    the selected context window length for `TimesFM 2.5`:
 
   | Number of time series data points | Context window length |
   | --- | --- |
@@ -169,11 +169,11 @@ FROM
   | `(8192, 15360]` | 15,360 |
   | `> 15360` | 15,360 |
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of
-  time series data
-  points that are passed to the model. For the `TimesFM 2.5` model, 15,360 is
-  the maximum number of time series data points that are passed to the model.
-  Any additional time series data points in the input data are ignored.
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series
+  data points that are passed to the model. For the `TimesFM 2.5` model,
+  15,360 is the maximum number of time series data points that are passed
+  to the model. Any additional time series data points in the input data are
+  ignored.
 
 ### TabFM
 
@@ -348,5 +348,6 @@ WITH
 SELECT *
 FROM
   AI.EVALUATE(
-    (SELECT * FROM citibike_trips WHERE date < '2016-07-01'
+    (SELECT * FROM citibike_trips WHERE date < '2016-07-01'),
+    (
 ```

@@ -803,5 +803,5 @@ public class GetIamPolicy {
    * @param dataPolicyId The ID of the data policy (for example, "example_data_policy").
    */
   public static void getIamPolicy(String projectId, String location, String dataPolicyId) {
-    DataPolicyName resourceName = DataPolicyName
+    DataPolicyName resourceName = DataPolicyName.of(projectId
 ```

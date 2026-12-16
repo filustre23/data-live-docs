@@ -4,7 +4,7 @@ On this page
 
 Choose the right model and effort level for your analytical work in Hex.
 
-You may have opened the model picker and wondered which name to pick — or been sent here to figure that out for yourself or your team. You don't need to memorize every option. When you want more control, match the model to the kind of question you're asking and how much you want to spend on credits.
+You may have opened the [model picker](/docs/explore-data/threads#choosing-a-model-and-effort) and wondered which name to pick — or been sent here to figure that out for yourself or your team. You don't need to memorize every option. When you want more control, match the model to the kind of question you're asking and how much you want to spend on credits.
 
 Because the agent won't give the same answer every time, treat the guidance below as a starting point — not a guarantee. Match the model to what you're asking, try it, and adjust if the answer feels off.
 
@@ -14,15 +14,26 @@ This information was published in August 2026 and reflects models available thro
 
 ## How to pick your model[​](#how-to-pick-your-model "Direct link to How to pick your model")
 
-When starting a new agent conversation, select the **Auto** dropdown to choose a different model for your session.
-
-## Auto[​](#auto "Direct link to Auto")
-
-**Auto** is Hex's default model setting. Hex does not do model routing — Auto defaults to a single model Hex chooses to optimize for speed, cost, and quality. Auto is typically the right choice for most day-to-day analytics questions. If you need a smarter or cheaper model for a task, select it from the model picker.
+When starting a new agent conversation, click into the model picker dropdown (bottom right of the Threads prompt bar) to choose a different model for your session.
 
 info
 
-Admins can also set a default model for the whole workspace from **Settings > AI & Agents**.
+* **Auto** (currently in **Beta**) and **Recommended** models are available in Hex 4.0 Threads as part of the [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0) public beta.
+* Hex selects **Auto** and **Recommended** models based on [DataBench](https://hex.tech/blog/databench-agentic-analytics-benchmark/), our benchmark for realistic analytical work with agents.
+
+### Auto[​](#auto "Direct link to Auto")
+
+**Auto** is Hex's auto router that selects the best model to use for each prompt submitted to the agent. Simple tasks are routed to low cost models, while complex tasks are routed to high intelligence models.
+
+Hex chooses the best model on every turn of the conversation, so you get the best answers on hard questions and use fewer credits on easy ones.
+
+### Recommended models[​](#recommended-models "Direct link to Recommended models")
+
+Hex recommends specific models to optimize for intelligence or cost based on their performance in our latest evaluations, as published on [DataBench](https://hex.tech/blog/databench-agentic-analytics-benchmark/).
+
+### Default model[​](#default-model "Direct link to Default model")
+
+Admins can set a default model for the whole workspace from **Settings > AI & Agents**. This default model will apply across all agent surfaces (including Threads, Notebook Agent, Chat with App) and entrypoints (including Slack, MCP, CLI).
 
 ## Choosing the right model for your task[​](#choosing-the-right-model-for-your-task "Direct link to Choosing the right model for your task")
 
@@ -85,7 +96,9 @@ Start in Auto. Move up when the question gets fuzzy or the stakes get high. Move
 #### On this page
 
 * [How to pick your model](#how-to-pick-your-model)
-* [Auto](#auto)
+  + [Auto](#auto)
+  + [Recommended models](#recommended-models)
+  + [Default model](#default-model)
 * [Choosing the right model for your task](#choosing-the-right-model-for-your-task)
   + [How to think about effort within a model](#how-to-think-about-effort-within-a-model)
 * [Conserving credits](#conserving-credits)

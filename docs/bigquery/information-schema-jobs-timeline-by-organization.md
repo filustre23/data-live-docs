@@ -27,7 +27,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * 機構擁有者
 * 機構管理員
 
-`JOBS_BY_ORGANIZATION` 結構定義資料表僅適用於已定義Google Cloud 組織的使用者。
+只有已定義Google Cloud 組織的使用者，才能使用`JOBS_BY_ORGANIZATION`結構定義資料表。
 
 如要進一步瞭解 BigQuery 權限，請參閱「[使用 IAM 控管存取權](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw)」。
 
@@ -37,7 +37,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 `INFORMATION_SCHEMA.JOBS_TIMELINE_BY_*` 檢視表具有下列結構定義：
 
-**注意：** 基礎資料會依 `job_creation_time` 欄分區，並依 `project_id` 和 `user_email` 分類。
+**注意：**基礎資料會依 `job_creation_time` 欄分區，並依 `project_id` 和 `user_email` 分類。
 
 | 資料欄名稱 | 資料類型 | 值 |
 | --- | --- | --- |
@@ -45,22 +45,22 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `period_slot_ms` | `INTEGER` | 這段期間內耗用的運算單元時間 (毫秒)。 |
 | `project_id` | `STRING` | *(分群欄)* 專案 ID。 |
 | `project_number` | `INTEGER` | 專案編號。 |
-| `folder_numbers` | `REPEATED INTEGER` | 專案所在資料夾的數字 ID，開頭為直接包含專案的資料夾，後面依序為包含子資料夾的資料夾，以此類推。舉例來說，如果 `folder\_numbers` 為 `[1, 2, 3]`，則資料夾 `1` 會直接包含專案，資料夾 `2` 包含 `1`，資料夾 `3` 包含 `2`。 |
+| `folder_numbers` | `REPEATED INTEGER` | 專案所在資料夾的數字 ID，開頭為直接包含專案的資料夾，接著是包含子資料夾的資料夾，依此類推。舉例來說，如果 `folder\_numbers` 為 `[1, 2, 3]`，則資料夾 `1` 會直接包含專案，資料夾 `2` 包含 `1`，資料夾 `3` 包含 `2`。 |
 | `user_email` | `STRING` | *(分群欄)* 執行工作的使用者電子郵件地址或服務帳戶。 |
-| `principal_subject` | `STRING` | 執行工作的委託人身分字串表示法。 |
+| `principal_subject` | `STRING` | 執行工作的實體身分字串表示法。 |
 | `job_id` | `STRING` | 工作 ID。例如 `bquxjob_1234`。 |
-| `job_type` | `STRING` | 工作類型。可以是 `QUERY`、`LOAD`、`EXTRACT`、`COPY` 或 `null`。工作類型 `null` 表示內部工作，例如指令碼工作陳述式評估或 materialized view 重新整理。 |
+| `job_type` | `STRING` | 工作類型。可能的值為 `QUERY`、`LOAD`、`EXTRACT`、`COPY` 或 `null`。工作類型 `null` 表示內部工作，例如指令碼工作陳述式評估或 materialized view 重新整理。 |
 | `statement_type` | `STRING` | 查詢陳述式的類型 (如果有效)。例如：`SELECT`、`INSERT`、`UPDATE` 或 `DELETE`。 |
 | `priority` | `STRING` | 這項工作的優先順序。有效值包括 `INTERACTIVE` 和 `BATCH`。 |
 | `parent_job_id` | `STRING` | 父項工作的 ID (如有)。 |
 | `job_creation_time` | `TIMESTAMP` | *(分區資料欄)* 這項工作的建立時間。分區依據為這個時間戳記的世界標準時間。 |
 | `job_start_time` | `TIMESTAMP` | 這項工作的開始時間。 |
 | `job_end_time` | `TIMESTAMP` | 這項工作的結束時間。 |
-| `state` | `STRING` | 這段期間結束時的工作執行狀態。有效狀態包括 `PENDING`、`RUNNING` 和 `DONE`。 |
+| `state` | `STRING` | 工作在這段期間結束時的執行狀態。有效狀態包括 `PENDING`、`RUNNING` 和 `DONE`。 |
 | `reservation_id` | `STRING` | 這段期間結束時，指派給這項工作的主要預留項目名稱 (如適用)。 |
 | `reservation_group_path` | `ARRAY<STRING>` | 預留項目連結的預留項目群組。舉例來說，如果預留項目連結至群組 `my-group`，`reservation_group_path` 欄位會包含類似 `[my-group]` 的清單。 |
 | `edition` | `STRING` | 與指派給這項工作的預留項目相關聯的版本。如要進一步瞭解版本，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。 |
-| `total_bytes_billed` | `INTEGER` | 如果專案設為使用[隨選計價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#analysis_pricing_models)，這個欄位會包含工作的計費位元組總數。如果專案設為使用[固定費率定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#analysis_pricing_models)，則不會依位元組計費。這個欄位無法設定。 |
+| `total_bytes_billed` | `INTEGER` | 如果專案設為使用[隨選計價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#analysis_pricing_models)，這個欄位會包含工作計費的總位元組數。如果專案設為使用[固定費率定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#analysis_pricing_models)，則不會依位元組數計費。這個欄位無法設定。 |
 | `total_bytes_processed` | `INTEGER` | 工作處理的位元組總數。 |
 | `error_result` | `RECORD` | 錯誤詳細資料 (如有)，格式為 `ErrorProto.` |
 | `cache_hit` | `BOOLEAN` | 這項工作的查詢結果是否來自快取。 |
@@ -69,11 +69,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `global_query_info` | `RECORD` | [全域查詢](https://docs.cloud.google.com/bigquery/docs/global-queries?hl=zh-tw)的相關資訊。 包含下列欄位：  * `parent_job_id`：主要區域中父項全域查詢工作的 ID。 * `parent_job_location`：父項全域查詢工作的所在位置。 * `remote_regions`：全域查詢參照的遠端區域陣列。 |
 | `copy_job_statistics` | `RECORD` | [複製工作的統計資料。](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#CopyJobStatistics) |
 
-為確保穩定性，建議您在資訊結構定義查詢中明確列出資料欄，而非使用萬用字元 (`SELECT *`)。明確列出資料欄可避免查詢因基礎結構定義變更而中斷。
+為確保穩定性，建議您在資訊結構定義查詢中明確列出資料欄，而非使用萬用字元 (`SELECT *`)。明確列出資料欄可避免查詢在基礎結構定義變更時中斷。
 
 ## 資料保留
 
-這個檢視畫面會顯示執行中的工作，以及過去 180 天的工作記錄。如果專案遷移至機構 (無論是從無機構狀態或從其他機構遷移)，則無法透過 `INFORMATION_SCHEMA.JOBS_TIMELINE_BY_ORGANIZATION` 檢視畫面存取遷移日期之前的任務資訊，因為該檢視畫面只會保留遷移日期之後的資料。
+這個檢視畫面會顯示執行中的工作，以及過去 180 天的工作記錄。如果專案從無組織狀態或從其他組織遷移至某個組織，則無法透過 `INFORMATION_SCHEMA.JOBS_TIMELINE_BY_ORGANIZATION` 檢視畫面存取遷移日期之前的作業資訊，因為該檢視畫面只會保留遷移日期之後的資料。
 
 ## 範圍和語法
 
@@ -83,10 +83,14 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | --- | --- | --- |
 | `` [PROJECT_ID.]`region-REGION`.INFORMATION_SCHEMA.JOBS_TIMELINE_BY_ORGANIZATION `` | 包含指定專案的組織 | REGION |
 
-請更改下列內容：
+替換下列內容：
 
 * 選用：`PROJECT_ID`： Google Cloud 專案的 ID。如未指定，則會使用預設專案。
 * `REGION`：任何[資料集區域名稱](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。例如：`` `region-us` ``。**注意：**您必須使用[區域限定詞](https://docs.cloud.google.com/bigquery/docs/information-schema-intro?hl=zh-tw#region_qualifier)，才能查詢 `INFORMATION_SCHEMA` 檢視表。查詢執行位置必須與 `INFORMATION_SCHEMA` 檢視表的區域相符。
+
+## 限制
+
+`INFORMATION_SCHEMA.JOBS_TIMELINE_BY_ORGANIZATION` 檢視畫面不支援跨組織查詢。執行查詢的專案、檢視表名稱中指定的專案，以及任何目的地資料表專案，都必須屬於同一個 Google Cloud 組織。
 
 ## 範例
 
@@ -138,11 +142,5 @@ ORDER BY
 |2021-06-08 21:33:59 UTC|       100.000       |         100              |           100                |
 |2021-06-08 21:33:58 UTC|        96.753       |         100              |           100                |
 |2021-06-08 21:33:57 UTC|        41.668       |         100              |           100                |
-+-----------------------+---------------------+--------------------------+------------------------------+
++-----------------------+---------------------+-------------------------
 ```
-
-#### 範例：各預留項目的運算單元用量
-
-以下範例顯示過去 1 天內，每個預留項目每秒的運算單元用量：
-
-<

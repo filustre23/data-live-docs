@@ -7,11 +7,8 @@ This list is a preview of parity features we're bringing from classic projects i
 [Hex 4.0](/docs/hex-4-0/what-is-hex-4-0) is in beta, and some Hex features you may be familiar with aren't available yet. Here's what's in progress, up next, and recently landed for that parity work.
 
 You can also open this list in Hex from the **Help** menu in any 4.0 project.  
-*Last updated December 14, 2026.*
+*Last updated December 15, 2026.*
 
-* In progress
-
-  SecretsKeep your sensitive values, like API tokens or passwords, secret.
 * In progress
 
   App editing improvementsEdit more of an app by hand, including React components and tables.
@@ -20,25 +17,22 @@ You can also open this list in Hex from the **Help** menu in any 4.0 project.
   Improved Inspect workflowsTrace any result back to its data, logic, and code in fewer clicks.
 * In progress
 
-  Saving and restoring versionsSave a version of a project and restore an earlier one.
+  Saved viewsSave a combination of app inputs as a view to share or quickly return to.
 * In progress
 
-  Saved viewsSave a combination of app inputs as a view to share or quickly return to.
+  Chat with AppLet app viewers ask an agent questions about a published app.
+* In progress
+
+  CommentsLeave comments on cells and app components.
 * Up next
 
   App caching settingsSet how long a published app keeps cached results.
-* Up next
-
-  Chat with AppLet app viewers ask an agent questions about a published app.
 * Up next
 
   Inspect published appsLet app viewers see the data and logic behind any element of a published app.
 * Up next
 
   ReviewsRequest a review of your app before publishing.
-* Up next
-
-  CommentsLeave comments on cells and app components.
 * Up next
 
   Manual chart creationBuild and configure charts yourself, without prompting the agent.
@@ -53,6 +47,21 @@ You can also open this list in Hex from the **Help** menu in any 4.0 project.
   [Tasks](https://learn.hex.tech/docs/hex-4-0/tasks-in-hex-4-0)Rerun a project on a schedule or schedule an agent thread.
 
   Dec 15
+* Shipped
+
+  SecretsKeep your sensitive values, like API tokens or passwords, secret.
+
+  Dec 15
+* Shipped
+
+  Saving and restoring versionsSave a version of a project and restore an earlier one.
+
+  Dec 14
+* Shipped
+
+  TemplatesStart a new project from an app your team published as a template.
+
+  Dec 14
 * Shipped
 
   App view statsSee how many people view a published app, and who viewed it recently.

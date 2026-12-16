@@ -113,5 +113,3 @@ The type of authorization needed for this data source.
 | `AUTHORIZATION_CODE` | Use OAuth 2 authorization codes that can be exchanged for a refresh token on the backend. |
 | `GOOGLE_PLUS_AUTHORIZATION_CODE` | Return an authorization code for a given Google+ page that can then be exchanged for a refresh token on the backend. |
 | `FIRST_PARTY_OAUTH` | Use First Party OAuth. |
-
-### DataRefreshType</

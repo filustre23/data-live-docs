@@ -42,7 +42,7 @@ BigQuery Reservation API 與現有的 BigQuery API 不同，必須單獨啟用�
 
 * [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.capacityCommitments.create`，該專案會保留承諾使用合約的擁有權。
 
-下列各項預先定義的 IAM 角色都包含這項權限：
+下列每個預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Admin`
 * `BigQuery Resource Admin`
@@ -51,9 +51,9 @@ BigQuery Reservation API 與現有的 BigQuery API 不同，必須單獨啟用�
 
 ### 建立運算資源承諾使用合約
 
-**注意：**建立運算資源承諾使用合約前，請先瞭解[承諾使用合約方案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)和[定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)詳情。
+**注意：**建立運算資源承諾使用合約前，請先瞭解[承諾使用合約方案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)和[定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)的詳細資料。
 
-承諾使用合約是區域性資源。在某個區域或多區域購買的承諾使用合約，無法用於其他區域或多區域。承諾使用合約無法在區域之間，或區域與多區域之間移動。承諾使用合約無法在專案之間移動。
+承諾使用合約屬於區域性資源。在某個區域或多區域購買的承諾使用合約，無法用於其他區域或多區域。承諾使用合約無法在區域之間，或區域與多區域之間移動。承諾使用合約無法在專案之間移動。
 
 ### 控制台
 
@@ -61,11 +61,11 @@ BigQuery Reservation API 與現有的 BigQuery API 不同，必須單獨啟用�
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在導覽選單中，按一下「Workload management」(工作負載管理)。
-3. 按一下「建立承諾使用合約」。
+3. 按一下「Create Commitment」(建立承諾使用合約)。
 4. 在「設定」下方：
 
    1. 選取位置。
-   2. 在「Capacity model」(容量模式) 部分，選取容量模式。
+   2. 在「Capacity model」(運算資源模式) 部分，選取運算資源模式。
    3. 如果選取「自動調度資源 (版本)」選項：
       1. 在「Edition」(版本) 清單中選取版本。容量承諾使用合約僅適用於 Enterprise 和 Enterprise Plus 版本。
    4. 選取「Commitment duration」(承諾使用時間長度)，指定[承諾使用方案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)。
@@ -76,14 +76,14 @@ BigQuery Reservation API 與現有的 BigQuery API 不同，必須單獨啟用�
       詳情請參閱「[運算單元承諾使用合約](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」。
    6. 輸入要購買的**運算單元數量**。
    7. 點選「下一步」。
-5. 查看購買項目的**費用**預估。
+5. 查看購買項目的**費用**估算。
 6. 在「確認並提交」下方：
 
    1. 輸入「CONFIRM」確認購買。
    2. 點按「購買」即可購買運算單元。
-7. 如要查看承諾使用合約，請按一下「View slot commitments」(查看運算單元使用承諾)。佈建完成後，要求的容量承諾使用合約會顯示綠色狀態。
+7. 如要查看承諾使用合約，請按一下「View slot commitments」(查看運算單元使用承諾)。容量佈建完成後，要求的容量承諾使用合約會顯示綠色狀態。
 
-   **注意：**運算單元通常很快就會佈建完成，但在少數情況下可能需要數小時。如果您有重要工作負載，且預期需求會增加，請至少提前一天預留運算單元。
+   **注意：**運算單元通常會快速佈建，但在少數情況下可能需要數小時。如果您有重要工作負載，且預期需求會增加，請至少提前一天預留運算單元。
 
 首次購買容量時，系統會建立 `default` 預留項目。
 
@@ -112,9 +112,9 @@ BigQuery Reservation API 與現有的 BigQuery API 不同，必須單獨啟用�
    * `LOCATION`：承諾使用合約的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)
    * `COMMITMENT_ID`：承諾使用合約的 ID
 
-     專案和位置中的名稱均不得重複。開頭和結尾必須是小寫英文字母或數字，且只能包含小寫英文字母、數字和破折號。
+     在專案和位置中不得重複。開頭和結尾必須是小寫英文字母或數字，且只能包含小寫英文字母、數字和破折號。
    * `NUMBER_OF_SLOTS`：要購買的運算單元數量
-   * `EDITION`：與承諾使用資源相關聯的版本。只有 Enterprise 或 Enterprise Plus 版本可以建立運算資源承諾使用合約。如要進一步瞭解版本，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
+   * `EDITION`：與容量承諾使用合約相關聯的版本。您只能透過 Enterprise 或 Enterprise Plus 版本建立運算資源承諾使用合約。如要進一步瞭解版本，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
    * `PLAN_TYPE`：[方案類型](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)。選項為 `ANNUAL` 或 `THREE_YEAR`。
    * `RENEWAL_PLAN_TYPE`：[續約方案類型](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#renew-commitments)。選項包括 `NONE`、`ANNUAL` 或 `THREE_YEAR`。
 3. 按一下「play\_circle 執行」。
@@ -145,7 +145,7 @@ bq mk \
 * `RENEWAL_PLAN_TYPE`：[續約方案類型](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#renew-commitments)。選項包括 `NONE`、`ANNUAL` 或 `THREE_YEAR`。
 * `NUMBER_OF_SLOTS`：要購買的運算單元數量。
 
-## 查看運算資源承諾使用合約
+## 查看容量承諾使用合約
 
 以下各節說明如何查看現有的運算資源承諾使用合約。
 
@@ -155,7 +155,7 @@ bq mk \
 
 * [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.capacityCommitments.list`，該專案會保留承諾使用合約的擁有權。
 
-下列各項預先定義的 IAM 角色都包含這項權限：
+下列每個預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Admin`
 * `BigQuery Resource Admin`
@@ -175,7 +175,7 @@ bq mk \
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在導覽選單中，按一下「Workload management」(工作負載管理)。
-3. 按一下「運算單元使用承諾」分頁標籤。您的容量承諾使用合約會列在「Commitments」(承諾使用合約) 下方的表格中。
+3. 按一下「Slot commitments」(運算單元使用承諾) 分頁標籤。「Commitments」(承諾使用合約) 下方的表格會列出您的運算資源承諾使用合約。
 
 ### SQL
 
@@ -206,7 +206,7 @@ bq mk \
 
 ### bq
 
-使用 [`bq ls` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_ls)和 [`--capacity_commitment` 旗標](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#ls-capacity_commitment-flag)，列出管理專案的使用承諾。
+使用 [`bq ls` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_ls)和 [`--capacity_commitment` 旗標](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#ls-capacity_commitment-flag)，列出管理專案的承諾使用合約。
 
 ```
 bq ls \
@@ -222,11 +222,11 @@ bq ls \
 
 ## 可更新容量使用承諾
 
-您可以對運算能力承諾使用合約進行下列更新：
+您可以對容量承諾使用合約進行下列更新：
 
 * 更新承諾使用合約的續約方案
 * 將合約轉換為效期較長的合約方案。
-* 將承諾使用合約分割為兩份。
+* 將一項承諾使用合約拆分為兩項。
 * 將兩份承諾使用合約合併為一份。
 
 ### 所需權限
@@ -235,7 +235,7 @@ bq ls \
 
 * [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.capacityCommitments.update`，該專案會保留承諾使用合約的擁有權。
 
-下列各項預先定義的 IAM 角色都包含這項權限：
+下列每個預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Admin`
 * `BigQuery Resource Admin`
@@ -244,7 +244,7 @@ bq ls \
 
 ### 續約
 
-年約方案有續約方案，您可以在建立或轉換為年約方案時指定。在合約結束日期前，您隨時可以變更[年約的續約方案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#renew-commitments)。
+年約方案有續約方案，您可以在建立或轉換為年約方案時指定。在合約結束日期前，您隨時可以變更[年約方案的續約方案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#renew-commitments)。
 
 ### 控制台
 
@@ -283,7 +283,7 @@ bq update \
 
 ### 將承諾使用合約轉換為更長期限
 
-您隨時可以選擇將承諾使用合約轉換為更長期的合約類型。即使您想從舊版方案轉換為版本，也適用這項功能。
+您隨時可以選擇將承諾使用合約轉換為更長的承諾使用合約類型。即使您想從舊版方案轉換為版本，也適用這項功能。
 
 更新承諾使用合約後，系統會立即按照新方案的費率收費，並重設結束日期。
 
@@ -313,9 +313,9 @@ bq update \
 
 ### 拆分承諾使用合約
 
-您可以將承諾使用合約拆分為兩項合約。如果您想[續約](#renewing-commitments)部分承諾使用合約，這項功能就非常實用。舉例來說，如果您有 1,000 個運算單元的年約承諾使用合約，可以將 300 個運算單元分割成新的承諾使用合約，原有的承諾使用合約則保留 700 個運算單元。接著，您可以按照年約費率續約 700 個名額，並將 300 個名額轉換為三年約期。您可以將承諾使用合約拆分為多個 50 個運算單元的合約。
+您可以將承諾使用合約拆分為兩項合約。如果您想[續約](#renewing-commitments)部分承諾使用合約，這項功能就非常實用。舉例來說，如果您有 1,000 個運算單元的年約承諾使用合約，可以將 300 個運算單元分割為新的承諾使用合約，原有的承諾使用合約則保留 700 個運算單元。接著，您可以按年費率續約 700 個運算單元，並將 300 個運算單元轉換為三年承諾使用合約。您可以將承諾使用合約拆分為多個 50 個運算單元的合約。
 
-拆分承諾使用合約時，新合約會與原始合約採用相同的方案和結束日期。
+拆分承諾使用合約時，新合約的方案和結束日期會與原合約相同。
 
 ### 控制台
 
@@ -347,14 +347,14 @@ bq update \
 
 * `ADMIN_PROJECT_ID`：專案 ID
 * `LOCATION`：承諾使用合約的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)
-* `SLOTS_TO_SPLIT`：要從原始承諾使用合約分割至新承諾使用合約的運算單元數量
+* `SLOTS_TO_SPLIT`：要從原始承諾使用合約拆分至新承諾使用合約的運算單元數量
 * `COMMITMENT_ID`：承諾使用合約的 ID
 
   如要取得 ID，請參閱「[查看已購買的承諾使用合約](#view-commitments)」。
 
 ### 合併兩份承諾使用合約
 
-您可以將多項承諾使用合約合併為一項。合併的承諾使用合約必須屬於相同類型 (`ANNUAL` 或 `THREE_YEAR`)。合併承諾使用合約的結束日期，是原始承諾使用合約的最晚結束日期。如果任何承諾使用合約的結束日期較早，則會延長至較晚的日期，並按比例收取這些運算單元的費用。
+您可以將多項承諾使用合約合併為一項。合併的承諾使用合約必須屬於相同類型 (`ANNUAL` 或 `THREE_YEAR`)。合併承諾使用合約的結束日期，是原始承諾使用合約的最晚結束日期。如果任何承諾使用合約的結束日期較早，系統會將結束日期延後，並按比例收取這些運算單元的費用。
 
 ### 控制台
 
@@ -385,20 +385,17 @@ bq update \
 * `ADMIN_PROJECT_ID`：專案 ID
 * `LOCATION`：承諾使用合約的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)
 * `COMMITMENT1`：要合併的第一個承諾使用合約
-* `COMMITMENT2`：要合併的第二項承諾使用合約
+* `COMMITMENT2`：要合併的第二個承諾使用合約
 
 ### 將承諾使用合約升級至新版本
 
-您無法直接將合約升級至新版本，例如，您無法將 Enterprise 版本的約期授權升級至 Enterprise Plus 版本。請改為按照下列步驟升級承諾使用合約：
-
-1. [建立新的承諾使用合約](#purchase-commitment)。選擇適當的升級版本。請注意，這項新合約的結束日期與現有合約不同。
-2. 如要取消現有承諾使用合約，請[與支援團隊聯絡](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)。
+如要瞭解如何將承諾使用合約和預留項目升級至新版本，請參閱「[升級預留項目或承諾使用合約的版本](https://docs.cloud.google.com/bigquery/docs/reservations-tasks?hl=zh-tw#upgrade_the_edition)」。
 
 ## 承諾使用合約到期
 
-承諾使用合約會在期限結束時到期。您無法刪除仍有效的承諾使用合約。如果續約方案設為 `NONE`，系統會自動刪除承諾使用合約。否則，系統會根據續約方案，以一年或三年約期續約。如要將續約方案變更為`NONE`，請按照「[續約合約](#renewing-commitments)」中的步驟操作。
+承諾使用合約會在期限結束時到期。使用中的承諾使用合約無法刪除。如果續約方案設為 `NONE`，系統會自動刪除承諾使用合約。否則，系統會根據續約方案，續訂一年或三年約期。如要將續約方案變更為 `NONE`，請按照「[續約承諾使用合約](#renewing-commitments)」中的步驟操作。
 
-續約承諾使用合約後，「Start time」(開始時間) 的值不會變更。這是指原始承諾使用合約的開始時間。「End time」(結束時間) 的值是續約承諾使用合約的到期時間。舉例來說，假設您在 2022 年 12 月 13 日建立了一項年約方案，並在 2023 年 12 月 13 日續約。如果您在 2023 年 12 月 14 日查看承諾使用合約詳細資料，「Start time」(開始時間) 的值會是 2022 年 12 月 13 日，「End time」(結束時間) 的值會是 2024 年 12 月 12 日。
+續約承諾使用合約後，「Start time」(開始時間) 的值不會變更。這是指原始承諾使用合約的開始時間。「End time」(結束時間) 的值是續約承諾使用合約的到期時間。舉例來說，假設您在 2022 年 12 月 13 日建立一項年約，並在 2023 年 12 月 13 日續約。如果您在 2023 年 12 月 14 日查看承諾使用合約詳細資料，「Start time」(開始時間) 的值會是 2022 年 12 月 13 日，「End time」(結束時間) 的值會是 2024 年 12 月 12 日。
 
 基準運算單元一律會產生費用。如果運算資源承諾使用合約到期，您可能需要手動調整預留項目中的基準運算單元數量，以免產生不必要的費用。舉例來說，假設您有 1 年承諾使用合約，其中包含 100 個運算單元，以及 100 個基準運算單元的預留項目。合約到期，且沒有續約方案。合約到期後，您將按照[即付即用費率](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)支付 100 個基準運算單元的費用。
 
@@ -410,7 +407,7 @@ bq update \
 
 您可以為一組或所有使用者建立拒絕政策，並設定例外狀況和條件。
 
-舉例來說，下列政策會拒絕所有使用者建立運算資源承諾使用合約的權限，但主體「lucian@example.com」除外：
+舉例來說，下列政策會拒絕所有使用者建立容量承諾使用合約的權限，但主體「lucian@example.com」除外：
 
 ```
 {
@@ -438,14 +435,14 @@ bq update \
 
 ### 購買的運算單元尚待處理
 
-運算單元是依據可用容量而定。如果您購買了運算單元承諾使用合約，並透過 BigQuery 進行分配，「狀態」欄會顯示勾號。如果 BigQuery 無法立即分配要求的運算單元，「狀態」欄會持續顯示待處理狀態。您可能必須等待數小時，直到有可用的運算單元釋出。如果需要盡快取得運算單元，請嘗試下列做法：
+運算單元是依據可用容量而定。如果您購買了運算單元承諾使用合約，並透過 BigQuery 進行分配，「狀態」欄會顯示勾號。如果 BigQuery 無法立即分配要求的運算單元，「狀態」欄會持續顯示待處理狀態。您可能必須等待數小時，直到有可用的運算單元釋出。如需盡快取得運算單元，請嘗試下列做法：
 
 1. 刪除待處理的承諾使用合約。
 2. 購買新的承諾使用合約，減少運算單元數量。視容量而定，較小的承諾使用合約可能會立即生效。
 3. 以獨立承諾使用合約的形式購買剩餘運算單元。這些版位在「Status」(狀態) 欄中可能會顯示為待處理，但通常會在幾小時內啟用。
-4. 選用：兩項承諾使用合約都生效後，如果位於相同區域和版本，且採用相同承諾使用合約方案，您可以將兩者[合併](https://docs.cloud.google.com/bigquery/docs/reservations-commitments?hl=zh-tw#merging-commitments)為一項承諾使用合約。
+4. 選用：兩項承諾使用合約都生效後，如果位於相同區域、版本和承諾使用合約方案，可以[合併](https://docs.cloud.google.com/bigquery/docs/reservations-commitments?hl=zh-tw#merging-commitments)為單一承諾使用合約。
 
-如果運算單元承諾使用合約失敗或需要很長時間才能完成，請考慮暫時使用[隨選計價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。您可以採用這項解決方案，在未指派給任何預留項目的其他專案中執行重要查詢、[將專案指派給 `None`](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#assign-project-to-none)，或完全移除專案指派。
+如果運算單元承諾使用合約失敗或需要很長時間才能完成，請考慮暫時使用[隨選計價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。有了這項解決方案，您可以在未指派給任何預留項目的其他專案中執行重要查詢、[將專案指派給 `None`](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#assign-project-to-none)，或完全移除專案指派。
 
 
 
@@ -455,11 +452,11 @@ bq update \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

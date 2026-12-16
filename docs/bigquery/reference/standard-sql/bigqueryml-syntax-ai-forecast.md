@@ -116,15 +116,13 @@ FROM
   + `ARRAY<INT64>`
 * `HORIZON`: an `INT64` value that specifies the number of
   time series data points to forecast. The default value is `10`. The valid
-  input range for the `TimesFM 2.5` model is `[1, 10,000]`.
-  The valid input range for the `TimesFM 3.0` model is `[1, 1024]`. This argument
-  can't be used with the
+  input range is `[1, 10000]`. This argument can't be used with the
   `forecast_end_timestamp` argument.
 * `FORECAST_END_TIMESTAMP`: a timestamp literal value that
   specifies the end timestamp for the forecasted values. The horizon is
   calculated based on the end timestamp and the frequency provided from the
   input table for each time series. If the calculated horizon is out of the
-  valid range `[1, 10,000]`, the query returns an error. You can then adjust the
+  valid range `[1, 10000]`, the query returns an error. You can then adjust the
   `forecast_end_timestamp` value so that the calculated horizon is within the
   valid range. This argument can't be used with the `horizon` argument.
 * `CONFIDENCE_LEVEL`: a `FLOAT64` value that specifies the
@@ -148,17 +146,17 @@ FROM
   | **Model name** | **Supported context window length** |
   | --- | --- |
   | `TimesFM 2.5` | 64, 128, 256, 512, 1024, 2048, 4096, 8192, 15360 |
-  | `TimesFM 3.0` | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | `TimesFM 3.0` | An integer in the range `[64, 14336]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` automatically
-  chooses the smallest supported length greater than or equal to the number
-  of historical data points in each time series. The maximum length is
-  15,360 for `TimesFM 2.5` and 2,048 for `TimesFM 3.0`.
+  If you don't specify a `CONTEXT_WINDOW` value:
 
-  For `TimesFM 3.0`, the selected length is a multiple of 32 in the range
-  `[64, 2048]`. For `TimesFM 2.5`, the following table shows the
-  relationship between the number of time series data points and the
-  selected context window length:
+  + For `TimesFM 3.0`, `AI.FORECAST` uses all available historical data
+    points in each time series, up to 14,336 points.
+  + For `TimesFM 2.5`, `AI.FORECAST` automatically chooses the smallest
+    supported length greater than or equal to the number of historical data
+    points in each time series, up to 15,360 points. The following table
+    shows the relationship between the number of time series data points and
+    the selected context window length for `TimesFM 2.5`:
 
   | Number of time series data points | Context window length |
   | --- | --- |
@@ -173,12 +171,11 @@ FROM
   | `(8192, 15360]` | 15,360 |
   | `> 15360` | 15,360 |
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum
-  number of time series data
-  points that are passed to the model. For the `TimesFM 2.5`
-  model, 15,360 is the maximum number of time series data points that are
-  passed to the model. Any additional time series data points in the input data
-  are ignored.
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series
+  data points that are passed to the model. For the `TimesFM 2.5` model,
+  15,360 is the maximum number of time series data points that are passed
+  to the model. Any additional time series data points in the input data are
+  ignored.
 
 ### Multivariate
 
@@ -201,6 +198,7 @@ FROM AI.FORECAST(
   model => 'MODEL'
   [, id_cols => [ID_COLS]]
   [, horizon => HORIZON]
+  [, forecast_end_timestamp => FORECAST_END_TIMESTAMP]
   [, confidence_level => CONFIDENCE_LEVEL]
   [, context_window => CONTEXT_WINDOW]
   [, past_covariate_cols => [PAST_COVARIATE_COLS]]
@@ -278,8 +276,15 @@ FROM AI.FORECAST(
   data spanning the entire `CONTEXT_WINDOW` + `HORIZON` length.
 * `HORIZON`: an `INT64` value that specifies the number of
   time series data points to forecast. The default value is `10`. The valid
-  input range for the `TimesFM 3.0` model is `[1, 1024]`. This argument can't be used with the
-  `forecast_end_timestamp` argument.
+  input range for the `TimesFM 3.0` model is `[1, 10000]`. This argument
+  can't be used with the `forecast_end_timestamp` argument.
+* `FORECAST_END_TIMESTAMP`: a timestamp literal value that
+  specifies the end timestamp for the forecasted values. The horizon is
+  calculated based on the end timestamp and the frequency provided from the
+  input table for each time series. If the calculated horizon is out of the
+  valid range `[1, 10000]`, the query returns an error. You can then adjust the
+  `forecast_end_timestamp` value so that the calculated horizon is within the
+  valid range. This argument can't be used with the `horizon` argument.
 * `ID_COLS`: an `ARRAY<STRING>` value that specifies the
   names of one or more ID columns. Each unique combination of IDs identifies a
   unique time series to forecast. Specify one or more values for this argument
@@ -303,14 +308,12 @@ FROM AI.FORECAST(
 
   | **Model name** | **Supported context window length** |
   | --- | --- |
-  | `TimesFM 3.0` | `n * 32` where `n` is an integer in the range `[2, 64]` |
+  | `TimesFM 3.0` | An integer in the range `[64, 14336]` |
 
-  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` automatically
-  chooses the smallest supported length greater than or equal to the number
-  of historical data points in each time series. The selected length is a
-  multiple of 32 in the range `[64, 2048]`.
+  If you don't specify a `CONTEXT_WINDOW` value, `AI.FORECAST` uses all
+  available historical data points in each time series, up to 14,336 points.
 
-  For the `TimesFM 3.0` model, 2,048 is the maximum number of time series
+  For the `TimesFM 3.0` model, 14,336 is the maximum number of time series
   data points that are passed to the model. Any additional time series data
   points in the input data are ignored.
 * `OUTPUT_HISTORICAL_TIME_SERIES`: a `BOOL` value that
@@ -413,5 +416,4 @@ support multiple targets:
     historical points, the value is `NULL`.
 * `time_series_type`: a
   `STRING` value that contains a value of either `history` or `forecast`. Rows
-  that have a value of `history` contain data from the input table or query.
-  Rows that have a value of `forecast` contain forecasted
+  that have a value of

@@ -659,6 +659,8 @@ Copy
 
 Get the status of a project run.
 
+Availability of this endpoint varies by organization. Contact Hex support to request access.
+
 This endpoint is subject to the following rate limits:
 
 * `hex-api`: Default rate limit group for the Hex API
@@ -2492,6 +2494,8 @@ Copy
 
 Get a single cell by ID
 
+Availability of this endpoint varies by organization. Contact Hex support to request access.
+
 This endpoint is subject to the following rate limits:
 
 * `hex-api-30rpm`: Rate limit group for the Hex API at 30 requests per minute
@@ -2577,6 +2581,8 @@ Copy
 
 Update a cell's source and/or data connection. For SQL cells, can update the SQL source, output dataframe, and data connection. For code and markdown cells, can update the source. Returns the updated cell.
 
+Availability of this endpoint varies by organization. Contact Hex support to request access.
+
 This endpoint is subject to the following rate limits:
 
 * `hex-api-30rpm`: Rate limit group for the Hex API at 30 requests per minute
@@ -2626,7 +2632,3 @@ Not found
 Internal server error
 
 patch/v1/cells/{cellId}
-
-https://app.hex.tech/api/v1/cells/{cellId}
-
-### Request samples

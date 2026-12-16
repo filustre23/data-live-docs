@@ -206,6 +206,13 @@ BigQuery 可讓您查詢資料表先前的狀態。這項功能可讓您查詢�
   ```
 
   結構定義變更與查詢執行作業分開進行。如果查詢隨後引發例外狀況，系統可能會略過任何結構定義變更。如果發生這種情況，請檢查目的地資料表結構定義，並視需要[手動更新](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)。
+
+  如果寫入配置為 `WRITE_TRUNCATE` 的載入工作，在目的地結構定義的 `policyTags` 欄位中包含政策標記，您需要額外的 IAM 權限：
+
+  + 每個參照父項分類資源的 `datacatalog.taxonomies.get` 權限
+  + 目的地資料表的 `bigquery.tables.setCategory` 權限
+
+  例如，[Data Catalog 檢視者角色](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog?hl=zh-tw#datacatalog.viewer) (`roles/datacatalog.viewer`) 包含 `datacatalog.taxonomies.get` 權限，而 [BigQuery 資料擁有者角色](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`) 包含 `bigquery.tables.setCategory` 權限。詳情請參閱「[從本機檔案或 Cloud Storage 載入](https://docs.cloud.google.com/bigquery/docs/column-level-security-writes?hl=zh-tw#loading)」。
 * 資料表刪除或到期：如果資料表遭到明確刪除，或達到到期時間並自動移除，所有相關聯的政策標記也會從該資料表的結構定義中移除。
 * 資料表複製作業：將沒有政策標記的資料表複製到有政策標記的目的地資料表時，除非使用 [`--append_table`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_cp) 旗標或 `"writeDisposition": "WRITE_APPEND"`，否則目的地資料表上的標記會遭到移除。
 
@@ -276,11 +283,11 @@ TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-s
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-14 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-14 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

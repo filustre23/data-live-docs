@@ -216,5 +216,5 @@ FROM PlaintextCustomerData AS pcd;
 ## `DETERMINISTIC_DECRYPT_BYTES`
 
 ```
-DETERMINISTIC_DECRYPT_BYTES(keyset, ciphertext
+DETERMINISTIC_DECRYPT_BYTES(keyset,
 ```

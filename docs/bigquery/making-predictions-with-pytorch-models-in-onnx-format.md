@@ -10,9 +10,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用 ONNX 格式的 PyTorch 模型進行預測 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-[Open Neural Network Exchange](https://onnx.ai/) (ONNX) 提供統一格式，用於表示機器學習框架。本教學課程說明如何將使用 [PyTorch](https://pytorch.org/) 訓練的 ONNX 模型匯入 BigQuery 資料集，並透過 SQL 查詢使用這些模型進行預測。
+[Open Neural Network Exchange](https://onnx.ai/) (ONNX) 提供統一格式，用於表示機器學習框架。本教學課程說明如何將使用 [PyTorch](https://pytorch.org/) 訓練的 ONNX 模型匯入 BigQuery 資料集，並使用這些模型透過 SQL 查詢進行預測。
 
-**重要事項：**您必須具備預留項目，才能使用匯入的模型和物件資料表執行預測。詳情請參閱匯入 ONNX 模型的[限制](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw#limitations)。
+**重要事項：**您必須先建立預留項目，才能使用匯入的模型和物件資料表執行預測。詳情請參閱匯入 ONNX 模型的[限制](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw#limitations)。
 
 ## 目標
 
@@ -23,7 +23,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您會使用下列 Google Cloud計費元件：
+在本文件中，您將使用下列 Google Cloud計費元件：
 
 * [BigQuery](https://cloud.google.com/bigquery/pricing?hl=zh-tw)
 * [BigQuery ML](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bqml)
@@ -117,7 +117,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 3. 按一下person\_add「Grant access」(授予存取權)。
 4. 在「New principals」(新增主體) 欄位中，輸入您的使用者 ID。
    這通常是指 Google 帳戶的電子郵件地址。
-5. 按一下「請選擇角色」，然後搜尋角色。
+5. 按一下「Select a role」(選取角色)，然後搜尋角色。
 6. 如要授予其他角色，請按一下add「Add another role」(新增其他角色)，然後新增其他角色。
 7. 按一下「Save」(儲存)。
 
@@ -206,7 +206,7 @@ torch.onnx.export(final_model,            # model being run
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -275,7 +275,7 @@ torch.onnx.export(final_model,            # model being run
       MODEL_PATH='BUCKET_PATH')"
    ```
 
-   將 `BUCKET_PATH` 替換為您上傳至 Cloud Storage 的模型路徑。如果您使用範例模型，請將 `BUCKET_PATH` 替換為以下值：`gs://cloud-samples-data/bigquery/ml/onnx/resnet18.onnx`。
+   將 `BUCKET_PATH` 替換為您上傳至 Cloud Storage 的模型路徑。如果您使用的是範例模型，請將 `BUCKET_PATH` 替換為以下值：`gs://cloud-samples-data/bigquery/ml/onnx/resnet18.onnx`。
 2. 匯入模型後，請確認模型顯示在資料集中。
 
    ```
@@ -294,9 +294,9 @@ torch.onnx.export(final_model,            # model being run
 
 ## 在 BigQuery 建立物件資料表，分析圖片資料
 
-「物件資料表」是唯讀資料表，用於儲存 Cloud Storage 中的非結構化資料物件。物件資料表可讓您透過 BigQuery 分析非結構化資料。
+「物件資料表」是唯讀資料表，用於儲存 Cloud Storage 中的非結構化資料物件。物件資料表可讓您分析 BigQuery 中的非結構化資料。
 
-在本教學課程中，您將使用 `ML.PREDICT` 函式，輸出儲存在 Cloud Storage bucket 中輸入圖片的預測類別標籤。
+在本教學課程中，您將使用 `ML.PREDICT` 函式，輸出儲存在 Cloud Storage bucket 中的輸入圖片預測類別標籤。
 
 建立物件資料表時，您必須執行下列操作：
 
@@ -310,12 +310,12 @@ torch.onnx.export(final_model,            # model being run
 
 ### 控制台
 
-**注意：**使用 Google Cloud 控制台建立 bucket 時，您只需要為 bucket 設定全域不重複的名稱，其他步驟皆為選用或已有預設設定。
+**注意：**使用 Google Cloud 控制台建立 bucket 時，您只需要為 bucket 設定全域不重複的名稱，其他步驟皆為選用，或有預設設定。
 
 1. 前往 Google Cloud 控制台的「Cloud Storage bucket」頁面。  
 
    [前往「Buckets」(值區) 頁面](https://console.cloud.google.com/storage/browser?hl=zh-tw)
-2. 點選 add\_box「Create」(建立)。
+2. 按一下「add\_box 建立」。
 3. 在「Create a bucket」(建立 bucket) 頁面中，輸入 bucket 資訊。
 
    1. 在「Get started」(開始使用) 部分，執行下列操作：
@@ -361,11 +361,11 @@ Creating gs://bqml_images/...
 
    [前往「Buckets」(值區) 頁面](https://console.cloud.google.com/storage/browser?hl=zh-tw)
 2. 在 bucket 清單中，點按「`bqml_images`」。
-3. 在 bucket 的「Objects」(物件) 分頁中，執行下列任一操作：
+3. 在值區的「Objects」(物件) 分頁中，執行下列任一操作：
 
    * 將檔案從桌面或檔案管理員拖曳到 Google Cloud 控制台的主窗格。
-   * 依序點選**「上傳」>「上傳檔案」**，在顯示的對話方塊中選取
-     要上傳的圖片檔，然後點選**「開啟」**。
+   * 依序點選**「Upload」(上傳) >「Upload files」(上傳檔案)**，在顯示的對話方塊中選取要
+     上傳的圖片檔，然後點選**「Open」(開啟)**。
 
 ### 指令列
 
@@ -388,9 +388,9 @@ Completed files 1/1 | 164.3kiB/164.3kiB
 
 ### 建立 BigQuery Cloud 資源連結
 
-您必須具備 Cloud 資源連結，才能連線至本教學課程稍後建立的[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)。
+您必須建立 Cloud 資源連線，才能連結至本教學課程稍後建立的[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)。
 
-您可以透過 Cloud 資源連結，查詢儲存在 BigQuery 外部的資料，例如 Cloud Storage 或 Spanner 等 Google Cloud 服務，或 AWS 或 Azure 等第三方來源。這些外部連結會使用 BigQuery Connection API。
+Cloud 資源連結可讓您查詢儲存在 BigQuery 外部的資料，例如 Cloud Storage 或 Spanner 等 Google Cloud 服務，或 AWS 或 Azure 等第三方來源。這些外部連結會使用 BigQuery Connection API。
 
 請按照下列步驟建立 Cloud 資源連結。
 
@@ -399,10 +399,10 @@ Completed files 1/1 | 164.3kiB/164.3kiB
 1. 前往「BigQuery Studio」頁面。
 
    [前往 BigQuery Studio](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 點選左側窗格中的「資料庫」「Data Explorer」：
+2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「資料」窗格中，點選「新增資料」圖示 add。
+3. 在「Explorer」窗格中，點選「add 新增資料」。
 
    「Add data」(新增資料) 對話方塊隨即開啟。
 4. 在「篩選依據」窗格的「資料來源類型」部分，選取「資料庫」。
@@ -454,7 +454,7 @@ Completed files 1/1 | 164.3kiB/164.3kiB
 
 將 Storage 物件管理員角色授予 Cloud 資源連結的服務帳戶。您必須在您上傳圖片檔的同一個專案中授予這個角色。
 
-**注意：**如果連線位於其他專案，系統會傳回下列錯誤：`bqcx-1234567890-xxxx@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access
+**注意：**如果連線位於其他專案，系統會傳回以下錯誤：`bqcx-1234567890-xxxx@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access
 resource`。
 
 如要授予角色，請按照下列步驟操作：
@@ -534,7 +534,7 @@ job type `QUERY`...` ``。
 
 您將使用下列包含 [`ML.PREDICT`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw) 函式的查詢，根據輸入物件資料表 `goldfish_image_table` 中的圖片資料進行預測。這項查詢會根據 [ImageNet 標籤](https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt)字典，輸出輸入圖片的預測類別標籤。
 
-在查詢中，必須使用 [`ML.DECODE_IMAGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image?hl=zh-tw) 函式解碼圖片資料，`ML.PREDICT` 才能解讀資料。系統會呼叫 [`ML.RESIZE_IMAGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-resize-image?hl=zh-tw) 函式，將圖片大小調整為符合模型輸入大小 (224\*224)。
+在查詢中，必須使用 [`ML.DECODE_IMAGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-decode-image?hl=zh-tw) 函式解碼圖片資料，`ML.PREDICT` 才能解讀。系統會呼叫 [`ML.RESIZE_IMAGE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-resize-image?hl=zh-tw) 函式，將圖片大小調整為符合模型輸入大小 (224\*224)。
 
 如要進一步瞭解如何對圖片物件資料表執行推論，請參閱「[對圖片物件資料表執行推論](https://docs.cloud.google.com/bigquery/docs/object-table-inference?hl=zh-tw)」。
 
@@ -644,11 +644,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

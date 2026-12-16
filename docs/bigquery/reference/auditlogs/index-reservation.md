@@ -297,7 +297,7 @@ The following audit logs are associated with methods belonging to
   No.
 * **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.reservation.v1.ReservationService.UpdateReservation"`
 
-## Audit Log examples for BigQuery Reservations usage
+## Audit log examples for BigQuery Reservations usage
 
 The following examples use [`AuditLog`](/logging/docs/reference/audit/auditlog/rest/Shared.Types/AuditLog) messages
 to analyze [BigQuery Reservations](/bigquery/docs/reservations-intro) usage.

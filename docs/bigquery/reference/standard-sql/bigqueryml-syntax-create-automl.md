@@ -225,6 +225,14 @@ The name of the column to use to sort input data into the training, validation,
 or test set. Defaults to
 [random splitting](/gemini-enterprise-agent-platform/machine-learning/tabular-data/data-splits#default-data-split).
 
+For `AUTOML_CLASSIFIER` models, automatic random splitting doesn't guarantee
+that the `TRAIN` set contains every unique label value from the input data,
+especially for infrequent labels. If the `TRAIN` set is missing one or more
+labels, model training fails with the error
+`Splitting is resulting in a training set that does not contain all the labels`.
+To ensure that all label values appear in the `TRAIN` set, use
+`DATA_SPLIT_COL` to split your data manually.
+
 **Arguments**
 
 The string value must be the name of one of the columns in the training data.
@@ -352,7 +360,5 @@ AND
   AND pickup_longitude < -70
   AND dropoff_longitude > -78
   AND dropoff_longitude < -70
-  AND pickup_latitude > 37
-  AND pickup_latitude < 45
   AND
 ```

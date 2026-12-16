@@ -27,6 +27,19 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 16, 2026
+
+Change
+
+Newly created
+[data clean rooms](/bigquery/docs/data-clean-rooms)
+restrict subscriber data access to approved
+[query templates](/bigquery/docs/query-templates)
+by default, hiding shared tables and views from subscribers' linked datasets.
+To let subscribers run ad hoc SQL queries directly against shared tables or
+views, you can opt out of query restrictions when you create a data clean room.
+Existing data clean rooms aren't affected.
+
 ## December 15, 2026
 
 Change
@@ -36,6 +49,14 @@ In
 the **Classic Explorer** tab has been restored in place of the **Data** tab in
 the left pane, and the **Add data** button has been moved back to the
 **Explorer** tab.
+
+Feature
+
+You can upgrade the edition of your BigQuery
+[commitments and reservations](/bigquery/docs/reservations-tasks#upgrade_the_edition)
+in place without having to delete and recreate them.
+
+This feature is in [Preview](https://cloud.google.com/products#product-launch-stages).
 
 ## December 14, 2026
 
@@ -5171,11 +5192,4 @@ Libraries
 ##### Dependencies
 
 * Update dependency com.google.api.grpc:proto-google-cloud-bigqueryconnection-v1 to v2.69.0 ([#3870](https://github.com/googleapis/java-bigquery/issues/3870)) ([a7f1007](https://github.com/googleapis/java-bigquery/commit/a7f1007b5242da2c0adebbb309a908d7d4db5974))
-* Update dependency com.google.apis:google-api-services-bigquery to v2-rev20250615-2.0.0 ([#3872](https://github.com/googleapis/java-bigquery/issues/3872)) ([f081589](https://github.com/googleapis/java-bigquery/commit/f08158955b7fec3c2ced6332b6e4d76cc13f2e90))
-* Update dependency com.google.cloud:sdk-platform-java-config to v3.50.1 ([#3878](https://github.com/googleapis/java-bigquery/issues/3878)) ([0e971b8](https://github.com/googleapis/java-bigquery/commit/0e971b8ace013caa31b8a02a21038e94bebae2a5))
-
-##### Documentation
-
-* Update maven format command ([#3877](https://github.com/googleapis/java-bigquery/issues/3877)) ([d2918da](https://github.com/googleapis/java-bigquery/commit/d2918da844cd20ca1602c6fcf9fa1df685f261fc))
-
-Libraries
+* Update dependency com.google.apis:google-api-services-bigquery to v2-rev20250615-2.0.0 ([#3872](https://github.com/googleapis/java-bigquery/issues/3872)) (

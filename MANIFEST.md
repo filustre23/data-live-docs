@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-15T15:17+00:00_
+_Generated 2026-12-16T11:28+00:00_
 
-**9 sources, 5131 topics total**
+**9 sources, 5152 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1155 topics_
+_1156 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -966,6 +966,7 @@ _1155 topics_
 - `anthropic-sdk/manage-claude/enterprise-admin-api-key-scopes`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/customer-managed-keys`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/customer-owned-storage`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/cyber-verification-program`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/external-storage`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/external-storage-manage`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/faq`
@@ -985,12 +986,12 @@ _1155 topics_
 - `anthropic-sdk/manage-claude/inference-hooks-file-checks`
 - `anthropic-sdk/manage-claude/ip-allowlist`
 - `anthropic-sdk/manage-claude/ip-allowlist-api`
+- `anthropic-sdk/manage-claude/oauth-apps/buttons`
 - `anthropic-sdk/manage-claude/oauth-apps/endpoints-and-parameters`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/credential-for-each-customer`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/errors`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer`
-- `anthropic-sdk/manage-claude/oauth-apps/linked-billing/link-button`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/manage-customers`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/set-up-your-app`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing/test-and-publish`
@@ -2682,7 +2683,7 @@ _1497 topics_
 
 Upstream: <https://code.claude.com/docs/en/>
 
-_226 topics_
+_229 topics_
 
 - `claude-code/accessibility`
 - `claude-code/admin-setup`
@@ -2780,6 +2781,9 @@ _226 topics_
 - `claude-code/desktop-linux`
 - `claude-code/desktop-quickstart`
 - `claude-code/desktop-scheduled-tasks`
+- `claude-code/desktop-ssh`
+- `claude-code/desktop-ssh-admin`
+- `claude-code/desktop-ssh-troubleshooting`
 - `claude-code/desktop-wsl`
 - `claude-code/devcontainer`
 - `claude-code/env-vars`
@@ -2915,7 +2919,7 @@ _226 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1188 topics_
+_1204 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -3017,7 +3021,6 @@ _1188 topics_
 - `dbt-core/docs/build/enhance-your-code`
 - `dbt-core/docs/build/enhance-your-models`
 - `dbt-core/docs/build/entities`
-- `dbt-core/docs/build/environment-variables`
 - `dbt-core/docs/build/exposures`
 - `dbt-core/docs/build/fill-nulls-advanced`
 - `dbt-core/docs/build/groups`
@@ -3176,6 +3179,7 @@ _1188 topics_
 - `dbt-core/docs/dbt/dbt-readiness`
 - `dbt-core/docs/dbt/dbt-releases`
 - `dbt-core/docs/dbt/get-started-dbt`
+- `dbt-core/docs/dbt/install-change-customer-migration-doc`
 - `dbt-core/docs/dbt/supported-features`
 - `dbt-core/docs/dbt/vs-compare-changes`
 - `dbt-core/docs/deploy/about-ci`
@@ -3217,6 +3221,7 @@ _1188 topics_
 - `dbt-core/docs/deploy/state-aware-interface`
 - `dbt-core/docs/deploy/state-aware-setup`
 - `dbt-core/docs/deploy/webhooks`
+- `dbt-core/docs/environment-variables`
 - `dbt-core/docs/environments-in-dbt`
 - `dbt-core/docs/explore/access-dbt-insights`
 - `dbt-core/docs/explore/access-from-dbt-platform`
@@ -3250,7 +3255,6 @@ _1188 topics_
 - `dbt-core/docs/lake-compute/lake-compute`
 - `dbt-core/docs/lake-compute/lake-compute-migration`
 - `dbt-core/docs/local/about-local`
-- `dbt-core/docs/local/configure-environment-variables`
 - `dbt-core/docs/local/connect-data-platform/about-dbt-connections`
 - `dbt-core/docs/local/connect-data-platform/alloydb-setup`
 - `dbt-core/docs/local/connect-data-platform/athena-setup`
@@ -3999,7 +4003,23 @@ _1188 topics_
 - `dbt-core/reference/resource-configs/snapshot_name`
 - `dbt-core/reference/resource-configs/snapshots-jinja-legacy`
 - `dbt-core/reference/resource-configs/snowflake-configs`
+- `dbt-core/reference/resource-configs/snowflake-copying-grants`
+- `dbt-core/reference/resource-configs/snowflake-dynamic-tables`
 - `dbt-core/reference/resource-configs/snowflake-function-support`
+- `dbt-core/reference/resource-configs/snowflake-interactive-tables`
+- `dbt-core/reference/resource-configs/snowflake-merge-behavior`
+- `dbt-core/reference/resource-configs/snowflake-pagination`
+- `dbt-core/reference/resource-configs/snowflake-python-model-configuration`
+- `dbt-core/reference/resource-configs/snowflake-query-tags`
+- `dbt-core/reference/resource-configs/snowflake-row-access-policies`
+- `dbt-core/reference/resource-configs/snowflake-secure-views`
+- `dbt-core/reference/resource-configs/snowflake-semantic-views`
+- `dbt-core/reference/resource-configs/snowflake-source-freshness`
+- `dbt-core/reference/resource-configs/snowflake-table-clustering`
+- `dbt-core/reference/resource-configs/snowflake-table-tags`
+- `dbt-core/reference/resource-configs/snowflake-temporary-tables`
+- `dbt-core/reference/resource-configs/snowflake-transient-tables`
+- `dbt-core/reference/resource-configs/snowflake-virtual-warehouses`
 - `dbt-core/reference/resource-configs/spark-configs`
 - `dbt-core/reference/resource-configs/sql_header`
 - `dbt-core/reference/resource-configs/starrocks-configs`
@@ -4276,7 +4296,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_414 topics_
+_415 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4403,6 +4423,7 @@ _414 topics_
 - `hex/changelog/2026-11-19`
 - `hex/changelog/2026-11-24`
 - `hex/changelog/2026-12-08`
+- `hex/changelog/2026-12-15`
 - `hex/changelog/archive`
 - `hex/changelog/page/10`
 - `hex/changelog/page/11`

@@ -46,6 +46,8 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 將資料 (例如從 Cloud Storage 或本機檔案) 載入資料表時，BigQuery 不會檢查目的地資料表資料欄的「精細讀取者」權限。這是因為載入資料時，不需要從目的地資料表讀取內容。
 
+不過，如果載入工作在結構定義中指定政策標記，您需要額外的 Identity and Access Management (IAM) 權限。舉例來說，如果載入工作使用 `WRITE_TRUNCATE` 寫入配置，且包含現有政策標記來保留這些標記，您就需要這些權限。詳情請參閱「[從本機檔案或 Cloud Storage 載入](#loading)」。
+
 串流至 BigQuery 的方式與 `LOAD` 和 `INSERT` 類似。即使沒有「精細讀取者」權限，您也可以透過 BigQuery 將資料串流至目的地資料表資料欄。
 
 ### 複製資料
@@ -64,7 +66,7 @@ INSERT INTO customers VALUES('alice', 85, '123-456-7890');
 
 |  | 來源資料欄 | 更新資料欄 |
 | --- | --- | --- |
-| 是否已檢查政策標記，確認具備精細的讀取權限？ | 不適用 | 否 |
+| 是否已勾選政策標記，授予精細讀取者權限？ | 不適用 | 否 |
 | 已勾選資料欄 | 不適用 | `user_id` `credit_score` `ssn` |
 
 ### `UPDATE`
@@ -92,7 +94,7 @@ DELETE customers WHERE credit_score = 0
 |  | 來源資料欄 | 更新資料欄 |
 | --- | --- | --- |
 | 是否已勾選政策標記，授予精細讀取者權限？ | 是 | 否 |
-| 已勾選的資料欄 | `credit_score` | `user_id` `credit_score` `ssn` |
+| 已勾選資料欄 | `credit_score` | `user_id` `credit_score` `ssn` |
 
 ## 載入範例
 
@@ -108,8 +110,17 @@ load --source_format=CSV samples.customers \
 
 |  | 來源資料欄 | 更新資料欄 |
 | --- | --- | --- |
-| 是否已檢查政策標記，確認具備精細的讀取權限？ | 不適用 | 否 |
+| 是否已勾選政策標記，授予精細讀取者權限？ | 不適用 | 否 |
 | 已勾選資料欄 | 不適用 | `user_id` `credit_score` `ssn` |
+
+BigQuery 不會檢查目的地資料欄的 `datacatalog.categories.fineGrainedGet` 權限，因此您不需要[精細讀取者角色](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog?hl=zh-tw#datacatalog.categoryFineGrainedReader) (`roles/datacatalog.categoryFineGrainedReader`) 即可載入資料。不過，如果載入工作在目的地結構定義的 `policyTags` 欄位中明確包含政策標記，您必須具備下列 IAM 權限：
+
+* 每個參照父項分類資源的 `datacatalog.taxonomies.get` 權限
+* 目的地資料表的 `bigquery.tables.setCategory` 權限
+
+舉例來說，即使載入工作使用 [`WRITE_TRUNCATE` 寫入處置](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#JobConfigurationLoad.FIELDS.write_disposition)，並包含現有政策標記來保留這些標記，也必須遵守這項規定。[Data Catalog 檢視者角色](https://docs.cloud.google.com/iam/docs/roles-permissions/datacatalog?hl=zh-tw#datacatalog.viewer) (`roles/datacatalog.viewer`) 包含 `datacatalog.taxonomies.get` 權限，[BigQuery 資料擁有者角色](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataOwner) (`roles/bigquery.dataOwner`) 則包含 `bigquery.tables.setCategory` 權限。如果沒有 `datacatalog.taxonomies.get` 權限，載入工作會失敗，並顯示包含 `User does not have permission to get taxonomy` 的 `Access Denied` 錯誤。
+
+使用 `WRITE_APPEND` 寫入配置的載入工作，會保留目的地資料表上的現有政策標記。如果省略 `policyTags` 欄位或載入結構定義，這些載入工作就不需要任何權限。
 
 ### 串流
 
@@ -128,7 +139,7 @@ cp -a samples.customers samples.customers_dest
 |  | 來源資料欄 | 更新資料欄 |
 | --- | --- | --- |
 | 是否已勾選政策標記，授予精細讀取者權限？ | 是 | 否 |
-| 已勾選的資料欄 | `customers.user_id` `customers.credit_score` `customers.ssn` | `customers_dest.user_id` `customers_dest.credit_score` `customers_dest.ssn` |
+| 已勾選資料欄 | `customers.user_id` `customers.credit_score` `customers.ssn` | `customers_dest.user_id` `customers_dest.credit_score` `customers_dest.ssn` |
 
 ### 將查詢結果儲存至目的地資料表
 
@@ -154,11 +165,11 @@ query --use_legacy_sql=false \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-15 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]

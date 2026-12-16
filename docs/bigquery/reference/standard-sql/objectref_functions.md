@@ -310,7 +310,3 @@ FROM mydataset.films;
   region where your query accesses object data as `ObjectRef` values.
 
 ## `OBJ.GET_READ_URL`
-
-```
-OBJ
-```
