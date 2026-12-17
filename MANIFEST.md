@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-17T04:12+00:00_
+_Generated 2026-12-17T18:12+00:00_
 
-**9 sources, 5214 topics total**
+**9 sources, 5221 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1217 topics_
+_1224 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -971,6 +971,8 @@ _1217 topics_
 - `anthropic-sdk/manage-claude/authentication`
 - `anthropic-sdk/manage-claude/claude-code-analytics-api`
 - `anthropic-sdk/manage-claude/claude-tag-api`
+- `anthropic-sdk/manage-claude/claude-tag-bundle-plugins`
+- `anthropic-sdk/manage-claude/claude-tag-bundle-repositories`
 - `anthropic-sdk/manage-claude/cmek`
 - `anthropic-sdk/manage-claude/cmek-admin-api`
 - `anthropic-sdk/manage-claude/cmek-aws-kms`
@@ -1063,6 +1065,7 @@ _1217 topics_
 - `anthropic-sdk/manage-claude/spend-limits-api`
 - `anthropic-sdk/manage-claude/usage-cost-analytics-api`
 - `anthropic-sdk/manage-claude/usage-cost-analytics-api/projects-and-project-tags`
+- `anthropic-sdk/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags`
 - `anthropic-sdk/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits`
 - `anthropic-sdk/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting`
 - `anthropic-sdk/manage-claude/usage-cost-api`
@@ -1141,12 +1144,15 @@ _1217 topics_
 - `anthropic-sdk/managed-agents/self-hosted/configure`
 - `anthropic-sdk/managed-agents/self-hosted/console`
 - `anthropic-sdk/managed-agents/self-hosted/differences`
+- `anthropic-sdk/managed-agents/self-hosted/dynamic-workflows`
 - `anthropic-sdk/managed-agents/self-hosted/email`
+- `anthropic-sdk/managed-agents/self-hosted/files`
 - `anthropic-sdk/managed-agents/self-hosted/git-repositories`
 - `anthropic-sdk/managed-agents/self-hosted/inference-provider`
 - `anthropic-sdk/managed-agents/self-hosted/inference-provider/feature-support`
 - `anthropic-sdk/managed-agents/self-hosted/keep-a-pause-through-a-database-restore`
 - `anthropic-sdk/managed-agents/self-hosted/kubernetes`
+- `anthropic-sdk/managed-agents/self-hosted/kubernetes/runc`
 - `anthropic-sdk/managed-agents/self-hosted/mcp-servers`
 - `anthropic-sdk/managed-agents/self-hosted/pause-an-agent`
 - `anthropic-sdk/managed-agents/self-hosted/quickstart`
@@ -1159,6 +1165,7 @@ _1217 topics_
 - `anthropic-sdk/managed-agents/self-hosted/risk-detection/troubleshooting`
 - `anthropic-sdk/managed-agents/self-hosted/roll-back`
 - `anthropic-sdk/managed-agents/self-hosted/sandbox-files`
+- `anthropic-sdk/managed-agents/self-hosted/scheduled-deployments`
 - `anthropic-sdk/managed-agents/self-hosted/stop-a-sandbox`
 - `anthropic-sdk/managed-agents/self-hosted/troubleshooting`
 - `anthropic-sdk/managed-agents/self-hosted/upgrade`
