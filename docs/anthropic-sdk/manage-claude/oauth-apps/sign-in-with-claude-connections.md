@@ -332,6 +332,43 @@ Send the user’s newest refresh token as `token` to the revocation endpoint. In
 
   puts(JSON.parse(response.body).fetch("revoked_connection_ids").to_json)
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{env, time::Duration};
+
+  use anyhow::bail;
+  use serde_json::{Value, json};
+  use tokio::fs;
+
+  let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+  let request = json!({
+      "token": env::var("USER_REFRESH_TOKEN")?,
+      "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
+      "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+      "client_assertion": assertion.trim(),
+  });
+  let http = reqwest::Client::builder()
+      .redirect(reqwest::redirect::Policy::none())
+      .build()?;
+  let response = http
+      .post("https://auth.claude.com/v1/oauth/revoke")
+      .json(&request)
+      .timeout(Duration::from_secs(10))
+      .send()
+      .await?;
+  let status = response.status();
+  if !status.is_success() {
+      // Report the error code only, to keep the response body out of logs
+      let refusal: Value = response.json().await.unwrap_or_default();
+      let code = refusal["error"].as_str().unwrap_or_default();
+      bail!("Revoke failed: {status} {code}");
+  }
+
+  let body: Value = response.json().await?;
+  println!("{}", body["revoked_connection_ids"]);
+  ```
 </CodeGroup>
 
 The response lists the connection that ended:

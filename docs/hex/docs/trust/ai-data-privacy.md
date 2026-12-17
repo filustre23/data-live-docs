@@ -64,6 +64,10 @@ Anthropic
 
 
 
+- claude-fable-5-2
+
+
+
 - claude-fable-5-1
 
 

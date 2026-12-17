@@ -413,6 +413,22 @@ The URL’s host is `<subdomain>.<your-tunnel-domain>`. The path depends on your
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let server = BetaRequestMcpServerUrlDefinition::builder()
+      .name("echo")
+      .url("https://echo.YOUR_TUNNEL_DOMAIN_HERE/mcp")
+      .build();
+  let question = BetaMessageParam::user("Use the hello tool to greet tunnel.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
+      .add_mcp_server(server)
+      .add_tool(BetaMcpToolset::new("echo"))
+      .add_beta(AnthropicBeta::McpClient2025_11_20);
+  let response = client.beta().messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 For authenticating to the upstream MCP server (`authorization_token`) and other `mcp_servers` options, see [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector).

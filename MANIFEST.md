@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-16T22:34+00:00_
+_Generated 2026-12-17T04:12+00:00_
 
-**9 sources, 5199 topics total**
+**9 sources, 5214 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1203 topics_
+_1217 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -810,6 +810,17 @@ _1203 topics_
 - `anthropic-sdk/api/organization/spend_limits/increase_requests/deny`
 - `anthropic-sdk/api/organization/spend_limits/increase_requests/list`
 - `anthropic-sdk/api/organization/spend_limits/increase_requests/retrieve`
+- `anthropic-sdk/api/organization/telemetry_destinations`
+- `anthropic-sdk/api/organization/telemetry_destinations/create`
+- `anthropic-sdk/api/organization/telemetry_destinations/delete`
+- `anthropic-sdk/api/organization/telemetry_destinations/list`
+- `anthropic-sdk/api/organization/telemetry_destinations/retrieve`
+- `anthropic-sdk/api/organization/telemetry_destinations/test`
+- `anthropic-sdk/api/organization/telemetry_destinations/update`
+- `anthropic-sdk/api/organization/telemetry_destinations/workspaces`
+- `anthropic-sdk/api/organization/telemetry_destinations/workspaces/add`
+- `anthropic-sdk/api/organization/telemetry_destinations/workspaces/list`
+- `anthropic-sdk/api/organization/telemetry_destinations/workspaces/remove`
 - `anthropic-sdk/api/organization/users`
 - `anthropic-sdk/api/organization/users/list`
 - `anthropic-sdk/api/organization/users/remove`
@@ -939,6 +950,7 @@ _1203 topics_
 - `anthropic-sdk/cli-sdks-libraries/sdks/php`
 - `anthropic-sdk/cli-sdks-libraries/sdks/python`
 - `anthropic-sdk/cli-sdks-libraries/sdks/ruby`
+- `anthropic-sdk/cli-sdks-libraries/sdks/rust`
 - `anthropic-sdk/cli-sdks-libraries/sdks/terraform`
 - `anthropic-sdk/cli-sdks-libraries/sdks/terraform/authentication`
 - `anthropic-sdk/cli-sdks-libraries/sdks/terraform/behavior`
@@ -1004,6 +1016,7 @@ _1203 topics_
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/overview`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/safety-case-files`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/safety-cases-api`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws`
@@ -1015,6 +1028,7 @@ _1203 topics_
 - `anthropic-sdk/manage-claude/inference-hooks-file-checks`
 - `anthropic-sdk/manage-claude/ip-allowlist`
 - `anthropic-sdk/manage-claude/ip-allowlist-api`
+- `anthropic-sdk/manage-claude/microsoft-foundry-data-handling`
 - `anthropic-sdk/manage-claude/oauth-apps/buttons`
 - `anthropic-sdk/manage-claude/oauth-apps/endpoints-and-parameters`
 - `anthropic-sdk/manage-claude/oauth-apps/linked-billing`
@@ -4343,7 +4357,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_415 topics_
+_416 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4648,6 +4662,7 @@ _415 topics_
 - `hex/docs/hex-4-0/projects-in-hex-4-0`
 - `hex/docs/hex-4-0/semantic-models-in-hex-4-0`
 - `hex/docs/hex-4-0/tasks-in-hex-4-0`
+- `hex/docs/hex-4-0/templates`
 - `hex/docs/hex-4-0/what-is-hex-4-0`
 - `hex/docs/legal`
 - `hex/docs/legal/aup`

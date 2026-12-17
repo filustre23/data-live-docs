@@ -7,7 +7,7 @@ Automatically or manually save versions, and restore previous versions of your H
 info
 
 * Available on the Team and Enterprise [plans](https://hex.tech/pricing/).
-* The Professional plan is limited to 30-day version history.
+* The Professional plan is limited to 30-day version history, and the Community plan is limited to 7-day version history.
 
 By default, projects have a simple but powerful version control engine built-in that lets you see what's been changing in projects and restore to earlier versions.
 

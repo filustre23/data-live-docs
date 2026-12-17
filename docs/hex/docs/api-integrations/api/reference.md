@@ -2610,7 +2610,4 @@ This endpoint is subject to the following rate limits:
 | --- | --- |
 | cellId required | string |
 
-##### Request Body schema: application/json required
-
-|
-|  |
+##### Request Body schema: applic
