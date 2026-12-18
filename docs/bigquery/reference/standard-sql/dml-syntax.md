@@ -258,21 +258,5 @@ values is computed using a subquery:
 ```
 INSERT dataset.DetailedInventory (product, quantity)
 VALUES('countertop microwave',
-  (SELECT quantity FROM dataset.DetailedInventory
-   WHERE product = 'microwave'))
-```
-
-```
-+----------------------+----------+--------------------+----------+----------------+
-|       product        | quantity | supply_constrained | comments | specifications |
-+----------------------+----------+--------------------+----------+----------------+
-| countertop microwave |       20 |               NULL |       [] |           NULL |
-| dishwasher           |       30 |              false |       [] |           NULL |
-| dryer                |       30 |              false |       [] |           NULL |
-| front load washer    |       20 |              false |       [] |           NULL |
-| microwave            |       20 |              false |       [] |           NULL |
-| oven                 |        5 |              false |       [] |           NULL |
-| refrigerator         |       10 |              false |       [] |           NULL |
-| top load washer      |       10 |              false |       [] |           NULL |
-+----------------------+----------+--------------------+----------+----------------+
+  (SELECT quantity
 ```

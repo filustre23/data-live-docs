@@ -308,35 +308,3 @@ SELECT RANGE_CONTAINS(
  | FALSE   |
  +---------*/
 ```
-
-#### Signature 2
-
-```
-RANGE_CONTAINS(range_to_search, value_to_find)
-```
-
-**Description**
-
-Checks if a value is in a range.
-
-**Definitions**
-
-* `range_to_search`: The `RANGE<T>` value to search within.
-* `value_to_find`: The value to search for in `range_to_search`.
-
-**Details**
-
-Returns `TRUE` if `value_to_find` exists in `range_to_search`.
-Otherwise, returns `FALSE`.
-
-The data type for `value_to_find` must be the same data type as `T`in
-`range_to_search`.
-
-**Return type**
-
-`BOOL`
-
-**Examples**
-
-In the following query, the value `2022-04-01` is found in the range
-`[2022-01-01, 2023-01-01)`:

@@ -119,12 +119,4 @@ The supported versions for the Data Policy resource.
 | `patch` | Updates the metadata for an existing data policy. |
 | `removeGrantees` | Removes grantees from a data policy. |
 | `setIamPolicy` | Sets the IAM policy for the specified data policy. |
-| `testIamPermissions` | Returns the caller's permission on the specified data policy resource. |
-
-
-
-
-
-Send feedback
-
-Except as otherwise noted, the content of this page is licensed under the [Creative Commons Attribution 4.0 License](https://creativecommons.org/licenses/by/4.0/), and code samples are licensed under the
+|  |

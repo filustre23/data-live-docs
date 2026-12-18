@@ -149,10 +149,10 @@ The following samples show how each tool takes the key:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+  let client = Client::from_env()?; // reads ANTHROPIC_API_KEY
 
   // Or pass a key that you load from a secrets manager:
-  // let client = anthropic::Client::new(key_from_your_secrets_manager)?;
+  // let client = Client::new(key_from_your_secrets_manager)?;
   ```
 </CodeGroup>
 
@@ -375,10 +375,14 @@ The following samples set the header on one request. With the SDK, you can also 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+  let client = Client::from_env()?; // reads ANTHROPIC_API_KEY
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
 
   // Required on every Claude API request for a key scoped to the organization.
   // Omit the header for a key scoped to one workspace.
@@ -387,10 +391,10 @@ The following samples set the header on one request. With the SDK, you can also 
       .create(params)
       .header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
       .await?;
-  println!("{:?}", message.content);
+  println!("{:#?}", message.content);
 
   // Or set it once for every request from this client:
-  let workspace_client = anthropic::ClientBuilder::from_env()
+  let workspace_client = ClientBuilder::from_env()
       .default_header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
       .build()?;
   ```

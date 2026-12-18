@@ -290,23 +290,5 @@ struct in the `ObjectRef` schema. The URLs expire in 45 minutes.
 
 ```
 SELECT
-  OBJ.GET_ACCESS_URL(poster, 'r', INTERVAL 45 MINUTE) AS read_url
-FROM mydataset.films;
+  OBJ.GET_ACCESS_URL(poster, 'r', INTERVAL 45 MINUTE) AS
 ```
-
-**Limitations**
-
-* The `OBJ.GET_ACCESS_URL` function isn't supported for projects with
-  [VPC Service Controls](/bigquery/docs/vpc-sc) enabled. BigQuery blocks calls to
-  this function at query planning time even when the Cloud Storage bucket is in
-  the same project or perimeter, or when you don't specify a connection.
-  There's no SQL workaround to generate signed URLs. To pass Cloud Storage
-  objects to AI functions inside a perimeter, pass an `ObjectRef` value without
-  a connection (such as `OBJ.MAKE_REF(uri)`) for [direct access](/bigquery/docs/work-with-objectref#direct-access)
-  instead. Direct access requires that you have read permission on the objects
-  and AI function permissions, and that the Cloud Storage buckets are in the
-  same project.
-* You can't have more than 20 Cloud resource connections in the project and
-  region where your query accesses object data as `ObjectRef` values.
-
-## `OBJ.GET_READ_URL`

@@ -10,7 +10,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用匯入的分類模型分析圖片 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-您可以直接在資料倉儲中分類大型 Cloud Storage 圖片集合，為數據分析和下游工作流程提供支援。只要建立[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)，並將預先訓練的 [TensorFlow 模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow?hl=zh-tw)匯入 BigQuery ML，即可執行 SQL 批次推論，不必建構專屬機器學習基礎架構或匯出資料。
+您可以直接在資料倉儲中分類大型 Cloud Storage 圖片集合，為數據分析和下游工作流程提供支援。只要建立[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)，並將預先訓練的 [TensorFlow 模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow?hl=zh-tw)匯入 BigQuery ML，即可執行 SQL 批次推論，不必建構專屬的機器學習基礎架構或匯出資料。
 
 在本教學課程中，您將根據公開圖片資料建立物件資料表、匯入預先訓練的 [ResNet 50 模型](https://tfhub.dev/tensorflow/resnet_50/classification/1)，並使用 [`ML.PREDICT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw)分類圖片。ResNet 50 模型會分析圖片，並輸出圖片屬於 1001 個可能[類別標籤](https://storage.googleapis.com/download.tensorflow.org/data/ImageNetLabels.txt) (也稱為 *logits*) 的機率陣列。類別包括常見的物體和生物，例如 `envelope`、`radio`、`jellyfish` 和 `daisy`。
 
@@ -21,11 +21,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * 建立 Cloud Storage bucket 並上傳模型檔案。
 * 將 TensorFlow 模型載入 BigQuery ML。
 * 檢查匯入模型的結構定義。
-* 使用 `ML.PREDICT` 函式對物件資料表執行推論。
+* 使用 `ML.PREDICT` 函式，對物件資料表執行推論。
 
 ## 費用
 
-在本文件中，您會使用下列 Google Cloud計費元件：
+在本文件中，您將使用下列 Google Cloud計費元件：
 
 * **BigQuery**: You incur costs for the object table and
   reservation you create in BigQuery.
@@ -125,7 +125,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您獲派任何專案角色，即可選取該專案。
   * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
-  **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
+  **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，而不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
   * 建立 Google Cloud 專案：
 
     ```
@@ -141,7 +141,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
     將 `PROJECT_ID` 替換為 Google Cloud 專案名稱。
 - 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
-- 啟用 BigQuery、BigQuery Connection API 和 Cloud Storage API (如有尚未啟用的 API)：
+- 啟用 BigQuery、BigQuery Connection API 和 Cloud Storage API (如果尚未啟用)：
 
   **啟用 API 所需的角色**
 
@@ -164,7 +164,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您獲派任何專案角色，即可選取該專案。
   * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
-  **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
+  **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，而不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
   * 建立 Google Cloud 專案：
 
     ```
@@ -180,7 +180,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
     將 `PROJECT_ID` 替換為 Google Cloud 專案名稱。
 - 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
-- 啟用 BigQuery、BigQuery Connection API 和 Cloud Storage API (如有尚未啟用的 API)：
+- 啟用 BigQuery、BigQuery Connection API 和 Cloud Storage API (如果尚未啟用)：
 
   **啟用 API 所需的角色**
 
@@ -196,9 +196,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 * 建立資料集、物件資料表和模型：[BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
 * 建立、委派及使用連線：[BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
-* 建立預留項目和預留項目指派作業：[BigQuery 資源管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.resourceAdmin) (`roles/bigquery.resourceAdmin`)
+* 建立預留項目和預留項目指派作業：BigQuery 資源管理員 (`roles/bigquery.resourceAdmin`)
 * 執行 BigQuery 工作：[BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`)
-* 建立 Cloud Storage bucket 並上傳模型檔案：Storage 管理員 (`roles/storage.admin`)，或現有 bucket 的 Storage 物件管理員 (`roles/storage.objectAdmin`)
+* 建立 Cloud Storage bucket 並上傳模型檔案：現有 bucket 的 Storage 管理員 (`roles/storage.admin`) 或 Storage 物件管理員 (`roles/storage.objectAdmin`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -206,7 +206,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 建立預留項目
 
-如要使用匯入的模型，在物件資料表執行 BigQuery ML 推論，您必須為專案指派 BigQuery 預留項目 (Enterprise 或 Enterprise Plus 版本)，用於`QUERY`工作。如果專案已在 `US` 多區域指派預留項目，可以略過這個部分。
+如要使用匯入的模型，在物件資料表執行 BigQuery ML 推論，您必須為專案指派 BigQuery 預留項目 (Enterprise 或 Enterprise Plus 版本)，用於`QUERY`工作。如果專案已在 `US` 多區域中獲派預留項目，可以略過本節。
 
 ### 建立運算單元預留項目
 
@@ -219,15 +219,15 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
    1. 在「Reservation name」(預留項目名稱) 欄位輸入 `bqml-tutorial-reservation`。
    2. 在「位置」部分，選取「us (多個美國區域)」。
-   3. 其他設定均保留預設值，然後點選「Save」(儲存)。
+   3. 其他設定保留預設值，然後點選「Save」(儲存)。
 
 ### 將預留項目指派給專案
 
 1. 在「Workload management」(工作負載管理) 頁面的「Slot Reservations」(運算單元預留項目) 分頁中，找到 `bqml-tutorial-reservation`。
-2. 依序點選「more\_vert
-   **動作」>「建立作業」**。
+2. 依序點選more\_vert
+   **「動作」>「建立作業」**。
 3. 在「Create assignment rule」(建立指派規則) 窗格中，將「Rule type」(規則類型) 設為「Job Routing (Assignment)」(工作轉送 (指派))。
-4. 在「指派對象」步驟中，設定指派對象：
+4. 在「Assignee」(指派對象) 步驟中，設定指派對象：
    1. 在「Select an organization, folder or project」(選取組織、資料夾或專案) 欄位中，按一下「Browse」(瀏覽)，然後選取專案。
    2. 在「工作類型」部分，保持選取「查詢」。
 5. 按一下「繼續」。
@@ -301,9 +301,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連線)。
 4. 在「Connections」(連線) 頁面，按一下「Create connection」(建立連線)。
-5. 在「連線類型」部分，選擇「Vertex AI 遠端模型、遠端函式、BigLake 和 Spanner (Cloud 資源)」。
-6. 在「連線 ID」欄位中，輸入連線名稱。
-7. 在「位置類型」部分，選取連線位置。連線應與其他資源 (例如資料集) 位於相同位置。
+5. 在「連線類型」部分，選擇「Agent Platform 遠端模型、遠端函式、Lakehouse 和 Spanner (Cloud 資源)」。
+6. 在「連線 ID」欄位輸入連線名稱。
+7. 在「位置類型」部分，選取連線位置。連線應與資料集等其他資源位於相同位置。
 8. 點選「建立連線」。
 9. 點選「前往連線」。
 10. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
@@ -596,7 +596,7 @@ resource "google_bigquery_connection" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -631,15 +631,15 @@ resource "google_bigquery_connection" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
 ## 建立物件資料表
 
-根據公開 `gs://cloud-samples-data/vision/automl_classification/flowers/daisy/` bucket 資料夾中的圖片檔，建立名為 `vision_images` 的[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)：
+根據公開 `gs://cloud-samples-data/vision/automl_classification/flowers/daisy/` bucket 資料夾中的圖片檔案，建立名為 `vision_images` 的[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)：
 
-**注意：**由於本教學課程使用公開 Cloud Storage bucket，因此您不需要將 bucket 的存取權授予連線的服務帳戶。如果您在私人 bucket 上建立物件資料表，請[在 bucket 層級](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add)，將 Storage 物件檢視者 (`roles/storage.objectViewer`) 角色授予連線的服務帳戶。
+**注意：**由於本教學課程使用公開 Cloud Storage bucket，因此您不需要授予連線服務帳戶 bucket 存取權。如果您在私人 bucket 上建立物件資料表，請[在 bucket 層級](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add)，將 Storage 物件檢視者 (`roles/storage.objectViewer`) 角色授予連線的服務帳戶。
 
 ### SQL
 
@@ -664,7 +664,7 @@ resource "google_bigquery_connection" "default" {
 
 ### bq
 
-在 Cloud Shell 中執行 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-table)，建立物件資料表：
+在 Cloud Shell 執行 [`bq mk` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-table)，建立物件資料表：
 
 ```
 bq mk --table \
@@ -680,8 +680,8 @@ bq mk --table \
 
 ## 建立 Cloud Storage bucket 並上傳模型
 
-1. 在 `US` 多區域[建立 Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets?hl=zh-tw)，用於存放模型檔案。
-2. [下載](https://tfhub.dev/tensorflow/resnet_50/classification/1?tf-hub-format=compressed)預先訓練的 ResNet 50 模型封存檔至本機電腦，並解壓縮。解壓縮的檔案包含 `saved_model.pb` 檔案和 `variables` 目錄。
+1. 在 `US` 多區域中[建立 Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets?hl=zh-tw)，用於存放模型檔案。
+2. [下載](https://tfhub.dev/tensorflow/resnet_50/classification/1?tf-hub-format=compressed)預先訓練的 ResNet 50 模型封存檔至本機電腦，並解壓縮。解壓縮的檔案包括 `saved_model.pb` 檔案和 `variables` 目錄。
 3. 將 `saved_model.pb` 檔案和 `variables` 目錄[上傳](https://docs.cloud.google.com/storage/docs/uploading-objects?hl=zh-tw)至您建立的 Cloud Storage bucket。
 
 ## 將模型載入 BigQuery ML
@@ -701,7 +701,7 @@ bq mk --table \
    );
    ```
 
-   將 `BUCKET_NAME` 替換為含有模型檔案的 Cloud Storage bucket 名稱。
+   將 `BUCKET_NAME` 替換為模型檔案所在的 Cloud Storage bucket 名稱。
 
    查詢會在幾分鐘內完成，完成後，模型 `resnet` 會顯示在 `bqml_tutorial` 資料集中。沒有查詢結果。
 
@@ -712,9 +712,9 @@ bq mk --table \
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在「Explorer」窗格中展開專案，然後點選「`bqml_tutorial`」資料集。在「Models」(模型) 分頁中，點選 `resnet` 模型。
+2. 在「Explorer」窗格中展開專案，然後按一下「`bqml_tutorial`」資料集。在「Models」分頁中，點選 `resnet` 模型。
 3. 在「Label Column」(標籤欄) 部分，請注意輸出欄位名稱 `activation_49`。這個欄位包含預測的類別 logits。
-4. 在「Feature Columns」(特徵欄) 區段中，記下輸入欄位名稱 `input_1`。模型預期會收到名為 `input_1`、形狀為 `[224, 224, 3]` 的圖片張量輸入。您會在 `SELECT` 陳述式中參照這個欄位名稱，為推論準備輸入資料。
+4. 在「Feature Columns」(特徵欄) 部分，記下輸入欄位名稱 `input_1`。模型預期會收到名為 `input_1`、形狀為 `[224, 224, 3]` 的圖片張量輸入。您會在 `SELECT` 陳述式中參照這個欄位名稱，為推論準備輸入資料。
 
 ## 執行推論
 
@@ -794,7 +794,7 @@ bq mk --table \
    +-------------+------------+
    ```
 
-   機率最高的類別是 `class_index` 985，對應到 `daisy` 標籤。
+   機率最高的類別為 `class_index` 985，對應至 `daisy` 標籤。
 
 ## 清除所用資源
 
@@ -852,8 +852,12 @@ gcloud projects delete PROJECT_ID
       [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
    2. 在導覽選單中，按一下「Workload management」(工作負載管理)。
    3. 在「Slot Reservations」(運算單元預留項目) 分頁中，展開 `bqml-tutorial-reservation`。
-   4. 在專案指派作業旁，依序按一下more\_vert「Actions」(動作) **>「Delete」(刪除)**。
-   5. 按一下 `bqml-tutorial-reservation` 旁的 more\_vert「Actions」(動作) >「Delete」(刪除)，然後按一下「Delete」(刪除) 加以確認。
+   4. 在專案指派作業旁，依序按一下
+      more\_vert
+      **「Actions」(動作) >「Delete」(刪除)**。
+   5. 依序點選 `bqml-tutorial-reservation` 旁的
+      more\_vert
+      **「Actions」(動作) >「Delete」(刪除)**，然後點選**「Delete」(刪除)** 加以確認。
 
 ### gcloud
 
@@ -909,11 +913,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-10 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

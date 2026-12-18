@@ -211,11 +211,5 @@ int main(int argc, char* argv[]) try {
   // "projects/<project-table-resides-in>/datasets/<dataset-table_resides-in>/tables/<table
   // name>" The project values in project_name and table_name do not have to be
   // identical.
-  std::string const table_name = argv[2];
-
-  // Create a namespace alias to make the code easier to read.
-  namespace bigquery_storage = ::google::cloud::bigquery_storage_v1;
-  constexpr int kMaxReadStreams = 1;
-  // Create the ReadSession.
-  auto client = bigquery_storage::
+  std::string const table_name = argv[2
 ```

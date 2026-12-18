@@ -54,7 +54,3 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `INTERVAL HOUR` | `INT64` |  |
 | `INTERVAL MINUTE` | `INT64` |  |
 | `INTERVAL SECOND` | `INT64` |  |
-| `INTERVAL DAY` | `INT64` |  |
-| `INTERVAL MONTH` | `INT64` |  |
-| `INTERVAL YEAR` | `INT64` |  |
-|  |

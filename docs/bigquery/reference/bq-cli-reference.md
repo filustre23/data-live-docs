@@ -258,17 +258,4 @@ gcloud config unset auth/impersonate_service_account
 
     * 檔案路徑：記錄會寫入指定檔案
     * `stdout`：將記錄輸出至標準輸出內容
-    * `stderr`：將記錄寫入標準錯誤
-    * `false`：不記錄 API 要求和回應 (預設)
-
-**`--bigquery_discovery_api_key=API_KEY`**
-:   指定用於導覽文件要求的 API 金鑰。
-
-**`--bigqueryrc=PATH`**
-:   指定 bq 指令列工具設定檔的路徑。如未指定 `--bigqueryrc` 旗標，指令會使用 `BIGQUERYRC` 環境變數。如未設定環境變數，則會使用 `$HOME/.bigqueryrc`。如果該檔案不存在，則會使用 `~/.bigqueryrc`。詳情請參閱「[設定指令列旗標的預設值](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw#setting_default_values_for_command-line_flags)」。
-
-**`--ca_certificates_file=PATH`**
-:   指定[憑證授權單位服務](https://docs.cloud.google.com/certificate-authority-service?hl=zh-tw) (CA) 檔案的位置。
-
-**`--dataset_id=DATASET_ID`**
-:   指定要與指令搭配使用的預設資料集。如果不適用的話，系統會忽略這個標記。您可以使用 `PROJECT:DATASET` 或 `DATASET` 格式指定
+    * `stderr`：將記錄寫入標

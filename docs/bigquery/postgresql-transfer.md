@@ -197,18 +197,5 @@ bq mk
     --target_dataset=mydataset
     --data_source=postgresql
     --display_name='My Transfer'
-    --params='{"assets":["DB1/PUBLIC/DEPARTMENT","DB1/PUBLIC/EMPLOYEES"],
-        "connector.authentication.username": "User1",
-        "connector.authentication.password":"ABC12345",
-        "connector.database":"DB1",
-        "connector.endpoint.host":"192.168.0.1",
-        "connector.endpoint.port":5432,
-        "ingestionType":"incremental",
-        "writeMode":"WRITE_MODE_APPEND",
-        "watermarkColumns":["createdAt","createdAt"],
-        "primaryKeys":[['dep_id'], ['report_by','report_title']],
-        "connector.tls.mode": "ENCRYPT_VERIFY_CA_AND_HOST",
-        "connector.tls.trustedServerCertificate": "PEM-encoded certificate"}'
+    --params='{"assets":[
 ```
-
-在遞增移轉期間指定多個資產時，`watermarkColumns` 和 `primaryKeys` 欄位的值會對應至 `assets` 欄位中的值位置。在以下範例中，`dep_id` 對應至資料表 `DB1/USER1/DEPARTMENT`，而 `report_by` 和 `report_title` 則對應至資料表

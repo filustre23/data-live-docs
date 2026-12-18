@@ -195,7 +195,4 @@ GROUP BY
   project_id,
   dataset_id,
   table_id
-ORDER BY
-  num_bytes DESC
-LIMIT
 ```

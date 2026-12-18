@@ -106,8 +106,3 @@ Configuration parameters to establish connection with an external data source, e
 | `description` | `string`  User provided description. |
 | `creation_time` | `int64`  Output only. The creation timestamp of the connection. |
 | `last_modified_time` | `int64`  Output only. The last update timestamp of the connection. |
-| `has_credential` | `bool`  Output only. True, if credential is configured for this connection. |
-| Union field `properties`. Properties specific to the underlying data source. `properties` can be only one of the following: | |
-| `cloud_sql` | `CloudSqlProperties`  Cloud SQL properties. |
-
-## ConnectionCredentia

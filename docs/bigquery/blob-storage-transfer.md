@@ -180,8 +180,5 @@ bq mk \
   --params={"destination_table_name_template":"mytable",
       "storage_account":"myaccount",
       "container":"mycontainer",
-      "data_path":"myfolder/*.csv",
-      "sas_token":"my_sas_token_value",
-      "file_format":"CSV",
-      "max_bad_recor
+      "data_path":"myfolder/*.c
 ```

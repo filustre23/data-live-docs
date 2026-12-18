@@ -327,20 +327,5 @@ arrays:
 
   /*---------+----------------------+--------------+
    | numbers | description          | numbers_null |
-   +---------+----------------------+--------------+
-   | []      | Empty array in query | false        |
-   | []      | NULL array in query  | false        |
-   +---------+----------------------+--------------*/
-  ```
-* GoogleSQL for BigQuery raises an error if the query result has an array which
-  contains `NULL` elements, although such an array can be used inside the query.
-
-  For example, this works:
-
-  ```
-  SELECT FORMAT("%T", [1, NULL, 3]) as numbers;
-
-  /*--------------+
-   | numbers      |
-   +
+   +---------+----------------------+------------
   ```

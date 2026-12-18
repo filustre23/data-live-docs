@@ -339,22 +339,4 @@ If the `TIME_SERIES_ID_COL` column names are `state`, `city`, and
 `date` and `temperature`, and one additional column `weather` is in the input
 data table, then this query returns results similar to the following:
 
-```
-+-------+------------+-------------------------+-------------+------------+-------------+-------------+---------------------+---------+
-| state |   city     |           date          | temperature | is_anomaly | lower_bound | upper_bound | anomaly_probability | weather |
-+-------+------------+-------------------------+-------------+------------+-------------+-------------+---------------------+---------+
-| "WA"  | "Kirkland" | 2021-01-01 00:00:00 UTC |   38.1      |   FALSE    |     36.4    |    42.0     |        0.8293       | "sunny" |
-| "WA"  | "Kirkland" | 2021-01-02 00:00:00 UTC |   37.1      |   TRUE     |     37.4    |    43.3     |        0.9124       | "rainy" |
-+-------+------------+-------------------------+-------------+------------+-------------+-------------+---------------------+---------+
-```
-
-### `ARIMA_PLUS_XREG` model with a custom `anomaly_prob_threshold` value
-
-The following example detects anomalies using an `ARIMA_PLUS_XREG` model that
-uses a custom `anomaly_prob_threshold` value of `0.6`:
-
-```
-SELECT
-  *
-FROM
-```
+<

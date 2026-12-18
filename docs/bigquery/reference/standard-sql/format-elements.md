@@ -153,24 +153,3 @@ SELECT PARSE_TIME('%I:%M:%S %p', '2:23:38 pm') AS parsed_time
  | 14:23:38    |
  +-------------*/
 ```
-
-```
-SELECT PARSE_TIMESTAMP("%c", "Thu Dec 25 07:30:00 2008") AS parsed;
-
--- Display of results may differ, depending upon the environment and
--- time zone where this query was executed.
-/*-------------------------+
- | parsed                  |
- +-------------------------+
- | 2008-12-25 07:30:00 UTC |
- +-------------------------*/
-```
-
-## Format clause for CAST
-
-```
-format_clause:
-  FORMAT format_model
-
-forma
-```

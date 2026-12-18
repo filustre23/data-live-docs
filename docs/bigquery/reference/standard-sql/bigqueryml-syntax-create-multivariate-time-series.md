@@ -468,23 +468,4 @@ taken into account when modeling.
 Holiday effect modeling is only applicable when the time series is daily
 or weekly, and longer than a year. If the input time series doesn't meet these
 requirements, holiday effect modeling isn't used even if you specify
-this option.
-
-For more information about the holidays included in each region, see
-[Holiday data](#holiday_data).
-
-**Arguments**
-
-A `STRING` or `ARRAY<STRING>` value.
-
-Use a single string value to identify one region. For example:
-
-```
-HOLIDAY_REGION = 'GLOBAL'
-```
-
-Use an array of string values to identify multiple regions. For example:
-
-```
-HOLIDAY_REGION
-```
+th

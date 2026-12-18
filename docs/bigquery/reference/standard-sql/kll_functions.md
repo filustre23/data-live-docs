@@ -270,7 +270,5 @@ KLL sketch. The results are converted to quantiles.
 
 ```
 WITH points AS (
-  SELECT 1 AS x, 1 AS y UNION ALL
-  SELECT 2 AS x, 1 AS y UNION ALL
-  SELECT 3 AS x, 1 AS y
+  SELECT 1 AS x,
 ```

@@ -212,21 +212,4 @@ WHERE
   NOT event.source_ip.is_internal;
 ```
 
-與從單一資料表處理相同資料量的查詢相比，聯集大量資料表的查詢通常執行速度較慢。兩者的效能差異最高可達每個額外資料表 50 毫秒。單一查詢最多可聯集 1,000 個資料表。
-
-#### 表格萬用字元函式
-
-「表格萬用字元函式」一詞是指 BigQuery 獨有的一種特殊函式。這些函式用於 `FROM` 子句，可使用多種篩選器之一比對資料表名稱集合。舉例來說，`TABLE_DATE_RANGE` 函式可用於僅查詢一組特定的每日資料表。如要進一步瞭解這些函式，請參閱「[表格萬用字元函式](#tablewildcardfunctions)」。
-
-#### FLATTEN 運算子
-
-```
-(FLATTEN([project_name:]datasetId.tableId, field_to_be_flattened))
-(FLATTEN((subquery), field_to_be_flattened))
-```
-
-與一般的 SQL 處理系統不同，BigQuery 專為處理重複資料而設計。因此，BigQuery 使用者有時會需要撰寫操弄重複記錄結構的查詢，其中一個方法是使用 `FLATTEN` 運算子。
-
-`FLATTEN` 會將結構定義中的一個節點從重複型式轉換成選用型式。如果記錄的重複欄位有一或多個值，`FLATTEN` 會建立多筆記錄，每筆記錄對應重複欄位中的一個值。系統會在每個新的輸出記錄中，複製記錄中所有其他已選取的欄位。`FLATTEN` 可重複套用，以移除多個重複層級。
-
-如需更多資訊和範例，請參閱「[處理資料](https://docs.cloud.google.com/bigquery/docs/data?hl=zh-tw#flatten)」
+與從單一資料表處理相同資料量的查詢相比，聯集大量資料表的查詢通常執行速度較慢。兩者的效能差異最高可達每個額外資料表 50 毫秒。單一查詢最多可聯集 1,000 個資料表

@@ -514,11 +514,3 @@ BigQuery AdWords tables (deprecated):
 ### Shopping and video reports
 
 The following reports focus on specialized campaign channels.
-
-#### Shopping performance report
-
-Google Ads API resource (v26.0.0):
-:   [Shopping Performance View](https://developers.google.com/google-ads/api/fields/v26/shopping_performance_view)
-
-Google Ads tables:
-:   p\_ads\_ShoppingProductConversionStats\_customer\_id

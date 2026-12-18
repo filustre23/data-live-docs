@@ -106,11 +106,4 @@ behavior:
 | [`ST_SIMPLIFY`](/bigquery/docs/reference/standard-sql/geography_functions#st_simplify) | Converts a `GEOGRAPHY` value into a simplified `GEOGRAPHY` value, using tolerance. |
 | [`ST_SNAPTOGRID`](/bigquery/docs/reference/standard-sql/geography_functions#st_snaptogrid) | Produces a `GEOGRAPHY` value, where each vertex has been snapped to a longitude/latitude grid. |
 | [`ST_STARTPOINT`](/bigquery/docs/reference/standard-sql/geography_functions#st_startpoint) | Gets the first point of a linestring `GEOGRAPHY` value. |
-| [`ST_TOUCHES`](/bigquery/docs/reference/standard-sql/geography_functions#st_touches) | Checks if two `GEOGRAPHY` values intersect and their interiors have no elements in common. |
-| [`ST_UNION`](/bigquery/docs/reference/standard-sql/geography_functions#st_union) | Gets the point set union of multiple `GEOGRAPHY` values. |
-| [`ST_UNION_AGG`](/bigquery/docs/reference/standard-sql/geography_functions#st_union_agg) | Aggregates over `GEOGRAPHY` values and gets their point set union. |
-| [`ST_WITHIN`](/bigquery/docs/reference/standard-sql/geography_functions#st_within) | Checks if one `GEOGRAPHY` value contains another `GEOGRAPHY` value. |
-| [`ST_X`](/bigquery/docs/reference/standard-sql/geography_functions#st_x) | Gets the longitude from a point `GEOGRAPHY` value. |
-| [`ST_Y`](/bigquery/docs/reference/standard-sql/geography_functions#st_y) | Gets the latitude from a point `GEOGRAPHY` value. |
-
-## `S2_CELLIDFROMPOINT`
+| [`ST_TOUCHES`](/bigquery/docs/reference/standard-sql/geography_functions#st_touches) | Checks if two `GEOGRAPHY` values intersect and their interiors |

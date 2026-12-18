@@ -316,16 +316,5 @@ SELECT
 
 /*-------+-------+-------+-------+-------+-------+-------+
  | a     | b     | c     | d     | e     | f     | g     |
- +-------+-------+-------+-------+-------+-------+-------+
- | true  | true  | false | true  | true  | false | true  |
- +-------+-------+-------+-------+-------+-------+-------*/
-```
-
-```
-SELECT
-  -- TRUE: The order of terms doesn't matter.
-  SEARCH('foobar-example', 'example foobar') AS a,
-
-  -- TRUE: Tokens are made lower-case.
-  SEARCH('foobar-example', 'Foobar Example') AS b,
+ +-------+-------+-------+----
 ```

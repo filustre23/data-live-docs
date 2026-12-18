@@ -292,20 +292,4 @@ SELECT
  +-----------+------------*/
 ```
 
-The example above shows the result of `DATE_DIFF` for two days in succession.
-`DATE_DIFF` with the date part `WEEK` returns 1 because `DATE_DIFF` counts the
-number of date part boundaries in this range of dates. Each `WEEK` begins on
-Sunday, so there is one date part boundary between Saturday, 2017-10-14
-and Sunday, 2017-10-15.
-
-The following example shows the result of `DATE_DIFF` for two dates in different
-years. `DATE_DIFF` with the date part `YEAR` returns 3 because it counts the
-number of Gregorian calendar year boundaries between the two dates. `DATE_DIFF`
-with the date part `ISOYEAR` returns 2 because the second date belongs to the
-ISO year 2015. The first Thursday of the 2015 calendar year was 2015-01-01, so
-the ISO year 2015 begins on the preceding Monday, 2014-12-29.
-
-```
-SELECT
-  DATE_DIFF('2017-12-30', '2014-12-30', YEAR)
-```
+The example above shows the result of `DATE_DIFF` for t

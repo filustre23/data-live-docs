@@ -304,19 +304,5 @@ running the following query:
 SELECT
   uri,
   OBJ.GET_READ_URL(ref).url AS signed_url,
-  AI.GENERATE_INT(('How many pet products are shown in this image?', ref)).result AS item_count
-FROM bqml_tutorial.product_images
-WHERE uri LIKE '%cat%';
-```
-
-### Process files in a Google Drive folder
-
-The following query lists files in a Google Drive folder, filters out
-sub-folders and shortcuts, and uses the `AI.GENERATE_INT` function to count the
-pages or distinct items in each file:
-
-```
-SELECT
-  uri,
-  JSON_VALUE
+  AI.GENERATE_INT((
 ```

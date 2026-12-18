@@ -77,7 +77,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-bigqueryreservation" % "2.105.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-bigqueryreservation" % "2.106.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your
@@ -210,9 +210,5 @@ func main() {
 	ctx := context.Background()
 	bqResClient, err := reservation.NewClient(ctx)
 	if err != nil {
-		log.Fatalf("NewClient: %v", err)
-	}
-	defer bqResClient.Close()
-
-	s, err := reportCapacityCommitments(ctx, bqResClient, *proje
+		log.Fatalf("NewClient: %v", err
 ```

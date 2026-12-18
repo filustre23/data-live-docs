@@ -300,26 +300,5 @@ assigned to the red team are returned.
 SELECT
   username
 FROM (
-  WITH red_team AS (SELECT * FROM NPCs WHERE team = 'red')
-  SELECT * FROM red_team
-);
-
-/*-----------+
- | username  |
- +-----------+
- | niles     |
- | jujul     |
- +-----------*/
+  WITH red_team AS (SELECT * FROM NPCs
 ```
-
-## Correlated subqueries
-
-A correlated subquery is a subquery that references a column from outside that
-subquery. Correlation prevents reusing of the subquery result. You can learn
-more about this [here](#evaluation_rules_subqueries).
-
-**Examples**
-
-In this example, a list of mascots that don't have any players assigned to them
-are returned. The [`Mascots`](#example_tables) and [`Players`](#example_tables)
-tables are referenced.

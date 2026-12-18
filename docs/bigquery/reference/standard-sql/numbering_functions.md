@@ -162,10 +162,5 @@ WITH finishers AS
   UNION ALL SELECT 'Desiree Berry', TIMESTAMP '2016-10-18 3:05:42', 'F35-39'
   UNION ALL SELECT 'Suzy Slane', TIMESTAMP '2016-10-18 3:06:24', 'F35-39'
   UNION ALL SELECT 'Jen Edwards', TIMESTAMP '2016-10-18 3:06:36', 'F30-34'
-  UNION ALL SELECT 'Meghan Lederer', TIMESTAMP '2016-10-18 2:59:01', 'F30-34')
-SELECT name,
-  finish_time,
-  division,
-  DENSE_RANK() OVER (PARTITION BY division ORDER BY finish_time ASC) AS finish_rank
-FROM
+  UNION ALL SELECT 'Meghan Lederer', TIMESTAMP
 ```

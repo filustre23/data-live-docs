@@ -278,18 +278,5 @@ must be coercible to a common [supertype](/bigquery/docs/reference/standard-sql/
 
 ```
 SELECT
-  10 AS A,
-  20 AS B,
-  IF(10 < 20, 'true', 'false') AS result
-
-/*------------------+
- | A  | B  | result |
- +------------------+
- | 10 | 20 | true   |
- +------------------*/
-```
-
-```
-SELECT
-  30 AS
+  10 AS
 ```

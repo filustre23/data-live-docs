@@ -182,6 +182,5 @@ public class DDLCreateView {
 
       // create a view using query and it will wait to complete job.
       Job job = bigquery.create(JobInfo.of(config));
-      job = job.waitFor();
-      if (job.
+      job
 ```

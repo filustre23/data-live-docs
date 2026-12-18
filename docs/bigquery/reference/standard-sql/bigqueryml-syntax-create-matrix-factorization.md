@@ -483,34 +483,3 @@ the input value to two decimal places.
 ### `DATA_SPLIT_TEST_FRACTION`
 
 **Syntax**
-
-`DATA_SPLIT_TEST_FRACTION = float64_value`
-
-**Description**
-
-The fraction of the data to use as test data. Use this option when you are
-running hyperparameter tuning and specifying either `RANDOM` or `SEQ` as
-value for the [`DATA_SPLIT_METHOD` option](#data_split_method).
-
-If you specify a value for this option, you must also specify a value for
-[`DATA_SPLIT_EVAL_FRACTION`](#data_split_eval_fraction). In this case,
-the training dataset is
-`1 - eval_fraction - test_fraction`.
-For example, if you specify `20.00` for `DATA_SPLIT_EVAL_FRACTION` and `8.0` for
-`DATA_SPLIT_TEST_FRACTION`, your training dataset is 72% of the input data.
-
-**Arguments**
-
-A `FLOAT64` value. The default is `0`. The service maintains the accuracy of
-the input value to two decimal places.
-
-### `DATA_SPLIT_COL`
-
-**Syntax**
-
-`DATA_SPLIT_COL = string_value`
-
-**Description**
-
-The name of the column to use to sort input data into the training,
-evaluation,

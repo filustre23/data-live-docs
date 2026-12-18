@@ -207,12 +207,5 @@ COVAR_POP(
   X1, X2
   [ WHERE where_expression ]
 )
-[ OVER over_clause ]
-
-over_clause:
-  { named_window | ( [ window_specification ] ) }
-
-window_specification:
-  [ named_window ]
-  [ PARTITION BY partition_expression [,
+[ OVER over_
 ```

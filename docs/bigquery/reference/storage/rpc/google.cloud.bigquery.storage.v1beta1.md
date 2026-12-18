@@ -125,12 +125,4 @@ Creates a new read session, which may include additional options such as request
 | `table_modifiers` | `TableModifiers`  Any modifiers to the Table (e.g. snapshot timestamp). |
 | `requested_streams` | `int32`  Initial number of streams. If unset or 0, we will provide a value of streams so as to produce reasonable throughput. Must be non-negative. The number of streams may be lower than the requested number, depending on the amount parallelism that is reasonable for the table and the maximum amount of parallelism allowed by the system.  Streams must be read starting from offset 0. |
 | `read_options` | `TableReadOptions`  Read options for this session (e.g. column selection, filters). |
-| `format` | `DataFormat`  Data output format. Currently default to Avro. DATA\_FORMAT\_UNSPECIFIED not supported. |
-| `sharding_strategy` | `ShardingStrategy`  The strategy to use for distributing data among multiple streams. Currently defaults to liquid sharding. |
-
-## DataFormat
-
-Data format for input or output data.
-
-| Enums | |
-| --- | --- |
+| `format` |  |

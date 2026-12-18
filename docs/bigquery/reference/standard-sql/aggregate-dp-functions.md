@@ -260,9 +260,5 @@ GROUP BY item;
 -- (this un-noised version is for demonstration only)
 SELECT
   WITH DIFFERENTIAL_PRIVACY
-    OPTIONS(epsilon=1e20, delta=.01, max_groups_contributed=1, privacy_unit_column=id)
-    item,
-    COUNT(item, contribution_bounds_per_group => (0,100)) times_requested
-FROM professors
-GROUP BY
+    OPTIONS(epsilon=1e20,
 ```

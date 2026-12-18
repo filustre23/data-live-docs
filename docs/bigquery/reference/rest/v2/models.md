@@ -163,14 +163,4 @@ Id path of a model.
 | Fields | |
 | --- | --- |
 | `projectId` | `string`  Required. The ID of the project containing this model. |
-| `datasetId` | `string`  Required. The ID of the dataset containing this model. |
-| `modelId` | `string`  Required. The ID of the model. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (\_). The maximum length is 1,024 characters. |
-
-## ModelType
-
-Indicates the type of the Model.
-
-| Enums | |
-| --- | --- |
-| `MODEL_TYPE_UNSPECIFIED` | Default value. |
-| `LINEAR_REGRESSION` | Linear regression model. |
+| `datasetId` |  |

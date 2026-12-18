@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用 ML.PROCESS\_DOCUMENT 函式處理文件
 
-本文說明如何搭配使用 [`ML.PROCESS_DOCUMENT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-process-document?hl=zh-tw)和[遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw)，從[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)中的文件擷取實用洞察資訊。
+本文說明如何搭配使用 [`ML.PROCESS_DOCUMENT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-process-document?hl=zh-tw)和[遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw)，從[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)中的文件擷取實用洞察。
 
 ## 支援的地區
 
@@ -25,7 +25,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 必要的角色
 
-如要建立遠端模型及處理文件，您必須具備下列專案層級的 Identity and Access Management (IAM) 角色：
+如要建立遠端模型及處理文件，您必須在專案層級具備下列 Identity and Access Management (IAM) 角色：
 
 * 建立文件處理器：Document AI 編輯者 (`roles/documentai.editor`)
 * 建立及使用 BigQuery 資料集、資料表和模型：BigQuery 資料編輯者 (`roles/bigquery.dataEditor`)
@@ -150,7 +150,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    2. 在「位置類型」部分，選取「區域」或「多區域」。
 
       * 如果選取「Region」(區域)，請從「Region」(區域) 清單中選取位置。
-      * 如果您選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
+      * 如果選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
    3. 點選「建立資料集」。
 
 ### bq
@@ -173,7 +173,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 建立連線
 
-建立 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，並取得連結的服務帳戶。建立連線時，請選擇與上一步建立的資料集相同的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
+建立 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，並取得連結的服務帳戶。在與上一步建立的資料集相同的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)建立連線。
 
 如果您已設定預設連線，或具備 BigQuery 管理員角色，則可略過這個步驟。
 
@@ -189,9 +189,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連線)。
 4. 在「Connections」(連線) 頁面，按一下「Create connection」(建立連線)。
-5. 在「連線類型」部分，選擇「Vertex AI 遠端模型、遠端函式、BigLake 和 Spanner (Cloud 資源)」。
-6. 在「連線 ID」欄位中，輸入連線名稱。
-7. 在「位置類型」部分，選取連線位置。連線應與其他資源 (例如資料集) 位於相同位置。
+5. 在「連線類型」部分，選擇「Agent Platform 遠端模型、遠端函式、Lakehouse 和 Spanner (Cloud 資源)」。
+6. 在「連線 ID」欄位輸入連線名稱。
+7. 在「位置類型」部分，選取連線位置。連線應與資料集等其他資源位於相同位置。
 8. 點選「建立連線」。
 9. 點選「前往連線」。
 10. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
@@ -444,7 +444,7 @@ public class CreateConnection {
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-下列範例會在 `US` 區域中建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
+下列範例會在 `US` 區域建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
 
 ```
 # This queries the provider for project information.
@@ -484,7 +484,7 @@ resource "google_bigquery_connection" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -519,7 +519,7 @@ resource "google_bigquery_connection" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -559,12 +559,12 @@ gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount
 
 **注意：**如果建立處理器的專案，與物件資料表使用的 Cloud Storage bucket 所在專案不同，請按照下列方式授予服務帳戶 Identity and Access Management (IAM) 角色：
 
-* 在包含處理器的專案中，將 Document AI 檢視者角色授予服務帳戶。
+* 在含有處理器的專案中，將 Document AI 檢視者角色授予服務帳戶。
 * 在包含 Cloud Storage bucket 的專案中，將 Storage 物件檢視者角色授予服務帳戶。
 
 ## 建立模型
 
-建立遠端模型，[`REMOTE_SERVICE_TYPE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw#remote_service_type) 為 `CLOUD_AI_DOCUMENT_V1`：
+建立遠端模型，並將 [`REMOTE_SERVICE_TYPE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-service?hl=zh-tw#remote_service_type) 設為 `CLOUD_AI_DOCUMENT_V1`：
 
 ```
 CREATE OR REPLACE MODEL
@@ -584,7 +584,7 @@ OPTIONS (
 * `REGION`：連線使用的區域。
 * `CONNECTION_ID`：連線 ID，例如 `myconnection`。
 
-  在 Google Cloud 控制台[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)時，連線 ID 是「Connection ID」(連線 ID) 中顯示的完整連線 ID 最後一個部分的值，例如 `projects/myproject/locations/connection_location/connections/myconnection`。
+  在 Google Cloud 控制台中[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)時，連線 ID 是「Connection ID」(連線 ID) 中顯示的完整連線 ID 最後一個部分的值，例如 `projects/myproject/locations/connection_location/connections/myconnection`。
 * `PROCESSOR_ID`：文件處理器 ID。如要找出這個值，請[查看處理器詳細資料](https://docs.cloud.google.com/document-ai/docs/create-processor?hl=zh-tw#get-processor)，然後查看「Basic Information」(基本資訊) 區段中的「ID」列。
 
 **重要事項：**即使連線位於預設專案中，您也必須指定連線的專案 ID。
@@ -593,7 +593,7 @@ OPTIONS (
 
 ## 建立物件資料表
 
-針對 Cloud Storage 中的一組文件[建立物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)。物件表格中的文件必須是[支援的類型](https://docs.cloud.google.com/document-ai/docs/file-types?hl=zh-tw)。
+針對 Cloud Storage 中的一組文件[建立物件資料表](https://docs.cloud.google.com/bigquery/docs/object-tables?hl=zh-tw)。物件資料表中的文件必須是[支援的類型](https://docs.cloud.google.com/document-ai/docs/file-types?hl=zh-tw)。
 
 ## 處理文件
 
@@ -611,7 +611,7 @@ FROM ML.PROCESS_DOCUMENT(
 替換下列內容：
 
 * `PROJECT_ID`：您的專案 ID。
-* `DATASET_ID`：模型所在資料集的 ID。
+* `DATASET_ID`：包含模型的資料集 ID。
 * `MODEL_NAME`：模型名稱。
 * `OBJECT_TABLE_NAME`：物件資料表的名稱，其中包含要處理的文件 URI。
 * `PROCESS_OPTIONS`：指定文件處理方式的 JSON 設定。例如，您可以使用這項設定，為版面配置剖析器指定文件分塊
@@ -634,7 +634,7 @@ FROM ML.PROCESS_DOCUMENT(
 替換下列內容：
 
 * `PROJECT_ID`：您的專案 ID。
-* `DATASET_ID`：模型所在資料集的 ID。
+* `DATASET_ID`：包含模型的資料集 ID。
 * `MODEL_NAME`：模型名稱。
 * `OBJECT_TABLE_NAME`：物件資料表的名稱，其中包含要處理的文件 URI。
 * `FILTERS`：篩選條件，用於篩除要在物件資料表資料欄中處理的文件。
@@ -645,7 +645,7 @@ FROM ML.PROCESS_DOCUMENT(
 
 **範例 1**
 
-下列範例使用[費用剖析器](https://docs.cloud.google.com/document-ai/docs/processors-list?hl=zh-tw#processor_expense-parser)，處理 `documents` 資料表代表的文件：
+下列範例使用[費用剖析器](https://docs.cloud.google.com/document-ai/docs/processors-list?hl=zh-tw#processor_expense-parser)處理 `documents` 資料表代表的文件：
 
 ```
 SELECT *
@@ -686,11 +686,11 @@ FROM
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

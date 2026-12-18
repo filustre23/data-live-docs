@@ -205,14 +205,5 @@ bigquery.defineFunction(
 
 ```
 // The UDF
-function urlDecode(row, emit) {
-  emit({title: decodeHelper(row.title),
-        requests: row.num_requests});
-}
-
-// Helper function with error handling
-function decodeHelper(s) {
-  try {
-    return decodeURI(s);
-  } catch (ex
+function
 ```

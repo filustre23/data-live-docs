@@ -457,36 +457,3 @@ This option accepts the following values:
 ```
 INCLUDE_DRIFT = { TRUE | FALSE }
 ```
-
-**Description**
-
-Determines whether the `ARIMA_PLUS` model should include a linear drift term or
-not. The drift term is applicable when non-seasonal d is 1.
-
-* When the `AUTO_ARIMA` value is `FALSE`, this argument defaults to `FALSE`.
-  You can set it to `TRUE` only when non-seasonal d is 1. Otherwise the
-  `CREATE MODEL` statement returns an invalid query error.
-* When the `AUTO_ARIMA` value is `TRUE`, BigQuery ML
-  automatically determines whether or not to include a linear drift term, so
-  you can't use this option.
-
-**Arguments**
-
-A `BOOL` value. The default value is `FALSE`.
-
-### `HOLIDAY_REGION`
-
-**Syntax**
-
-`HOLIDAY_REGION = string_value | string_array`
-
-**Description**
-
-The geographical region based on which the holiday effect is applied in
-modeling. By default, holiday effect modeling isn't used. To use it,
-specify one or more holiday regions using this option. If you include more than
-one region string, the union of the holidays in all the provided regions are
-taken into account when modeling.
-
-Holiday effect modeling is only applicable when the time series is daily
-or wee

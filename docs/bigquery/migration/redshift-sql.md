@@ -151,12 +151,4 @@ Amazon Redshift [`ORDER BY`](https://docs.amazonaws.cn/en_us/redshift/latest/dg/
 | Amazon Redshift | BigQuery |
 | --- | --- |
 | 在 Amazon Redshift 中，`NULL` 預設會排在最後 (遞增排序)。 | 在 BigQuery 中，`NULL` 預設會排在最前面 (遞增排序)。 |
-| `SELECT *   FROM table   ORDER BY expression   LIMIT ALL` | `SELECT *   FROM table   ORDER BY expression`     注意：BigQuery 不會使用 `LIMIT ALL` 語法，但 `ORDER BY` 預設會排序所有資料列，因此行為與 Amazon Redshift 的 `LIMIT ALL` 子句相同。強烈建議在每個 `ORDER BY` 子句中加入 `LIMIT` 子句。不必要地排序所有結果列會降低查詢執行效能。 |
-| `SELECT *   FROM table   ORDER BY expression   OFFSET 10` | `SELECT *   FROM table   ORDER BY expression   LIMIT count OFFSET 10`     注意：在 BigQuery 中，`OFFSET` 必須與 `LIMIT` *count* 搭配使用。請務必將 *count* `INT64` 值設為必要的最低排序資料列數。排序所有結果列   會不必要地降低查詢執行效能。 |
-
-### 條件
-
-下表列出 Amazon Redshift 專屬的 [Amazon Redshift 條件](https://docs.aws.amazon.com/redshift/latest/dg/r_conditions.html)或述詞，必須轉換為 BigQuery 對等項目。
-
-| **Amazon Redshift** | **BigQuery** |
-| --- | --- |
+| `SELECT *   FROM table   ORDER BY` |

@@ -2,7 +2,7 @@
 * [Documentation](https://docs.cloud.google.com/docs)
 * [Data analytics](https://docs.cloud.google.com/docs/data)
 * [BigQuery](https://docs.cloud.google.com/bigquery/docs)
-* [Guides](https://docs.cloud.google.com/bigquery/docs/introduction)
+* [Reference](https://docs.cloud.google.com/bigquery/quotas)
 
 Send feedback
 

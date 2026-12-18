@@ -212,30 +212,3 @@ bq mk
 
 * `Assets`
 * `CampaignAssets`
-* `Campaigns`
-* `Categories`
-* `EventDefinitions`
-* `FacebookMessengerProperties`
-* `JourneyActivities`
-* `Journeys`
-* `LineMessengerProperties`
-* `SendDefinitions`
-* `Subscriptions`
-* `DataExtension`
-* `DataExtensionObject_DATA_EXTENSION_NAME`
-* `Email`
-* `LinkSend`
-* `List`
-* `ListSubscriber`
-* `Subscriber`
-* `TriggeredSendDefinition`
-
-如要在排程時間以外手動執行資料移轉作業，可以啟動[補充執行作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)。
-
-## 資料類型對應
-
-下表列出 Salesforce Marketing Cloud 資料類型與對應 BigQuery 資料類型的對應關係。
-
-| Salesforce Marketing Cloud 資料類型 | BigQuery 資料類型 |
-| --- | --- |
-| `Boolean` | `BOO` |

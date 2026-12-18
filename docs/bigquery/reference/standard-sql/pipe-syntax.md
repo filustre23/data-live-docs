@@ -253,18 +253,5 @@ pipe syntax supports other operators:
 **Examples**
 
 ```
-FROM (SELECT 'apples' AS item, 2 AS sales)
-|> SELECT item AS fruit_name;
-
-/*------------+
- | fruit_name |
- +------------+
- | apples     |
- +------------*/
-```
-
-```
--- Window function with a named window
-FROM Produce
-|> SELECT item, sales, category,
+FROM (SELECT 'apples' AS item, 2
 ```

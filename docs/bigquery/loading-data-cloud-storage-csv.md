@@ -798,5 +798,6 @@ public class LoadPartitionedTable {
 
   public static void loadPartitionedTable(String datasetName, String tableName, String sourceUri)
       throws Exception {
-    try
+    try {
+      // Initialize client that will be used to send requests. This client only needs to be created
 ```

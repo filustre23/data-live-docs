@@ -191,17 +191,5 @@ FROM
   `reservation-admin-project.region-us`.INFORMATION_SCHEMA.JOBS_TIMELINE_BY_PROJECT
 WHERE
   period_start = '2020-07-29 03:52:14'
-  AND (statement_type != 'SCRIPT' OR statement_type IS NULL);
-```
-
-**注意：** `INFORMATION_SCHEMA` 檢視表名稱會區分大小寫。
-
-結果大致如下：
-
-```
-+------------------+
-| job_id | slot_ms |
-+------------------+
-| job_1  | 2415176 |
-| job_2  | 441724
+  AND (statement_type != 'SCRIPT' OR statement_type IS NULL
 ```

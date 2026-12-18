@@ -226,10 +226,3 @@ To work with an array of Unicode code points, see
 `STRING`
 
 **Examples**
-
-```
-SELECT CHR(65) AS A, CHR(255) AS B, CHR(513) AS C, CHR(1024)  AS D;
-
-/*-------+-------+-------+-------+
- | A     |
-```

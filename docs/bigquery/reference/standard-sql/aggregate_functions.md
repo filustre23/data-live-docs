@@ -146,25 +146,5 @@ using the `AGG` function:
 
 ```
 SELECT * EXCEPT(L_total_population)
-FROM GRAPH_EXPAND('mydataset.StoreGraph');
-
-/*---------------+---------+------+---------+--------------+
- | S_location_id | S_name  | L_id | L_name  | L_population |
- +---------------+---------+------+---------+--------------+
- | 101           | Store 2 | 101  | Anytown | 1000         |
- | 101           | Store 1 | 101  | Anytown | 1000         |
- +---------------+---------+------+---------+--------------*/
-```
-
-The following query shows the difference between aggregating a measure and
-a regular value. When you apply the `AGG` function to the `L_total_population`
-measure, the population of a location is counted exactly once per distinct
-`location_id` value.
-If you call the `SUM` function on `L_population`, then the `L_population`
-column contributes the population for every row in the table with a given
-location ID.
-
-```
-SELECT
-  S_location_id,
+FROM G
 ```

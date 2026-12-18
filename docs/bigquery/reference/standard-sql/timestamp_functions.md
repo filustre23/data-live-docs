@@ -219,19 +219,5 @@ SELECT
   TIMESTAMP("2009-12-31 12:00:00+00") AS timestamp_value,
   EXTRACT(ISOYEAR FROM TIMESTAMP("2009-12-31 12:00:00+00")) AS isoyear,
   EXTRACT(ISOWEEK FROM TIMESTAMP("2009-12-31 12:00:00+00")) AS isoweek,
-  EXTRACT(YEAR FROM TIMESTAMP("2009-12-31 12:00:00+00")) AS year,
-  EXTRACT(WEEK FROM TIMESTAMP("2009-12-31 12:00:00+00")) AS week
-
--- Display of results may differ, depending upon the environment and time zone
--- where this query was executed.
-/*---------+---------+------+------+
- | isoyear | isoweek | year | week |
- +---------+---------+------+------+
- | 2009    | 53      | 2009 | 52   |
- +---------+---------+------+------*/
-```
-
-```
-SELECT
-  TIMESTAMP("2017-01-02 12:00:00+00") AS
+  EXTRACT(YEAR FROM TIMESTAMP("2009-12-31 12:00:00+00")) AS year
 ```

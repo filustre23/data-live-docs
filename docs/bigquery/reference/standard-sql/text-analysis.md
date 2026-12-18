@@ -449,25 +449,4 @@ SELECT TEXT_ANALYZE(
         }
       },
       {
-        "stop_words": ["pies", "2"]
-      }
-    ]
-  }
-  '''
-) AS results
-
-/*------------------------------------------+
- | results                                  |
- +------------------------------------------+
- | ['i', 'like', '❶', 'you', 'like', 'ño' ] |
- +------------------------------------------*/
-```
-
-The following query is similar to the preceding one, but the order of
-token filters is re-ordered, and this affects the outcome of the query. In the
-results, `2` and `PIEs` is retained because `②` is normalized to `2`
-and `PIEs` is normalized to `pies` after the stop words token filter is applied:
-
-```
-SELECT TEXT_ANALYZE
 ```

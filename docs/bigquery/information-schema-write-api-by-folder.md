@@ -191,8 +191,5 @@ SELECT
   SUM(total_input_bytes) AS num_bytes,
   SUM(total_requests) AS num_requests
 FROM
-  `region-us`.INFORMATION_SCHEMA.WRITE_API_TIMELINE_BY_FOLDER
-GROUP BY
-  project_id,
-  dataset_id,
+  `region-us`.INFORMATION_SCHEMA.WRITE_API
 ```

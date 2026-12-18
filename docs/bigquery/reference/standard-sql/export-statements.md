@@ -224,27 +224,5 @@ bigtable_options="""{
 ) AS
 SELECT
 CAST(field1 as STRING) as rowkey,
-STRUCT(field2, field3, field4) as column_family
-FROM `bigquery_table`
+STRUCT(field2, field3, field4)
 ```
-
-## Export to Pub/Sub
-
-You can export BigQuery data to a Pub/Sub topic
-by using the `EXPORT DATA` statement in a
-[continuous query](/bigquery/docs/continuous-queries-introduction). For
-more information about Pub/Sub configuration options, see
-[Export data to Pub/Sub](/bigquery/docs/export-to-pubsub).
-
-For information about the costs involved with exporting to Pub/Sub
-by using a continuous query, see
-[Costs](/bigquery/docs/continuous-queries-introduction#pricing).
-
-### Pub/Sub export option list
-
-The option list specifies options for exporting to Pub/Sub.
-
-| Options | |
-| --- | --- |
-| `format` | `STRING`  Required. When exporting to Pub/Sub, the value must always be `CLOUD_PUBSUB`. |
-| `uri` | `STRING`  Required. The destination URI for the export. The |

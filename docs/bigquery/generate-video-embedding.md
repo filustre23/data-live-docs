@@ -4,42 +4,143 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * [Documentation](https://docs.cloud.google.com/docs?hl=zh-tw)
 * [Data analytics](https://docs.cloud.google.com/docs/data?hl=zh-tw)
 * [BigQuery](https://docs.cloud.google.com/bigquery/docs?hl=zh-tw)
+* [指南](https://docs.cloud.google.com/bigquery/docs/introduction?hl=zh-tw)
 
 提供意見
 
+# 使用 AI.GENERATE\_EMBEDDING 函式生成圖片和影片嵌入 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
+[`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)會將圖片和影片等視覺內容，轉換為可擷取語意的數值向量 (嵌入)。您可以使用這些嵌入，直接在 BigQuery SQL 中執行視覺相似度搜尋、產品探索和媒體分類，不必匯出資料。
 
+在本教學課程中，您將建立[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)，並使用 Cymbal Pets 產品圖片的公開 Cloud Storage bucket。接著，您將在 Gemini Enterprise Agent Platform `gemini-embedding-2` 模型上建立 BigQuery ML [遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)，為圖片和影片樣本生成嵌入。如要嵌入個別檔案，而不建立遠端模型，請改用純量 [`AI.EMBED` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed?hl=zh-tw)。
 
-透過集合功能整理內容
+## 目標
 
-您可以依據偏好儲存及分類內容。
+* 建立 BigQuery 資料集和 Cloud 資源連結。
+* 將角色授予連線的服務帳戶。
+* 在公開的產品圖片 Cloud Storage bucket 中建立物件資料表。
+* 在 `gemini-embedding-2` 模型上建立 BigQuery ML 遠端模型。
+* 使用 `AI.GENERATE_EMBEDDING` 函式，為圖片和影片生成嵌入。
 
-# 使用 AI.GENERATE\_EMBEDDING 函式生成影片嵌入
+## 費用
 
-本文說明如何建立 BigQuery ML [遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)，並參照 Gemini Enterprise Agent Platform 嵌入[基礎模型](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models?hl=zh-tw#foundation_models)。接著，您將使用前面建立的模型和 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)，透過 BigQuery [物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)中的資料建立影片嵌入。
+在本文件中，您將使用下列 Google Cloud計費元件：
 
-## 必要的角色
+* **BigQuery ML**: You incur costs for the data that you
+  process in BigQuery.
+* **Agent Platform**: You incur costs
+  for calls to the Agent Platform model that's
+  represented by the remote model.
 
-如要建立遠端模型並生成嵌入，您必須具備下列 Identity and Access Management (IAM) 角色：
+您可以使用 [Pricing Calculator](https://docs.cloud.google.com/products/calculator?hl=zh-tw)，根據預測用量估算費用。
 
-* 建立及使用 BigQuery 資料集、資料表和模型：專案的 BigQuery 資料編輯者 (`roles/bigquery.dataEditor`)。
-* 建立、委派及使用 BigQuery 連線：專案的 BigQuery 連線管理員 (`roles/bigquery.connectionsAdmin`)。
+初次使用 Google Cloud 的使用者可能符合[免費試用期](https://docs.cloud.google.com/free?hl=zh-tw)資格。
 
-  如果您尚未設定[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，可以在執行 `CREATE MODEL` 陳述式時建立並設定。如要執行這項操作，您必須具備專案的 BigQuery 管理員 (`roles/bigquery.admin`) 角色。詳情請參閱「[設定預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw#configure_the_default_connection)」。
-* 將權限授予連線的服務帳戶：在包含 Gemini Enterprise Agent Platform 端點的專案中，授予「專案 IAM 管理員」(`roles/resourcemanager.projectIamAdmin`) 權限。這是遠端模型的目前專案，您可將模型名稱指定為端點來建立遠端模型。如果您指定網址做為端點，並建立遠端模型，這個專案就是該模型網址中指定的專案。
+詳情請參閱「[BigQuery 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw)」和「[Agent Platform 定價](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing?hl=zh-tw)」。
 
-  如果您使用遠端模型分析物件資料表中的非結構化資料，且物件資料表使用的 Cloud Storage bucket 與 Agent Platform 端點位於不同專案，則您也必須具備物件資料表所用 Cloud Storage bucket 的 Storage 管理員 (`roles/storage.admin`) 角色。
-* 建立 BigQuery 工作：專案的 BigQuery 工作使用者 (`roles/bigquery.jobUser`)。
+## 事前準備
 
-這些預先定義的角色具備執行本文件所述工作所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗實際使用我們產品的成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
+- In the Google Cloud console, on the project selector page,
+  select or create a Google Cloud project.
+
+  **Roles required to select or create a project**
+
+  * **Select a project**: Selecting a project doesn't require a specific
+    IAM role—you can select any project that you've been
+    granted a role on.
+  * **Create a project**: To create a project, you need the Project Creator role
+    (`roles/resourcemanager.projectCreator`), which contains the
+    `resourcemanager.projects.create` permission. [Learn how to grant
+    roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw).
+  **Note**: If you don't plan to keep the
+  resources that you create in this procedure, create a project instead of
+  selecting an existing project. After you finish these steps, you can
+  delete the project, removing all resources associated with the project.
+
+  [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
+- If you're using an existing project for this guide,
+  [verify that you have
+  the permissions required to complete this guide](#required-roles). If you created a new
+  project, then you already have the required permissions.
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
+- Enable the BigQuery, BigQuery Connection, Cloud Storage, and Agent Platform APIs, if any are not already enabled.
+
+  **Roles required to enable APIs**
+
+  To enable APIs, you need the `serviceusage.services.enable` permission. If you
+  created the project, then you likely already have this permission through the
+  Owner role (`roles/owner`). Otherwise, you can get this permission through the
+  Service Usage Admin role (`roles/serviceusage.serviceUsageAdmin`).
+  [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw).
+
+  [Enable the APIs](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com%2Cbigqueryconnection.googleapis.com%2Cstorage.googleapis.com%2Caiplatform.googleapis.com&hl=zh-tw)
+
+- In the Google Cloud console, on the project selector page,
+  select or create a Google Cloud project.
+
+  **Roles required to select or create a project**
+
+  * **Select a project**: Selecting a project doesn't require a specific
+    IAM role—you can select any project that you've been
+    granted a role on.
+  * **Create a project**: To create a project, you need the Project Creator role
+    (`roles/resourcemanager.projectCreator`), which contains the
+    `resourcemanager.projects.create` permission. [Learn how to grant
+    roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw).
+  **Note**: If you don't plan to keep the
+  resources that you create in this procedure, create a project instead of
+  selecting an existing project. After you finish these steps, you can
+  delete the project, removing all resources associated with the project.
+
+  [Go to project selector](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
+- If you're using an existing project for this guide,
+  [verify that you have
+  the permissions required to complete this guide](#required-roles). If you created a new
+  project, then you already have the required permissions.
+- Verify that
+  [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
+- Enable the BigQuery, BigQuery Connection, Cloud Storage, and Agent Platform APIs, if any are not already enabled.
+
+  **Roles required to enable APIs**
+
+  To enable APIs, you need the `serviceusage.services.enable` permission. If you
+  created the project, then you likely already have this permission through the
+  Owner role (`roles/owner`). Otherwise, you can get this permission through the
+  Service Usage Admin role (`roles/serviceusage.serviceUsageAdmin`).
+  [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw).
+
+  [Enable the APIs](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com%2Cbigqueryconnection.googleapis.com%2Cstorage.googleapis.com%2Caiplatform.googleapis.com&hl=zh-tw)
+
+### 必要的角色
+
+如要取得完成本教學課程所需的權限，請要求管理員在專案中授予您下列 IAM 角色：
+
+* 建立及使用 BigQuery 資料集、資料表和模型：[BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
+* 建立、委派及使用 BigQuery 連線：[BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
+* 為連線的服務帳戶授予角色：[專案 IAM 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager?hl=zh-tw#resourcemanager.projectIamAdmin) (`roles/resourcemanager.projectIamAdmin`)
+* 建立 BigQuery 工作：[BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`)
+* 讀取 `ObjectRef` 值參照的物件：BigQuery ObjectRef 讀取者 (`roles/bigquery.objectRefReader`)
+
+如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+
+這些預先定義的角色具備完成本教學課程所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
 #### 所需權限
 
+您必須具備下列權限，才能完成本教學課程：
+
 * 建立資料集：`bigquery.datasets.create`
-* 建立、委派及使用連線：
-  `bigquery.connections.*`
-* 設定服務帳戶權限：`resourcemanager.projects.getIamPolicy` 和 `resourcemanager.projects.setIamPolicy`
-* 建立物件資料表：`bigquery.tables.create` 和 `bigquery.tables.update`
+* 建立、委派及使用連線：`bigquery.connections.*`
+* 設定服務帳戶權限：
+  + `resourcemanager.projects.getIamPolicy`
+  + `resourcemanager.projects.setIamPolicy`
+* 建立及查詢物件資料表：
+  + `bigquery.tables.create`
+  + `bigquery.tables.update`
+  + `bigquery.tables.getData`
+* 讀取 `ObjectRef` 值參照的物件：`bigquery.objectRefs.read`
 * 建立模型並執行推論：
   + `bigquery.jobs.create`
   + `bigquery.models.create`
@@ -49,29 +150,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
-## 事前準備
-
-1. 在 Google Cloud 控制台的專案選取器頁面中，選取或建立 Google Cloud 專案。
-
-   **選取或建立專案所需的角色**
-
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您獲派任何專案角色，即可選取該專案。
-   * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
-   **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
-
-   [前往專案選取器](https://console.cloud.google.com/projectselector2/home/dashboard?hl=zh-tw)
-2. 確認 Google Cloud 專案[已啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled?hl=zh-tw#confirm_billing_is_enabled_on_a_project)。
-3. 啟用 BigQuery、BigQuery Connection、Cloud Storage 和 Agent Platform API (如有尚未啟用的 API)。
-
-   **啟用 API 所需的角色**
-
-   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
-
-   [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery.googleapis.com%2Cbigqueryconnection.googleapis.com%2Cstorage.googleapis.com%2Caiplatform.googleapis.com&hl=zh-tw)
-
 ## 建立資料集
 
-建立 BigQuery 資料集來存放資源：
+如要建立 BigQuery 資料集，請選取下列其中一個選項：
 
 ### 控制台
 
@@ -81,40 +162,49 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 點選左側窗格中的 explore「Explorer」。
 
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
-3. 在「Explorer」窗格中，點選專案名稱。
-4. 依序點選 more\_vert「View actions」(查看動作) **>「Create dataset」(建立資料集)**。
-5. 在「Create dataset」(建立資料集) 頁面執行下列操作：
+3. 在「Explorer」中展開專案，然後點選「資料集」。
+4. 在「Datasets」(資料集) 頁面，按一下add「Create dataset」(建立資料集)。
+5. 在「建立資料集」窗格中，執行下列操作：
 
-   1. 在「資料集 ID」部分，輸入資料集名稱。
-   2. 在「位置類型」部分，選取「區域」或「多區域」。
+   * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
+   * 在「資料位置」部分，選取「US」。
 
-      * 如果選取「Region」(區域)，請從「Region」(區域) 清單中選取位置。
-      * 如果您選取「Multi-region」(多區域)，請從「Multi-region」(多區域) 清單中選取「US」(美國) 或「Europe」(歐洲)。
-   3. 點選「建立資料集」。
+   其餘預設設定則保持不變。
+6. 點選「建立資料集」。
 
 ### bq
 
-1. 如要建立新的資料集，請使用 [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-dataset) 指令並加上 `--location` 旗標：
+如要建立新的資料集，請使用 [`bq mk --dataset` 指令](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-dataset)。
+
+1. 建立名為 `bqml_tutorial` 的資料集，並將資料位置設為 `US`：
 
    ```
-   bq --location=LOCATION mk -d DATASET_ID
+   bq mk --dataset \
+     --location=US \
+     --description "BigQuery ML tutorial dataset." \
+     bqml_tutorial
    ```
-
-   更改下列內容：
-
-   * `LOCATION`：資料集的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
-   * `DATASET_ID`：您要建立的資料集 ID。
 2. 確認資料集已建立：
 
    ```
    bq ls
    ```
 
+### API
+
+使用定義的[資料集資源](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets?hl=zh-tw)呼叫 [`datasets.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert?hl=zh-tw) 方法：
+
+```
+{
+  "datasetReference": {
+     "datasetId": "bqml_tutorial"
+  }
+}
+```
+
 ## 建立連線
 
-建立 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，並取得連結的服務帳戶。建立連線時，請選擇與上一步建立的資料集相同的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
-
-如果您已設定預設連線，或具備 BigQuery 管理員角色，則可略過這個步驟。
+在您建立資料集的 `US` 多區域中，建立 [Cloud 資源連結](https://docs.cloud.google.com/bigquery/docs/create-cloud-resource-connection?hl=zh-tw)，然後複製連結的服務帳戶 ID。如果您已設定[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，或具備 [BigQuery 管理員角色](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.admin) (`roles/bigquery.admin`)，則可略過建立連線的步驟。請改為在 `CREATE EXTERNAL TABLE` 和 `CREATE MODEL` 陳述式中指定 `DEFAULT`。
 
 選取下列選項之一：
 
@@ -128,9 +218,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連線)。
 4. 在「Connections」(連線) 頁面，按一下「Create connection」(建立連線)。
-5. 在「連線類型」部分，選擇「Vertex AI 遠端模型、遠端函式、BigLake 和 Spanner (Cloud 資源)」。
-6. 在「連線 ID」欄位中，輸入連線名稱。
-7. 在「位置類型」部分，選取連線位置。連線應與其他資源 (例如資料集) 位於相同位置。
+5. 在「連線類型」部分，選擇「Agent Platform 遠端模型、遠端函式、Lakehouse 和 Spanner (Cloud 資源)」。
+6. 在「連線 ID」欄位輸入連線名稱。
+7. 在「位置類型」部分，選取連線位置。連線應與資料集等其他資源位於相同位置。
 8. 點選「建立連線」。
 9. 點選「前往連線」。
 10. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
@@ -383,7 +473,7 @@ public class CreateConnection {
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
-下列範例會在 `US` 區域中建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
+下列範例會在 `US` 區域建立名為 `my_cloud_resource_connection` 的 Cloud 資源連結：
 
 ```
 # This queries the provider for project information.
@@ -423,7 +513,7 @@ resource "google_bigquery_connection" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -458,219 +548,243 @@ resource "google_bigquery_connection" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
-### 授予服務帳戶存取權
+## 將角色授予連線的服務帳戶
 
-將 Agent Platform 使用者和 Storage 物件檢視者角色授予連線的服務帳戶。
+將 Agent Platform 使用者 (`roles/aiplatform.user`) 角色授予連線的服務帳戶。您必須在「[事前準備](#before_you_begin)」一節中建立或選取的專案，授予這個角色。在其他專案中授予角色會導致錯誤 `bqcx-1234567890-xxxx@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access resource`。
 
-如果您打算在建立遠端模型時，將端點指定為網址 (例如 `endpoint = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/publishers/google/models/gemini-3.5-flash'`)，請在網址指定的專案中授予這個角色。
-
-如果您打算在建立遠端模型時，使用模型名稱 (例如 `endpoint = 'gemini-3.5-flash'`) 指定端點，請在要建立遠端模型的專案中授予這個角色。
-
-在其他專案中授予角色會導致錯誤 `bqcx-1234567890-wxyz@gcp-sa-bigquery-condel.iam.gserviceaccount.com does not have the permission to access resource`。
-
-如要授予這些角色，請按照下列步驟操作：
-
-### 控制台
+如要授予角色，請按照下列步驟操作：
 
 1. 前往「IAM & Admin」(IAM 與管理) 頁面。
 
    [前往「IAM & Admin」(IAM 與管理) 頁面](https://console.cloud.google.com/project/_/iam-admin?hl=zh-tw)
-2. 按一下「person\_add 新增」。
-
-   「Add principals」(新增主體) 對話方塊隨即開啟。
+2. 按一下person\_add「Grant access」(授予存取權)。
 3. 在「新增主體」欄位，輸入先前複製的服務帳戶 ID。
-4. 在「選取角色」欄位中，搜尋「Agent Platform 使用者」。
-5. 按一下 [Add another role] (新增其他角色)。
-6. 在「Select a role」(請選擇角色) 欄位中，依序選取「Cloud Storage」和「Storage Object Viewer」(Storage 物件檢視者)。
-7. 按一下「儲存」。
+4. 在「選取角色」欄位中，搜尋「Agent Platform 使用者」角色。
+5. 按一下「儲存」。
 
-### gcloud
-
-使用 [`gcloud projects add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding?hl=zh-tw) 指令。
-
-```
-gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount:MEMBER' --role='roles/aiplatform.user' --condition=None
-gcloud projects add-iam-policy-binding 'PROJECT_NUMBER' --member='serviceAccount:MEMBER' --role='roles/storage.objectViewer' --condition=None
-```
-
-替換下列內容：
-
-* `PROJECT_NUMBER`：要授予角色的專案編號。
-* `MEMBER`：您先前複製的服務帳戶 ID。
+如果您調整本教學課程，改用自己的私人 Cloud Storage bucket 圖片，而非公開範例 bucket，請一併將 bucket 的 [Storage 物件檢視者角色](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.objectViewer) (`roles/storage.objectViewer`) 授予連線的服務帳戶。
 
 ## 建立物件資料表
 
-如要分析影片，但不想從 Cloud Storage 移出，請建立物件資料表。
-
-如要建立物件資料表，請按照下列步驟操作：
-
-### SQL
-
-使用 [`CREATE EXTERNAL TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_external_table_statement)。
+使用 [`CREATE EXTERNAL TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_external_table_statement)，在 Cymbal Pets 產品圖片的公開 Cloud Storage bucket 上，建立名為 `product_images` 的[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)。您不必將圖片從 Cloud Storage 移出，就能透過物件資料表分析圖片。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在查詢編輯器中輸入下列陳述式：
+2. 在查詢編輯器中執行下列陳述式：
 
    ```
-   CREATE EXTERNAL TABLE `PROJECT_ID.DATASET_ID.TABLE_NAME`
-   WITH CONNECTION {`PROJECT_ID.REGION.CONNECTION_ID`| DEFAULT}
-   OPTIONS(
-     object_metadata = 'SIMPLE',
-     uris = ['BUCKET_PATH'[,...]],
-     max_staleness = STALENESS_INTERVAL,
-     metadata_cache_mode = 'CACHE_MODE');
+   CREATE OR REPLACE EXTERNAL TABLE `bqml_tutorial.product_images`
+     WITH CONNECTION `LOCATION.CONNECTION_ID`
+     OPTIONS (
+       object_metadata = 'SIMPLE',
+       uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']
+     );
    ```
 
-   替換下列內容：
+   更改下列內容：
 
-   * `PROJECT_ID`：您的專案 ID。
-   * `DATASET_ID`：[您建立的資料集](#create_a_dataset) ID。
-   * `TABLE_NAME`：物件資料表的名稱。
-   * `REGION`：連線所在的[區域或多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#supported_locations)。
-   * `CONNECTION_ID`：[您建立的連線](#create_a_connection) ID。
+   * `LOCATION`：連線位置，例如在 `US` 多區域建立連線，則為 `us`。
+   * `CONNECTION_ID`：BigQuery 連線的 ID。在 Google Cloud 控制台[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)時，這個值會顯示在「Connection ID」(連線 ID) 完整 ID 的最後一個區段，例如 `projects/myproject/locations/us/connections/myconnection` 中的 `myconnection`。如果使用[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，請將 `` `LOCATION.CONNECTION_ID` `` 替換為 `DEFAULT`。
 
-     在 Google Cloud 控制台中[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)時，這個值會顯示在「Connection ID」(連線 ID) 中完整連線 ID 的最後一個部分，例如 `projects/myproject/locations/connection_location/connections/myconnection`。
+   這項查詢會在 `bqml_tutorial` 資料集中建立 `product_images` 物件資料表。
 
-     如要使用[預設連線](https://docs.cloud.google.com/bigquery/docs/default-connections?hl=zh-tw)，請指定 `DEFAULT`，而非包含 `PROJECT_ID.REGION.CONNECTION_ID` 的連線字串。
-   * `BUCKET_PATH`：Cloud Storage bucket 的路徑，其中包含影片，格式為 `['gs://bucket_name/[folder_name/]*']`。
+## 建立遠端模型
 
-     您使用的 Cloud Storage bucket 應位於您打算建立模型及呼叫 `AI.GENERATE_EMBEDDING` 函式的同一個專案中。如要呼叫 `AI.GENERATE_EMBEDDING` 函式，且該函式與物件資料表使用的 Cloud Storage bucket 位於不同專案，您必須[在 bucket 層級將 Storage 管理員角色授予](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add) `service-A@gcp-sa-aiplatform.iam.gserviceaccount.com` 服務帳戶。
-   * `STALENESS_INTERVAL`：指定對物件資料表執行的作業是否使用快取中繼資料，以及快取中繼資料必須有多新，作業才能使用。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
-
-     如要停用中繼資料快取功能，請指定 0。這是目前的預設做法。
-
-     如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，指定 `INTERVAL 4 HOUR` 可將過時時間間隔設為 4 小時。如果中繼資料在過去 4 小時內重新整理過，則對資料表執行的作業會使用快取的中繼資料。如果快取的中繼資料超過這個時間，作業就會改為從 Cloud Storage 擷取中繼資料。
-   * `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
-
-     設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的時間間隔重新整理，通常介於 30 到 60 分鐘之間。
-
-     如要按照指定時間表重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
-
-     如果 `STALENESS_INTERVAL` 設為大於 0 的值，則必須設定 `CACHE_MODE`。
-3. 按一下「play\_circle 執行」。
-
-如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
-
-### bq
-
-使用 [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-table) 指令。
-
-```
-bq mk --table \
---external_table_definition=BUCKET_PATH@REGION.CONNECTION_ID \
---object_metadata=SIMPLE \
---max_staleness=STALENESS_INTERVAL \
---metadata_cache_mode=CACHE_MODE \
-PROJECT_ID:DATASET_ID.TABLE_NAME
-```
-
-替換下列內容：
-
-* `BUCKET_PATH`：Cloud Storage bucket 的路徑，其中包含影片，格式為 `['gs://bucket_name/[folder_name/]*']`。
-
-  您使用的 Cloud Storage bucket 應位於您打算建立模型及呼叫 `AI.GENERATE_EMBEDDING` 函式的同一個專案中。如要呼叫 `AI.GENERATE_EMBEDDING` 函式，且該函式與物件資料表使用的 Cloud Storage bucket 位於不同專案，您必須[在 bucket 層級將 Storage 管理員角色授予](https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions?hl=zh-tw#bucket-add) `service-A@gcp-sa-aiplatform.iam.gserviceaccount.com` 服務帳戶。
-* `REGION`：連線所在的[區域或多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#supported_locations)。
-* `CONNECTION_ID`：[您建立的連線](#create_a_connection) ID。
-
-  在 Google Cloud 控制台中[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)時，這個值會顯示在「Connection ID」(連線 ID) 中完整連線 ID 的最後一個部分，例如 `projects/myproject/locations/connection_location/connections/myconnection`。
-* `STALENESS_INTERVAL`：指定對物件資料表執行的作業是否使用快取中繼資料，以及快取中繼資料必須有多新，作業才能使用。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
-
-  如要停用中繼資料快取功能，請指定 0。這是目前的預設做法。
-
-  如要啟用中繼資料快取功能，請指定介於 30 分鐘至 7 天之間的[間隔常值](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical?hl=zh-tw#interval_literals)。舉例來說，指定 `INTERVAL 4 HOUR` 可將過時時間間隔設為 4 小時。如果中繼資料在過去 4 小時內重新整理過，則對資料表執行的作業會使用快取的中繼資料。如果快取的中繼資料超過這個時間，作業就會改為從 Cloud Storage 擷取中繼資料。
-* `CACHE_MODE`：指定中繼資料快取要自動或手動重新整理。如要進一步瞭解中繼資料快取注意事項，請參閱「[中繼資料快取效能](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw#metadata_caching_for_performance)」。
-
-  設為 `AUTOMATIC`，中繼資料快取就會按照系統定義的時間間隔重新整理，通常介於 30 到 60 分鐘之間。
-
-  如要按照指定時間表重新整理中繼資料快取，請設為 `MANUAL`。在這種情況下，您可以呼叫 [`BQ.REFRESH_EXTERNAL_METADATA_CACHE` 系統程序](https://docs.cloud.google.com/bigquery/docs/reference/system-procedures?hl=zh-tw#bqrefresh_external_metadata_cache)來重新整理快取。
-
-  如果 `STALENESS_INTERVAL` 設為大於 0 的值，則必須設定 `CACHE_MODE`。
-* `PROJECT_ID`：您的專案 ID。
-* `DATASET_ID`：[您建立的資料集](#create_a_dataset) ID。
-* `TABLE_NAME`：物件資料表的名稱。
-
-## 建立模型
+使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)建立遠端模型，代表託管的 Agent Platform `gemini-embedding-2` 多模態嵌入模型：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 使用 SQL 編輯器建立[遠端模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw)：
+2. 在查詢編輯器中執行下列陳述式：
 
    ```
-   CREATE OR REPLACE MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`
-   REMOTE WITH CONNECTION {DEFAULT | `PROJECT_ID.REGION.CONNECTION_ID`}
-   OPTIONS (ENDPOINT = 'ENDPOINT');
+   CREATE OR REPLACE MODEL `bqml_tutorial.embedding_model`
+     REMOTE WITH CONNECTION `LOCATION.CONNECTION_ID`
+     OPTIONS (ENDPOINT = 'gemini-embedding-2');
    ```
 
-   替換下列內容：
+   更改下列內容：
 
-   * `PROJECT_ID`：您的專案 ID。
-   * `DATASET_ID`：[您建立的資料集](#create_a_dataset) ID。
-   * `MODEL_NAME`：模型名稱。
-   * `REGION`：連線所在的[區域或多區域](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#supported_locations)。
-   * `CONNECTION_ID`：[您建立的連線](#create_a_connection) ID。
+   * `LOCATION`：連線位置，例如 `us`。
+   * `CONNECTION_ID`：BigQuery 連線的 ID。如果使用預設連線，請將 `` `LOCATION.CONNECTION_ID` `` 替換為 `DEFAULT`。
 
-     在 Google Cloud 控制台中[查看連線詳細資料](https://docs.cloud.google.com/bigquery/docs/working-with-connections?hl=zh-tw#view-connections)時，這個值會顯示在「Connection ID」(連線 ID) 中完整連線 ID 的最後一個部分，例如 `projects/myproject/locations/connection_location/connections/myconnection`。
-   * `ENDPOINT`：要使用的[嵌入模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw#endpoint)，在本例中為 `multimodalembedding@001`。
+   查詢會在幾秒內完成，之後 `embedding_model` 模型就會顯示在 `bqml_tutorial` 資料集中。由於查詢使用 `CREATE MODEL` 陳述式，因此沒有查詢結果。
 
-     如果您在建立遠端模型時指定網址做為端點，例如 `endpoint = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/publishers/google/models/multimodalembedding@001'`，請務必確認您在網址中指定的專案，就是您已將 Agent Platform 使用者角色授予連線服務帳戶的專案。
+## 生成圖像嵌入
 
-     `multimodalembedding@001` 模型必須位於您建立遠端模型的位置。詳情請參閱「[位置](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model?hl=zh-tw#locations)」。
+使用 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)，為 `product_images` 物件資料表中的產品圖片生成嵌入。如要瞭解 `output_dimensionality` 等選用參數，請參閱「[`AI.GENERATE_EMBEDDING` 語法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw#syntax)」。
+
+1. 前往 Google Cloud 控制台的「BigQuery」頁面。
+
+   [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
+2. 在查詢編輯器執行下列陳述式，為五張產品圖片生成嵌入：
+
+   ```
+   SELECT
+     uri,
+     embedding,
+     statistics,
+     status
+   FROM
+     AI.GENERATE_EMBEDDING(
+       MODEL `bqml_tutorial.embedding_model`,
+       (
+         SELECT *
+         FROM `bqml_tutorial.product_images`
+         LIMIT 5
+       )
+     );
+   ```
+
+   輸出結果會與下列內容相似：
+
+   ```
+   +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+   | uri                                                              | embedding    | statistics                                         | status |
+   +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+   | gs://cloud-samples-data/.../aquaclear-aquarium-air-pump.png      | -0.012778422 | {"prompt_token_count":258,"prompt_tokens_details": |        |
+   |                                                                  | -0.014476844 | [{"modality":"IMAGE","token_count":258}],          |        |
+   |                                                                  | -0.034094606 | "total_token_count":258,"traffic_type":"ON_DEMAND"}|        |
+   |                                                                  | ...          |                                                    |        |
+   +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+   | gs://cloud-samples-data/.../aquaclear-aquarium-algae-scraper.png | -0.013861456 | {"prompt_token_count":258,"prompt_tokens_details": |        |
+   |                                                                  |  0.013821696 | [{"modality":"IMAGE","token_count":258}],          |        |
+   |                                                                  | -0.013538836 | "total_token_count":258,"traffic_type":"ON_DEMAND"}|        |
+   |                                                                  | ...          |                                                    |        |
+   +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+   | ...                                                              | ...          | ...                                                | ...    |
+   +------------------------------------------------------------------+--------------+----------------------------------------------------+--------+
+   ```
+
+   輸出內容包含所選物件資料表資料欄，以及下列資料欄：
+
+   * `uri`：Cloud Storage 中圖片的 URI。
+   * `embedding`：`ARRAY<FLOAT64>` 值，包含 `gemini-embedding-2` 模型生成的 3072 維嵌入向量。
+   * `statistics`：`JSON` 值，用於回報輸入圖片的權杖數量資訊。
+   * `status`：`STRING` 值。如果要求成功，這個值會是空白；如果要求失敗，則會包含該資料列的錯誤詳細資料。
 
 ## 生成影片嵌入
 
-使用物件資料表中的影片資料，透過 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)生成影片嵌入：
+您也可以使用 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)和相同的 `gemini-embedding-2` 遠端模型，嵌入影片檔案。如要直接從 Cloud Storage 嵌入影片，而不建立物件資料表，請傳遞使用 [`OBJ.MAKE_REF` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/objectref_functions?hl=zh-tw#objmake_ref)建立的 [`ObjectRef` 值](https://docs.cloud.google.com/bigquery/docs/work-with-objectref?hl=zh-tw)做為 `content` 資料欄。`AI.GENERATE_EMBEDDING` 最多可處理影片的前兩分鐘。
 
-```
-SELECT *
-FROM AI.GENERATE_EMBEDDING(
-  MODEL `PROJECT_ID.DATASET_ID.MODEL_NAME`,
-  TABLE PROJECT_ID.DATASET_ID.TABLE_NAME,
-  STRUCT(
-    START_SECOND AS start_second,
-    END_SECOND AS end_second,
-    INTERVAL_SECONDS AS interval_seconds)
-);
-```
+1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
-替換下列內容：
+   [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
+2. 在查詢編輯器中執行下列陳述式，為公開影片樣本生成嵌入：
 
-* `PROJECT_ID`：您的專案 ID。
-* `DATASET_ID`：模型所在資料集的 ID。
-* `MODEL_NAME`：遠端模型在 `multimodalembedding@001` 模型上的名稱。
-* `TABLE_NAME`：物件資料表的名稱，其中包含要嵌入的影片。
-* `START_SECOND`：`FLOAT64` 值，指定影片中要開始嵌入的秒數。預設值為 `0`。這個值必須是正數，且小於 `end_second` 值。
-* `END_SECOND`：`FLOAT64` 值，指定影片中要結束嵌入的秒數。預設值為 `120`。
-  這個值必須是正數，且大於 `start_second` 值。
-* `INTERVAL_SECONDS`：`FLOAT64` 值，指定建立嵌入時要使用的間隔。舉例來說，如果您設定 `start_second = 0`、`end_second = 120` 和 `interval_seconds = 10`，影片就會分割成十二個 10 秒片段 (`[0, 10), [10, 20), [20, 30)...`)，並為每個片段生成嵌入。這個值必須大於 `4`，且小於 `120`。預設值為 `16`。
+   ```
+   SELECT
+     content.uri,
+     embedding,
+     statistics,
+     status
+   FROM
+     AI.GENERATE_EMBEDDING(
+       MODEL `bqml_tutorial.embedding_model`,
+       (
+         SELECT
+           OBJ.MAKE_REF(
+             'gs://cloud-samples-data/generative-ai/video/pixel8.mp4',
+             'LOCATION.CONNECTION_ID'
+           ) AS content
+       )
+     );
+   ```
 
-## 範例
+   更改下列內容：
 
-以下範例說明如何為 `videos` 物件資料表中的影片建立嵌入。系統會為每部影片 10 秒到 40 秒之間的每 5 秒間隔建立嵌入。
+   * `LOCATION`：連線位置，例如 `us`。
+   * `CONNECTION_ID`：BigQuery 連線的 ID。如果您略過建立連線的步驟，請省略 `OBJ.MAKE_REF` 的第二個引數，以便使用自己的憑證，透過[直接存取](https://docs.cloud.google.com/bigquery/docs/work-with-objectref?hl=zh-tw#direct-access)方式讀取公開影片樣本。如要使用預設連線進行委派存取，請指定連線 ID，例如自動建立的預設連線 `__default_cloudresource_connection__`。
 
-```
-SELECT *
-FROM
-  AI.GENERATE_EMBEDDING(
-    MODEL `mydataset.embedding_model`,
-    TABLE `mydataset.videos`,
-    STRUCT(
-    10 AS start_second,
-    40 AS end_second,
-    5 AS interval_seconds)
-  );
-```
+   輸出結果會與下列內容相似：
+
+   ```
+   +---------------------------------------------------------+---------------+------------------------------+--------+
+   | uri                                                     | embedding     | statistics                   | status |
+   +---------------------------------------------------------+---------------+------------------------------+--------+
+   | gs://cloud-samples-data/generative-ai/video/pixel8.mp4  |  0.0110334605 | {"prompt_token_count":3762,  |        |
+   |                                                         |               | "prompt_tokens_details":     |        |
+   |                                                         |               | [{"modality":"VIDEO",        |        |
+   |                                                         |               | "token_count":3762}],        |        |
+   |                                                         |               | "total_token_count":3762,    |        |
+   |                                                         |               | "traffic_type":"ON_DEMAND"}  |        |
+   |                                                         | -0.015385903  |                              |        |
+   |                                                         | ...           |                              |        |
+   +---------------------------------------------------------+---------------+------------------------------+--------+
+   ```
+
+## 清除所用資源
+
+為避免因為本教學課程所用資源，導致系統向 Google Cloud 收取費用，請刪除含有相關資源的專案，或者保留專案但刪除個別資源。
+
+### 刪除專案
+
+**注意**：刪除專案會造成以下影響：
+
+* **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
+* **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
+
+如果打算探索多種架構、教學課程或快速入門導覽課程，重複使用專案可避免超出專案配額限制。
+
+1. 前往 Google Cloud 控制台的「Manage resources」(管理資源) 頁面。
+
+   [前往「Manage resources」(管理資源)](https://console.cloud.google.com/iam-admin/projects?hl=zh-tw)
+2. 在專案清單中選取要刪除的專案，然後點選「Delete」(刪除)。
+3. 在對話方塊中輸入專案 ID，然後按一下 [Shut down] (關閉) 以刪除專案。
+
+### 刪除個別資源
+
+如要重複使用專案，請刪除您為本教學課程建立的資源。選取下列選項之一：
+
+### 控制台
+
+1. 前往 Google Cloud 控制台的「BigQuery」頁面。
+
+   [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
+2. 刪除 `bqml_tutorial` 資料集，這也會刪除物件資料表和遠端模型：
+
+   1. 在「Explorer」窗格中展開專案，然後按一下「Datasets」(資料集)。
+   2. 在**「Datasets」(資料集)** 清單中，按一下**「`bqml_tutorial`」**。
+   3. 在詳細資料窗格中，按一下 delete「Delete」(刪除)。
+   4. 在「Delete dataset」(刪除資料集) 對話方塊中，按一下「Delete」(刪除)。
+3. 如果您為本教學課程建立了連線，請刪除該連線：
+
+   1. 在「Explorer」窗格中展開專案，然後按一下「Connections」(連線)。
+   2. 在「Connections」(連線) 清單中，按一下您建立的連線。
+   3. 在詳細資料窗格中，按一下 delete「Delete」(刪除)。
+   4. 在「Delete connection」(刪除連線) 對話方塊中輸入 `delete`，然後按一下「Delete」(刪除)。
+
+### bq
+
+1. 刪除 `bqml_tutorial` 資料集、物件資料表和遠端模型：
+
+   ```
+   bq rm --dataset --recursive bqml_tutorial
+   ```
+2. 如果您為本教學課程建立了連線，請刪除該連線：
+
+   ```
+   bq rm --connection \
+       PROJECT_ID.LOCATION.CONNECTION_ID
+   ```
+
+   更改下列內容：
+
+   * `PROJECT_ID`：您的 Google Cloud 專案 ID
+   * `LOCATION`：連線位置
+   * `CONNECTION_ID`：連線 ID
 
 ## 後續步驟
 
+* 進一步瞭解 [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw)和純量 [`AI.EMBED` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-embed?hl=zh-tw)。
 * 瞭解如何[使用文字和圖像嵌入執行文字轉圖像語意搜尋](https://docs.cloud.google.com/bigquery/docs/generate-multimodal-embeddings?hl=zh-tw)。
 * 瞭解如何[使用文字嵌入執行語意搜尋和檢索增強生成 (RAG)](https://docs.cloud.google.com/bigquery/docs/vector-index-text-search-tutorial?hl=zh-tw)。
+* 進一步瞭解[嵌入和向量搜尋](https://docs.cloud.google.com/bigquery/docs/vector-search-intro?hl=zh-tw)，以及 [BigQuery 的生成式 AI](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview?hl=zh-tw)。
 
 
 
@@ -680,11 +794,11 @@ FROM
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

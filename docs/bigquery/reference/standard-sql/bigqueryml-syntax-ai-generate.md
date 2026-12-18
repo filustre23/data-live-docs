@@ -320,17 +320,3 @@ The result is similar to the following:
 The following query extracts information about a person from an unstructured
 description. The query uses the `output_schema` argument to set custom fields in
 the output:
-
-```
-SELECT
-  AI.GENERATE(
-    input,
-    output_schema => '''name STRING,
-                        age INT64,
-                        address STRUCT<street_address STRING, city STRING, state STRING, zip_code STRING>,
-                        is_married BOOL,
-                        phone_number ARRAY<STRING>,
-                        weight_in_pounds FLOAT64''') AS info
-FROM
-  (
-```

@@ -163,8 +163,4 @@ A single task for a migration which has details about the configuration of the t
 | `resourceErrorCount` | `integer`  Output only. The number or resources with errors. Note: This is not the total number of errors as each resource can have more than one error. This is used to indicate truncation by having a `resourceErrorCount` that is higher than the size of `resourceErrorDetails`. |
 | `metrics[]` | `object (TimeSeries)`  Output only. The metrics for the task. |
 | `taskResult` | `object (MigrationTaskResult)`  Output only. The result of the task. |
-| `totalProcessingErrorCount` | `integer`  Output only. Count of all the processing errors in this task and its subtasks. |
-| `totalResourceErrorCount` | `integer`  Output only. Count of all the resource errors in this task and its subtasks. |
-| The details of the task. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: | |
-| `assessmentTaskDetails` | `object (AssessmentTaskDetails)`  Task configuration for Assessment. |
-| `translationTaskDetails` | `object (TranslationTaskDetails)`  Task configuration for Batch SQL Translation. |
+| `totalProcessingErrorCount` | `integer`  Output only. Count of all the processing errors in this task and its subtasks. < |

@@ -316,20 +316,4 @@ types.
 | --- | --- | --- |
 | `ARRAY` | - | `ARRAY` |
 | `BOOL` | `bool` | `BOOL` |
-| `BYTES` | `bytea` | `BYTES` |
-| `DATE` | `date` | `DATE` |
-| `FLOAT64` | `float8` | `FLOAT64` |
-| `INT64` | `bigint` | `INT64` |
-| `JSON` | `JSONB` | `JSON` |
-| `NUMERIC` | `numeric`\* | `NUMERIC` |
-| `STRING` | `varchar` | `STRING` |
-| `STRUCT` | - | Not supported for Spanner federated queries |
-| `TIMESTAMP` | `timestamptz` | `TIMESTAMP` with nanoseconds truncated |
-
-\* PostgreSQL numeric values with a precision that's greater than
-the precision that BigQuery supports are rounded. Values
-that are larger than the maximum value generate an `Invalid NUMERIC value`
-error.
-
-If your external query contains a data type that's unsupported for federated
-queries, the quer
+| `BYTES` | `bytea` |  |

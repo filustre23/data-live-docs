@@ -283,36 +283,5 @@ SELECT * FROM my_dataset.regional_sales_view;
 
 /*----------+--------+--------+
  | order_id | region | amount |
- +----------+--------+--------+
- | 1001     | US     | 250.00 |
- | 1003     | EU     | 310.00 |
- +----------+--------+--------*/
-```
-
-## `SESSION_USER`
-
-```
-SESSION_USER()
-```
-
-**Description**
-
-For first-party users, returns the email address of the user that's running the
-query.
-For third-party users, returns the
-[principal identifier](https://cloud.google.com/iam/docs/principal-identifiers)
-of the user that's running the query.
-For more information about identities, see
-[Principals](https://cloud.google.com/docs/authentication#principal).
-
-**Return Data Type**
-
-`STRING`
-
-**Example**
-
-```
-SELECT SESSION_USER() as user;
-
-/*----------------------+
+ +----------+--------+------
 ```

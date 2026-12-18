@@ -297,7 +297,7 @@ The model and input table must be in the same region.
 
 You must enable Claude models in Gemini Enterprise Agent Platform before you can
 use them. For more information, see
-[Enable a partner model](/bigquery/docs/generate-text#enable-model).
+[Enable a partner model](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model).
 
 ```
 ML.GENERATE_TEXT(
@@ -411,44 +411,10 @@ The model and input table must be in the same region.
 
 You must enable Llama models in Gemini Enterprise Agent Platform before you can
 use them. For more information, see
-[Enable a partner model](/bigquery/docs/generate-text#enable-model).
+[Enable a partner model](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model#enable-model).
 
 ```
 ML.GENERATE_TEXT(
 MODEL `PROJECT_ID.DATASET.MODEL`,
-{ TABLE `PROJECT_ID.DATASET.TABLE` | (QUERY_STATEMENT) },
-STRUCT(
-  {
-    {
-      [MAX_OUTPUT_TOKENS AS max_output_tokens]
-      [, TOP_P AS top_p]
-      [, TEMPERATURE AS temperature]
-      [, STOP_SEQUENCES AS stop_sequences]
-    }
-    |
-    [MODEL_PARAMS AS model_params]
-  }
-  [, FLATTEN_JSON_OUTPUT AS flatten_json_output])
-)
+{ TABLE `<
 ```
-
-### Arguments
-
-`ML.GENERATE_TEXT` takes the following arguments:
-
-* `PROJECT_ID`: the project that contains the
-  resource.
-* `DATASET`: the dataset that contains the
-  resource.
-* `MODEL`: the name of the remote model over the
-  Gemini Enterprise Agent Platform model. For more information about how to create
-  this type of remote model, see
-  [The `CREATE MODEL` statement for remote models over LLMs](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model).
-
-  You can confirm what model is used by the remote model by opening the
-  Google Cloud console and looking at the **Remote endpoint** field in
-  the model details page.
-
-* `TABLE`: the name of the BigQuery
-  table that contains the prompt data. The text in the column that's named
-  `promp`

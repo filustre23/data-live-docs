@@ -107,14 +107,5 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 SELECT
   _PARTITIONDATE AS date,
   COUNT(*) AS num_products,
-  COUNTIF(ARRAY_LENGTH(issues) > 0) AS num_products_with_issues,
-  SUM(ARRAY_LENGTH(issues)) AS num_issues
-FROM
-  dataset.Products_merchant_id
-WHERE
-  _PARTITIONDATE >= 'YYYY-MM-DD'
-GROUP BY
-  date
-ORDER BY
-  date
+  COUNTIF(ARRAY_LENGTH(issues) > 0
 ```

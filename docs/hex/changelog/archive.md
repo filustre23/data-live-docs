@@ -38,6 +38,7 @@
 * [November 24 - Folders are here (and yes, you can nest them)](/changelog/2026-11-24)
 * [December 8 - Start your Evals from the questions your team already asks](/changelog/2026-12-08)
 * [December 15 - Enable 4.0 by default, build app templates, get more intelligence for your dollar, and more](/changelog/2026-12-15)
+* [December 17 - Find projects faster and import your dbt v2 semantic models](/changelog/2026-12-17)
 
 ### 2025[​](#2025 "Direct link to 2025")
 
@@ -131,7 +132,7 @@
 * [June 15 - File uploader 2.0, Schema browser 2.0, and Run mode options](/changelog/2021-06-15)
 * [July 12 - SQL Query information, shared secrets, and more!](/changelog/2021-07-12)
 * [August 5 - Project organization, SQL Query metadata, and more!](/changelog/2021-08-05)
-* [August 18 - 🚨 Dataframe SQL](/changelog/2021-08-18)
+* [August 18 -    🚨 Dataframe SQL](/changelog/2021-08-18)
 * [August 31 - 💪 SOC2 Type II](/changelog/2021-08-31)
 * [September 2 - Multi-select cells, dynamic markdown, and more!](/changelog/2021-09-02)
 * [October 6 - Hex 2.0 - Reactive Auto Run Mode](/changelog/2021-10-06)

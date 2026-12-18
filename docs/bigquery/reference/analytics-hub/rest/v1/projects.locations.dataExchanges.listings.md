@@ -110,9 +110,5 @@ Restricted export policy used to configure restricted export on linked dataset.
 
 | JSON representation |
 | --- |
-| ``` {   "enabled": boolean,   "restrictDirectTableAccess": boolean,   "restrictQueryResult": boolean } ``` |
-
-| Fields | |
-| --- | --- |
-| `enabled` | `boolean`  Optional. If true, enable restricted export. |
-| `restrictDirectTableAccess` | `boolean`  Optional. If true, restrict direct table access (read api/tabledata.list) on linked table. |
+|
+|  |

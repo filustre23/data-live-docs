@@ -137,11 +137,3 @@ Restricted export config, used to configure restricted export on linked dataset.
 | `enabled` | `boolean`  Optional. If true, enable restricted export. |
 | `restrictDirectTableAccess` | `boolean`  Output only. If true, restrict direct table access(read api/tabledata.list) on linked table. |
 | `restrictQueryResult` | `boolean`  Optional. If true, restrict export of query result derived from restricted linked dataset table. |
-
-| Methods | |
-| --- | --- |
-| `create` | Creates a new listing. |
-| `delete` | Deletes a listing. |
-| `get` | Gets the details of a listing. |
-| `getIamPolicy` | Gets the IAM policy. |
-|  |

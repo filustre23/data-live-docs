@@ -187,25 +187,3 @@ gcloud CLI 會自動執行複製作業，並結合多執行緒和多重處理。
 ### 將資料載入 BigQuery
 
 資料在 Google Cloud中暫存後，您可以選擇幾種方式將資料載入 BigQuery。詳情請參閱「[將結構定義和資料載入 BigQuery](https://docs.cloud.google.com/bigquery/docs/migration/schema-data-overview?hl=zh-tw#loading_the_data_into_bigquery)」。
-
-### 合作夥伴工具和支援
-
-您可以在遷移過程中取得合作夥伴支援。如要協助遷移 SQL 程式碼，請使用[批次 SQL 轉譯](https://docs.cloud.google.com/bigquery/docs/batch-sql-translator?hl=zh-tw)大量遷移 SQL 程式碼。
-
-許多 Google Cloud 合作夥伴也提供資料倉儲遷移服務。如需合作夥伴及其提供的解決方案清單，請參閱「[與具備 BigQuery 專業知識的夥伴合作](https://docs.cloud.google.com/bigquery?hl=zh-tw#partners-and-integration)」。
-
-## 遷移後
-
-資料遷移完成後，您就可以開始最佳化Google Cloud 的使用方式，解決業務需求。例如使用Google Cloud的探索和視覺化工具，為業務利害關係人取得洞察資料、[改善成效不佳的查詢](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-overview?hl=zh-tw)，或是開發有助於使用者採用的程式。
-
-### 透過網際網路連線至 BigQuery API
-
-下圖顯示外部應用程式如何使用 API 連線至 BigQuery：
-
-下圖顯示下列步驟：
-
-1. 在 Google Cloud中，系統會建立具備 IAM 權限的服務帳戶。服務帳戶金鑰會以 JSON 格式產生，並複製到前端伺服器 (例如 MicroStrategy)。
-2. 前端會讀取金鑰，並透過 HTTPS 向 Google API 要求 OAuth 權杖。
-3. 前端接著會將 BigQuery 要求連同權杖傳送至 BigQuery。
-
-詳情請參

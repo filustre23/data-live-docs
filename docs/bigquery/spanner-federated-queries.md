@@ -78,7 +78,11 @@ BigQuery 的[聯合查詢](https://docs.cloud.google.com/bigquery/docs/federated
 
 根據資料庫指定的方言，使用 GoogleSQL 或 PostgreSQL 制定 Spanner 查詢。
 
-下列範例會對名為 `orders` 的 Spanner 資料庫執行聯合查詢，並將結果與名為 `mydataset.customers` 的 BigQuery 資料表彙整：
+下列範例會對名為 `orders` 的 Spanner 資料庫執行聯合查詢，並將結果與名為 `mydataset.customers` 的 BigQuery 資料表彙整。
+
+選擇下列其中一個選項，執行聯合查詢：
+
+### SQL
 
 ```
 SELECT c.customer_id, c.name, rq.first_order_date
@@ -90,6 +94,58 @@ LEFT OUTER JOIN EXTERNAL_QUERY(
   GROUP BY customer_id''') AS rq
   ON rq.customer_id = c.customer_id
 GROUP BY c.customer_id, c.name, rq.first_order_date;
+```
+
+### Python
+
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+
+```
+from google.cloud import bigquery
+
+
+def federated_query_spanner(
+    project_id: str,
+    connection_id: str,
+) -> None:
+    """Runs a federated query from BigQuery to Cloud Spanner using EXTERNAL_QUERY.
+
+    Args:
+        project_id: Google Cloud project ID (for example, 'example-project').
+        connection_id: Fully qualified BigQuery Cloud Spanner connection ID
+            (for example, 'example-project.us.example-spanner-conn').
+    """
+    client = bigquery.Client(project=project_id)
+    # Push down the order aggregation and filter to Cloud Spanner via EXTERNAL_QUERY,
+    # then join the summarized results with the public theLook eCommerce users table
+    # in bigquery-public-data (https://cloud.google.com/bigquery/public-data).
+    external_sql = (
+        "SELECT user_id, COUNT(order_id) AS completed_orders, "
+        "MIN(created_at) AS first_order_date "
+        "FROM orders WHERE status = 'Complete' GROUP BY user_id"
+    )
+    query = f"""
+        SELECT
+          u.id AS user_id,
+          u.country,
+          rq.completed_orders,
+          rq.first_order_date
+        FROM EXTERNAL_QUERY('{connection_id}', "{external_sql}") AS rq
+        INNER JOIN `bigquery-public-data.thelook_ecommerce.users` AS u
+          ON u.id = rq.user_id
+        ORDER BY user_id ASC
+        LIMIT 10;
+    """
+
+    print(f"Running Spanner federated query via connection: {connection_id}")
+    query_job = client.query(query)
+    rows = list(query_job.result())
+
+    print(f"Resource ID: {connection_id}")
+    print(f"Job ID: {query_job.job_id}")
+    print(f"Rows Returned: {len(rows)}")
 ```
 
 ## Spanner Data Boost
@@ -236,11 +292,11 @@ BigQuery 支援聯合查詢，其中 Spanner 執行個體和 BigQuery 資料集�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]

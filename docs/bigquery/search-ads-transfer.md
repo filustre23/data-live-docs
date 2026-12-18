@@ -166,9 +166,4 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
       }]
       ```
    5. 選用：在「Table Filter」(資料表篩選器) 欄位中，輸入要納入的資料表清單 (以半形逗號分隔)，例如 `Campaign, AdGroup`。您可以為這份清單加上 `-` 前置字元，藉此排除特定資料表，例如 `-Campaign, AdGroup`。預設會加入所有資料表。
-   6. 選用步驟：選取「Include PMax Campaign Data」(納入最高成效廣告活動資料)，藉此加入最高成效廣告活動資料，並從特定資料表中排除 `ad_group` 欄位。詳情請參閱[最高成效廣告活動](https://docs.cloud.google.com/bigquery/docs/search-ads-transfer?hl=zh-tw#pmax-support)
-   7. 選用步驟：選取「Use Client Account Currency」(使用客戶帳戶幣別)，以客戶帳戶的幣別載入費用資料，而非這次資料移轉作業所用帳戶的幣別。
-   8. 選用步驟：在「Refresh window」(重新整理時間範圍) 部分，輸入介於 1 至 30 之間的值。如未設定，重新整理時間範圍預設為 7 天。詳情請參閱「[重新整理時間範圍](https://docs.cloud.google.com/bigquery/docs/search-ads-transfer?hl=zh-tw#refresh)」
-8. 在「Service Account」(服務帳戶) 選單，選取與貴組織 Google Cloud 專案相關聯的[服務帳戶](https://docs.cloud.google.com/iam/docs/service-account-overview?hl=zh-tw)。您可以將服務帳戶與移轉作業建立關聯，這樣就不需要使用者憑證。如要進一步瞭解如何搭配使用服務帳戶與資料移轉作業，請參閱[使用服務帳戶](https://docs.cloud.google.com/bigquery/docs/use-service-accounts?hl=zh-tw)的相關說明。
-
-   如果使用[聯合身分](https://docs.cloud.google.com/iam/docs/workforce-identity-federation?hl=zh-tw)登入，您必須擁有服務帳戶才能建立移轉作業。如果是以 [Google 帳戶](https://docs.cloud.google.com/iam/docs/principals-overview?hl=zh-tw#google-account)登入，則不一定要透過服務帳戶建立移轉作業。服務帳戶必須具備
+   6. 選用步驟：選取「Include PMax Campaign Data」(納入最高成效廣告活動資料)

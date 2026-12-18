@@ -234,14 +234,5 @@ FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x;
 `APPROX_TOP_COUNT` doesn't ignore `NULL`s in the input. For example:
 
 ```
-SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
-FROM UNNEST([NULL, "pear", "pear", "pear", "apple", NULL]) as x;
-
-/*------------------------+
- | approx_top_count       |
- +------------------------+
- | [{pear, 3}, {NULL, 2}] |
- +------------------------*/
+SELECT APPROX_TOP_COUNT(x, 2
 ```
-
-##

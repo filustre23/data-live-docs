@@ -10,9 +10,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用陣列 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-在 GoogleSQL for BigQuery 中，陣列是由零或多個相同資料類型的值組成的已排序清單。您可以建構簡單資料類型的陣列 (例如 `INT64`)，或複雜資料類型的陣列 (例如 `STRUCT`)。不過，不支援陣列的陣列。如要進一步瞭解 `ARRAY` 資料類型，包括 `NULL` 處理方式，請參閱「[陣列類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type)」。
+在 GoogleSQL for BigQuery 中，陣列是由零或多個相同資料類型的值組成的已排序清單。您可以建構簡單資料類型 (例如 `INT64`) 或複雜資料類型 (例如 `STRUCT`) 的陣列。不過，不支援陣列的陣列。如要進一步瞭解 `ARRAY` 資料類型 (包括 `NULL` 處理)，請參閱「[陣列類型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#array_type)」。
 
-您可以使用 GoogleSQL 建構陣列常值、使用 [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions?hl=zh-tw) 函式從子查詢建構陣列，以及使用 [`ARRAY_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#array_agg) 函式將值匯總至陣列。
+使用 GoogleSQL，您可以建構陣列常值、使用 [`ARRAY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions?hl=zh-tw) 函式從子查詢建構陣列，以及使用 [`ARRAY_AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions?hl=zh-tw#array_agg) 函式將值匯總至陣列。
 
 您可以使用如 `ARRAY_CONCAT()` 等函式來合併陣列，然後以 `ARRAY_TO_STRING()` 將陣列轉換為字串。
 
@@ -39,7 +39,7 @@ SELECT * FROM Sequences;
  +---------------------*/
 ```
 
-如要存取 `some_numbers` 資料欄中的陣列元素，請指定要使用的索引類型：[`index`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#array_subscript_operator) 或 [`OFFSET(index)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#array_subscript_operator) (用於以零為基準的索引)，或 [`ORDINAL(index)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#array_subscript_operator) (用於以一為基準的索引)：
+如要存取 `some_numbers` 欄中的陣列元素，請指定要使用的索引類型：[`index`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#array_subscript_operator) 或 [`OFFSET(index)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#array_subscript_operator) (用於以零為基準的索引)，或 [`ORDINAL(index)`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#array_subscript_operator) (用於以一為基準的索引)：
 
 ```
 SELECT
@@ -58,7 +58,7 @@ FROM Sequences;
  +--------------------+---------+----------+-----------*/
 ```
 
-**注意：** 如果索引超出範圍，`OFFSET` 和 `ORDINAL` 會引發錯誤。為避免這種情況，您可以使用 `SAFE_OFFSET` 或 `SAFE_ORDINAL` 傳回 `NULL`，而不是引發錯誤。
+**注意：**如果索引超出範圍，`OFFSET` 和 `ORDINAL` 會引發錯誤。為避免這種情況，您可以使用 `SAFE_OFFSET` 或 `SAFE_ORDINAL` 傳回 `NULL`，而不是引發錯誤。
 
 如要存取陣列中的第一個或最後一個元素，請使用 [`ARRAY_FIRST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions?hl=zh-tw#array_first) 或 [`ARRAY_LAST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions?hl=zh-tw#array_last) 函式：
 
@@ -78,7 +78,7 @@ FROM Sequences;
  +--------------------+---------------+--------------*/
 ```
 
-使用 `ARRAY_FIRST` 和 `ARRAY_LAST` 函式時，如果陣列空白，函式會產生錯誤：
+使用 `ARRAY_FIRST` 和 `ARRAY_LAST` 函式時，如果陣列為空，函式會產生錯誤：
 
 ```
 WITH
@@ -114,7 +114,7 @@ FROM Sequences;
  +--------------------+--------------*/
 ```
 
-`ARRAY_LENGTH(array)` 會傳回陣列中的元素數量。由於陣列偏移值是以 0 為基準，因此 `ARRAY_LENGTH(array) - 1` 會提供最後一個元素的偏移值。如果陣列為空，`ARRAY_LENGTH` 為 0，偏移量則會變成 -1。`SAFE_OFFSET(-1)` 會傳回 `NULL`，因此這個方法可以安全地處理空白陣列。
+`ARRAY_LENGTH(array)` 會傳回陣列中的元素數量。由於陣列偏移值是以 0 為基準，因此 `ARRAY_LENGTH(array) - 1` 會提供最後一個元素的偏移值。如果陣列為空，`ARRAY_LENGTH` 為 0，偏移量則為 -1。`SAFE_OFFSET(-1)` 會傳回 `NULL`，因此這個方法可以安全地處理空白陣列。
 
 ## 尋找長度
 
@@ -173,7 +173,7 @@ ORDER BY offset;
 
 **範例**
 
-以下範例使用 [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#unnest_operator) 傳回陣列欄中每個元素的資料列。由於 `INNER JOIN`，`id` 欄會包含 `Sequences` 中包含每個數字的資料列的 `id` 值。
+以下範例使用 [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#unnest_operator)，為陣列資料欄中的每個元素傳回一個資料列。由於 `INNER JOIN`，`id` 欄會包含 `Sequences` 中包含每個數字的資料列的 `id` 值。
 
 ```
 WITH
@@ -205,7 +205,7 @@ INNER JOIN UNNEST(Sequences.some_numbers) AS flattened_numbers;
  +------+-------------------*/
 ```
 
-請注意，對於關聯 join，`UNNEST` 運算子為選用，`INNER JOIN` 則可表示為 `CROSS JOIN` 或逗號 cross join。使用逗號 cross join 簡寫標記法，可將上述範例合併如下：
+請注意，對於關聯 join，`UNNEST` 運算子為選用，`INNER JOIN` 可表示為 `CROSS JOIN` 或逗號 cross join。使用逗號 cross join 簡寫標記法，可將上述範例合併如下：
 
 ```
 WITH
@@ -282,7 +282,7 @@ INNER JOIN UNNEST(r.participants) AS participant;
 
 您可以在重複的欄位中發現特定資訊。舉例來說，以下查詢會傳回 800 公尺競賽中速度最快的跑者。
 
-**注意：** 這個範例不涉及扁平化陣列，但確實代表從重複欄位取得資訊的常見方式。
+**注意：**這個範例不涉及扁平化陣列，但確實代表從重複欄位取得資訊的常見方式。
 
 **範例**
 
@@ -356,7 +356,7 @@ FROM Races;
  +------+-------------------------*/
 ```
 
-請注意，上述查詢使用逗號運算子 (`,`) 執行 cross join 並展開陣列。這相當於使用明確的 `CROSS JOIN`，或使用明確 `INNER JOIN` 的下列範例：
+請注意，上述查詢使用逗號運算子 (`,`) 執行 cross join 並簡維陣列。這等同於使用明確的 `CROSS JOIN`，或使用明確 `INNER JOIN` 的以下範例：
 
 ```
 WITH
@@ -390,7 +390,7 @@ FROM Races;
  +------+-------------------------*/
 ```
 
-使用 `INNER JOIN` 簡化陣列會排除含有空白或 `NULL` 陣列的資料列。如要納入這些資料列，請使用 `LEFT JOIN`。
+使用 `INNER JOIN` 簡維陣列會排除含有空白或 `NULL` 陣列的資料列。如要納入這些資料列，請使用 `LEFT JOIN`。
 
 ```
 WITH
@@ -471,7 +471,7 @@ FROM Sequences;
 
 以下範例在 `ARRAY()` 運算子的子查詢中使用 `WHERE` 子句來篩選傳回的資料列。
 
-**注意：** 在下列範例中，產生的資料列並未排序。
+**注意：**在下列範例中，產生的資料列並未排序。
 
 ```
 WITH Sequences AS
@@ -533,11 +533,11 @@ FROM Sequences;
  +--------------------*/
 ```
 
-請再次注意，第三列包含空陣列，因為對應原始列 (`[5, 10]`) 中的陣列不含 `2`。
+再次注意，第三列包含空陣列，因為對應原始列 (`[5, 10]`) 中的陣列不包含 `2`。
 
 ## 掃描陣列
 
-如要檢查陣列是否包含特定值，請使用 [`IN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#in_operators) 運算子搭配 [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#unnest_operator)。如要檢查陣列是否包含符合條件的值，請使用 [`EXISTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#exists_operator) 運算子和 `UNNEST`。
+如要檢查陣列是否包含特定值，請使用 [`IN`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#in_operators) 運算子搭配 [`UNNEST`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=zh-tw#unnest_operator)。如要檢查陣列是否包含符合條件的值，請使用 [`EXISTS`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#exists_operator) 運算子和 `UNNEST`。如要檢查陣列是否不含特定值，且陣列可包含 `NULL` 元素，請參閱「[掃描陣列不含的值](#not_in_unnest)」。
 
 ### 掃描特定值
 
@@ -579,6 +579,61 @@ ORDER BY matching_rows;
  | 1             |
  | 2             |
  +---------------*/
+```
+
+#### 掃描陣列不含的值
+
+當陣列包含 `NULL` 元素，且不含搜尋值時，`NOT IN UNNEST` 會傳回 `NULL`，而非 `TRUE`。`WHERE` 子句只會保留條件評估為 `TRUE` 的資料列，因此查詢會排除 `NOT IN UNNEST` 傳回 `NULL` 的資料列。如要納入這些資料列，請改用 `NOT EXISTS` 搭配 `UNNEST`。
+
+如果搜尋值為 `NULL`，則使用 `=` 比較運算子的 `NOT EXISTS` 會為每個資料列傳回 `TRUE`，而 `NOT IN UNNEST` 則會為非空白陣列傳回 `NULL`。如要排除含有 `NULL` 搜尋值的資料列，請在 `NOT EXISTS` 前方加上 `IS NOT NULL` 條件。如要檢查陣列是否不含 `NULL`，請在子查詢 `WHERE` 子句中使用 `IS NULL`，而非 `=`。如要進一步瞭解 `IN` 和 `NOT IN` 語意與 `NULL`，請參閱 [`IN` 運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators?hl=zh-tw#in_operators)。
+
+**範例**
+
+以下範例比較了在包含 `NULL` 元素的陣列上，`NOT IN UNNEST` 和 `NOT EXISTS` 的差異。第一個查詢會排除第三列，因為 `2 NOT IN UNNEST([5, NULL])` 的評估結果為 `NULL`：
+
+```
+WITH
+  Sequences AS (
+    SELECT 1 AS id, [0, 1, 2] AS some_numbers
+    UNION ALL
+    SELECT 2 AS id, [5, 10] AS some_numbers
+    UNION ALL
+    SELECT 3 AS id, [5, NULL] AS some_numbers
+  )
+SELECT id AS non_matching_rows
+FROM Sequences
+WHERE 2 NOT IN UNNEST(some_numbers)
+ORDER BY non_matching_rows;
+
+/*-------------------+
+ | non_matching_rows |
+ +-------------------+
+ | 2                 |
+ +-------------------*/
+```
+
+如要在結果中加入第三列，請將 `NOT EXISTS` 與 `UNNEST` 搭配使用：
+
+```
+WITH
+  Sequences AS (
+    SELECT 1 AS id, [0, 1, 2] AS some_numbers
+    UNION ALL
+    SELECT 2 AS id, [5, 10] AS some_numbers
+    UNION ALL
+    SELECT 3 AS id, [5, NULL] AS some_numbers
+  )
+SELECT id AS non_matching_rows
+FROM Sequences
+WHERE NOT EXISTS(SELECT 1 FROM UNNEST(some_numbers) AS x WHERE x = 2)
+ORDER BY non_matching_rows;
+
+/*-------------------+
+ | non_matching_rows |
+ +-------------------+
+ | 2                 |
+ | 3                 |
+ +-------------------*/
 ```
 
 ### 掃描符合條件的值
@@ -713,7 +768,7 @@ FROM Aggregates;
  +--------------------------------------------------*/
 ```
 
-**注意：** `ARRAY_CONCAT_AGG()` 傳回的陣列不具確定性，因為函式串連值的順序不一定。
+**注意：**`ARRAY_CONCAT_AGG()` 傳回的陣列不具確定性，因為無法保證函式串連值的順序。
 
 ## 將陣列轉換為字串
 
@@ -795,7 +850,7 @@ SELECT * FROM arrays_table;
  +---------------*---------------------------*----------------------------*/
 ```
 
-您可以使用 `UPDATE` 陳述式更新資料表中的陣列。下列範例會將數字 5 插入 `regular_array` 欄，並將 `nested_arrays` 欄 `first_array` 欄位中的元素插入 `second_array` 欄位：
+您可以使用 `UPDATE` 陳述式更新資料表中的陣列。下列範例會將數字 5 插入 `regular_array` 資料欄，並將 `nested_arrays` 資料欄的 `first_array` 欄位元素插入 `second_array` 欄位：
 
 ```
 UPDATE
@@ -817,7 +872,7 @@ SELECT * FROM arrays_table;
 
 ## 壓縮陣列
 
-如果兩個陣列的大小相同，您可以將它們合併成一個陣列，其中包含來自輸入陣列對應位置的元素組合。這項作業有時稱為[壓縮](https://en.wikipedia.org/wiki/Convolution_(computer_science))。
+如果兩個陣列的大小相同，您可以將它們合併成一個陣列，其中包含輸入陣列中對應位置的元素配對。這項作業有時稱為「壓縮」。
 
 您可以使用 `UNNEST` 和 `WITH OFFSET` 壓縮陣列。在這個範例中，每個值組合都會以 `STRUCT` 形式儲存在陣列中。
 
@@ -933,11 +988,11 @@ SELECT ARRAY(
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

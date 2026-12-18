@@ -178,6 +178,4 @@ bq mk --transfer_config \
 * parameters 包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。如果是 Google Ad Manager，則必須提供 `bucket` 和 `network_code` 參數。
   + `bucket`：包含 Google Ad Manager DT 檔案的 Cloud Storage bucket。
   + `network_code`：聯播網代碼
-  + `load_match_tables`：是否載入對照表。預設為 `True`
-* data\_source 是資料來源：`dfp_dt` (Google Ad Manager)。
-* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用的 `projec`
+  + `load_match_tables`：是否載入對照

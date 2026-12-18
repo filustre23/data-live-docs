@@ -103,7 +103,9 @@ FROM
 * `MODEL`: a `STRING` value that specifies the name of the
   model to use. Supported models include `TimesFM 2.5` and
   `TimesFM 3.0` ([Preview](https://cloud.google.com/products#product-launch-stages)).
-  The default value is `TimesFM 2.5`.
+  The default value is `TimesFM 2.5`. For a comparison of TimesFM versions,
+  see
+  [Compare TimesFM versions](/bigquery/docs/timesfm-model#compare-timesfm-versions).
 * `ID_COLS`: an `ARRAY<STRING>` value that specifies the
   names of one or more ID columns. Each unique combination of IDs identifies a
   unique time series to forecast. Specify one or more values for this argument
@@ -396,23 +398,3 @@ support multiple targets:
 
 * `id_cols`: one or more values that contain the identifiers of a time
   series. `id_cols` can be an `INT64`, `STRING`, `ARRAY<INT64>`, or
-  `ARRAY<STRING>` value. The column names and types are inherited from the
-  `ID_COLS` argument value specified in the function input.
-* `timestamp_col`: a `TIMESTAMP` value that contains the timestamp of the data
-  point. Unlike univariate, this column preserves the name of the timestamp
-  column from your input table—for example, `date`.
-* `target_cols`: for each target column specified in
-  `TARGET_COLS` input argument, the output contains a `STRUCT` type with the
-  following fields:
-
-  + `value`: a `FLOAT64` value that contains the 50% quantile value for
-    the forecasting output from the model. The 50% quantile value represents
-    the median value of the forecasted data.
-  + `prediction_interval_lower_bound`: a `FLOAT64` value that contains the
-    lower bound of the prediction interval for each forecasted point. For
-    historical points, the value is `NULL`.
-  + `prediction_interval_upper_bound`: a `FLOAT64` value that contains the
-    upper bound of the prediction interval for each forecasted point. For
-    historical points, the value is `NULL`.
-* `time_series_type`: a
-  `STRING` value that contains a value of either `history` or `forecast`

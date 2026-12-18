@@ -416,27 +416,4 @@ ML.EVALUATE(
 
   The default value is `1024`.
 
-  The `MAX_OUTPUT_TOKENS` value must be in the range
-  `[1,4096]`.
-
-* `TOP_K`: an `INT64` value in the range `[1,40]`
-  that changes how the model selects tokens for output. Specify a lower
-  value for less random responses and a higher value for more random
-  responses. The model determines an appropriate value if you don't
-  specify one.
-
-  A `TOP_K` value of `1` means the next selected token
-  is the most probable among all tokens in the model's vocabulary, while a
-  `TOP_K` value of `3` means that the next token is
-  selected from among the three most probable tokens by using the
-  `TEMPERATURE` value.
-
-  For each token selection step, the `TOP_K` tokens
-  with the highest probabilities are sampled. Then tokens are further
-  filtered based on the `TOP_P` value, with the final
-  token selected using temperature sampling.
-
-* `TOP_P`: a `FLOAT64` value in the range `[0.0,1.0]`
-  that changes how the model selects tokens for output. Tokens are selected
-  from the most to least probable until the sum of their probabilities
-  equals the <
+  The `MAX_OUTPUT_TOKENS</`

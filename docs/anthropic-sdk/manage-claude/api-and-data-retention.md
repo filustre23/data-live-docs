@@ -182,6 +182,8 @@ Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude
 
 The 30-day data retention requirement applies wherever Covered Models are offered. On the Claude API (including Claude Platform on AWS), Anthropic handles retained data. On Amazon Bedrock and Google Cloud’s Agent Platform, retained data stays within your cloud provider’s environment; review each platform’s documentation for enablement steps.
 
+An organization that already has Legacy ZDR can [apply for a data retention exemption](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply) to use supported Covered Models under it for internal use. The application covers the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+
 ### Enable 30-day retention for a workspace
 
 Organizations with a Legacy ZDR arrangement can use [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) in a workspace by enabling 30-day retention for that workspace. The setting covers the workspace’s requests to every model, not only to Covered Models. Other workspaces in the organization keep Legacy ZDR.

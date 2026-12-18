@@ -215,9 +215,5 @@ gcs:
 4. 运行生成器命令：
 
    ```
-   python tf_generator PATH LOCATION OUTPUT
+   python
    ```
-
-   替换以下内容：
-
-   * `PATH`：生成的 `permissions.yaml` 文件的

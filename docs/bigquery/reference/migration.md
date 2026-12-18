@@ -196,10 +196,5 @@ func main() {
 	}
 	defer migClient.Close()
 
-	workflow, err := executeTranslationWorkflow(ctx, migClient, *projectID, *location, *outputPath)
-	if err != nil {
-		log.Fatalf("workflow execution failed: %v\n", err)
-	}
-
-	reportWorkflowStatus(
+	workflow, err := executeTranslationWorkflow(<
 ```

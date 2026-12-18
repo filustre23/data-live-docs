@@ -126,10 +126,4 @@ This topic contains all functions supported by GoogleSQL for BigQuery.
 | [`FARM_FINGERPRINT`](/bigquery/docs/reference/standard-sql/hash_functions#farm_fingerprint) | Computes the fingerprint of a `STRING` or `BYTES` value using the FarmHash Fingerprint64 algorithm. |
 | [`FIRST_VALUE`](/bigquery/docs/reference/standard-sql/navigation_functions#first_value) | Gets a value for the first row in the current window frame. |
 | [`FLOOR`](/bigquery/docs/reference/standard-sql/mathematical_functions#floor) | Gets the largest integral value that isn't greater than `X`. |
-| [`FORMAT_DATE`](/bigquery/docs/reference/standard-sql/date_functions#format_date) | Formats a `DATE` value according to a specified format string. |
-| [`FORMAT_DATETIME`](/bigquery/docs/reference/standard-sql/datetime_functions#format_datetime) | Formats a `DATETIME` value according to a specified format string. |
-| [`FORMAT_TIME`](/bigquery/docs/reference/standard-sql/time_functions#format_time) | Formats a `TIME` value according to the specified format string. |
-| [`FORMAT_TIMESTAMP`](/bigquery/docs/reference/standard-sql/timestamp_functions#format_timestamp) | Formats a `TIMESTAMP` value according to the specified format string. |
-| [`FORMAT`](/bigquery/docs/reference/standard-sql/string_functions#format_string) | Formats data and produces the results as a `STRING` value. |
-| [`FPE_DECRYPT`](/bigquery/docs/reference/standard-sql/fpe_functions#fpe_decrypt) | Decrypts an `ARRAY<INT64>` value that was encrypted with NIST FF1 format-preserving encryption. |
-| [`FPE_ENCRYPT`](/bigquery/docs/reference/standard-sql/fpe_functions#fpe_encrypt) |
+|  |

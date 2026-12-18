@@ -1,13 +1,9 @@
-December 15, 2026
+December 17, 2026
 
-### Enable 4.0 by default, build app templates, get more intelligence for your dollar, and more
+### Find projects faster and import your dbt v2 semantic models
 
-We've reimagined our platform to be the best place for humans and agents to collaborate with data.
+Add shortcuts to the projects your team uses most and bring your dbt v2 semantic models into Hex for the agent to use as context.
 
-🚀 Making Hex 4.0 the default for users
+↗️ Folder shortcuts
 
-🧩 Create new starting points with templates
-
-🔀 Maximize intelligence per dollar with auto-routing
-
-✅ Bringing parity to 4.0
+📦 Import dbt v2 semantic models

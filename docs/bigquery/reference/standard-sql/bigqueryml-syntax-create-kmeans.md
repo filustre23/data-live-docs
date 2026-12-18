@@ -472,32 +472,5 @@ use to encrypt the model.
 A `STRING` value containing the fully-qualified name of the CMEK. For example,
 
 ```
-'projects/my_project/locations/my_location/keyRings/my_ring/cryptoKeys/my_key'
+'projects/my_project/locations/my_location/keyRings/my_rin
 ```
-
-### `query_statement`
-
-The `AS query_statement` clause specifies the
-GoogleSQL query used to generate the training data. See the
-[GoogleSQL query syntax](/bigquery/docs/reference/standard-sql/query-syntax#sql_syntax)
-page for the supported SQL syntax of the `query_statement` clause.
-
-## Hyperparameter tuning
-
-K-means models support
-[hyperparameter tuning](/bigquery/docs/hp-tuning-overview), which you can use
-to improve model performance for your data. To use
-hyperparameter tuning, set the [`NUM_TRIALs` option](#num_trials) to the
-number of trials that you want to run. BigQuery ML then trains the
-model the number of times that you specify, using different hyperparameter
-values, and returns the model that performs the best.
-
-Hyperparameter tuning defaults to improving the key performance metric for the
-given model type. You can use the
-[`HPARAM_TUNING_OBJECTIVES` option](#hparam_tuning_objectives) to tune for
-a different metric if you need to.
-
-For more information about the training objectives and hyperparameters
-supported for k-means models, see
-[`KMEANS`](/bigquery/docs/hp-tuning-overview#kmeans).
-To try a tutorial that walks you through hyperparameter tuning, see

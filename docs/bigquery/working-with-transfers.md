@@ -920,5 +920,5 @@ public class DisableTransferConfig {
     disableTransferConfig(transferConfig, updateMask);
   }
 
-  public static void
+  public static void disableTransferConfig(TransferConfig transferConfig,
 ```

@@ -17,12 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用多變數時間序列預測模型執行異常偵測
 
-本教學課程說明如何執行下列工作：
-
-* 建立 [`ARIMA_PLUS_XREG` 時間序列預測模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series?hl=zh-tw)。
-* 對模型執行 [`ML.DETECT_ANOMALIES` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-anomalies?hl=zh-tw)，偵測時間序列資料中的異常狀況。
-
-本教學課程使用公開 `epa_historical_air_quality` 資料集中的下列資料表，其中包含從多個美國城市收集的每日 PM 2.5、溫度和風速資訊：
+BigQuery ML 的多變數時間序列預測功能，可協助您找出多個相關指標中非預期的模式變化。本教學課程說明如何建立 [`ARIMA_PLUS_XREG` 時間序列預測模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series?hl=zh-tw)，並對公開 `epa_historical_air_quality` 資料集中的環境資料執行 [`ML.DETECT_ANOMALIES` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-anomalies?hl=zh-tw)。這個資料集包含從多個美國城市收集的每日 PM 2.5、溫度和風速資訊：
 
 * [`epa_historical_air_quality.pm25_nonfrm_daily_summary`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=epa_historical_air_quality&%3Bt=pm25_nonfrm_daily_summary&%3Bpage=table&hl=zh-tw)
 * [`epa_historical_air_quality.wind_daily_summary`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=epa_historical_air_quality&%3Bt=wind_daily_summary&%3Bpage=table&hl=zh-tw)
@@ -46,7 +41,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 費用
 
-在本文件中，您會使用下列 Google Cloud計費元件：
+在本文件中，您將使用下列 Google Cloud計費元件：
 
 * **BigQuery:** You incur costs for the data you
   process in BigQuery.
@@ -143,7 +138,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -178,7 +173,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 準備訓練資料
 
-PM2.5、溫度和風速資料位於不同的資料表中。合併這些公開資料表中的資料，建立訓練資料的 `bqml_tutorial.seattle_air_quality_daily` 資料表。`bqml_tutorial.seattle_air_quality_daily` 包含下列資料欄：
+PM2.5、溫度和風速資料分別位於不同的資料表。合併這些公開資料表中的資料，建立訓練資料的 `bqml_tutorial.seattle_air_quality_daily` 資料表。`bqml_tutorial.seattle_air_quality_daily` 包含下列資料欄：
 
 * `date`：觀測日期
 * `PM2.5`：每天的平均 PM2.5 值
@@ -259,7 +254,7 @@ PM2.5、溫度和風速資料位於不同的資料表中。合併這些公開資
 
    查詢會在幾秒內完成，之後模型 `arimax_model` 會顯示在 `bqml_tutorial` 資料集中，並可在「Explorer」窗格中存取。
 
-   由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此沒有查詢結果。
+   由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會產生查詢結果。
 
 ## 對歷來資料執行異常偵測
 
@@ -372,11 +367,11 @@ PM2.5、溫度和風速資料位於不同的資料表中。合併這些公開資
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]

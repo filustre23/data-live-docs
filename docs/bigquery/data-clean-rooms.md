@@ -63,6 +63,8 @@ BigQuery 資料無塵室採用 BigQuery 資料的發布和訂閱模式。BigQuer
 
 如需訂閱者對共用資料表或檢視表執行臨時 SQL 查詢，您可以在建立資料無塵室時停用這項設定。資料無塵室建立後，就無法變更這項設定。
 
+預設查詢限制會分階段在各專案和區域推出。如要進一步瞭解預設查詢限制無法使用時的情況，請參閱「[建立資料無塵室](#create_a_data_clean_room)」。
+
 ### 共用資源
 
 共用資源是資料無塵室中的資料共用單位。資源必須是 BigQuery 資料表、檢視表或常式 (資料表值函式)。資料提供者會在專案中建立或使用現有的 BigQuery 資源，與資料無塵室訂閱者共用。
@@ -183,13 +185,21 @@ gcloud services enable analyticshub.googleapis.com
    如要停用電子郵件記錄功能，請刪除資料無塵室，然後重新建立，但不要點選「Subscriber Email Logging」(訂閱者電子郵件記錄) 切換鈕。
 6. 在「Query restrictions」(查詢限制) 部分，系統預設會勾選「Restrict data access to approved query templates」(僅允許使用已核准的查詢範本存取資料) 核取方塊。請保持選取這個選項，限制訂閱者只能使用已核准的查詢範本存取資料。
 
-   只有在您想讓訂閱者對共用資料表或檢視表執行特定 SQL 查詢時，才應取消勾選這個核取方塊。
+   如要允許訂閱者對共用資料表或檢視表執行臨時 SQL 查詢，請取消勾選這個核取方塊。資料無塵室建立後，就無法變更這個選項。
+
+   **注意：**預設查詢限制會分階段在各專案和區域推出。建立作業可能會失敗，並顯示 `Secure DCR is not supported for this project.` 訊息，這是 `FAILED_PRECONDITION` 錯誤。這項錯誤表示您的專案和區域不支援「Restrict data access to approved query templates」(僅允許使用已核准的查詢範本存取資料) 選項。
+
+   如要建立沒有查詢限制的資料無塵室，請取消勾選核取方塊。如果建立作業因該錯誤而失敗，且您需要查詢限制，請等到專案和區域支援這個選項。
 7. 按一下「建立資料無塵室」。
 8. 選用：在「Clean Room Permissions」(資料無塵室權限) 區段中，新增其他資料無塵室擁有者、資料貢獻者或資料無塵室訂閱者。
 
 ### API
 
 請使用 [`projects.locations.dataExchanges.create` 方法](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges/create?hl=zh-tw)，並將[共用環境](https://docs.cloud.google.com/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.dataExchanges?hl=zh-tw#sharingenvironmentconfig)設為 `dcrExchangeConfig`。根據預設，`secureDcrEnabled` 欄位為 `true`，這會隱藏訂閱者連結資料集中的資料表和檢視表清單，並限制只能使用已核准的查詢範本查詢。如要允許訂閱者對共用資料表或檢視表執行臨時 SQL 查詢，請將 `secureDcrEnabled` 欄位設為 `false`。資料無塵室建立後，您就無法更新「`secureDcrEnabled`」欄位。
+
+**注意：**預設查詢限制功能會分階段推出，可能不適用於您的專案和區域。在這種情況下，如果將 `secureDcrEnabled` 欄位設為 `true`，系統會傳回 `FAILED_PRECONDITION` 錯誤，並顯示 `Secure DCR is not supported for this project.` 訊息。如果沒有預設查詢限制，省略 `secureDcrEnabled` 欄位會建立沒有查詢限制的資料無塵室，而不是預設將欄位設為 `true`。
+
+如要停用查詢限制，請將 `secureDcrEnabled` 欄位設為 `false`。如要強制執行查詢限制，請將 `secureDcrEnabled` 欄位明確設為 `true`。如果要求傳回 `FAILED_PRECONDITION` 錯誤，請等到專案和區域可以使用預設查詢限制，再重試要求。
 
 以下範例說明如何使用 `curl` 指令呼叫 `projects.locations.dataExchanges.create` 方法：
 
@@ -760,11 +770,11 @@ do [ "$(bq show -d --project_id $PROJECT $dataset | grep -E LINKED)" ] \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-16 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

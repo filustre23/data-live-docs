@@ -220,14 +220,5 @@ WHERE
   AND project_id = 'PROJECT_ID'
   AND table_schema ='DATASET_NAME'
 ORDER BY
-  usage_date;
-```
-
-结果类似于以下内容：
-
-```
-+--------------+--------------+------------+-------------------------------+
-| usage_date   | table_schema | table_name | billable_total_physical_usage |
-+--------------+--------------+------------+-------------------------------+
-|  2023-04-12  | dataset_A    | table_4
+  usage_date;</
 ```

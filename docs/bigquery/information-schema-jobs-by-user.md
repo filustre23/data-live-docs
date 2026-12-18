@@ -89,8 +89,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `external_service_costs` | `RECORD` | 查詢工作的外部服務費用資訊陣列。 |
 | `ml_statistics.model_type` | `STRING` | 如果工作是 BigQuery ML 模型建立查詢，這個欄位會指定要建立的[模型類型](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models?hl=zh-tw#ModelType)。如果是其他工作，這個值會是 `NULL`。 |
 
-為確保穩定性，建議您在資訊結構定義查詢中明確列出資料欄，而非使用萬用字元 (`SELECT *`)。明確列出資料欄可避免查詢在基礎結構定義變更時中斷。
-
-## 資料保留
-
-這個檢視畫面會顯示執行中的工作，以及過去 180 天的工作記錄。如果專案從無組織或不同組織遷移至
+為確保穩

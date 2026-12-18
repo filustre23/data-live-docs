@@ -27,7 +27,32 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 17, 2026
+
+Feature
+
+[Conversational analytics](/bigquery/docs/conversational-analytics)
+now supports the
+[`AI.TRANSLATE` function](/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-translate)
+to translate text strings between languages. This function is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
+
 ## December 16, 2026
+
+Feature
+
+You can use the
+[recommendation hub](/bigquery/docs/create-data-agents#review-agent-recommendations)
+in the conversational analytics agent editor
+to review and apply system-generated
+recommendations to improve your data agent's accuracy and
+coverage. Recommendations can improve your agent's instructions,
+knowledge sources, verified queries, and glossary terms.
+
+This feature is
+[generally available](https://cloud.google.com/products#product-launch-stages)
+(GA).
 
 Feature
 
@@ -5189,12 +5214,4 @@ Libraries
 
 ##### Features
 
-* **bigquery:** Add OpenTelemetry support to BQ rpcs ([#3860](https://github.com/googleapis/java-bigquery/issues/3860)) ([e2d23c1](https://github.com/googleapis/java-bigquery/commit/e2d23c1b15f2c48a4113f82b920f5c29c4b5dfea))
-* **bigquery:** Add support for custom timezones and timestamps ([#3859](https://github.com/googleapis/java-bigquery/issues/3859)) ([e5467c9](https://github.com/googleapis/java-bigquery/commit/e5467c917c63ac066edcbcd902cc2093a39971a3))
-* Next release from main branch is 2.53.0 ([#3879](https://github.com/googleapis/java-bigquery/issues/3879)) ([c47a062](https://github.com/googleapis/java-bigquery/commit/c47a062136fea4de91190cafb1f11bac6abbbe3a))
-
-##### Bug Fixes
-
-* Load jobs preserve ascii control characters configuration ([#3876](https://github.com/googleapis/java-bigquery/issues/3876)) ([5cfdf85](https://github.com/googleapis/java-bigquery/commit/5cfdf855fa0cf206660fd89743cbaabf3afa75a3))
-
-##### Depen
+* **bigquery:** Add OpenTelemetry support to BQ rpcs ([#3860](https://github.com/googleapis/java-bigquery/issues/3860))

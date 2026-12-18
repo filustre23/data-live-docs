@@ -314,19 +314,4 @@ gcloud iam service-accounts add-iam-policy-binding ${TPCH_SVC_ACCOUNT} \
 
 ### 建立暫存 Cloud Storage 值區
 
-Google Cloud 設定中的另一項工作是建立 Cloud Storage bucket。BigQuery 資料移轉服務會使用這個值區做為暫存區，放置欲擷取至 BigQuery 的資料。
-
-```
-# Use gcloud storage to create the bucket
-gcloud storage buckets create gs://${PROJECT}-tpch --location=us-central1
-```
-
-### 指定資料表名稱模式
-
-在 BigQuery 資料移轉服務的新移轉作業設定期間，系統會要求您指定一個運算式，指明要加入移轉作業的資料表。在本快速入門導覽課程中，請加入 `tpch` 資料庫中的所有資料表。
-
-運算式的格式為 *`database`*.*`table`*，可用萬用字元取代資料表名稱。Java 的萬用字元開頭為兩個句點 (.)，因此移轉 `tpch` 資料庫中所有資料表的運算式如下所示：
-
-```
-tpch
-```
+Google Cloud 設

@@ -185,7 +185,5 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 ```
 bq mk \
 --transfer_config \
---project_id=PROJECT_ID \
---data_source=DATA_SOURCE \
---display_name=
+--project_id
 ```

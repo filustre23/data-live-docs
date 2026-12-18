@@ -296,29 +296,5 @@ numeric_preceding:
   numeric_expression PRECEDING
 
 unbounded_following:
-  UNBOUNDED FOLLOWING
-
-numeric_following:
-  numeric_expression FOLLOWING
-
-current_row:
-  CURRENT ROW
+  UNBOUNDED
 ```
-
-The window frame clause defines the window frame around the current row within
-a partition, over which the window function is evaluated.
-Only aggregate analytic functions can use a window frame clause.
-
-* `rows_range`: A clause that defines a window frame with physical rows
-  or a logical range.
-
-  + `ROWS`: Computes the window frame based on physical offsets from the
-    current row. For example, you could include two rows before and after
-    the current row.
-  + `RANGE`: Computes the window frame based on a logical range of rows
-    around the current row, based on the current row’s `ORDER BY` key value.
-    The provided range value is added or subtracted to the current row's
-    key value to define a starting or ending range boundary for the
-    window frame. In a range-based window frame, there must be exactly one
-    expression in the `ORDER BY` clause, and the expression must have a
-    numeric type.**Tip:** If you want to use a range with

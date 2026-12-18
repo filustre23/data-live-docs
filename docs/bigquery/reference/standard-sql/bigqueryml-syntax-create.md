@@ -314,35 +314,4 @@ clause, so you can drop columns appearing in `query_statement` by omitting
 them from the `TRANSFORM` clause.
 
 You can transform inputs from `query_statement` by using expressions in
-`select_list`. `select_list` is similar to a normal `SELECT` statement.
-`select_list` supports the following syntax:
-
-* `*`
-* `* EXCEPT()`
-* `* REPLACE()`
-* `expression`
-* `expression.*`
-
-The following cannot appear inside `select_list`:
-
-* Aggregation functions.
-* Non-BigQuery ML analytic functions. For more information about
-  supported functions, see
-  [Manual feature preprocessing](/bigquery/docs/manual-preprocessing).
-* UDFs.
-* Subqueries.
-* Anonymous columns. For example, `a + b as c` is allowed, while `a + b` isn't.
-
-The output columns of `select_list` can be of any BigQuery
-supported data type.
-
-If present, the following columns must appear in `select_list` without
-transformation:
-
-* `label`
-* `data_split_col`
-* `kmeans_init_col`
-* `instance_weight_col`
-
-If these columns are returned by `query_statement`, you must reference them in
-`select_list` by column name outside of any expression, or by using
+`select_list`.

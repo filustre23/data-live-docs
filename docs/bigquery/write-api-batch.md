@@ -600,5 +600,6 @@ public class WritePendingStream {
         this.parent = parent;
       }
 
-      public void
+      public void onSuccess(AppendRowsResponse response) {
+        System.out.format
 ```

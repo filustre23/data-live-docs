@@ -279,25 +279,5 @@ SELECT ARRAY_REVERSE([1, 2, 3]) AS reverse_arr
 ## `ARRAY_SLICE`
 
 ```
-ARRAY_SLICE(array_to_slice, start_offset, end_offset)
+ARRAY_SLICE(array_to_slice,
 ```
-
-**Description**
-
-Returns an array containing zero or more consecutive elements from the
-input array.
-
-* `array_to_slice`: The array that contains the elements you want to slice.
-* `start_offset`: The inclusive starting offset.
-* `end_offset`: The inclusive ending offset.
-
-An offset can be positive or negative. A positive offset starts from the
-beginning of the input array and is 0-based. A negative offset starts from
-the end of the input array. Out-of-bounds offsets are supported. Here are some
-examples:
-
-| Input offset | Final offset in array | Notes |
-| --- | --- | --- |
-| 0 | [**'a'**, 'b', 'c', 'd'] | The final offset is `0`. |
-| 3 | ['a', 'b', 'c', **'d'**] | The final offset is `3`. |
-| 5 | ['a', 'b', 'c', **'d'**] | Because the input offset is out of bounds, the final offset is `3` (`array length - 1` |

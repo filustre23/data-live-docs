@@ -207,21 +207,4 @@ BigQuery 資料移轉服務提供自動化工具，可直接將結構定義和�
   + 使用任何 [CDAP 外掛程式](https://cdap.io/resources/plugins/)轉換資料。
 * [Managed Service for Apache Spark](https://docs.cloud.google.com/dataproc/docs?hl=zh-tw)
 
-  + 使用 [Spark SQL](https://spark.apache.org/docs/latest/sql-programming-guide.html) 或以任何支援的 Spark 語言 ([Scala](https://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.package)、[Java](https://spark.apache.org/docs/latest/api/java/index.html)、[Python](https://spark.apache.org/docs/latest/api/python/index.html) 或 [R](https://spark.apache.org/docs/latest/api/R/index.html)) 編寫的自訂程式碼轉換資料。
-
-#### 擷取、載入及轉換 (ELT)
-
-您可以使用 BigQuery 本身轉換資料，也可以使用任何「擷取和載入 (EL)」選項，將資料載入暫存資料表。接著，使用 SQL 查詢轉換這個暫存資料表中的資料，並將輸出內容寫入最終的正式環境資料表。
-
-#### 變更資料擷取 (CDC)
-
-[變更資料擷取](https://wikipedia.org/wiki/Change_data_capture)
-是用來追蹤資料變更的其中一個軟體設計模式，通常用於資料倉儲系統，這是因為資料倉儲系統是用來整理資料，並追蹤不同來源系統隨著時間經過而產生的資料變更。
-
-### 資料遷移合作夥伴工具
-
-擷取、轉換及載入 (ETL) 領域有多家供應商。如需主要合作夥伴及其提供的解決方案清單，請參閱 [BigQuery 合作夥伴網站](https://docs.cloud.google.com/bigquery/docs/bigquery-ready-partners?hl=zh-tw)。
-
-## 遷移至 Google Cloud：深入瞭解
-
-請參閱本節，進一步瞭
+  + 使用 [Spark SQL](https://spark.apache.org/docs/latest/sql-programming-guide.html) 或以任何支援的 Spark 語言 (

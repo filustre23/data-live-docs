@@ -77,8 +77,8 @@ OPTIONS ( object_metadata = 'SIMPLE', uris = ['gs://mybucket/*'] );
 
 | **整合** | **說明** | **用途** | **教學課程** |
 | --- | --- | --- | --- |
-| [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text?hl=zh-tw) | 使用 Gemini Enterprise Agent Platform、合作夥伴或開放模型生成文字。 | 您想根據物件資料生成文字。 | [使用 `AI.GENERATE_TEXT` 函式生成文字](https://docs.cloud.google.com/bigquery/docs/generate-text?hl=zh-tw) |
-| [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw) | 使用 Gemini Enterprise Agent Platform 多模態模型生成嵌入。 | 您想為影片或圖片資料生成嵌入，以便用於向量搜尋、模型輸入或其他用途。 | [使用 `AI.GENERATE_EMBEDDING` 函式生成圖像嵌入](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding?hl=zh-tw)   [使用 `AI.GENERATE_EMBEDDING` 函式生成影片嵌入](https://docs.cloud.google.com/bigquery/docs/generate-video-embedding?hl=zh-tw) |
+| [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text?hl=zh-tw) | 使用 Gemini Enterprise Agent Platform、合作夥伴或開放模型生成文字。 | 您想根據物件資料生成文字。 | [分析圖片](https://docs.cloud.google.com/bigquery/docs/image-analysis?hl=zh-tw) |
+| [`AI.GENERATE_EMBEDDING` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-embedding?hl=zh-tw) | 使用 Gemini Enterprise Agent Platform 多模態模型生成嵌入。 | 您想為影片或圖片資料生成嵌入，以便用於向量搜尋、模型輸入或其他用途。 | [使用 `AI.GENERATE_EMBEDDING` 函式生成圖片和影片嵌入](https://docs.cloud.google.com/bigquery/docs/generate-visual-content-embedding?hl=zh-tw) |
 | [匯入的 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/inference-overview?hl=zh-tw#inference_using_imported_models) | 將 [TensorFlow](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow?hl=zh-tw)、[TensorFlow Lite](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tflite?hl=zh-tw) 或 [ONNX](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw) 模型匯入 BigQuery ML，在 BigQuery 執行本機推論。 | 您使用的開放原始碼或自訂模型符合[支援限制](https://docs.cloud.google.com/bigquery/docs/object-table-inference?hl=zh-tw#limitations)。 | [使用匯入的分類模型分析圖片](https://docs.cloud.google.com/bigquery/docs/inference-tutorial-resnet?hl=zh-tw) |
 | [Cloud Run functions](https://docs.cloud.google.com/bigquery/docs/object-table-remote-function?hl=zh-tw) | 使用 Cloud Run functions 呼叫服務或託管模型。這是最通用的整合方式。 | 您在 Compute Engine、Google Kubernetes Engine 或其他客戶擁有的基礎架構上自行託管模型。 |  |
 | [`ML.ANNOTATE_IMAGE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-annotate-image?hl=zh-tw) | 使用 Cloud Vision API 為圖片加上註解。 | 您想使用 Vision API 預先訓練模型為圖片加上註解。 | [使用 `ML.ANNOTATE_IMAGE` 函式為圖片加上註解](https://docs.cloud.google.com/bigquery/docs/annotate-image?hl=zh-tw) |
@@ -296,7 +296,7 @@ LIMIT 10;
 |  | **隨選定價** | **Standard、Enterprise 和 Enterprise Plus 版本** |
 | --- | --- | --- |
 | 查詢 | 系統會根據使用者查詢[處理的位元組數計費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。 | [預留項目指派作業中`QUERY`工作類型](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)的[運算單元](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)會在查詢期間耗用。 |
-| 手動重新整理中繼資料快取。 | 系統會[根據重新整理快取時處理的位元組數向您收費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。 | [`QUERY` 工作類型的預留項目指派作業](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)中，[運算單元](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)會在快取重新整理期間耗用。 |
+| 手動重新整理中繼資料快取。 | 系統會[根據重新整理快取時處理的位元組數向您收費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。 | [預留項目指派作業中 `QUERY`工作類型的](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments) [運算單元](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)會在快取重新整理期間耗用。 |
 | 自動重新整理中繼資料快取。 | 系統會[根據重新整理快取時處理的位元組數向您收費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)。 | [預留項目指派作業中 `BACKGROUND`工作類型的](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments) [運算單元](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)會在快取重新整理期間耗用。    如果沒有可用於重新整理中繼資料快取的 `BACKGROUND` 預留項目，且您使用的是 Enterprise 或 Enterprise Plus 版本，BigQuery 會自動改用 `QUERY` 預留項目中的運算單元。 |
 
 此外，[Cloud Storage](https://cloud.google.com/storage/pricing?hl=zh-tw)、[Amazon S3](https://aws.amazon.com/s3/pricing/) 和 [Azure Blob Storage](https://azure.microsoft.com/pricing/details/storage/blobs/) 也會依據各產品的定價指南，向您收取儲存空間和資料存取費用。
@@ -327,11 +327,11 @@ BigQuery 與 Cloud Storage 互動時，可能會產生下列 Cloud Storage 費�
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-10 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

@@ -1006,5 +1006,6 @@ public class CopyTable {
             "BigQuery was unable to copy table due to an error: \n" + job.getStatus().getError());
         return;
       }
-      System.out.println("Table copied successfully."</
+      System.out.println("Table copied successfully.");
+    }
 ```

@@ -87,9 +87,3 @@ V2 options customizing different types of data transfer schedule. This field sup
 | JSON representation |
 | --- |
 | ``` {    // The following is a list of mutually exclusive fields. At most one of the   // fields will be set in a response:   "timeBasedSchedule": {     object (TimeBasedSchedule)   },   "manualSchedule": {     object (ManualSchedule)   },   "eventDrivenSchedule": {     object (EventDrivenSchedule)   }   // End of mutually exclusive fields. } ``` |
-
-| Fields | |
-| --- | --- |
-| Data transfer schedules. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: | |
-| `timeBasedSchedule` | `object (TimeBasedSchedule)`  Time based transfer schedule options. This is the default schedule option. |
-| `manualSchedule` | `object (ManualSchedule)` |

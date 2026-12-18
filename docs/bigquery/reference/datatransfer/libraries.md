@@ -197,6 +197,5 @@ namespace GoogleCloudSamples
             // Your Google Cloud Platform project ID
             string projectId = "YOUR-PROJECT-ID";
 
-            ProjectName project = ProjectName.FromProject(projectId);
-            var sources = client.
+            ProjectName project = ProjectName.
 ```

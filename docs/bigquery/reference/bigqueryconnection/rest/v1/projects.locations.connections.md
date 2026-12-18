@@ -145,13 +145,3 @@ Authentication method for Amazon Web Services (AWS) that uses Google owned Googl
 
 | Fields | |
 | --- | --- |
-| `iamRoleId` | `string`  The user’s AWS IAM Role that trusts the Google-owned AWS IAM user Connection. |
-| `identity` | `string`  A unique Google-owned and Google-generated identity for the Connection. This identity will be used to access the user's AWS IAM Role. |
-
-## AzureProperties
-
-Container for connection properties specific to Azure.
-
-| JSON representation |
-| --- |
-| ``` {   "application": string,   "clientId" ``` |

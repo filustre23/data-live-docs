@@ -443,26 +443,3 @@ training results.
 ### `HPARAM_TUNING_ALGORITHM`
 
 **Syntax**
-
-```
-HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' | 'GRID_SEARCH' }
-```
-
-**Description**
-
-The algorithm used to tune the hyperparameters. If you specify a value
-for this option, you must also specify a value for [`NUM_TRIALS`](#num_trials).
-
-**Arguments**
-
-Specify one of the following values:
-
-* `VIZIER_DEFAULT`: Use the default algorithm in
-  Vertex AI Vizier to tune hyperparameters. This algorithm is the most
-  powerful algorithm of those offered. It performs a mixture of advanced
-  search algorithms, including
-  [Bayesian optimization](https://en.wikipedia.org/wiki/Bayesian_optimization)
-  with [Gaussian processes](https://en.wikipedia.org/wiki/Gaussian_process). It
-  also uses
-  [transfer learning](/bigquery/docs/reference/standard-sql/bigqueryml-hyperparameter-tuning#transfer_learning)
-  to take advantage of previously tuned models. This is the default, an

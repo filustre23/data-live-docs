@@ -225,10 +225,4 @@ WHERE shared_resource_type = 'VIEW'
 
 ### 取得共用資料表值函式的用量指標
 
-下列查詢會顯示專案中所有共用資料表值函式的用量指標：
-
-```
-SELECT
-  project_id,
-  data
-```
+下列查詢會顯示專案中所有共用

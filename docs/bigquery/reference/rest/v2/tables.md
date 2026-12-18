@@ -130,7 +130,4 @@ Send feedback
 | `expirationTime` | `string (Int64Value format)`  Optional. The time when this table expires, in milliseconds since the epoch. If not present, the table will persist indefinitely. Expired tables will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created tables. |
 | `lastModifiedTime` | `string (uint64 format)`  Output only. The time when this table was last modified, in milliseconds since the epoch. |
 | `type` | `string`  Output only. Describes the table type. The following values are supported:   * `TABLE`: A normal BigQuery table. * `VIEW`: A virtual table defined by a SQL query. * `EXTERNAL`: A table that references data stored in an external storage system, such as Google Cloud Storage. * `MATERIALIZED_VIEW`: A precomputed view defined by a SQL query. * `SNAPSHOT`: An immutable BigQuery table that preserves the contents of a base table at a particular time. See additional information on [table snapshots](https://cloud.google.com/bigquery/docs/table-snapshots-intro).   The default value is `TABLE`. |
-| `view` | `object (ViewDefinition)`  Optional. The view definition. |
-| `materializedView` | `object (MaterializedViewDefinition)`  Optional. The materialized view definition. |
-| `materializedViewStatus` | `object (MaterializedViewStatus)`  Output only. The materialized view status. |
-| `externalDataConfiguration` | `object (ExternalDataConfiguration)`  Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. By defining these properties, the data source can then be queried as if it were a standard BigQuery table. |
+| `view` | `object (ViewDefinition)`  O |

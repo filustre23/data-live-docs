@@ -383,31 +383,4 @@ sequence, respectively.
 hidden_units=hparam_candidates([struct([8]), struct([8, 16]), struct([16, 32, 64])])
 ```
 
-The valid range for the `INT64` arrays is `[1, ∞)`.
-
-### `AUTO_CLASS_WEIGHTS`
-
-**Syntax**
-
-```
-AUTO_CLASS_WEIGHTS = { TRUE | FALSE }
-```
-
-**Description**
-
-Determines whether to balance class labels by using weights for each class in
-inverse proportion to the frequency of that class.
-
-Only use this option with classifier models.
-
-By default, the training data used to create the model
-is unweighted. If the labels in the training data are imbalanced, the model
-might learn to predict the most popular class of labels more heavily, which
-you might not want.
-
-To balance every class, set this option to `TRUE`. Balance is
-accomplished using the following formula:
-
-```
-total_input_rows
-```
+The valid range for the `INT64` arrays is

@@ -519,31 +519,3 @@ model. For more information, see
 ```
 ENDPOINT = 'vertex_ai_endpoint'
 ```
-
-**Description**
-
-The Agent Platform endpoint of the deployed open model. The
-endpoint must be a
-[shared public endpoint](/vertex-ai/docs/predictions/choose-endpoint-type).
-Dedicated public endpoints, Private Service Connect endpoints, and
-private endpoints aren't supported.
-
-**Arguments**
-
-A `STRING` value that specifies the
-[shared public endpoint](/vertex-ai/docs/predictions/choose-endpoint-type)
-of a model deployed to Agent Platform, in the format
-`https://location-aiplatform.googleapis.com/v1/projects/project/locations/location/endpoints/endpoint_id`.
-
-The following code shows an example endpoint:
-
-```
-ENDPOINT = 'https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/endpoints/1234'
-```
-
-## Supported open models
-
-You can create a remote model over a deployed open model from either the
-[Agent Platform Model Garden](/vertex-ai/generative-ai/docs/model-garden/explore-models)
-or
-[Hugging Face](https://huggingface.co/).

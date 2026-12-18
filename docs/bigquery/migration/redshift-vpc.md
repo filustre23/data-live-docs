@@ -206,17 +206,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
       * IP 位址必須先以自訂路徑的形式 advertise。詳情請參閱「[將保留的 IP 設為自訂路由 advertise](#advertise-routes)」。
       * 格式為 `VPC_network_name:CIDR`，例如 `my_vpc:10.251.1.0/24`。
-      * 請使用 CIDR 標記法中的標準私人虛擬私有雲網路位址範圍，開頭為 `10.x.x.x`。
-      * IP 範圍必須包含超過 10 個 IP 位址。
-      * IP 範圍不得與專案虛擬私有雲網路或 Amazon Redshift 虛擬私有雲網路中的任何子網路重疊。
-      * 如果您為同一個 Amazon Redshift 執行個體設定多項移轉設定，請務必在每項設定中使用相同的 `VPC_network_name:CIDR` 值，這樣多項移轉設定就能重複使用相同的遷移基礎架構。**注意：**設定完成後，這個 CIDR 區塊的值即無法變更。
-8. 選用：在「Notification options」(通知選項) 專區，執行下列操作：
-
-   1. 按一下啟用電子郵件通知的切換開關。啟用這個選項之後，若移轉失敗，移轉作業管理員就會收到電子郵件通知。
-   2. 在「Select a Pub/Sub topic」(選取 Pub/Sub 主題) 選取[主題](https://docs.cloud.google.com/pubsub/docs/overview?hl=zh-tw#types)名稱，或是點選「Create a topic」(建立主題)。這個選項會設定移轉作業的 Pub/Sub 執行[通知](https://docs.cloud.google.com/bigquery/docs/transfer-run-notifications?hl=zh-tw)。
-9. 按一下「儲存」。
-10. Google Cloud 控制台會顯示所有移轉設定詳細資料，包括這項移轉作業的「Resource name」(資源名稱)。
-
-## 排解轉移設定問題
-
-如果連線至叢集或設定移轉作業時發生問題，請參閱「
+      * 請使用 CIDR 標

@@ -203,12 +203,5 @@ bq mk
 * `DATASET`：移轉設定的目標資料集。
 * `PARAMETERS`：JSON 格式的已建立移轉設定參數。例如：`--params='{"param":"param_value"}'`。ServiceNow 資料移轉作業的參數如下：
 
-  | ServiceNow 參數 | 必要或選填 | 說明 |
-  | --- | --- | --- |
-  | `connector.networkAttachment` | 選用 | 網路連結名稱，用於確保與 ServiceNow 執行個體的連線能力。 |
-  | `connector.instanceId` | 必填 | ServiceNow 執行個體的執行個體 ID |
-  | `connector.authentication.username` | 必填 | 使用者 ServiceNow 執行個體的使用者名稱。 |
-  | `connector.authentication.password` | 必填 | 使用者 ServiceNow 執行個體的密碼。 |
-  | `connector.authentication.oauth.clientId` | 必填 | 用於向 ServiceNow 執行個體進行 OAuth 驗證的用戶端 ID。 |
-  | `connector.authentication.oauth.clientSecret` | 必填 | 用於向 ServiceNow 執行個體進行 OAuth 驗證的用戶端密鑰。 |
-  | `connector.instanceCloudType` | 選用 | 指定 ServiceNow 帳戶的雲端類型。 支援的值如下： + `COMMERCIAL_CLOUD`：如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.service-now.com` 模式 + 如果 ServiceNow 執行個體網址符合 `https://INSTANCE_ID.servicenowservices.com` 模式，請選取「`GOVERNMENT_COMMUNITY_CLOUD`」 |
+  | ServiceNow |
+  | --- |

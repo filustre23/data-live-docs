@@ -307,18 +307,4 @@ WHERE
 ### Disable the thinking budget
 
 Disabling the thinking budget is useful for tasks that don't require
-complex reasoning. By setting the `thinking_budget` to `0`, you can reduce the
-model's response latency and lower the cost of the request by avoiding
-additional "thinking" tokens. For more information, see
-[Thinking budgets](https://ai.google.dev/gemini-api/docs/thinking#set-budget).
-
-The following query shows how to set the `model_params` argument to set the
-model's thinking budget to `0` for the request:
-
-```
-SELECT
-  city,
-  AI.GENERATE_DOUBLE(('What is the population of ', city, ' in millions?'),
-    model_params => JSON '{"generation_config":{"thinking_config": {"thinking_budget": 0}}}')
-FROM
-```
+complex reasoning. By setting the `thinking_budget` to `0`, you can redu

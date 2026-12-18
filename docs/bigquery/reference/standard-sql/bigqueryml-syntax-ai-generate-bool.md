@@ -307,19 +307,5 @@ The result is similar to the following:
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
 |               title               |                                                                          result                                                                          |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Commodore finds new lease of life | Legendary Commodore brand sold to Yeahronimo Media Ventures for £17m, with plans for new computers and a global entertainment concept.                   |
-| Sony PSP handheld console hits US | Sony's PSP launches in US for $250, a portable entertainment device. It competes with Nintendo DS, offering games, music, video.                         |
-| Gates opens biggest gadget fair   | Gates at CES: seamless device interoperability for managing multimedia content, online gaming, and strong electronics growth expected. No next-gen Xbox. |
-+-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-```
-
-### Process images in a Cloud Storage bucket
-
-The following query creates an external table from images of pet products
-stored in a publicly available Cloud Storage bucket:
-
-```
-CREATE SCHEMA IF NOT EXISTS bqml_tutorial;
-
-CREATE OR REPLACE
+| Commodore finds new lease of life | Legendary Commodore brand sold to Yeahronimo Media Ventures for £17m, with plans for new computers and a global entertainment co
 ```

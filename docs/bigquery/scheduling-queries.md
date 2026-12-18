@@ -890,5 +890,10 @@ def update_transfer_config(
 
     transfer_config = bigquery_datatransfer_v1.types.TransferConfig(
         name=transfer_config_name,
-        display_name="My New Transfer Config display name"<
+        display_name="My New Transfer Config display name",
+    )
+    update_mask = field_mask_pb2.FieldMask(paths=["display_name"])
+
+    try:
+        response = client.
 ```

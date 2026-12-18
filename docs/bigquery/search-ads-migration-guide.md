@@ -108,13 +108,5 @@ LEFT JOIN
 ON
   (c.campaignId = cs.campaignId
   AND cs._DATA_DATE BETWEEN
-  DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY) AND DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY))
-WHERE
-  c._DATA_DATE = c._LATEST_DATE
-GROUP BY
-  1, 2, 3
-ORDER BY
-  Impressions DESC
+  DATE_ADD(CURRENT_DATE(), INTERVAL -31 DAY) AND DATE_ADD(CURRENT_DATE<
 ```
-
-對應至與新版 Search Ads 360 Reporting API 相容的格式後，相同的查詢會轉換為下列格式：

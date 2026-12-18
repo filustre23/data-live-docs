@@ -13,13 +13,31 @@ Stay organized with collections
 
 Save and categorize content based on your preferences.
 
-# BigQuery audit logs overview
+# BigQuery audit logs reference
 
-Cloud Audit Logs provide audit trails of operational and security activity across
-Google Cloud services. This reference document describes the log formats, event
-schemas, and exported columns for BigQuery, and explains how to query
-audit records. For conceptual guidance on compliance workflows, see
-[Introduction to auditing data compliance](/bigquery/docs/introduction-audit-workloads).
+This reference document describes the audited API operations, message formats
+(`BigQueryAuditMetadata`, `AuditData`, and `AuditLog`), log streams, and caller
+identity redaction rules for BigQuery.
+
+For conceptual guidance and operational workflows, see the following guides:
+
+* [Introduction to auditing data compliance](/bigquery/docs/introduction-audit-workloads)
+* [Audit data access](/bigquery/docs/audit-data-access)
+* [Migrate BigQuery audit logs](/bigquery/docs/reference/auditlogs/migration)
+* [Troubleshoot BigQuery audit logs](/bigquery/docs/troubleshoot-audit-logs)
+
+## View feature-specific audit logs
+
+For audit log details about specific BigQuery features and
+companion services, see the following guides:
+
+* [Data Policy audit logs](/bigquery/docs/column-data-masking-audit-logging)
+* [Data Transfer Service audit logs](/bigquery/docs/audit-logging)
+* [Sharing audit logs](/bigquery/docs/analytics-hub-audit-logging)
+* [BigLake API audit logs](/bigquery/docs/biglake-audit-logging)
+* [BigQuery Migration API audit logs](/bigquery/docs/reference/auditlogs/audit-logging-bq-migration)
+* [BigQuery Connection API audit logging](/bigquery/docs/reference/auditlogs/index-connection)
+* [BigQuery Reservation API audit logging](/bigquery/docs/reference/auditlogs/index-reservation)
 
 Cloud Audit Logs for BigQuery let you track administrative and
 data-access operations on your resources to help you monitor access and
@@ -352,53 +370,3 @@ The following audit logs are associated with methods belonging to
 * **Method is a long-running or streaming operation**:
   No.
 * **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.TableDataService.List"`
-
-### `google.cloud.bigquery.v2.TableService`
-
-The following audit logs are associated with methods belonging to
-`google.cloud.bigquery.v2.TableService`.
-
-#### `DeleteTable`
-
-* **Method**: `google.cloud.bigquery.v2.TableService.DeleteTable`
-* **Audit log type**: [Admin activity](/logging/docs/audit#admin-activity)
-* **Permissions**:
-  + `bigquery.tables.delete - ADMIN_WRITE`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.TableService.DeleteTable"`
-
-#### `InsertTable`
-
-* **Method**: `google.cloud.bigquery.v2.TableService.InsertTable`
-* **Audit log type**: [Admin activity](/logging/docs/audit#admin-activity)
-* **Permissions**:
-  + `bigquery.tables.create - ADMIN_WRITE`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.TableService.InsertTable"`
-
-#### `PatchTable`
-
-* **Method**: `google.cloud.bigquery.v2.TableService.PatchTable`
-* **Audit log type**: [Admin activity](/logging/docs/audit#admin-activity)
-* **Permissions**:
-  + `bigquery.tables.update - ADMIN_WRITE`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.TableService.PatchTable"`
-
-#### `UpdateTable`
-
-* **Method**: `google.cloud.bigquery.v2.TableService.UpdateTable`
-* **Audit log type**: [Admin activity](/logging/docs/audit#admin-activity)
-* **Permissions**:
-  + `bigquery.tables.update - ADMIN_WRITE`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.TableService.UpdateTable"`
-
-### `google.iam.v1.IAMPolicy`
-
-The following audit logs are associated with methods belonging to
-`google.iam.v1.IAMPolicy`

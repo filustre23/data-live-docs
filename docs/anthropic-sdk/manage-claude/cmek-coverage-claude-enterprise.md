@@ -9,18 +9,40 @@ For Claude Platform, see [What CMEK covers on Claude Platform](https://platform.
 ## Encrypted with your key
 
 * Chat content, including skills and plugins.
+
 * Chat attachments and project attachments.
-* Artifact content in conversations and the **Artifacts** tab. This includes Claude Design, Claude Slides, Claude Docs, and Claude Data. It also includes four types that are in beta: design systems, Claude Motion, Claude Sheets, and Claude Whiteboards. For the standalone Claude Design app, see [Encrypted with Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key).
+
+* Artifact content in conversations and the **Artifacts** tab. For the standalone Claude Design app, see [Encrypted with Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key). Artifact content includes these types:
+
+  * Claude Design
+  * Claude Slides
+  * Claude Docs
+  * Claude Data
+  * Claude Motion
+  * Claude Sheets
+  * Claude Whiteboards
+  * Design systems, which are in beta
+
 * Claude Code on the CLI, including message content.
+
 * Cowork in Claude Desktop.
+
 * Chats in the unified Claude experience on the web, in Claude Desktop, and in the mobile apps. The unified Claude experience brings chat and Cowork together.
+
 * Office agents, including Claude for Outlook.
+
 * Scheduled tasks in the unified Claude experience: each task’s name and instructions, and the content of its runs.
+
 * Claude in Chrome.
+
 * Claude Science, which is in beta.
+
 * Plugin versions in the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api#customer-managed-encryption-keys): each version’s display name, description, version number, release notes, files, and list of components, such as its skills and commands.
+
 * Compliance API [local session transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-local-sessions) from sessions on users’ machines. If your key can’t be used, the messages endpoint returns [503 Service Unavailable](https://platform.claude.com/docs/en/manage-claude/compliance-errors#local-sessions-temporarily-unavailable) instead of transcript content. Session metadata is still listed.
+
 * [Comments on Security posture attestations](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/attestation-retention#data-handling-settings), but not the rest of each attestation.
+
 * Backups and snapshots, which inherit the key.
 
 ## Turned off or changed

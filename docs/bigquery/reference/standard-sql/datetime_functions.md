@@ -272,16 +272,3 @@ different years. `DATETIME_DIFF` with the date part `YEAR` returns 3 because it
 counts the number of Gregorian calendar year boundaries between the two
 `DATETIME`s. `DATETIME_DIFF` with the date part `ISOYEAR` returns 2 because the
 second `DATETIME` belongs to the ISO year 2015. The first Thursday of the 2015
-calendar year was 2015-01-01, so the ISO year 2015 begins on the preceding
-Monday, 2014-12-29.
-
-```
-SELECT
-  DATETIME_DIFF('2017-12-30 00:00:00',
-    '2014-12-30 00:00:00', YEAR) AS year_diff,
-  DATETIME_DIFF('2017-12-30 00:00:00',
-    '2014-12-30 00:00:00', ISOYEAR) AS isoyear_diff;
-
-/*-----------+--------------+
- | year_diff | isoyear_diff |
-```

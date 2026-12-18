@@ -350,16 +350,5 @@ behaves like `TIMESTAMP_DIFF(TIMESTAMP, TIMESTAMP, PART)`.
 ```
 SELECT
   TIME "15:30:00" as first_time,
-  TIME "14:35:00" as second_time,
-  TIME_DIFF(TIME "15:30:00", TIME "14:35:00", MINUTE) as difference;
-
-/*----------------------------+------------------------+------------------------+
- | first_time                 | second_time            | difference             |
- +----------------------------+------------------------+------------------------+
- | 15:30:00                   | 14:35:00               | 55                     |
- +----------------------------+------------------------+------------------------*/
+  TIME "14:35:00"
 ```
-
-In the following example, `TIME_DIFF` truncates the output rather than
-rounding it. Both 3 hours 54 minutes (3.9 hours) and 3 hours 6 minutes (3.1
-hours) truncate to 3 ho

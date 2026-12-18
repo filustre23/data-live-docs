@@ -113,8 +113,4 @@ This API allows users to manage their data transfers into BigQuery.
 
 | GetTransferRun |
 | --- |
-| `rpc GetTransferRun(GetTransferRunRequest) returns (TransferRun)`  Returns information about the particular transfer run.  Authorization scopes  Requires the following OAuth scope:   * `https://www.googleapis.com/auth/cloud-platform`   For more information, see the [Authentication Overview](/docs/authentication#authorization-gcp). |
-
-| ListDataSources |
-| --- |
-| `rpc ListDataSources(ListDataSourcesRequest) returns (ListDataSourcesResponse)`  Lists supported data sources and returns their settings.  Authorization scopes  Requires the following OAuth scope:   * `https://www.googleapis.com/auth/cloud-platform`   For more information, see the [Authentication Overview](/docs/authentication#authorization-gcp). |
+| `rpc GetTransferRun(GetTransferRunRequest) returns (TransferRun)`  Returns information about the particular transfer run.  Authorization scopes  Requires the following OAuth scope: |

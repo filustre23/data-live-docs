@@ -147,9 +147,3 @@ BigQuery 可讓您查詢資料表的歷來快照，並使用[時間旅行](https
 BigQuery 提供每位使用者[快取](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw)，如果資料未變更，查詢結果會快取約 24 小時。如果結果是從快取擷取，查詢就不會產生費用。
 
 Oracle 提供多種資料和查詢結果快取，例如[緩衝區快取](https://docs.oracle.com/database/121/TGDBA/tune_buffer_cache.htm#TGDBA294)、[結果快取](https://docs.oracle.com/database/121/TGDBA/tune_result_cache.htm#TGDBA616)、[Exadata Flash 快取](http://www.oracle.com/us/solutions/exadata-smart-flash-cache-366203.pdf)和記憶體內資料欄儲存庫。
-
-#### 連線
-
-BigQuery 會處理連線管理，您不需要進行任何伺服器端設定。BigQuery 提供 [JDBC 和 ODBC](https://docs.cloud.google.com/bigquery/partners/simba-drivers?hl=zh-tw) 驅動程式。您可以使用[Google Cloud 控制台](https://docs.cloud.google.com/bigquery/docs/bigquery-web-ui?hl=zh-tw)或`bq command-line tool`進行互動式查詢。您可以使用 [REST API](https://docs.cloud.google.com/bigquery/docs/reference/rest?hl=zh-tw) 和[用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)，透過程式與 BigQuery 互動。您可以將 [Google 試算表直接連結](https://cloud.google.com/blog/products/g-suite/connecting-bigquery-and-google-sheets-to-help-with-hefty-data-analysis?hl=zh-tw)至 BigQuery，並使用 [ODBC 和 JDBC 驅動程式](https://docs.cloud.google.com/bigquery/docs/reference/odbc-jdbc-drivers?hl=zh-tw)連結至 Excel。如需電腦用戶端，可以使用 [DBeaver](https://dbeaver.io/) 等免費工具。
-
-Oracle 提供[監聽器](https://docs.oracle.com/database/121/NETAG/listenercfg.htm#NETAG010)、[服務](https://docs.oracle.com/html/E25494_01/create007.htm)、服務處理常式、多項設定和調整[參數](https://docs.oracle.com/cd/B28359_01/network.111/b28317/listener.htm#NETRF293)，以及[共用和專用伺服器](https://docs.oracle.com/cd/B28359_01/server.111/b28310/manproc001.htm#ADMIN11166)，用於處理資料庫[連線](https://docs.oracle.com/database/121/NETAG/concepts.htm#NETAG002)。Oracle 提供

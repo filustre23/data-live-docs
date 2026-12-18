@@ -210,10 +210,4 @@ func main() {
 	s, err := reportConnections(ctx, connClient, *projectID, *location)
 	if err != nil {
 		log.Fatalf("printCapacityCommitments: %v", err)
-	}
-	fmt.Println(s)
-}
-
-// reportConnections gathers basic information about existing connections in a given project and location.
-func reportConnections(ctx context.Context, client *connection.
 ```

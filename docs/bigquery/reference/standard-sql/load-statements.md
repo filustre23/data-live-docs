@@ -296,22 +296,4 @@ option.
 
 ### `partition_expression`
 
-`PARTITION BY` is an optional clause that controls
-[table](/bigquery/docs/partitioned-tables) and
-[vector index](/bigquery/docs/vector-index#partitions) partitioning.
-`partition_expression` is an expression that determines how to partition the
-table or vector index. The partition expression can contain the following
-values:
-
-* `_PARTITIONDATE`. Partition by ingestion time with daily partitions. This
-  syntax cannot be used with the `AS query_statement` clause.
-* `DATE(_PARTITIONTIME)`. Equivalent to `_PARTITIONDATE`. This syntax cannot be
-  used with the `AS query_statement` clause.
-* `<date_column>`. Partition by a `DATE` column with daily partitions.
-* `DATE({ <timestamp_column> | <datetime_column> })`. Partition by a `TIMESTAMP`
-  or `DATETIME` column with daily partitions.
-* `DATETIME_TRUNC(<datetime_column>, { DAY | HOUR | MONTH | YEAR })`. Partition
-  by a `DATETIME` column with the specified partitioning type.
-* `TIMESTAMP_TRUNC(<timestamp_column>, { DAY | HOUR | MONTH | YEAR })`.
-  Partition by a `TIMESTAMP` column with the specified partitioning type.
-* `TIMESTAMP_TRUNC(_PARTITIONTIME, { DAY | HO`
+`PARTI`

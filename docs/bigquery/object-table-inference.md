@@ -10,7 +10,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 針對圖片物件資料表執行推論 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)執行 SQL 查詢，分類或擷取 Cloud Storage 圖片中的特徵。您可以直接在 BigQuery 中套用自訂或預先訓練的影像模型，用於目錄標記、內容審核和瑕疵偵測，不必移動檔案或建構管道。
+BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/docs/object-table-introduction?hl=zh-tw)執行 SQL 查詢，分類或擷取 Cloud Storage 圖片中的特徵。您可以直接在 BigQuery 中套用自訂或預先訓練的 Vision 模型，用於目錄標記、內容審核和瑕疵偵測，不必移動檔案或建構管道。
 
 在本教學課程中，您將建立寵物產品範例圖片的物件資料表、匯入 ResNet-18 [ONNX](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw) 模型，並生成類別預測。
 
@@ -19,11 +19,11 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
 * 建立 BigQuery 預留項目，以便在物件資料表上使用匯入的模型執行推論。
 * 建立資料集、Cloud 資源連結，以及 Cloud Storage 中範例產品圖片的物件資料表。
 * 將預先訓練的 ResNet-18 ONNX 模型匯入 BigQuery ML，並檢查其輸入和輸出欄位。
-* 使用 `ML.DECODE_IMAGE`、`ML.RESIZE_IMAGE` 和 `ML.PREDICT` 函式預先處理及分類圖片。
+* 使用 `ML.DECODE_IMAGE`、`ML.RESIZE_IMAGE` 和 `ML.PREDICT` 函式，預先處理及分類圖片。
 
 ## 費用
 
-在本文件中，您會使用下列 Google Cloud計費元件：
+在本文件中，您將使用下列 Google Cloud計費元件：
 
 * **BigQuery**: You incur slot capacity costs for the
   reservation that you create, storage costs for the object table, and query
@@ -121,7 +121,7 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
 * 建立資料集、物件資料表和模型：[BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
 * 建立、委派及使用連線：[BigQuery 連線管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.connectionAdmin) (`roles/bigquery.connectionAdmin`)
 * 將權限授予連線的服務帳戶：[專案 IAM 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager?hl=zh-tw#resourcemanager.projectIamAdmin) (`roles/resourcemanager.projectIamAdmin`)
-* 建立預留項目和預留項目指派作業：[BigQuery 資源管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.resourceAdmin) (`roles/bigquery.resourceAdmin`)
+* 建立預留項目和預留項目指派作業：BigQuery 資源管理員 (`roles/bigquery.resourceAdmin`)
 * 執行 BigQuery 工作：[BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`)
 * 將自訂模型或圖片上傳至 Cloud Storage (選用)：[Storage 物件管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.objectAdmin) (`roles/storage.objectAdmin`)
 
@@ -133,20 +133,20 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
 
 使用匯入的模型對圖片物件資料表執行推論時，有下列限制：
 
-* **定價和預留項目：**如要搭配物件資料表使用 BigQuery ML [匯入的模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/inference-overview?hl=zh-tw#inference_using_imported_models)，必須透過 [Enterprise 或 Enterprise Plus 版本](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)的預留項目，採用按處理能力計費模式。不支援隨選定價。
+* **定價和預留項目：**如要搭配物件資料表使用 BigQuery ML [匯入的模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/inference-overview?hl=zh-tw#inference_using_imported_models)，必須透過 [Enterprise 或 Enterprise Plus 版本](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)的預留項目，採用按處理能力計費模式。不支援隨選計價模式。
 * **圖片檔案：**物件資料表參照的圖片必須符合下列規定：
   + 每個圖片檔的大小不得超過 20 MB，且必須為 JPEG、PNG 或 BMP 格式。將圖片傳遞至 `ML.DECODE_IMAGE` 時，圖片大小不得超過 10 MB。
   + 物件資料表中所有圖片檔的總大小必須小於 1 TB。
-  + 在物件資料表的 `uris` 選項中，最多指定 10 個來源 URI。如果指定超過 10 個 bucket URI，在列出大量檔案時，查詢可能會失敗，並顯示 `Resources exceeded during query execution` 記憶體錯誤。如需參照超過 10 個 bucket，請將這些 bucket 分散到多個物件資料表。
+  + 在物件資料表的 `uris` 選項中，最多指定 10 個來源 URI。如果指定超過 10 個 bucket URI，列出大量檔案時，查詢可能會失敗，並顯示 `Resources exceeded during query execution` 記憶體錯誤。如需參照超過 10 個 bucket，請將這些 bucket 分散到多個物件資料表。
 * **匯入的模型：**模型必須符合下列規定：
-  + 模型必須是 [TensorFlow](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow?hl=zh-tw) 或 [TensorFlow Lite](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tflite?hl=zh-tw) 模型，或是 [ONNX 格式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw)的 PyTorch 模型，且必須符合該模型類型的一般限制。
+  + 模型必須是 [TensorFlow](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow?hl=zh-tw) 或 [TensorFlow Lite](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tflite?hl=zh-tw) 模型，或 [ONNX 格式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw)的 PyTorch 模型，且必須符合該模型類型的一般限制。
   + 序列化模型大小必須小於 450 MB，反序列化 (記憶體內) 模型大小則必須小於 1,000 MB。
   + 模型輸入張量的資料類型必須是 `tf.float32` (值為 `[0, 1)`) 或 `tf.uint8` (值為 `[0, 255)`)，形狀為 `[batch_size, width, height, 3]`，其中 `batch_size` 為 `-1`、`None` 或 `1`，且 `width` 和 `height` 大於 `0`。
   + 模型必須使用 `RGB`、`HSV`、`YIQ`、`YUV` 或 `GRAYSCALE` 色域的圖片進行訓練。您可以使用 [`ML.CONVERT_COLOR_SPACE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-convert-color-space?hl=zh-tw)轉換輸入圖片，以符合模型的色域。
 
 ## 建立預留項目
 
-如要使用匯入的模型，在物件資料表執行 BigQuery ML 推論，您必須為專案指派 BigQuery 預留項目 (Enterprise 或 Enterprise Plus 版本)，用於`QUERY`工作。如果專案已在 `US` 多區域指派預留項目，可以略過這個部分。
+如要使用匯入的模型，在物件資料表執行 BigQuery ML 推論，您必須為專案指派 BigQuery 預留項目 (Enterprise 或 Enterprise Plus 版本)，用於`QUERY`工作。如果專案已在 `US` 多區域中獲派預留項目，可以略過本節。
 
 ### 建立運算單元預留項目
 
@@ -159,13 +159,13 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
 
    1. 在「Reservation name」(預留項目名稱) 欄位輸入 `bqml-tutorial-reservation`。
    2. 在「位置」部分，選取「us (多個美國區域)」。
-   3. 其他設定均保留預設值，然後點選「Save」(儲存)。
+   3. 其他設定保留預設值，然後點選「Save」(儲存)。
 
 ### 將預留項目指派給專案
 
 1. 在「Capacity management」(容量管理) 頁面的「Slot reservations」(運算單元預留項目) 表格中，找到 `bqml-tutorial-reservation`。
-2. 依序點選「more\_vert
-   **動作」>「建立作業」**。
+2. 依序點選more\_vert
+   **「動作」>「建立作業」**。
 3. 在「Create an assignment」(建立指派作業) 窗格中，按一下「Browse」(瀏覽)，然後選取您的專案。
 4. 在「Job type」(工作類型) 部分，選取「QUERY」(查詢)。
 5. 點選「建立」。
@@ -240,9 +240,9 @@ BigQuery 可讓您對[物件資料表](https://docs.cloud.google.com/bigquery/do
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案名稱，然後點選「Connections」(連線)。
 4. 在「Connections」(連線) 頁面，按一下「Create connection」(建立連線)。
-5. 在「連線類型」部分，選擇「Vertex AI 遠端模型、遠端函式、BigLake 和 Spanner (Cloud 資源)」。
-6. 在「連線 ID」欄位中，輸入連線名稱。
-7. 在「位置類型」部分，選取連線位置。連線應與其他資源 (例如資料集) 位於相同位置。
+5. 在「連線類型」部分，選擇「Agent Platform 遠端模型、遠端函式、Lakehouse 和 Spanner (Cloud 資源)」。
+6. 在「連線 ID」欄位輸入連線名稱。
+7. 在「位置類型」部分，選取連線位置。連線應與資料集等其他資源位於相同位置。
 8. 點選「建立連線」。
 9. 點選「前往連線」。
 10. 在「連線資訊」窗格中，複製服務帳戶 ID，以便在後續步驟中使用。
@@ -535,7 +535,7 @@ resource "google_bigquery_connection" "default" {
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -548,7 +548,7 @@ resource "google_bigquery_connection" "default" {
    terraform init
    ```
 
-   如要使用最新版 Google 供應商，請視需要加入 `-upgrade` 選項：
+   如要使用最新版 Google 供應商，可以視需要加入 `-upgrade` 選項：
 
    ```
    terraform init -upgrade
@@ -570,13 +570,13 @@ resource "google_bigquery_connection" "default" {
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
 ### 將權限授予連線的服務帳戶
 
-將 Storage 物件檢視者 (`roles/storage.objectViewer`) 角色授予連線的服務帳戶，讓物件資料表可以讀取 Cloud Storage 中的圖片檔：
+將 Storage 物件檢視者 (`roles/storage.objectViewer`) 角色授予連線的服務帳戶，讓物件資料表能讀取 Cloud Storage 中的圖片檔：
 
 ### 控制台
 
@@ -626,7 +626,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 
 ## 將模型匯入 BigQuery ML
 
-使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw)，從公開 Cloud Storage bucket 匯入預先建構的 ResNet-18 圖片分類模型 (ONNX 格式) 到資料集。如要使用自己的 TensorFlow、TensorFlow Lite 或 ONNX 模型，請[將模型構件上傳](https://docs.cloud.google.com/storage/docs/uploading-objects?hl=zh-tw)至 Cloud Storage bucket，並在 `MODEL_PATH` 中指定 bucket URI。
+使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-onnx?hl=zh-tw)，從公開 Cloud Storage bucket 將預先建構的 ResNet-18 圖片分類模型 (ONNX 格式) 匯入資料集。如要使用自己的 TensorFlow、TensorFlow Lite 或 ONNX 模型，請[將模型構件上傳](https://docs.cloud.google.com/storage/docs/uploading-objects?hl=zh-tw)至 Cloud Storage bucket，並在 `MODEL_PATH` 中指定 bucket URI。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -655,7 +655,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 4. 按一下「Models」分頁標籤，然後點選 `imported_onnx_model`。
 
    * 「Label Column」(標籤欄) 顯示模型傳回的輸出欄位：`class_label` (`INT64`)，代表預測的 [ImageNet 類別 ID](https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt)。
-   * **「Feature Columns」(特徵欄)** 顯示模型預期的輸入欄位：`input` (`FLOAT64` `REPEATED`)。對於 ResNet-18，每個解碼圖片的大小必須調整為 `224` 乘以 `224` 像素，並別名為 `input`。
+   * **「Feature Columns」(特徵欄)** 顯示模型預期的輸入欄位：`input` (`FLOAT64` `REPEATED`)。對於 ResNet-18，每張解碼圖片的大小都必須調整為 `224` x `224` 像素，並別名為 `input`。
 
    如果您匯入自己的 TensorFlow SavedModel，且需要檢查確切的輸入張量維度，請在本機安裝 TensorFlow，並執行 [`saved_model_cli show` 指令](https://www.tensorflow.org/guide/saved_model?hl=zh-tw#show_command)。
 
@@ -700,7 +700,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
    +-----------------------------------------------------------------------------------------------------+-------------+
    ```
 
-   每個 `class_label` 值都會對應至 [ImageNet 標籤](https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt)清單中以零為索引的項目。舉例來說，`852` 對應 Playful Pup 網球產品圖片的 `tennis ball`。
+   每個 `class_label` 值都會對應至 [ImageNet 標籤](https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt)清單中以零為索引的項目。例如，`852` 對應 Playful Pup 網球產品圖片的 `tennis ball`。
 
 ## 儲存預先處理的圖片，以便重複推論
 
@@ -784,7 +784,7 @@ gcloud projects delete PROJECT_ID
 
    1. 在導覽選單中，點選「容量管理」。
    2. 在「Slot reservations」(運算單元預留項目) 表格中，展開 `bqml-tutorial-reservation`。
-   3. 依序點選專案指派作業旁的more\_vert「Actions」(動作) **>「Delete」(刪除)**，然後確認刪除。
+   3. 在專案指派作業旁，依序按一下more\_vert「Actions」(動作)**>「Delete」(刪除)**，然後確認刪除。
    4. 依序點選 `bqml-tutorial-reservation` 旁的 more\_vert「Actions」(動作) >「Delete」(刪除)，然後確認刪除。
 
 ### bq
@@ -834,11 +834,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-10 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-10 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

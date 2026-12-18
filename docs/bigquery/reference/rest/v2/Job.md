@@ -183,4 +183,4 @@ JobConfigurationQuery configures a BigQuery query job.
 
 | JSON representation |
 | --- |
-| ``` {   "query": string,   "destinationTable": {     object (TableReference)   },   "tableDefinitions": {     string: {       object (ExternalDataConfiguration)     },     ...   },   "userDefinedFunctionResources": [     {       object (UserDefinedFunctionResource)     }   ],   "createDisposition": string,   "writeDisposition": string,   "defaultDataset": {     object (DatasetReference)   },   "priority": string,   "preserveNulls": boolean,   "allowLargeResults": boolean,   "useQueryCache": boolean, ``` |
+| ``` {   "query": string,   "destinationTable": {     object (TableReference)   },   "tableDefinitions": {     string: {       object ( ``` |

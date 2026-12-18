@@ -121,8 +121,4 @@ Service to handle EDW migrations.
 
 | GetMigrationWorkflow |
 | --- |
-| `rpc GetMigrationWorkflow(GetMigrationWorkflowRequest) returns (MigrationWorkflow)`  Gets a previously created migration workflow.  Authorization scopes  Requires one of the following OAuth scopes:   * `https://www.googleapis.com/auth/bigquerymigration` * `https://www.googleapis.com/auth/bigquerymigration.readonly` * `https://www.googleapis.com/auth/cloud-platform`   For more information, see the [Authentication Overview](/docs/authentication#authorization-gcp).  IAM Permissions  Requires the following [IAM](https://cloud.google.com/iam/docs) permission on the `name` resource:   * `bigquerymigration.workflows.get`   For more information, see the [IAM documentation](https://cloud.google.com/iam/docs). |
-
-| ListMigrationSubtasks |
-| --- |
-| `rpc ListMigrationSubtasks(` |
+| `rpc GetMigrationWorkflow(GetMigrationWorkflowRequest) returns (MigrationWorkflow)`  Gets a previously created migration workflow.< |

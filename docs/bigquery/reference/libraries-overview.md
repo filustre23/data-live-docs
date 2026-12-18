@@ -335,27 +335,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * [API 參考文件](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-bigquery-data_exchange/latest?hl=zh-tw)
 * [原始碼](https://github.com/googleapis/google-cloud-ruby/tree/main/google-cloud-bigquery-data_exchange)
 
-## BigQuery 資料移轉服務 API
-
-這個 API 用於受管理擷取管道。管道範例包括：排定從 Cloud Storage 定期擷取資料、自動從其他 Google 資源 (例如 YouTube) 擷取分析資料，或是從與服務整合的第三方合作夥伴傳輸資料。
-
-您也可以透過這個 API，在 BigQuery 中定義及管理排定執行的查詢。
-
-如要進一步瞭解如何安裝及使用，請參閱 [BigQuery 資料移轉服務用戶端程式庫](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/libraries?hl=zh-tw)。如要查看參考文件和原始碼的連結，請選取語言：
-
-### C++
-
-* [API 參考文件](https://docs.cloud.google.com/cpp/docs/reference/bigquery/latest?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/google-cloud-cpp/tree/main/google/cloud/bigquery/datatransfer/v1)
-
-### C#
-
-* [API 參考文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.BigQuery.DataTransfer.V1/latest?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/google-cloud-dotnet/tree/main/apis/Google.Cloud.BigQuery.DataTransfer.V1)
-
-### Go
-
-* [API 參考文件](https://docs.cloud.google.com/go/docs/reference/cloud.google.com/go/bigquery/latest/datatransfer/apiv1?hl=zh-tw)
-* [原始碼](https://github.com/googleapis/google-cloud-go/tree/main/bigquery/datatransfer/apiv1)
-
-### J
+## BigQuery

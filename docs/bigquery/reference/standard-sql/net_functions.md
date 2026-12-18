@@ -207,24 +207,4 @@ FROM UNNEST([
  +---------------------------------------------------------------------------------------------------------------+
  | b"0123"                                                             | 48.49.50.51                             |
  | b"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01" | ::1                                     |
- | b"0123456789@ABCDE"                                                 | 3031:3233:3435:3637:3839:4041:4243:4445 |
- | b"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff\xc0\x00\x02\x80" | ::ffff:192.0.2.128                      |
- +---------------------------------------------------------------------------------------------------------------*/
 ```
-
-## `NET.IP_TRUNC`
-
-```
-NET.IP_TRUNC(addr_bin, prefix_length)
-```
-
-**Description**
-Takes `addr_bin`, an IPv4 or IPv6 address in binary (BYTES) format in network
-byte order, and returns a subnet address in the same format. The result has the
-same length as `addr_bin`, where the first `prefix_length` bits are equal to
-those in `addr_bin` and the remaining bits are 0.
-
-This function throws an error if `LENGTH(addr_bin)` isn't 4 or 16, or if
-`prefix_len` is negative or greater than `LENGTH(addr_bin) * 8`.
-
-**Return**

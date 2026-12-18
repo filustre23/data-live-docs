@@ -1052,5 +1052,8 @@ public class QueryBatch {
           .forEach(row -> row.forEach(val -> System.out.printf("%s,", val.toString())));
 
       System.out.println("Query batch performed successfully.");
-    } catch (
+    } catch (BigQueryException | InterruptedException e) {
+      System.out.println("Query batch not performed \n" + e.toString());
+    }
+  }
 ```

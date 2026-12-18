@@ -396,23 +396,34 @@ The following example registers a tracer provider that prints each span to the c
   ```
 
   ```rust Rust
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
   use opentelemetry::global;
   use opentelemetry_sdk::{propagation::TraceContextPropagator, trace::SdkTracerProvider};
 
-  // Register a tracer provider that prints each span to the console.
-  let provider = SdkTracerProvider::builder()
-      .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
-      .build();
-  global::set_tracer_provider(provider);
-  global::set_text_map_propagator(TraceContextPropagator::new());
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // Register a tracer provider that prints each span to the console.
+      let provider = SdkTracerProvider::builder()
+          .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
+          .build();
+      global::set_tracer_provider(provider);
+      global::set_text_map_propagator(TraceContextPropagator::new());
 
-  let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{}", message.text());
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -626,7 +637,11 @@ The following example shows how to use each option:
 
   // Set a conversation ID for one request.
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client
       .messages()
       .create(params)
@@ -719,8 +734,12 @@ To stop the SDK from sending these headers, for example when your HTTP client in
   ```rust Rust
   use anthropic::{ClientBuilder, telemetry::OpenTelemetry};
 
-  let options = OpenTelemetry::new().propagation(false);
-  let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let options = OpenTelemetry::new().propagation(false);
+      let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -865,27 +884,38 @@ While the SDK calls an [MCP tool](https://platform.claude.com/docs/en/agents-and
   ```
 
   ```rust Rust
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
   use opentelemetry::{
       Context, KeyValue, baggage::BaggageExt, global, propagation::TextMapCompositePropagator,
       trace::FutureExt,
   };
   use opentelemetry_sdk::propagation::{BaggagePropagator, TraceContextPropagator};
 
-  // Register a propagator that also writes baggage.
-  global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
-      Box::new(TraceContextPropagator::new()),
-      Box::new(BaggagePropagator::new()),
-  ]));
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // Register a propagator that also writes baggage.
+      global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
+          Box::new(TraceContextPropagator::new()),
+          Box::new(BaggagePropagator::new()),
+      ]));
 
-  let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
 
-  let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
-  let create = async { client.messages().create(params).await };
-  let message = create.with_context(context).await?;
+      let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
+      let create = async { client.messages().create(params).await };
+      let message = create.with_context(context).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 

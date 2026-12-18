@@ -101,4 +101,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `require_hive_partition_filter` | `BOOL`  如果 `true`，查詢這個資料表時，都需要可刪除分區的分區篩選器，才能讀取資料。僅適用於 Hive 分區外部資料表。  適用於 Avro、CSV、JSON、Parquet 和 ORC 資料。 |
 | `sheet_range` | `STRING`  要查詢的 Google 試算表範圍。  適用於 Google 試算表資料。  範例：`"sheet1!A1:B20"` |
 | `skip_leading_rows` | `INT64`  讀取資料時要略過檔案開頭的列數。  適用於 CSV 和 Google 試算表資料。 |
-| `source_column_match` | `STRING`  這項設定可控管策略，以便比對載入的資料欄與結構定義。  如未指定這個值，預設值會根據結構定義的提供方式而定。如果啟用自動偵測功能，系統預設會依名稱比對資料欄。否則，系統預設會依位置比對資料欄。這是為了確保行為回溯相容。  支援的值包括：   * `POSITION`：依位置比對。這個選項會假設資料欄的順序與結構定義相同。 |
+| `source_column_match` | `STRING`  這項設定可控管策略，以便比對載入的資料欄與結構定義。  如未指定這個值，預設值會根據結構定義 |

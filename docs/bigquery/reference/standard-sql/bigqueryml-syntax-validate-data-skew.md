@@ -242,7 +242,4 @@ IF(ARRAY_LENGTH(anomalies) > 0)
     CREATE OR REPLACE MODEL mydataset.model_linear_reg
     TRANSFORM(
       ML.MIN_MAX_SCALER(fare) OVER() AS f1,
-      ML.ROBUST_SCALER(pickup_longitude) OVER() AS f2,
-      ML.LABEL_ENCODER(company) OVER() AS f3,
-      ML.ONE_HOT_ENCODER(payment_type) OVER() AS
 ```

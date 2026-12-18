@@ -277,20 +277,5 @@ ML.GENERATE_EMBEDDING(
   STRUCT(
     [FLATTEN_JSON_OUTPUT AS flatten_json_output]
     [, START_SECOND AS start_second]
-    [, END_SECOND AS end_second]
-    [, INTERVAL_SECONDS AS interval_seconds]
-    [, OUTPUT_DIMENSIONALITY AS output_dimensionality])
-)
+    [, END_SECOND AS
 ```
-
-### Arguments
-
-`ML.GENERATE_EMBEDDING` takes the following arguments:
-
-* `PROJECT_ID`: the project that contains the
-  resource.
-* `DATASET`: the BigQuery dataset that
-  contains the resource.
-* `MODEL_NAME`: the name of
-  a remote model over an Gemini Enterprise Agent Platform model.
-  Supported models include

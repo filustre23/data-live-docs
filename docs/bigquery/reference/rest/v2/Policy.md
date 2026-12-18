@@ -208,29 +208,3 @@ For sampleservice, this policy enables DATA\_READ, DATA\_WRITE and ADMIN\_READ l
 | Fields | |
 | --- | --- |
 | `service` | `string`  Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. |
-| `auditLogConfigs[]` | `object (AuditLogConfig)`  The configuration for logging of each type of permission. |
-
-## AuditLogConfig
-
-Provides the configuration for logging a type of permissions. Example:
-
-```
-{
-  "auditLogConfigs": [
-    {
-      "logType": "DATA_READ",
-      "exemptedMembers": [
-        "user:jose@example.com"
-      ]
-    },
-    {
-      "logType": "DATA_WRITE"
-    }
-  ]
-}
-```
-
-This enables 'DATA\_READ' and 'DATA\_WRITE' logging, while exempting [jose@example.com](mailto:jose@example.com) from DATA\_READ logging.
-
-| JSON representation |
-| --- |

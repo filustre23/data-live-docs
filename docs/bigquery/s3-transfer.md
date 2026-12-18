@@ -175,13 +175,4 @@ bq mk \
   + file\_format：選用。指出要移轉的檔案類型：`CSV`、`JSON`、`AVRO`、`PARQUET` 或 `ORC`。預設值為 `CSV`。
   + write\_disposition：選用。`WRITE_APPEND` 只會移轉上次成功執行後修改過的檔案。`WRITE_TRUNCATE` 會轉移所有相符的檔案，包括先前執行時轉移的檔案。預設值為 `WRITE_APPEND`。
   + max\_bad\_records：選用。允許的不良記錄數量。預設值為 `0`。
-  + decimal\_target\_types：選用。以半形逗號分隔的清單，內含來源小數值可能轉換成的 SQL 資料類型。如果未提供這個欄位，ORC 的資料類型預設為「NUMERIC,STRING」，其他檔案格式則為「NUMERIC」。
-  + ignore\_unknown\_values：選用，如果 file\_format 不是 `JSON` 或 `CSV`，則會忽略。是否忽略資料中的不明值。
-  + field\_delimiter：選用，僅在 `file_format` 為 `CSV` 時適用。分隔欄位的字元。預設值為半形逗號。
-  + skip\_leading\_rows：選用，僅在 file\_format 為 `CSV` 時適用。指出您不想匯入的標題列數。預設值為 `0`。
-  + allow\_quoted\_newlines：選用，僅在 file\_format 為 `CSV` 時適用。指出是否允許在引用的欄位中使用換行符號。
-  + allow\_jagged\_rows：選用，僅在 file\_format 為 `CSV` 時適用。指出是否接受缺少結尾選用欄的資料列。遺漏的值會填入 NULL。
-
-**注意：**您無法使用指令列工具設定通知。
-
-舉例來說，下列指令會使用 `s3://mybucket/myfile/*.csv` 的 `data_path` 值、目標資料集 `mydataset` 和 `file_format`
+  + decimal\_target\_types：選用。以半形逗號分隔的清單，內含來源小數值可能轉換成的 SQL 資料類型。如果未提供

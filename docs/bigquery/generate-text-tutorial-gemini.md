@@ -21,7 +21,7 @@ BigQuery ML [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/d
 
 ## 費用
 
-在本文件中，您會使用下列 Google Cloud計費元件：
+在本文件中，您將使用下列 Google Cloud計費元件：
 
 * [BigQuery ML](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bigquery-ml-pricing).
   You incur costs for the data that you process in BigQuery.
@@ -138,7 +138,7 @@ BigQuery ML [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/d
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -186,7 +186,7 @@ BigQuery ML [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/d
     OPTIONS (ENDPOINT = 'gemini-3.5-flash-lite');
    ```
 
-   查詢會在幾秒內完成，之後 `gemini_model` 模型就會顯示在 `bqml_tutorial` 資料集中。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會產生查詢結果。
+   查詢會在幾秒內完成，之後 `gemini_model` 模型就會顯示在 `bqml_tutorial` 資料集中。由於查詢使用 `CREATE MODEL` 陳述式建立模型，因此不會有查詢結果。
 
 ### 使用自己的連線
 
@@ -197,14 +197,14 @@ BigQuery ML [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/d
 1. 前往「IAM & Admin」(IAM 與管理) 頁面。
 
    [前往「IAM & Admin」(IAM 與管理) 頁面](https://console.cloud.google.com/project/_/iam-admin?hl=zh-tw)
-2. 按一下person\_add「Grant Access」(授予存取權)。
+2. 按一下person\_add「Grant access」(授予存取權)。
 3. 在「新增主體」欄位，輸入先前複製的服務帳戶 ID。
 4. 在「選取角色」欄位中，搜尋「Agent Platform 使用者」角色。
 5. 按一下「儲存」。
 
-## 執行關鍵字擷取
+## 擷取關鍵字
 
-搭配使用 [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text?hl=zh-tw)和遠端模型，從 `bigquery-public-data.imdb.reviews` 公開資料表的電影評論中擷取關鍵字：
+使用 [`AI.GENERATE_TEXT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate-text?hl=zh-tw)和遠端模型，從 `bigquery-public-data.imdb.reviews` 公開資料表的電影評論中擷取關鍵字：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -334,7 +334,7 @@ bq rm --dataset --recursive bqml_tutorial
 
 * 瞭解如何[選擇文字生成函式](https://docs.cloud.google.com/bigquery/docs/choose-text-generation-function?hl=zh-tw)。
 * 瞭解如何[使用資料調整模型](https://docs.cloud.google.com/bigquery/docs/tune-evaluate?hl=zh-tw)。
-* 進一步瞭解 [BigQuery 的生成式 AI](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview?hl=zh-tw)。
+* 進一步瞭解 [BigQuery 中的生成式 AI](https://docs.cloud.google.com/bigquery/docs/generative-ai-overview?hl=zh-tw)。
 
 
 
@@ -344,11 +344,11 @@ bq rm --dataset --recursive bqml_tutorial
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-16 (世界標準時間)。
+上次更新時間：2026-12-17 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-17 (世界標準時間)。"],[],[]]

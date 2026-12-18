@@ -266,16 +266,4 @@ hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
 2018-12-31 22:15:04
 ```
 
-在後續的遷移作業中，再次重複執行相同的查詢，擷取增量資料欄目前的最大值，並與追蹤資料表中的前一個最大值進行比較，檢查是否存在增量資料：
-
-```
-hive> SELECT MAX(timestamp_identifier) FROM corp.employees;
-2019-01-04 07:21:16
-```
-
-如果目前的最大值大於先前的值，表示增量資料已擷取至 Hive 資料表，如範例所示。如要遷移增量資料，請建立暫存資料表，並僅將增量資料載入其中。
-
-```
-hive> CREATE TABLE stage_employees LIKE corp.employees;
-hive> INSERT INTO TABLE stage_employees SELECT * FROM corp.employees WHERE timestamp_identifier>"2018-12-31 22:15:04"
-```
+在後續的遷移作業中，再次重複執行相同的查詢，擷取增量資料欄目前的最大值，並與追蹤資料表中的前一

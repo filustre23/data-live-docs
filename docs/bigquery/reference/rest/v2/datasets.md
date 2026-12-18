@@ -71,6 +71,4 @@ Represents a BigQuery dataset.
 | `satisfiesPzi` | `boolean`  Output only. Reserved for future use. |
 | `type` | `string`  Output only. Same as `type` in `ListFormatDataset`. The type of the dataset, one of:   * DEFAULT - only accessible by owner and authorized accounts, * PUBLIC - accessible by everyone, * LINKED - linked dataset, * EXTERNAL - dataset with definition in external metadata catalog, * BIGLAKE\_ICEBERG - a Biglake dataset accessible through the Iceberg API, * BIGLAKE\_HIVE - a Biglake dataset accessible through the Hive API. |
 | `linkedDatasetSource` | `object (LinkedDatasetSource)`  Optional. The source dataset reference when the dataset is of type LINKED. For all other dataset types it is not set. This field cannot be updated once it is set. Any attempt to update this field using Update and Patch API Operations will be ignored. |
-| `linkedDatasetMetadata` | `object (LinkedDatasetMetadata)`  Output only. Metadata about the LinkedDataset. Filled out when the dataset type is LINKED. |
-| `externalDatasetReference` | `object (ExternalDatasetReference)`  Optional. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. |
-| `externalCatalogDatasetOptions` | `object (ExternalCatalogDatasetOptions)`  Optional. Options defining open source compatible datasets living in the BigQuery catalog. Contains metadata of open source database, schema or namespace represented by the current dataset. |
+| `linkedD` |

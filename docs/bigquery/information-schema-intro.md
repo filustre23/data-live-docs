@@ -17,9 +17,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # INFORMATION\_SCHEMA 簡介
 
-BigQuery `INFORMATION_SCHEMA` 檢視表可讓您擷取 BigQuery 物件的中繼資料。您可以查詢這些唯讀的系統定義檢視表，分析資料集、工作和存取控管等資源。
+BigQuery `INFORMATION_SCHEMA` 檢視表可讓您擷取 BigQuery 物件的中繼資料。您可以查詢這些唯讀、系統定義的檢視表，分析資料集、工作和存取控管等資源。
 
-在 BigQuery 中，您可以使用 GoogleSQL 指定範圍和檢視表，查詢 `INFORMATION_SCHEMA` 檢視表。例如，如要取得資料集中資料表的中繼資料，請指定 `myDataset.INFORMATION_SCHEMA.TABLES`。
+在 BigQuery 中，您可以使用 GoogleSQL 查詢 `INFORMATION_SCHEMA` 檢視表，方法是指定範圍和檢視表。例如，如要取得資料集中資料表的中繼資料，請指定 `myDataset.INFORMATION_SCHEMA.TABLES`。
 
 下表列出可用的檢視畫面：
 
@@ -36,7 +36,7 @@ BigQuery `INFORMATION_SCHEMA` 檢視表可讓您擷取 BigQuery 物件的中繼�
 | 最佳化建議和洞察 | `INSIGHTS_BY_PROJECT†science`  `RECOMMENDATIONS_BY_PROJECT†science`  `RECOMMENDATIONS_BY_ORGANIZATIONscience` |
 | 預留項目 | `ASSIGNMENTS_BY_PROJECT†`  `ASSIGNMENT_CHANGES_BY_PROJECT†`  `CAPACITY_COMMITMENTS_BY_PROJECT†`  `CAPACITY_COMMITMENT_CHANGES_BY_PROJECT†`  `FAILOVER_HISTORY_BY_PROJECT†science`  `RESERVATIONS_BY_PROJECT†`  `RESERVATION_CHANGES_BY_PROJECT†`  `RESERVATIONS_TIMELINE_BY_PROJECT†` |
 | 處理常式 | `PARAMETERS`  `ROUTINES`  `ROUTINE_OPTIONS` |
-| 搜尋索引 | `SEARCH_INDEXES`  `SEARCH_INDEX_COLUMNS`  `SEARCH_INDEX_COLUMN_OPTIONSscience`  `SEARCH_INDEX_OPTIONS`  `SEARCH_INDEXES_BY_ORGANIZATION` |
+| 搜尋索引 | `SEARCH_INDEXES`  `SEARCH_INDEX_COLUMNS`  `SEARCH_INDEX_COLUMN_OPTIONSscience`  `SEARCH_INDEX_OPTIONS`  `SEARCH_INDEXES_BY_ORGANIZATION`  `SEARCH_INDEX_STORAGE_USAGE_TIMELINE_BY_FOLDERscience` |
 | 工作階段 | `SESSIONS_BY_PROJECT†`  `SESSIONS_BY_USER` |
 | 串流 | `STREAMING_TIMELINE_BY_PROJECT†`  `STREAMING_TIMELINE_BY_FOLDER`  `STREAMING_TIMELINE_BY_ORGANIZATION` |
 | Tables | `COLUMNS`  `COLUMN_FIELD_PATHS`  `CONSTRAINT_COLUMN_USAGE`  `KEY_COLUMN_USAGE`  `PARTITIONSscience`  `TABLES`  `TABLE_OPTIONS`  `TABLE_CONSTRAINTS`  `TABLE_SNAPSHOTS`  `TABLE_STORAGE_BY_PROJECT†`  `TABLE_STORAGE_BY_FOLDER`  `TABLE_STORAGE_BY_ORGANIZATION`  `TABLE_STORAGE_USAGE_TIMELINE_BY_PROJECT†science`  `TABLE_STORAGE_USAGE_TIMELINE_BY_FOLDERscience`  `TABLE_STORAGE_USAGE_TIMELINE_BY_ORGANIZATIONscience` |
@@ -44,15 +44,15 @@ BigQuery `INFORMATION_SCHEMA` 檢視表可讓您擷取 BigQuery 物件的中繼�
 | 瀏覽次數 | `VIEWS`  `MATERIALIZED_VIEWS` |
 | Write API | `WRITE_API_TIMELINE_BY_PROJECT†`  `WRITE_API_TIMELINE_BY_FOLDER`  `WRITE_API_TIMELINE_BY_ORGANIZATION` |
 
-† `*BY_PROJECT` 檢視表可選擇是否加上 `BY_PROJECT` 後置字串。例如，查詢 `INFORMATION_SCHEMA.JOBS_BY_PROJECT` 和 `INFORMATION_SCHEMA.JOBS` 會傳回相同的結果。
+† `*BY_PROJECT` 檢視表可選擇是否使用 `BY_PROJECT` 後置字串。例如，查詢 `INFORMATION_SCHEMA.JOBS_BY_PROJECT` 和 `INFORMATION_SCHEMA.JOBS` 會傳回相同的結果。
 
 **注意：**[BigQuery Omni 系統資料表](https://docs.cloud.google.com/bigquery/docs/omni-introduction?hl=zh-tw#limitations)不支援部分 `INFORMATION_SCHEMA` 檢視表。您可以使用 `INFORMATION_SCHEMA` 查看 [Amazon S3](https://docs.cloud.google.com/bigquery/docs/omni-aws-create-external-table?hl=zh-tw#view_resource_metadata) 和 [Azure Storage](https://docs.cloud.google.com/bigquery/docs/omni-azure-create-external-table?hl=zh-tw#view_resource_metadata_with_information_schema) 的資源中繼資料。
 
 ## 定價
 
-如果專案採用隨選定價，即使查詢處理的位元組少於 10 MB，對 `INFORMATION_SCHEMA` 檢視表執行查詢仍會產生至少 10 MB 的資料處理費用。10 MB 是隨選查詢的最低計費量。詳情請參閱「[隨選定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)」。
+如果專案採用隨選定價，對 `INFORMATION_SCHEMA` 檢視表執行查詢時，即使查詢處理的位元組少於 10 MB，仍會產生至少 10 MB 的資料處理費用。10 MB 是隨選查詢的最低計費量。詳情請參閱「[隨選定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#on_demand_pricing)」。
 
-如果專案採用以運算資源為基礎的定價模式，對`INFORMATION_SCHEMA`檢視表和資料表執行查詢時，會耗用您購買的 BigQuery 運算單元。詳情請參閱「[依運算資源用量計費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)」。
+如果專案採用按處理能力計費模式，對`INFORMATION_SCHEMA`檢視表和資料表執行查詢時，會耗用您購買的 BigQuery 運算單元。詳情請參閱「[按處理能力計費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)」。
 
 由於系統不會快取 `INFORMATION_SCHEMA` 查詢，因此每次執行 `INFORMATION_SCHEMA` 查詢時，即使查詢文字相同，您仍須付費。
 
@@ -60,7 +60,7 @@ BigQuery `INFORMATION_SCHEMA` 檢視表可讓您擷取 BigQuery 物件的中繼�
 
 ## 語法
 
-`INFORMATION_SCHEMA` 檢視表必須指定資料集或區域。
+`INFORMATION_SCHEMA` 檢視表必須參照某個資料集或區域。
 
 **注意：**您必須[指定位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#specify_locations)，才能查詢 `INFORMATION_SCHEMA` 檢視表。如果查詢執行位置與資料集或所用區域限定詞的位置不符，查詢 `INFORMATION_SCHEMA` 檢視表會失敗，並顯示下列錯誤：  
 
@@ -99,7 +99,7 @@ SELECT * FROM myDataset.INFORMATION_SCHEMA.TABLES;
 * `region-asia-east2`
 * `region-europe-north1`
 
-如果存在，區域限定詞會將結果限制在指定位置。[區域限定詞](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#locations_and_regions)沒有階層關係，也就是說，歐盟多區域不包含 `europe-*` 區域，美國多區域也不包含 `us-*` 區域。舉例來說，下列查詢會傳回執行查詢的專案中，`US` 多區域內所有資料集的中繼資料，但不包含 `us-west1` 區域中的資料集：
+如有區域限定詞，結果會限制在指定位置。[區域限定詞](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#locations_and_regions)不具階層結構，也就是說，歐盟多區域不包含 `europe-*` 區域，美國多區域也不包含 `us-*` 區域。舉例來說，下列查詢會傳回執行查詢的專案中，`US` 多區域內所有資料集的中繼資料，但不包含 `us-west1` 區域中的資料集：
 
 ```
 -- Returns metadata for all datasets in the US multi-region.
@@ -115,7 +115,7 @@ SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA;
 
 如果未指定區域限定詞或資料集限定詞，系統會傳回錯誤。
 
-針對限定區域的 `INFORMATION_SCHEMA` 檢視表執行查詢時，查詢會在您指定的區域中執行，也就是說，您無法透過單一查詢彙整不同區域檢視表的資料。如要合併多個區域的 `INFORMATION_SCHEMA` 檢視表，請在本機讀取並合併查詢結果，或將結果資料表[複製](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy_tables_across_regions)到共同區域。
+針對符合區域條件的 `INFORMATION_SCHEMA` 檢視表執行查詢時，查詢會在您指定的區域中執行，也就是說，您無法編寫單一查詢來彙整不同區域檢視表的資料。如要合併多個區域的 `INFORMATION_SCHEMA` 檢視表，請在本機讀取並合併查詢結果，或將結果資料表[複製](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw#copy_tables_across_regions)到共同區域。
 
 ### 專案限定詞
 
@@ -126,13 +126,5 @@ SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA;
 SELECT * FROM myProject.`region-us`.INFORMATION_SCHEMA.TABLES;
 
 -- Returns metadata for the specified project and dataset.
-SELECT * FROM myProject.myDataset.INFORMATION_SCHEMA.TABLES;
+SELECT * FROM myProject.myDataset.INFORMATION_SCHEMA
 ```
-
-所有 `INFORMATION_SCHEMA` 檢視表都支援專案限定詞。如未指定專案限定詞，檢視表會預設為執行查詢的專案。
-
-為組織層級檢視表指定專案限定詞 (例如 `STREAMING_TIMELINE_BY_ORGANIZATION`) 不會影響結果。
-
-## 限制
-
-* BigQuery `INFORMATION_SCHEMA` 查詢必須採用 GoogleSQL 語法。`INFORMATION_SCH`

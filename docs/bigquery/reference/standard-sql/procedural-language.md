@@ -260,15 +260,5 @@ EXECUTE IMMEDIATE
 -- Add a row for Ulysses, using the variables declared and the ? placeholder.
 EXECUTE IMMEDIATE
   "INSERT INTO Books (title, publish_date) VALUES(?, ?)"
-  USING book_name, book_year;
-
--- Add a row for Emma, using the identifier placeholder.
-EXECUTE IMMEDIATE
-  "INSERT INTO Books (title, publish_date) VALUES(@name, @year)"
-  USING 1815 as year, "Emma" as name;
-
--- Add a row for Middlemarch, using an expression.
-EXECUTE IMMEDIATE
-  CONCAT(
-    "INSERT INTO Books (title, publish_date)",
+  USING book_name
 ```

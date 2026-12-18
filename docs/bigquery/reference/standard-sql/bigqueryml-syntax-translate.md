@@ -197,10 +197,5 @@ CREATE TABLE
     ml_translate_status as `Status`
   FROM ML.TRANSLATE(
     MODEL `mydataset.mytranslatemodel`,
-    (SELECT `Original Text` AS text_content
-     FROM `mydataset.translate_result`
-     WHERE Status != ''),
-    STRUCT('translate_text' AS translate_mode, 'zh-CN' AS target_language_code)));
-
-SELECT * FROM
+    (SELECT `Original Text`
 ```

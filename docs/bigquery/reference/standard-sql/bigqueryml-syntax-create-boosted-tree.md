@@ -443,33 +443,4 @@ the more conservative the algorithm is.
 
 **Arguments**
 
-If you aren't running hyperparameter tuning, then you can specify an `INT64`
-value greater than or equal to `0`. The default value is `1`.
-
-If you are running hyperparameter tuning, use one of the following options:
-
-* The `HPARAM_RANGE` keyword and two `INT64` values that define
-  the range of the hyperparameter. For example,
-  `MIN_TREE_CHILD_WEIGHT = HPARAM_RANGE(0, 5)`.
-* The `HPARAM_CANDIDATES` keyword and an array of `INT64` values
-  that provide discrete values to use for the hyperparameter. For example,
-  `MIN_TREE_CHILD_WEIGHT = HPARAM_CANDIDATES([0, 1, 3, 5])`.
-
-When running hyperparameter tuning, the valid range is `[0, ∞)`,
-there is no default range, and the scale type is `LINEAR`.
-
-### `COLSAMPLE_BYTREE`
-
-**Syntax**
-
-`COLSAMPLE_BYTREE = { float64_value | HPARAM_RANGE(range) | HPARAM_CANDIDATES([candidates]) }`
-
-**Description**
-
-The subsample ratio of columns when constructing each tree. Subsampling occurs
-once for every tree constructed.
-
-**Arguments**
-
-If you aren't running hyperparameter tuning, then you can specify a `FLOAT64`
-value between `0` and
+If you aren't running hyperparameter tuning, th

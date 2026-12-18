@@ -193,10 +193,5 @@ GROUP BY
   dataset_id,
   table_id
 ORDER BY
-  num_bytes DESC
-LIMIT 10;
+  num_bytes
 ```
-
-**注意：** `INFORMATION_SCHEMA` 檢視表名稱會區分大小寫。
-
-結果大

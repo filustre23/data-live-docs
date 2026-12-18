@@ -72,23 +72,4 @@ BigQuery 還有下列資料類型，沒有直接對應的 Snowflake 資料類型
 | `CREATE [OR REPLACE] FUNCTION`  `function_name`  `([sql_arg_name sql_arg_data_type[,..]])`  `RETURNS data_type`  `[VOLATILE | IMMUTABLE]`  `AS sql_function_definition` | `CREATE [OR REPLACE] FUNCTION`  `function_name`  `([sql_arg_name sql_arg_data_type[,..]])`  `RETURNS data_type`  `AS sql_function_definition`   注意：函式波動性並非 BigQuery 的可設定參數。所有 BigQuery UDF 波動性都等同於 Snowflake 的 `IMMUTABLE` 波動性 (也就是說，不會執行資料庫查詢，也不會使用引數清單中未直接顯示的資訊)。 |
 | `CREATE [OR REPLACE] FUNCTION`  `function_name`  `([sql_arg_name sql_arg_data_type[,..]])`  `RETURNS data_type`  `AS [' | $$]`  `sql_function_definition`  `[' | $$]` | `CREATE [OR REPLACE] FUNCTION`   `function_name`  `([sql_arg_name sql_arg_data_type[,..]])`  `RETURNS data_type`  `AS sql_function_definition`   注意：使用單引號或錢幣符號引號 ($$) is not required or supported in BigQuery. BigQuery implicitly interprets the SQL expression. |
 | `CREATE [OR REPLACE] FUNCTION`  `function_name`  `([sql_arg_name sql_arg_data_type[,..]])`  `RETURNS data_type`  `[COMMENT = '<string_literal>']`  `AS sql_function_definition` | `CREATE [OR REPLACE] FUNCTION`  `function_name`  `([sql_arg_name sql_arg_data_type[,..]])`  `RETURNS data_type`  `AS sql_function_definition`   Note: Adding comments or descriptions in UDFs is not supported in BigQuery. |
-| `CREATE [OR REPLACE] FUNCTION function_name`  `(x integer, y integer)`  `RETURNS integer`  `AS $$   SELECT x + y  $$   Note: Snowflake does not support ANY TYPE for SQL UDFs. However, it supports using VARIANT data types.` | `CREATE [OR REPLACE] FUNCTION function_name`  `(x ANY TYPE, y ANY TYPE)`  `AS`  `SELECT x + y`     Note: BigQuery supports using ANY TYPE as argument type. The function will accept an input of any type for this argument. For more information, see [templated parameter](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw#templated-sql-udf-parameters) in BigQuery. |
-
-BigQuery also supports the `CREATE FUNCTION IF NOT EXISTS` statement
-which treats the query as successful and takes no action if a function with the
-same name already exists.
-
-BigQuery's `CREATE FUNCTION` statement also supports creating
-[`TEMPORARY or TEMP functions`](https://docs.cloud.google.com/bigquery/docs/user-defined-functions?hl=zh-tw), which do
-not have a Snowflake equivalent. See
-[calling UDFs](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-reference?hl=zh-tw#calling_persistent_user-defined_functions_udfs)
-for details on executing a BigQuery persistent UDF.
-
-## `DROP FUNCTION` syntax
-
-The following table addresses differences in DROP FUNCTION syntax between
-Snowflake and BigQuery.
-
-| **Snowflake** | BigQuery |
-| --- | --- |
-| `DROP FUNCTION [IF EXISTS]`  `function_name`  `([arg_data_type, ... ])` | `DROP FUNCTION [IF EXISTS] dataset_name.func` |
+| `CREATE [OR REPLACE] FUNCTION function_name`  `(x integer, y integer)`  `RETURNS integer`  `AS $$   SELECT x + y  $$   Note: Snowflake does not support ANY TYPE for SQL UDFs. However, it supports using VARIANT data types.` | `CREATE [OR REPLACE] FUNCTION function_name`  `(x ANY TYPE, y ANY TYPE)`  `AS`  `SELECT x + y`     Note: BigQuery supports using ANY TYPE as argument type. The function will accept an input of any type for this argument. For more information, see |

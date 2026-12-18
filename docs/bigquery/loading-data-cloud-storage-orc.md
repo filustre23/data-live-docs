@@ -876,5 +876,5 @@ public class LoadOrcFromGcsTruncate {
             "BigQuery was unable to load into the table due to an error:"
                 + job.getStatus().getError());
       }
-    } catch (BigQueryException | InterruptedException
+    } catch (BigQueryException | InterruptedException e) {
 ```

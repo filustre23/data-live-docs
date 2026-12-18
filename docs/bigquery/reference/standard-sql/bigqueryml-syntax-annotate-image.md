@@ -191,11 +191,5 @@ CREATE TABLE
   FROM
     ML.ANNOTATE_IMAGE( MODEL `mydataset.myvisionmodel`,
       TABLE `mydataset.mytable`,
-      STRUCT(['label_detection'] AS vision_features))
-  WHERE uri NOT IN (
-    SELECT `Input image path` FROM `mydataset.label_score`
-    WHERE STATUS = '')
-  );
-
-SELECT
+      STRUCT(['label_detection'] AS
 ```

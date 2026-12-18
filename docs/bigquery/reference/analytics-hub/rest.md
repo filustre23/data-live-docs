@@ -115,11 +115,4 @@ A [service endpoint](https://cloud.google.com/apis/design/glossary#api_service_e
 | `get` | `GET /v1/{name=projects/*/locations/*/dataExchanges/*/queryTemplates/*}`   Gets a QueryTemplate |
 | `list` | `GET /v1/{parent=projects/*/locations/*/dataExchanges/*}/queryTemplates`   Lists all QueryTemplates in a given project and location. |
 | `patch` | `PATCH /v1/{queryTemplate.name=projects/*/locations/*/dataExchanges/*/queryTemplates/*}`   Updates an existing QueryTemplate |
-| `submit` | `POST /v1/{name=projects/*/locations/*/dataExchanges/*/queryTemplates/*}:submit`   Submits a query template for approval. |
-
-## REST Resource: [v1.projects.locations.subscriptions](/bigquery/docs/reference/analytics-hub/rest/v1/projects.locations.subscriptions)
-
-| Methods | |
-| --- | --- |
-| `delete` | `DELETE /v1/{name=projects/*/locations/*/subscriptions/*}`   Deletes a subscription. |
-| `get` | `GET /v1/{name=projects/*/locations/*/subscriptions/*}`   Gets the details of |
+| `submit` | `POST /v1/{name=projects/*/locations/*/d` |

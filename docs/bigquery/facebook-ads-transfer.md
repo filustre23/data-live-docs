@@ -185,5 +185,4 @@ bq mk
   + `connector.authentication.oauth.refreshToken`：長期詞元 ID。
   + `connector.authorizedAdAccountsOnly`：如果設為 `true`，連接器只會從授權給您 Facebook 應用程式的廣告帳戶擷取資料。您可以在「App Settings」(應用程式設定) >「Advanced」(進階) 的「Advanced accounts」(進階帳戶) 部分中，找到授權的廣告帳戶。
   + `connector.actionCollections`：動作集合是指定使用者因應廣告而採取的不同動作類型的物件。如需 `actionCollections` 值的完整清單，請參閱「[動作集合](#action_collections)」。
-    - 詳情請參閱「[廣告洞察](https://developers.facebook.com/docs/marketing-api/reference/adgroup/insights)」。
-  + `connector.genericBreakdowns`：指定洞察資料的一般細目。這些細目會決定移轉的資料在 `AdInsights` 和 `AdInsightsActions` 資料表中的整理方式。Facebook 廣告只允許特定細目組合。如要進一步瞭解允許的細
+    - 詳情請參閱「[廣](https://developers.facebook.com/docs/marketing-api/reference/adgroup/insights)

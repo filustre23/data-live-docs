@@ -199,29 +199,4 @@ ATAN(X)
 **Description**
 
 Computes the principal value of the inverse tangent of X. The return value is
-in the range [-π/2,π/2]. Doesn't fail.
-
-| X | ATAN(X) |
-| --- | --- |
-| `+inf` | π/2 |
-| `-inf` | -π/2 |
-| `NaN` | `NaN` |
-
-## `ATAN2`
-
-```
-ATAN2(X, Y)
-```
-
-**Description**
-
-Calculates the principal value of the inverse tangent of X/Y using the signs of
-the two arguments to determine the quadrant. The return value is in the range
-[-π,π].
-
-| X | Y | ATAN2(X, Y) |
-| --- | --- | --- |
-| `NaN` | Any value | `NaN` |
-| Any value | `NaN` | `NaN` |
-| 0.0 | 0.0 | 0.0 |
-|
+in th

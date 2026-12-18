@@ -297,18 +297,4 @@ and conditional expressions.
 | Scalar | [`STRPOS`](/bigquery/docs/reference/standard-sql/string_functions#strpos) |  |
 | Aggregate | [`COUNT`](/bigquery/docs/reference/standard-sql/aggregate_functions#count) | This operator is only affected by collation when the input includes the `DISTINCT` argument. |
 | Aggregate | [`MAX`](/bigquery/docs/reference/standard-sql/aggregate_functions#max) |  |
-| Aggregate | [`MIN`](/bigquery/docs/reference/standard-sql/aggregate_functions#min) |  |
-
-#### Operators
-
-| Support | Notes |
-| --- | --- |
-| [`<`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
-| [`<=`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
-| [`>`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
-| [`>=`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
-| [`=`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
-| [`!=`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
-| [`[NOT] BETWEEN`](/bigquery/docs/reference/standard-sql/operators#comparison_operators) |  |
-| [`[NOT] IN`](/bigquery/docs/reference/standard-sql/operators#in_operators) | [Limitations apply](/bigquery/docs/reference/standard-sql/operators#in_operators). |
-| [`[NOT] LIKE`</](/bigquery/docs/reference/standard-sql/operators#like_operator) |
+| Aggregate |<

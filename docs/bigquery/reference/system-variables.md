@@ -115,18 +115,3 @@ END;
 如要進一步瞭解如何在多陳述式查詢中使用系統變數，請參閱「[設定變數](https://docs.cloud.google.com/bigquery/docs/multi-statement-queries?hl=zh-tw#set_system_variable)」。
 
 如需在工作階段中使用系統變數的範例，請參閱「[工作階段範例](https://docs.cloud.google.com/bigquery/docs/sessions-write-queries?hl=zh-tw#session_system_variables)」。
-
-
-
-
-
-提供意見
-
-除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
-
-上次更新時間：2026-12-16 (世界標準時間)。
-
-
-
-
-想進一步說明嗎？

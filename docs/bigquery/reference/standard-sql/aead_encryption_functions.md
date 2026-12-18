@@ -207,14 +207,4 @@ SELECT
     (SELECT keyset
      FROM CustomerKeysets AS ck
      WHERE ck.customer_id = pcd.customer_id),
-    pcd.favorite_animal,
-    CAST(pcd.customer_id AS STRING)
-  ) AS encrypted_animal
-FROM PlaintextCustomerData AS pcd;
-```
-
-## `DETERMINISTIC_DECRYPT_BYTES`
-
-```
-DETERMINISTIC_DECRYPT_BYTES(keyset,
 ```

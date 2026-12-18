@@ -428,22 +428,4 @@ Search Ads 360 API 資源：[客戶](https://developers.google.com/search-ads/re
 | customer\_id | 客戶 ID。 |
 | metrics\_all\_conversions | 轉換總數。這包括所有轉換，無論 include\_in\_conversions\_metric 的值為何。 |
 | metrics\_all\_conversions\_value | 所有轉換的價值。 |
-| metrics\_cross\_device\_conversions | 顧客在某裝置上點按廣告，然後使用其他裝置或瀏覽器完成轉換。all\_conversions 已包含跨裝置轉換。 |
-| metrics\_cross\_device\_conversions\_value | 跨裝置轉換價值的總和。 |
-| segments.conversion\_action\_name | 轉換動作名稱。 |
-| segments\_date | 指標適用的日期，格式為 yyyy-MM-dd。例如：2024-04-17 |
-| segments\_device | 指標適用的裝置。 |
-
-Search Ads 360 表格名稱：AccountDeviceStats
-
-Search Ads 360 API 資源：[客戶](https://developers.google.com/search-ads/reporting/api/reference/fields/v0/customer?hl=zh-tw)
-
-| Search Ads 360 欄位名稱 | 說明 |
-| --- | --- |
-| customer\_engine\_id | 外部引擎帳戶中的帳戶 ID。 |
-| customer\_id | 客戶 ID。 |
-| metrics\_average\_cpc | 所有點擊的總費用除以獲得的點擊總數。 |
-| metrics\_average\_cpm | 平均千次曝光出價。 |
-| metrics\_clicks | 點擊次數。 |
-| metrics\_client\_account\_conversions | 客戶帳戶轉換次數。這項指標只會計入 include\_in\_client\_account\_conversions\_metric 屬性設為 true 的轉換動作。如果您使用以轉換為準出價，系統會調整出價策略來爭取這些轉換。 |
-| metrics\_client\_account\_conversions\_value | 客戶帳戶轉換價值。這項指標只會計入 include\_in\_clie |
+| metrics\_cross\_device\_conversions | 顧客在某裝置上點按廣告，然 |

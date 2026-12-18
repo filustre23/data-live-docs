@@ -194,23 +194,5 @@ bq mk
     --target_dataset=mydataset
     --data_source=mysql
     --display_name='My Transfer'
-    --params='{"assets":["DB1/DEPARTMENT","DB1/EMPLOYEES"],
-        "connector.authentication.username": "User1",
-        "connector.authentication.password":"ABC12345",
-        "connector.database":"DB1",
-        "connector.endpoint.host":"54.74.220.23",
-        "connector.endpoint.port":3306,
-        "connector.legacyMapping":false,
-        "ingestionType":"incremental",
-        "writeMode":"WRITE_MODE_APPEND",
-        "watermarkColumns":["createdAt","createdAt"],
-        "primaryKeys":[["dep_id"], ["report_by","report_title"]],
-        "connector.tls.mode": "ENCRYPT_VERIFY_CA_AND_HOST",
-        "connector.tls.trustedPemCertificate": "PEM-encoded certificate"}'
-```
-
-在增量移轉期間指定多項資產時，`watermarkColumns` 和 `primaryKeys` 欄位的值會對應至 `assets` 欄位中的值位置。在以下範例中，`dep_id` 對應至資料表 `DB1/DEPARTMENT`，而 `report_by` 和 `report_title` 則對應至資料表 `DB1/EMPLOYEES`。
-
-```
-
+    --params='{"assets":["DB1/DEPARTMENT","DB1/EMPLOYEES"],</
 ```

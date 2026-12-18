@@ -333,18 +333,5 @@ images:
 CREATE OR REPLACE EXTERNAL TABLE mydataset.product_images
   WITH CONNECTION DEFAULT OPTIONS (
     object_metadata = 'SIMPLE',
-    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']);
-
-SELECT
-  uri,
-  signed_url,
-  image_description,
-  entities_in_the_image
-FROM
-  AI.GENERATE_TABLE(
-    MODEL `mydataset.gemini_model`,
-    (
-      SELECT
-        uri,
-        OBJ.GET_READ_URL(ref).url
+    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/imag
 ```

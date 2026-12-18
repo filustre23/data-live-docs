@@ -110,9 +110,3 @@ Container for connection properties specific to Azure.
 | `identity` | `string`  Output only. A unique Google-owned and Google-generated identity for the Connection. This identity will be used to access the user's Azure Active Directory Application. |
 
 ## CloudResourceProperties
-
-Container for connection properties for delegation of access to GCP resources.
-
-| Fields | |
-| --- | --- |
-| `service_account_id` | `string`  Output only. The account ID of the service created for the purpose of this connection.  The service account does not have any permissions associated with it when it is created. After creation, customers delegate permissions to the service account. When the connection is used in the context of an operation in BigQuery, the service account will be used to connect to the desired resources in GCP.  The account ID is in the form of: @gcp-sa-bigquery-cloudresource.iam.gserviceaccount.com |

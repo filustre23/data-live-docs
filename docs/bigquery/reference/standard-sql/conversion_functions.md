@@ -217,24 +217,4 @@ the cast. You can use the format clause in this section if `expression` is a
 
 | From | To | Rule(s) when casting `x` |
 | --- | --- | --- |
-| `STRING` | `DATE` | When casting from string to date, the string must conform to the supported date literal format, and is independent of time zone. If the string expression is invalid or represents a date that's outside of the supported min/max range, then an error is produced. |
-| `TIMESTAMP` | `DATE` | Casting from a timestamp to date effectively truncates the timestamp as of the default time zone. |
-
-### CAST AS DATETIME
-
-```
-CAST(expression AS DATETIME [format_clause])
-```
-
-**Description**
-
-GoogleSQL supports [casting](#cast) to `DATETIME`. The
-`expression` parameter can represent an expression for these data types:
-
-* `STRING`
-* `DATETIME`
-* `TIMESTAMP`
-
-**Format clause**
-
-When an expression
+| `STRING` | `DATE` | When casting from string to date, the string must conf |

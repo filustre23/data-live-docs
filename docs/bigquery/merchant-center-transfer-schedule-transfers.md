@@ -198,21 +198,5 @@ bq mk \
 --transfer_config \
 --target_dataset=mydataset \
 --display_name='My Transfer' \
---params='{"merchant_id":"1234","export_products":"true","export_regional_inventories":"true","export_local_inventories":"true","export_price_benchmarks":"true","export_best_sellers":"true"}' \
---data_source=merchant_center
+--params='{"merchant_id":"1234","export_products":"true","export_regional_inventories":"true","export_local_inventories":"true","export_price_benchmarks":"true","export_best_sellers":"true"}'
 ```
-
-首次執行指令時，您會收到類似以下的訊息：
-
-`[URL omitted] Please copy and paste the above URL into your web browser and
-follow the instructions to retrieve an authentication code.`
-
-請按照訊息中的操作說明進行，在指令列中貼上驗證碼。
-
-**注意：** 使用指令列工具建立 Merchant Center 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (建立時間起每 24 小時) 設定移轉設定。第一次移轉作業會立刻開始執行，且會執行失敗，並顯示以下錯誤訊息：「No data to transfer found for the Merchant account」(找不到該商家帳戶的資料來移轉)。
-
-如果您剛建立這項資料移轉作業，可能需要等待最多一天，商家帳戶資料才會準備就緒，可供移轉。`下次排定的執行作業應該會成功執行。如果您的商家帳戶資料會在相同日期準備就緒 (以世界標準時間為準)，可以為今天的執行作業[設定補充作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#manually_trigger_a_transfer)。
-
-### API
-
-請使用 [`projects.locations.transferConfigs.create`](https://docs.cloud.google.com/bigquery/docs/reference/datatransfer/rest/v1/projects.locations.transferConfigs/create?hl=zh-tw)

@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-17T18:12+00:00_
+_Generated 2026-12-18T03:32+00:00_
 
-**9 sources, 5221 topics total**
+**9 sources, 5246 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1224 topics_
+_1247 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -1007,6 +1007,8 @@ _1224 topics_
 - `anthropic-sdk/manage-claude/compliance-sessions`
 - `anthropic-sdk/manage-claude/data-residency`
 - `anthropic-sdk/manage-claude/enterprise-admin-api-key-scopes`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/apply`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/apply-from-a-link`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/customer-managed-keys`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/customer-owned-storage`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/cyber-verification-program`
@@ -1016,6 +1018,22 @@ _1224 topics_
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/flagged-cases`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/overview`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-claude-on-google-cloud`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-offboard`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-onboard`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-set-up`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-whole-application`
+- `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/safety-case-files`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/safety-cases-api`
 - `anthropic-sdk/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting`
@@ -1074,9 +1092,14 @@ _1224 topics_
 - `anthropic-sdk/manage-claude/user-profiles-verification-portal`
 - `anthropic-sdk/manage-claude/user-profiles/attribute-requests`
 - `anthropic-sdk/manage-claude/user-profiles/check-eligibility`
+- `anthropic-sdk/manage-claude/user-profiles/end-customer-applications`
 - `anthropic-sdk/manage-claude/user-profiles/how-user-profiles-work`
 - `anthropic-sdk/manage-claude/user-profiles/manage-profiles`
 - `anthropic-sdk/manage-claude/user-profiles/platforms`
+- `anthropic-sdk/manage-claude/user-profiles/promptable-offerings`
+- `anthropic-sdk/manage-claude/user-profiles/promptable-offerings/examples`
+- `anthropic-sdk/manage-claude/user-profiles/promptable-offerings/guardrails`
+- `anthropic-sdk/manage-claude/user-profiles/promptable-offerings/requirements`
 - `anthropic-sdk/manage-claude/wif-admin-api`
 - `anthropic-sdk/manage-claude/wif-providers/aws`
 - `anthropic-sdk/manage-claude/wif-providers/azure`
@@ -2987,7 +3010,7 @@ _229 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1204 topics_
+_1205 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -3703,6 +3726,7 @@ _1204 topics_
 - `dbt-core/faqs/Warehouse/connecting-to-two-dbs-not-allowed`
 - `dbt-core/faqs/Warehouse/database-privileges`
 - `dbt-core/faqs/Warehouse/db-connection-dbt-compile`
+- `dbt-core/faqs/Warehouse/fabric-datetime2-precision`
 - `dbt-core/faqs/Warehouse/loading-data`
 - `dbt-core/faqs/Warehouse/sample-profiles`
 - `dbt-core/faqs/dbt-mcp/troubleshooting/claude-code`
@@ -4364,7 +4388,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_416 topics_
+_417 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4492,6 +4516,7 @@ _416 topics_
 - `hex/changelog/2026-11-24`
 - `hex/changelog/2026-12-08`
 - `hex/changelog/2026-12-15`
+- `hex/changelog/2026-12-17`
 - `hex/changelog/archive`
 - `hex/changelog/page/10`
 - `hex/changelog/page/11`

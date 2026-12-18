@@ -434,11 +434,5 @@ The following example creates a contribution analysis model that uses a
 summable metric:
 
 ```
-CREATE (OR REPLACE) MODEL `myproject.mydataset.ca_model`
-  OPTIONS(
-    MODEL_TYPE = 'CONTRIBUTION_ANALYSIS',
-    CONTRIBUTION_METRIC = 'SUM(house_price)',
-    DIMENSION_ID_COLS = ['city', 'floor_space'],
-    IS_TEST_COL = 'dataset_type'
-)
+CREATE (OR REPLACE) MODEL `
 ```

@@ -135,11 +135,4 @@ global asia-south1 asia-south2 europe-west1 europe-west10 europe-west2 europe-we
 
 | Methods | |
 | --- | --- |
-| `list` | `GET /v1/{parent=projects/*/transferConfigs/*/runs/*}/transferLogs`   Returns log messages for the transfer run. |
-
-## REST Resource: [v1.projects.transferConfigs.transferResources](/bigquery/docs/reference/datatransfer/rest/v1/projects.transferConfigs.transferResources)
-
-| Methods | |
-| --- | --- |
-| `get` | `GET /v1/{name=projects/*/transferConfigs/*/transferResources/*}`   Returns a transfer resource. |
-| `list` |  |
+| `list` | `GET /v1/{parent=projec` |

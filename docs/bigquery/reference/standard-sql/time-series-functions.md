@@ -306,25 +306,4 @@ record of the new row with an `UPDATE` change type are produced.
 
 The `CHANGES` function returns a table with the following columns:
 
-* All columns of the input table at the time that the query is run. If a
-  column is added after the `end_timestamp` value, it appears with `NULL` values
-  populated in of the any rows that were changed before the addition of
-  the column.
-* `_CHANGE_TYPE`: a `STRING` value indicating the type of change that produced
-  the row. For `CHANGES`, the supported values are `INSERT`, `UPDATE`, and
-  `DELETE`.
-* `_CHANGE_TIMESTAMP`: a `TIMESTAMP` value indicating the commit time of the
-  transaction that made the change.
-* `_CHANGE_IS_FOR_UPDATE`: a `BOOL` value that is `TRUE` for a
-  `DELETE` event produced by a row update. Otherwise, the value is `FALSE`.
-
-**Limitations**
-
-* The data returned by the `CHANGES` function is limited to the time
-  travel window of the table.
-* The data returned by the `CHANGES` function is limited to the table's current
-  schema.
-* The maximum allowed time range between the `start_timestamp` and
-  `end_timestamp` arguments you specify for the function is one day.
-* You can't call the `CHANGES` function within a multi-statement transaction.
-* You can't use the
+* All columns of the input table at the time that the query is

@@ -178,20 +178,4 @@ Snowflake 連接器會與 Google Kubernetes Engine 中的遷移代理程式互�
 
 您無法從服務帳戶電子郵件地址衍生 Snowflake 的 Google Workspace 客戶 ID。透過下列任一方式取得客戶 ID：
 
-* 如果 Snowflake 帳戶託管於 Google Cloud，請在 Snowflake 中以 `ACCOUNTADMIN` 角色執行 `SELECT SYSTEM$GET_SNOWFLAKE_PLATFORM_INFO();`，並在輸出內容中找出 `snowflake-customer-directory-id` 值。
-* 如果 Snowflake 帳戶託管於 AWS 或 Azure，請與 Snowflake 支援團隊聯絡，索取 `STORAGE_GCP_SERVICE_ACCOUNT` 服務帳戶的 Google Workspace 客戶 ID。
-
-如要將 Snowflake 的客戶 ID 新增至專案的許可清單，請更新組織政策：
-
-```
-gcloud resource-manager org-policies allow \
-    iam.allowedPolicyMemberDomains EXTERNAL_CUSTOMER_ID \
-    --project=PROJECT_ID
-```
-
-更改下列內容：
-
-* `EXTERNAL_CUSTOMER_ID`：Snowflake 的 Google Workspace 客戶 ID。
-* `PROJECT_ID`： Google Cloud 專案 ID，用於存放暫存 bucket。
-
-詳情請參閱「[使用網域限制共用功能限制身分](https://docs.cloud.google.com/organization-policy/restrict-domains?hl=zh-tw#predefined-constraint)」。
+* 如果 Snowflake 帳戶託管於 Google Cloud，請在 Snowflake 中以

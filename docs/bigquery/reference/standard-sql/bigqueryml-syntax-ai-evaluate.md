@@ -122,7 +122,9 @@ FROM
 * `MODEL`: a `STRING` value that specifies the name
   of the model to use. Supported models include `TimesFM 2.5`
   and `TimesFM 3.0` ([Preview](https://cloud.google.com/products#product-launch-stages)).
-  The default value is `TimesFM 2.5`.
+  The default value is `TimesFM 2.5`. For a comparison of TimesFM versions,
+  see
+  [Compare TimesFM versions](/bigquery/docs/timesfm-model#compare-timesfm-versions).
 * `ID_COLS`: an `ARRAY<STRING>` value that specifies the
   names of one or more ID columns. Each unique combination of IDs identifies a
   unique time series to evaluate. Specify one or more values for this argument
@@ -341,13 +343,5 @@ for multiple time series:
 ```
 WITH
   citibike_trips AS (
-    SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS num_trips
-    FROM `bigquery-public-data.new_york.citibike_trips`
-    GROUP BY date, usertype
-  )
-SELECT *
-FROM
-  AI.EVALUATE(
-    (SELECT * FROM citibike_trips WHERE date < '2016-07-01'),
-    (
+    SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*)
 ```

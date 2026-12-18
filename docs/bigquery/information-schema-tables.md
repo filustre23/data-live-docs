@@ -147,11 +147,5 @@ FROM
   WHERE
     table_type = 'CLONE'
   OR
-    table_type = 'SNAPSHOT';
-```
-
-結果大致如下。為了方便閱讀，部分資料欄已從結果中排除。
-
-```
-  +--------------+------------+-
+    table_type
 ```

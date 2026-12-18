@@ -447,36 +447,4 @@ type is `LOG`.
 
 ### `L2_REG`
 
-**Syntax**
-
-`L2_REG = { float64_value | HPARAM_RANGE(range) | HPARAM_CANDIDATES([candidates]) }`
-
-**Description**
-
-The amount of
-[L2 regularization](https://developers.google.com/machine-learning/glossary/#L2_regularization)
-applied.
-
-**Arguments**
-
-If you aren't running hyperparameter tuning, then you can specify a
-`FLOAT64` value. The default value is `0`.
-
-If you are running hyperparameter tuning, then you can use one of the
-following options:
-
-* The `HPARAM_RANGE` keyword and two `FLOAT64` values that define
-  the range to use for the hyperparameter. For example,
-  `L2_REG = HPARAM_RANGE(1.5, 5.0)`.
-* The `HPARAM_CANDIDATES` keyword and an array of `FLOAT64` values
-  that provide discrete values to use for the hyperparameter. For example,
-  `L2_REG = HPARAM_CANDIDATES([0, 1.0, 3.0, 5.0])`.
-
-When running hyperparameter tuning, the valid range is `(0, ∞)`, the
-default range is `(0, 10.0]`, and the scale type is `LOG`.
-
-### `MAX_ITERATIONS`
-
-**Syntax**
-
-`MAX_ITERA`
+<

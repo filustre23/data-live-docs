@@ -217,9 +217,5 @@ CREATE TABLE
   SELECT
     text_content AS `Original Input`,
     STRING(ml_understand_text_result.categories[0].name) AS `Classified Name`,
-    FLOAT64(ml_understand_text_result.categories[0].confidence) AS `Confidence`,
-    ml_understand_text_status AS `Status`
-  FROM
-    ML.UNDERSTAND_TEXT( MODEL `mydataset.mynlpmodel`,
-      (SELECT `Original
+    FLOAT64(ml_understand_text_result.catego
 ```
