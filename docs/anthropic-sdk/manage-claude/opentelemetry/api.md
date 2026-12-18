@@ -845,10 +845,6 @@ Your organization’s admins can get an email when someone adds a destination or
 | Length of all header names and values together | 16,384 bytes |
 | Length of an endpoint URL | 2,048 characters |
 
-## Zero data retention
-
-Spans have the same ZDR eligibility as the feature that produces them. Claude Managed Agents isn’t ZDR eligible. See [Feature eligibility](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility).
-
 ## Troubleshooting
 
 | Problem | What to check |
@@ -917,4 +913,6 @@ API tracing is available on every model and eligible for zero data retention.
 
 Applicable endpoints:
 
-* `/v1/organizations/telemetry_destinations`
+* `/v1/messages`
+
+Claude Managed Agents isn’t eligible for zero data retention.

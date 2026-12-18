@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-18T03:32+00:00_
+_Generated 2026-12-18T17:14+00:00_
 
-**9 sources, 5246 topics total**
+**9 sources, 5245 topics total**
 
 ## airflow
 
@@ -2774,7 +2774,7 @@ _1497 topics_
 
 Upstream: <https://code.claude.com/docs/en/>
 
-_229 topics_
+_228 topics_
 
 - `claude-code/accessibility`
 - `claude-code/admin-setup`
@@ -2828,7 +2828,6 @@ _229 topics_
 - `claude-code/auto-mode-classifier-billing`
 - `claude-code/auto-mode-config`
 - `claude-code/best-practices`
-- `claude-code/champion-kit`
 - `claude-code/changelog`
 - `claude-code/channels`
 - `claude-code/channels-reference`

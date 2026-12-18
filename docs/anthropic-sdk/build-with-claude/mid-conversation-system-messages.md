@@ -40,20 +40,20 @@ System instructions normally live in the top-level `system` field, ahead of ever
 
 Mid-conversation system messages close that gap. You append a `{"role": "system"}` message at the point in the conversation where the new instruction becomes relevant, instead of editing the top-level `system` field. The cached prefix stays the same, so the next request still reads it from cache, and the new instruction is still applied as a system instruction rather than as ordinary user text.
 
-<Note>
-  Mid-conversation system messages are available on Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Haiku 5.5. This feature is not available on Claude Sonnet 5. Use the top-level `system` field there instead.
-
-  [Mid-conversation tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes) are in beta on the same models. Two beta headers enable these changes. Where both work on your platform, send `inline-tools-2026-09-15`:
-
-  * `inline-tools-2026-09-15` works on the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry. It also covers [defining a tool inside a `tool_addition` block](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta). [Adding an MCP server that way](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta) also needs the `mcp-client-2026-09-15` beta header. To check whether your platform accepts that header, see [Availability of the MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability).
-  * `mid-conversation-tool-changes-2026-07-01` works on Claude Models on Google Cloud (Google managed) and Amazon Bedrock, and on the four platforms listed for `inline-tools-2026-09-15`. It doesn’t cover defining a tool inside a `tool_addition` block.
-
-  [Turn-scoped system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) (`clear_at`) are in beta and require the `mid-conversation-system-clear-at-2026-08-21` beta header, on the [same models and platforms](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability) as mid-conversation system messages.
-</Note>
+If your model doesn’t support mid-conversation system messages (see [Availability](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability)), use the top-level `system` field instead.
 
 ## Mid-conversation tool changes
 
-The `tools` array sits even earlier in the hashed request prefix than the top-level `system` field, so editing it invalidates the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for the entire conversation. Mid-conversation tool changes are the tools counterpart to mid-conversation system messages. Instead of fixing the tool list for the lifetime of the conversation, you change which tools are offered to the model between turns. Declare the full tool set in `tools` up front, then use `tool_addition` and `tool_removal` blocks to offer a tool to the model, or withdraw it, from a specific point in the conversation onward. The `tools` array itself never changes, so the cached prefix stays intact. Mid-conversation tool changes are in beta and use the beta headers named earlier on this page.
+Editing the `tools` array invalidates the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for the entire conversation, because `tools` comes first in the cached prefix. With mid-conversation tool changes, you change which tools the model can use between turns and keep that prefix intact.
+
+Tool changes are in beta on the [same models](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability) as mid-conversation system messages. To turn on tool changes, send one of the following [beta headers](https://platform.claude.com/docs/en/api/beta-headers). If your platform accepts both, send `inline-tools-2026-09-15`.
+
+| Beta header | Supported platforms |
+| ----- | ----- |
+| `inline-tools-2026-09-15` | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed)<br />Microsoft Foundry |
+| `mid-conversation-tool-changes-2026-07-01` | Claude API<br />Amazon Bedrock<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed)<br />Claude Models on Google Cloud (Google managed)<br />Microsoft Foundry |
+
+Declare the full tool set in `tools` up front and leave that array unchanged. Then, offer a tool with a `tool_addition` block, or withdraw it with a `tool_removal` block.
 
 `tool_addition` and `tool_removal` are content blocks in the `content` array of a `role: "system"` message, and they can be mixed with `text` blocks in the same message. The message follows the placement rules for any mid-conversation system message, with one extra restriction after a paused turn (see [Limitations](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations)), and the change applies from that point in the conversation onward. Each block’s `tool` field references a tool rather than defining one: `{"type": "tool_reference", "name": "..."}` names a tool declared in the request’s `tools` array, and [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) tools can be referenced individually with `mcp_tool_reference` (`server_name` and `name`) or as a whole toolset with `mcp_toolset_reference` (`server_name`). Referencing a name that is not declared in `tools` returns a 400 error (on the Claude API, with `error.details.error_code` set to `tool_reference_unresolved`). A `tool_addition` block can instead [carry the tool’s full definition](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta), which the `mid-conversation-tool-changes-2026-07-01` header doesn’t support.
 
@@ -1170,7 +1170,14 @@ A request returns a 400 error with `error.details.error_code` set to `available_
 
 ### Add an MCP server mid-conversation (beta)
 
-To add an [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) server partway through a conversation, send the `mcp-client-2026-09-15` beta header along with `inline-tools-2026-09-15`. The `definition` in a `tool_addition` block can then be an `mcp_toolset`, so the server’s tools become available without editing `tools`. List the server’s connection details in `mcp_servers` as usual, then append the toolset where the server became available:
+To add an [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) server partway through a conversation, send two beta headers:
+
+* `inline-tools-2026-09-15`
+* `mcp-client-2026-09-15`
+
+Send only one `mcp-client` header and check that [your platform accepts it](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability).
+
+List the server’s connection details in `mcp_servers` as usual. Then, append a system message with a `tool_addition` block whose `definition` is an `mcp_toolset`. The server’s tools become available without any edit to `tools`:
 
 ```json
 {
@@ -1827,9 +1834,9 @@ The following request keeps `get_weather` in `tools`, lists the calendar server 
   ```
 </CodeGroup>
 
-With `mcp-client-2026-09-15`, a response for which the API fetched a server’s tool list starts with an `mcp_tool_listing` block, one for each server it fetched. If your code reads `content[0]`, skip these blocks. Send the assistant message back unchanged, this block included, and keep sending `mcp-client-2026-09-15` on every request that carries it. Later requests then use the recorded list instead of asking the server again. To pin a toolset yourself, copy that list into the `mcp_toolset`’s `tools` field, as described in [Pin an MCP server’s tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list).
+The response starts with an `mcp_tool_listing` block for each server whose tool list the API fetched, so check each block’s `type` instead of reading `content[0]`.
 
-`mcp-client-2026-09-15` also turns on the MCP connector itself, so it’s the only MCP beta header you send. To check whether your platform accepts it, see [Availability of the MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability).
+To continue the conversation, send the assistant message back unchanged and keep sending both beta headers. The API then uses the list in the `mcp_tool_listing` block instead of asking the server again. To set the list yourself, see [Pin an MCP server’s tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 
 Requests that use the MCP connector keep its [data retention](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#data-retention) terms.
 
@@ -2251,7 +2258,7 @@ To scope a `role: "system"` message to the current turn, set its `clear_at` fiel
 * `"never"` (the default): the message renders at its position on every request that includes it. Omitting the field has the same effect.
 * `"next_user_message"`: the message is **turn-scoped**. Its text renders only while no `role: "user"` message comes after it in `messages`. A user message that carries only `tool_result` blocks counts as a user message here. Once a later user message exists, the message is **cleared**: it stays in the array but renders nothing and costs no input tokens, on that request and every later one.
 
-Turn-scoped system messages are in beta. Include the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `mid-conversation-system-clear-at-2026-08-21`. Without it, `clear_at` is rejected as an unknown field.
+Turn-scoped system messages are in beta on the [same models and platforms](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability) as mid-conversation system messages. Include the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `mid-conversation-system-clear-at-2026-08-21`. Without it, `clear_at` is rejected as an unknown field.
 
 ```json
 {

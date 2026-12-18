@@ -211,7 +211,7 @@ Run this example until the agent’s `status.type` is `paused`, usually within 3
   let agent = agents
       .retrieve("agent_local_011CYm1BLqPXpQRk5khsSXrs")
       .await?;
-  println!("{}", agent.field("status").unwrap_or_default());
+  println!("{}", serde_json::to_value(&agent)?["status"]);
 
   let params = SessionListParams::new()
       .agent_id(&agent.id)
@@ -220,7 +220,7 @@ Run this example until the agent’s `status.type` is `paused`, usually within 3
   // unvalidated() accepts a session whose status isn't a string.
   let mut sessions = call.unvalidated().auto_pager();
   while let Some(session) = sessions.try_next().await? {
-      let status = session.field("status").unwrap_or_default();
+      let status = serde_json::to_value(&session)?["status"].take();
       println!("{} {} {status}", session.id()?, session.environment_id()?);
   }
   ```

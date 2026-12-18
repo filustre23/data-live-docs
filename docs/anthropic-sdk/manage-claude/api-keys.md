@@ -66,7 +66,7 @@ An organization admin can turn off key creation on the [Security](https://platfo
 
 If you can’t create the key you need, what to do depends on why:
 
-* **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](https://platform.claude.com/keys/api-keys) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
+* **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](https://platform.claude.com/keys/api-keys) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else**. Then, set **Scope** to that workspace.
 * **Create key is missing or disabled, or the Console says you don’t have permission:** Ask an organization admin. They can change your role, change the key creation settings, or create a service account key for your workload.
 
 ## Create and use a key

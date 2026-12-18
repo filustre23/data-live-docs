@@ -8,7 +8,7 @@ For Claude Platform, see [What CMEK covers on Claude Platform](https://platform.
 
 ## Encrypted with your key
 
-* Chat content, including skills and plugins.
+* Chat content, including skills and plugins. Skills that your connectors provide have two exceptions: cached skill lists and saved skill approvals. See [Encrypted with Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key).
 
 * Chat attachments and project attachments.
 
@@ -77,6 +77,8 @@ This data isn’t encrypted with your key. The features that store it stay avail
 | Standalone Claude Design app (retired) | Data from the standalone Claude Design app at claude.ai/design might not be encrypted under your key. For what happens to that data, see [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude). Claude Design content in conversations and the **Artifacts** tab is encrypted under your key, as listed under [Encrypted with your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
 | Personal preferences and Cowork Global instructions | Cowork **Global instructions** and the **Instructions for Claude** section of [Personal preferences](https://claude.ai/new#settings/account). These are set at the account level and shared across all of a user’s organizations. |
 | Account data for users in your organization | Includes names, email addresses, profile pictures, and device names. |
+| Cached lists of skills from connectors | If an owner [turns on skills from connectors](https://code.claude.com/docs/en/mcp#turn-on-skills-for-an-organization), Anthropic caches each connector’s list of skills. The list holds each skill’s frontmatter, such as its name and description, and the paths, sizes, and hashes of its files. |
+| Saved approvals for skills from connectors | If skills from connectors are on, a user can select **Always allow** to let Claude load one. Anthropic saves that choice for the user, with the connector’s ID and the skill’s name and version. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
 | Search terms in request URLs | [Some searches](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#search-and-your-key) send the typed terms in the request URL, so they might be recorded in logs outside your key. |
 | Claude Code telemetry | When Claude Code connects through an LLM gateway or proxy (a custom `ANTHROPIC_BASE_URL`), CMEK does not apply to Claude Code’s operational telemetry. To turn this telemetry off, set the `DISABLE_TELEMETRY` environment variable to `1`, as described under [Telemetry services](https://code.claude.com/docs/en/data-usage#telemetry-services) in the Claude Code documentation. |
