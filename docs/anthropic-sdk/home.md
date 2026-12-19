@@ -263,7 +263,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Releases](https://github.com/anthropics/anthropic-cli/releases)
 
   ```bash
-  brew install anthropics/tap/ant
+  curl -fsSL https://platform.claude.com/install/ant.sh | sh
   ```
 
   ```bash CLI

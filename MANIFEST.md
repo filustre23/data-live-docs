@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-19T03:28+00:00_
+_Generated 2026-12-19T16:22+00:00_
 
-**9 sources, 5256 topics total**
+**9 sources, 5265 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1250 topics_
+_1258 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -923,6 +923,14 @@ _1250 topics_
 - `anthropic-sdk/build-with-claude/skills-guide`
 - `anthropic-sdk/build-with-claude/streaming`
 - `anthropic-sdk/build-with-claude/structured-outputs`
+- `anthropic-sdk/build-with-claude/structured-outputs/classify-content`
+- `anthropic-sdk/build-with-claude/structured-outputs/combine-with-strict-tool-use`
+- `anthropic-sdk/build-with-claude/structured-outputs/extract-data`
+- `anthropic-sdk/build-with-claude/structured-outputs/format-api-responses`
+- `anthropic-sdk/build-with-claude/structured-outputs/raw-json-schema`
+- `anthropic-sdk/build-with-claude/structured-outputs/schema-rules`
+- `anthropic-sdk/build-with-claude/structured-outputs/sdk-helpers`
+- `anthropic-sdk/build-with-claude/structured-outputs/troubleshooting`
 - `anthropic-sdk/build-with-claude/task-budgets`
 - `anthropic-sdk/build-with-claude/text-watermark`
 - `anthropic-sdk/build-with-claude/thinking`
@@ -4398,7 +4406,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_417 topics_
+_418 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4701,6 +4709,7 @@ _417 topics_
 - `hex/docs/hex-4-0`
 - `hex/docs/hex-4-0/beta-roadmap`
 - `hex/docs/hex-4-0/knowledge-engine`
+- `hex/docs/hex-4-0/project-settings-in-hex-4-0`
 - `hex/docs/hex-4-0/projects-in-hex-4-0`
 - `hex/docs/hex-4-0/semantic-models-in-hex-4-0`
 - `hex/docs/hex-4-0/tasks-in-hex-4-0`

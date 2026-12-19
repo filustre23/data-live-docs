@@ -6,7 +6,7 @@ In Hex 4.0, projects are defined entirely in code, so you can build them with an
 
 [## 🗃Projects in Hex 4.0
 
-1 item](/docs/hex-4-0/projects-in-hex-4-0)
+2 items](/docs/hex-4-0/projects-in-hex-4-0)
 
 [## 📄️Tasks
 

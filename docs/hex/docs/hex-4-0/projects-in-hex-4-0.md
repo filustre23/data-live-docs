@@ -86,6 +86,10 @@ It's also possible to edit logic directly and add cells manually in the **Notebo
 
 [](/assets/medias/inspect-project-files-9b3ffae8016ac6dc8e9560dce7459554.mp4)
 
+## Project settings[​](#project-settings "Direct link to Project settings")
+
+Select the project title to open the project menu, where you can manage secrets, set a status and categories, and move the project to a folder. See [Project settings in Hex 4.0](/docs/hex-4-0/project-settings-in-hex-4-0).
+
 #### On this page
 
 * [How to create a 4.0 project](#how-to-create-a-40-project)
@@ -97,3 +101,4 @@ It's also possible to edit logic directly and add cells manually in the **Notebo
   + [Use the Graph and Outline views](#use-the-graph-and-outline-views)
 * [Edit manually](#edit-manually)
   + [View and edit the underlying code files](#view-and-edit-the-underlying-code-files)
+* [Project settings](#project-settings)
