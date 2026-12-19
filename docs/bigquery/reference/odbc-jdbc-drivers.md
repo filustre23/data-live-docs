@@ -19,7 +19,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 **注意：**除了 Simba 驅動程式，您也可以考慮使用 Google 開發的 [BigQuery 專用 JDBC 驅動程式](https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery?hl=zh-tw)和 [BigQuery 專用 ODBC 驅動程式](https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery?hl=zh-tw)。
 
-BigQuery 的 Simba Open Database Connectivity (ODBC) 和 Java Database Connectivity (JDBC) 驅動程式可將應用程式連結至 BigQuery，讓您使用偏好的工具和基礎架構，運用 BigQuery 功能。一般來說，JDBC 驅動程式會與 Java 應用程式搭配使用，其他情況則使用 ODBC 驅動程式。
+BigQuery 的 Simba Open Database Connectivity (ODBC) 和 Java Database Connectivity (JDBC) 驅動程式可將應用程式連結至 BigQuery，讓您使用偏好的工具和基礎架構，運用 BigQuery 功能。一般來說，JDBC 驅動程式會與 Java 應用程式搭配使用，ODBC 驅動程式則用於其他情況。
 
 Simba ODBC 和 JDBC 驅動程式是由 [insightsoftware](https://insightsoftware.com/simba/) 開發，該公司是 [Google Cloud Ready - BigQuery 合作夥伴](https://docs.cloud.google.com/bigquery/docs/bigquery-ready-overview?hl=zh-tw)。
 
@@ -28,7 +28,7 @@ Simba ODBC 和 JDBC 驅動程式是由 [insightsoftware](https://insightsoftware
 BigQuery 的 Simba ODBC 和 JDBC 驅動程式有下列限制：
 
 * 不支援 [BigQuery 載入功能](https://docs.cloud.google.com/bigquery/docs/loading-data?hl=zh-tw)。
-* 不支援 [BigQuery 匯出功能](https://docs.cloud.google.com/bigquery/docs/export-intro?hl=zh-tw)。
+* 不支援 [BigQuery Export 功能](https://docs.cloud.google.com/bigquery/docs/export-intro?hl=zh-tw)。
 * 不支援[查詢前置字元](https://docs.cloud.google.com/bigquery/docs/introduction-sql?hl=zh-tw#sql)。
 * 所有[資料操縱語言 (DML) 限制](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#dml-limitations)皆適用。
 * [參數化查詢](https://docs.cloud.google.com/bigquery/docs/parameterized-queries?hl=zh-tw)僅提供查詢驗證。查詢效能不會受到影響。
@@ -56,25 +56,32 @@ BigQuery 的 Simba ODBC 和 JDBC 驅動程式有下列限制：
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
-## 安裝及設定 BigQuery 專用 Simba ODBC 驅動程式
+## 安裝及設定 BigQuery 專用的 Simba ODBC 驅動程式
 
 **注意：**除了 Simba ODBC 驅動程式，您也可以考慮使用 [Google 開發的 BigQuery ODBC 驅動程式](https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery?hl=zh-tw)。
 
-1. 根據作業系統下載 3.4.4.1008 版驅動程式：
+1. 請根據您的作業系統，下載 3.5.0.1002 版驅動程式：
 
-   * [Windows 32 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery32_3.4.4.1008.msi) (`.msi` 檔案)
-   * [Windows 64 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery64_3.4.4.1008.msi) (`.msi` 檔案)
-   * [Linux 32 位元和 64 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery_3.4.4.1008-Linux.tar.gz) (`.tar.gz` 檔案)
-   * [macOS](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery-3.4.4.1008.dmg) (`.dmg` 檔案)
+   * [Windows 32 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery32_3.5.0.1002.msi) (`.msi` 檔案)
+   * [Windows 64 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery64_3.5.0.1002.msi) (`.msi` 檔案)
+   * [Linux 32 位元和 64 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery_3.5.0.1002-Linux.tar.gz) (`.tar.gz` 檔案)
+   * [macOS](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery-3.5.0.1002.dmg) (`.dmg` 檔案)
 
-   下載 BigQuery 專用 Simba ODBC 驅動程式，即表示您同意適用的《[Google 服務條款](https://cloud.google.com/terms?hl=zh-tw)》。轉授權或 OEM 重新發布可能需要另外取得授權。
-2. 請按照 [insightsoftware 安裝和設定指南](https://storage.googleapis.com/simba-bq-release/odbc/Simba%20Google%20BigQuery%20ODBC%20Connector%20Install%20and%20Configuration%20Guide-3.4.4.1008.pdf)中的操作說明進行。
+   下載 BigQuery 專用 Simba ODBC 驅動程式，即表示您同意適用的《[Google 服務條款](https://cloud.google.com/terms?hl=zh-tw)》。如要轉授權或 OEM 轉散布，可能需要另外取得授權。
+2. 請按照 [insightsoftware 安裝和設定指南](https://storage.googleapis.com/simba-bq-release/odbc/Simba%20Google%20BigQuery%20ODBC%20Connector%20Install%20and%20Configuration%20Guide-3.5.0.1002.pdf)中的操作說明進行。
 
-如要瞭解功能異動和工作流程更新，請參閱「[Simba Google BigQuery ODBC 資料連接器版本資訊](https://storage.googleapis.com/simba-bq-release/odbc/release-notes-3.4.4.1008.txt)」。
+如要瞭解功能異動和工作流程更新，請參閱「[Simba Google BigQuery ODBC 資料連接器版本資訊](https://storage.googleapis.com/simba-bq-release/odbc/release-notes-3.5.0.1002.txt)」。
 
 如要查看先前的驅動程式版本清單，請展開下列部分：
 
-### 舊版 Simba ODBC 驅動程式
+### Simba ODBC 驅動程式舊版本
+
+#### 3.4.4.1008
+
+* [Windows 32 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery32_3.4.4.1008.msi)
+* [Windows 64 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery64_3.4.4.1008.msi)
+* [Linux 32 位元和 64 位元](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery_3.4.4.1008-Linux.tar.gz)
+* [macOS](https://storage.googleapis.com/simba-bq-release/odbc/SimbaODBCDriverforGoogleBigQuery-3.4.4.1008.dmg)
 
 #### 3.4.1.3004
 
@@ -269,17 +276,18 @@ BigQuery 的 Simba ODBC 和 JDBC 驅動程式有下列限制：
 
 **注意：**除了 Simba JDBC 驅動程式，您也可以考慮使用 [Google 開發的 BigQuery JDBC 驅動程式](https://docs.cloud.google.com/bigquery/docs/jdbc-for-bigquery?hl=zh-tw)。
 
-1. 下載 [1.8.3.1002 版驅動程式](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.8.3.1002.zip)。
+1. 下載[驅動程式 1.9.0.1001 版](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.9.0.1001.zip)。
 
-   下載 BigQuery 專用 Simba JDBC 驅動程式，即表示您同意適用的《[Google 服務條款](https://cloud.google.com/terms?hl=zh-tw)》。轉授權或 OEM 重新發布可能需要另外取得授權。
-2. 請按照 [insightsoftware 安裝和設定指南](https://storage.googleapis.com/simba-bq-release/jdbc/Simba%20Google%20BigQuery%20JDBC%20Connector%20Install%20and%20Configuration%20Guide_1.8.3.1002.pdf)中的操作說明進行。
+   下載 BigQuery 適用的 Simba JDBC 驅動程式，即表示您同意適用的《[Google 服務條款](https://cloud.google.com/terms?hl=zh-tw)》。如要轉授權或 OEM 轉散布，可能需要另外取得授權。
+2. 請按照 [insightsoftware 安裝和設定指南](https://storage.googleapis.com/simba-bq-release/jdbc/Simba%20Google%20BigQuery%20JDBC%20Connector%20Install%20and%20Configuration%20Guide_1.9.0.1001.pdf)中的操作說明進行。
 
-如要瞭解功能異動和工作流程更新，請參閱「[Simba Google BigQuery JDBC 資料連接器版本資訊](https://storage.googleapis.com/simba-bq-release/jdbc/release-notes_1.8.3.1002.txt)」。
+如要瞭解功能異動和工作流程更新，請參閱「[Simba Google BigQuery JDBC 資料連接器版本資訊](https://storage.googleapis.com/simba-bq-release/jdbc/release-notes_1.9.0.1001.txt)」。
 
 如要查看先前的驅動程式版本清單，請展開下列部分：
 
 ### 舊版 Simba JDBC 驅動程式
 
+* [1.8.3.1002](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.8.3.1002.zip)
 * [1.8.1.1003](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.8.1.1003.zip)
 * [1.8.0.1001](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.8.0.1001.zip)
 * [1.7.0.1001](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.7.0.1001.zip)
@@ -302,11 +310,11 @@ BigQuery 的 Simba ODBC 和 JDBC 驅動程式有下列限制：
 * [1.2.16.1020](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.2.16.1020.zip)
 * [1.2.14.1017](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.2.14.1017.zip)
 * [1.2.1.1001 (與 JDBC 4.2 相容)](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery42_1.2.1.1001.zip)
-* [1.2.1.1001 (與 JDBC 4.1 相容)](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery41_1.2.1.1001.zip)
+* [1.2.1.1001 (JDBC 4.1-compatible)](https://storage.googleapis.com/simba-bq-release/jdbc/SimbaJDBCDriverforGoogleBigQuery41_1.2.1.1001.zip)
 
 ## 支援
 
-您可以透過標準 [Cloud Customer Care](https://docs.cloud.google.com/bigquery/support?hl=zh-tw) 管道，取得 BigQuery 的 Simba ODBC 和 JDBC 驅動程式支援。
+如需 BigQuery 的 Simba ODBC 和 JDBC 驅動程式支援，請透過標準 [Cloud Customer Care](https://docs.cloud.google.com/bigquery/support?hl=zh-tw) 管道取得。
 
 ## 定價
 
@@ -316,9 +324,9 @@ BigQuery 的 Simba ODBC 和 JDBC 驅動程式有下列限制：
 
 使用驅動程式時，適用下列 BigQuery 定價：
 
-* 您執行的查詢[運算定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#compute-pricing-models)。
+* 執行查詢的[運算定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#compute-pricing-models)。
 * [儲存空間定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#storage-pricing)：如果驅動程式設定為將大型結果集寫入目的地資料表，則適用此定價。
-* 如果驅動程式使用高處理量 API 功能，則會依 [BigQuery Storage Read API 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#data-extraction-pricing)收取大型結果集的資料讀取費用。
+* 如果驅動程式使用高處理量 API 功能，則適用 [BigQuery Storage Read API 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#data-extraction-pricing)，用於讀取大型結果集的資料。
 
 ## 後續步驟
 
@@ -333,11 +341,11 @@ BigQuery 的 Simba ODBC 和 JDBC 驅動程式有下列限制：
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]

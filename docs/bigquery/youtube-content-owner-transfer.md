@@ -170,4 +170,4 @@ bq mk \
 * name 是移轉設定的顯示名稱。資料移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 * parameters 包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。如要移轉 YouTube 內容擁有者資料，您必須提供 `content_owner_id` 和 `table_suffix` 參數。您可以選擇將 `configure_jobs` 參數設為 `true`，允許 BigQuery 資料移轉服務代您管理 YouTube 報表工作。如果您的帳戶還沒有特定 YouTube 報表，必須建立新的報表工作才能移轉。
 * data\_source 是資料來源：`youtube_content_owner`。
-* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用的 `project_id`
+* service\_account\_name 是用於驗證資料移轉作業的服務帳戶名稱。服務帳戶應由建立移轉作業時使用

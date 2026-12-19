@@ -172,18 +172,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 選用標記：
 
-* `--destination_kms_key`：如果您在這項資料移轉作業中使用客戶自行管理的加密金鑰 (CMEK)，請指定 Cloud KMS 金鑰的[金鑰資源 ID](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#key_resource_id)。如要瞭解 CMEK 如何與 BigQuery 資料移轉服務搭配運作，請參閱「[指定移轉作業加密金鑰](#CMEK)」一文。
-* `--service_account_name`：指定要用於 Cloud Storage 移轉驗證的服務帳戶，而非使用者帳戶。
-
-使用 bq 指令列工具設定 Cloud Storage 資料移轉作業時，須遵守下列限制：
-
-* 您無法使用 bq 指令列工具設定移轉排程。使用 bq 指令列工具建立 Cloud Storage 資料移轉作業時，系統會使用「Schedule」(排程) 的預設值 (每 24 小時) 設定移轉設定。
-* 您無法使用 bq 指令列工具設定通知。
-
-下列範例顯示建立 Cloud Storage 資料移轉作業的指令，其中包含所有必要參數：
-
-```
-bq mk \
---transfer_config \
---project_id
-```
+* `--destination_kms_key`：如果您在這項資

@@ -312,6 +312,4 @@ gcloud iam service-accounts add-iam-policy-binding ${TPCH_SVC_ACCOUNT} \
     --role roles/iam.serviceAccountUser
 ```
 
-### 建立暫存 Cloud Storage 值區
-
-Google Cloud 設
+### 建立暫存

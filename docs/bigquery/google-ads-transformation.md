@@ -490,27 +490,4 @@ Google Ads API resource (v26.0.0):
 Google Ads tables:
 :   p\_ads\_PlacementBasicStats\_customer\_id  
     p\_ads\_PlacementNonClickStats\_customer\_id  
-    p\_ads\_PlacementStats\_customer\_id  
-    p\_ads\_Placement\_customer\_id  
-    p\_ads\_PlacementConversionStats\_customer\_id
-
-BigQuery views:
-:   PlacementBasicStats\_customer\_id  
-    PlacementNonClickStats\_customer\_id  
-    PlacementStats\_customer\_id  
-    Placement\_customer\_id  
-    PlacementConversionStats\_customer\_id
-
-AdWords report (deprecated):
-:   [Placement Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/placement-performance-report)
-
-BigQuery AdWords tables (deprecated):
-:   p\_PlacementBasicStats\_customer\_id  
-    p\_PlacementNonClickStats\_customer\_id  
-    p\_PlacementStats\_customer\_id  
-    p\_Placement\_customer\_id  
-    p\_PlacementConversionStats\_customer\_id
-
-### Shopping and video reports
-
-The following reports focus on specialized campaign channels.
+    p\_ads

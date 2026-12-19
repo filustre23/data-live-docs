@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-18T17:14+00:00_
+_Generated 2026-12-19T03:28+00:00_
 
-**9 sources, 5245 topics total**
+**9 sources, 5256 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1247 topics_
+_1250 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -1048,6 +1048,9 @@ _1247 topics_
 - `anthropic-sdk/manage-claude/inference-hooks-file-checks`
 - `anthropic-sdk/manage-claude/ip-allowlist`
 - `anthropic-sdk/manage-claude/ip-allowlist-api`
+- `anthropic-sdk/manage-claude/linked-cloud-accounts`
+- `anthropic-sdk/manage-claude/linked-cloud-accounts/setup`
+- `anthropic-sdk/manage-claude/linked-cloud-accounts/troubleshooting`
 - `anthropic-sdk/manage-claude/microsoft-foundry-data-handling`
 - `anthropic-sdk/manage-claude/oauth-apps/buttons`
 - `anthropic-sdk/manage-claude/oauth-apps/endpoints-and-parameters`
@@ -2774,7 +2777,7 @@ _1497 topics_
 
 Upstream: <https://code.claude.com/docs/en/>
 
-_228 topics_
+_236 topics_
 
 - `claude-code/accessibility`
 - `claude-code/admin-setup`
@@ -2970,6 +2973,14 @@ _228 topics_
 - `claude-code/scheduled-tasks`
 - `claude-code/security`
 - `claude-code/security-guidance`
+- `claude-code/self-hosted-agent-proxy`
+- `claude-code/self-hosted-agent-proxy-credentials`
+- `claude-code/self-hosted-agent-proxy-data`
+- `claude-code/self-hosted-agent-proxy-deploy`
+- `claude-code/self-hosted-agent-proxy-hooks`
+- `claude-code/self-hosted-agent-proxy-reference`
+- `claude-code/self-hosted-agent-proxy-setup`
+- `claude-code/self-hosted-agent-proxy-troubleshooting`
 - `claude-code/self-hosted-environments`
 - `claude-code/self-hosted-environments-configuration`
 - `claude-code/self-hosted-environments-deploy`

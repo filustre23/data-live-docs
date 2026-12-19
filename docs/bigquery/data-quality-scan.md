@@ -981,3 +981,25 @@ end
 ### REST
 
 如要執行資料品質掃描，請使用 [`dataScans.run` 方法](https://docs.cloud.google.com/knowledge-catalog/docs/reference/rest/v1/projects.locations.dataScans/run?hl=zh-tw)。
+
+### Airflow
+
+如要在 [Managed Service for Apache Airflow (Cloud Composer)](https://docs.cloud.google.com/composer/docs?hl=zh-tw) 中，使用有向無環圖 (DAG) 執行資料品質掃描，請使用 [`DataplexRunDataQualityScanOperator`](https://airflow.apache.org/docs/apache-airflow-providers-google/stable/_api/airflow/providers/google/cloud/operators/dataplex/index.html#airflow.providers.google.cloud.operators.dataplex.DataplexRunDataQualityScanOperator)：
+
+```
+from datetime import datetime
+from airflow import DAG
+from airflow.providers.google.cloud.operators.dataplex import DataplexRunDataQualityScanOperator
+
+with DAG(
+  "dataplex_auto_dq_scan",
+  start_date=datetime(2026, 1, 1),
+  schedule_interval="@daily",
+  catchup=False,
+) as dag:
+
+  run_dq_scan = DataplexRunDataQualityScanOperator(
+      task_id="run_dataplex_dq_scan",
+      project_id="PROJECT_ID",
+      region="
+```

@@ -150,4 +150,12 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 | Migration Management Viewer Beta (`roles/bigquerymigration.migrationViewer`)  Viewer of EDW migrations. |  |
 | Task Orchestrator (`roles/bigquerymigration.orchestrator`)  Orchestrator of EDW migration tasks. | `bigquerymigration.workflows.orchestrateTask`  `storage.objects.list` |
 | Migration Translation User (`roles/bigquerymigration.translationUser`)  User of EDW migration interactive SQL translation service. | `bigquerymigration.translation.translate` |
-| Task Worker (`roles/bigquerymigration.worker`)  Worker that executes EDW migration subtasks. | `storage.objects.create`  `storage.objects.get` |
+| Task Worker (`roles/bigquerymigration.worker`)  Worker that executes EDW migration subtasks. | `storage.objects.create`  `storage.objects.get`  `storage.objects.list` |
+
+### Service agent roles
+
+Service agent roles should only be granted to [service agents](https://docs.cloud.google.com/iam/docs/service-agents?hl=zh-tw).
+
+| Role | Permissions |
+| --- | --- |
+| BigQuery Migration Service Agent (`roles/bigquerymigration.serviceAgent`)  Access required for the BigQuery Migration Service to perform data discovery, metadata registration, and manage data transfers.   **Warning:** Do not grant service agent r |

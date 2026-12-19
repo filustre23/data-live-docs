@@ -140,12 +140,5 @@ FROM
 
 ```
   SELECT
-    table_name, table_type, base_table_catalog,
-    base_table_schema, base_table_name, snapshot_time_ms
-  FROM
-    mydataset.INFORMATION_SCHEMA.TABLES
-  WHERE
-    table_type = 'CLONE'
-  OR
-    table_type
+    table_name, table_type,
 ```

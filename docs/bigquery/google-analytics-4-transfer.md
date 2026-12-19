@@ -184,16 +184,4 @@ Google Analytics 適用的 BigQuery 資料移轉服務連接器，支援在 Goog
 
 如果移轉作業原本並非使用 CMEK 建立，則無法更新現有移轉作業來新增 CMEK。舉例來說，您無法將原本預設加密的目的地資料表，變更為以 CMEK 加密。反之，您也無法將 CMEK 加密的目的地資料表變更為其他加密類型。
 
-如果移轉設定最初是以 CMEK 加密建立，則可更新移轉作業的 CMEK。更新移轉設定的 CMEK 時，BigQuery 資料移轉服務會在下次執行移轉作業時，將 CMEK 傳播至目的地資料表，並在移轉作業執行期間，以新的 CMEK 取代任何過時的 CMEK。詳情請參閱「[更新移轉作業](https://docs.cloud.google.com/bigquery/docs/working-with-transfers?hl=zh-tw#update_a_transfer)」。
-
-您也可以使用[專案預設金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw#project_default_key)。指定移轉作業的專案預設金鑰時，BigQuery 資料移轉服務會將專案預設金鑰，設為任何新移轉設定的預設金鑰。
-
-## 定價
-
-執行 Google Analytics 4 移轉作業無須付費。
-
-資料移轉至 BigQuery 後，適用標準 BigQuery [儲存空間](https://cloud.google.com/bigquery/pricing?hl=zh-tw#storage)和[查詢](https://cloud.google.com/bigquery/pricing?hl=zh-tw#queries)定價。
-
-## 配額
-
-Google Analytics 4 移轉作業須遵守 Google Analytics 4 [Analytics 資源配額](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas?hl=zh-tw#analytics_property_quotas)。如要提高每項資源的配額，請升級至 [Google Analytics 360](https://marketingplatform.google.com/about/analytics-360/features/?hl=zh-tw)。
+如果移轉設定最初是以 CMEK 加密建立，則可更新移轉作業的 CMEK。更新移轉設定的 CMEK 時，BigQuery 資料移轉服務會在下次執行移轉作業時，將 CMEK 傳播至目的地資料表，並在移轉作業執行期間，以新的 CMEK 取代任何過時的 CMEK。詳情請參閱「

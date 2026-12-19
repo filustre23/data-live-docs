@@ -455,17 +455,4 @@ A `BOOL` value. The default value is `FALSE`.
 
 **Syntax**
 
-`HOLIDAY_REGION = string_value | string_array`
-
-**Description**
-
-The geographical region based on which the holiday effect is applied in
-modeling. By default, holiday effect modeling isn't used. To use it,
-specify one or more holiday regions using this option. If you include more than
-one region string, the union of the holidays in all the provided regions are
-taken into account when modeling.
-
-Holiday effect modeling is only applicable when the time series is daily
-or weekly, and longer than a year. If the input time series doesn't meet these
-requirements, holiday effect modeling isn't used even if you specify
-th
+`HOLIDAY_REGION = stri`

@@ -236,9 +236,11 @@ In this example the plugin is pinned to an earlier version: a newer version (`la
 | `read:plugins` | Every `GET` endpoint on this page, including archive downloads, plus marketplace validation. |
 | `write:plugins` | Every `POST` and `DELETE` endpoint on this page: create a plugin, create a version, change the served version, delete a plugin, set and remove installation settings, and set a marketplace’s default, plus marketplace validation. It does not grant reads. |
 | `read:org_audit` | A read-only scope for security-audit integrations: every `GET` endpoint on this page, including archive downloads, plus the [User management](https://platform.claude.com/docs/en/manage-claude/user-management) and [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) read endpoints. It does not grant marketplace validation or any write. |
-| `read:compliance_org_data` | The Compliance API’s scope for organization metadata (names, types, roles, and groups) and effective settings. Grants every `GET` endpoint on this page, exactly as `read:org_audit` does, so a Compliance Access Key can read plugins without a second key. It does not grant marketplace validation or any write. |
+| `read:compliance_org_data` | The Compliance API’s scope for organization metadata (names, types, roles, and groups) and effective settings. Grants every `GET` endpoint on this page while the Compliance API is on, so a Compliance Access Key can read plugins without a second key. It does not grant marketplace validation or any write. |
 
 A key can carry several scopes. An integration that uploads a plugin and then reads it back needs both `read:plugins` and `write:plugins`. Wherever this page says an endpoint requires the `read:plugins` scope, a key with `read:org_audit` or `read:compliance_org_data` works too.
+
+While the Compliance API is off, a `GET` request returns `400` if the key has `read:compliance_org_data` but neither `read:plugins` nor `read:org_audit`. A key with no organization of its own gets `404` instead (see [Reading another organization under the same parent](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)).
 
 ### Access to members’ plugin files
 
@@ -250,7 +252,7 @@ Each of these read scopes can download the files of plugins in members’ person
 
 To read a linked organization, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. Writes do not accept `organization_id`.
 
-A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A value that is not a UUID or `org_` ID returns `400`.
+A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A key with no organization of its own gets `404` on every request while the Compliance API is off. A value that is not a UUID or `org_` ID returns `400`.
 
 ## Key concepts
 
@@ -294,7 +296,19 @@ Every upload creates a new, immutable **version**, whether it comes from this AP
 * `latest_version_id`: the newest version
 * `served_version_id`: the version members are served
 
-By default `served_version_pinned` is `false`: the served version normally follows the newest one. When content scanning is on, a version saved in claude.ai might **wait** for its content scan: it is stored but not served at once. This page uses “wait” only for a version saved in claude.ai, not for one that a member or an administrator publishes into a plugin. While scanning is on, a waiting version is served only when its `content_scan` reads `completed` with `pass` or `warn`. While a version waits, `served_version_id` names an earlier version than `latest_version_id`. Do not poll until the two IDs match: they might stay different, for example when the scan fails.
+By default, `served_version_pinned` (java, php: `servedVersionPinned`; csharp, go: `ServedVersionPinned`) is `false`: the served version normally follows the newest one. When content scanning is on, an unpinned plugin serves a new version according to its source:
+
+* **Uploaded through this API:** It is normally served at once.
+* **Saved in claude.ai or stored by a Git synchronization:** It might **wait** for its content scan: it is stored, and the served version does not change. Otherwise, it is served at once.
+* **Published into the plugin by a member or an administrator:** It is served and pinned when the publish goes through (see [Plugin pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
+
+A version that is served at once can leave members without the plugin during its scan and after a failed one (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)).
+
+On a pinned plugin, a version saved in claude.ai can wait too. While a version waits, the two pointers differ, and these rules apply:
+
+* While scanning is on, it is served only when its `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`) reads `completed` with `pass` or `warn`. It is then normally served without anyone choosing it.
+* It might never be served, for example when the scan fails or an upload cancels the wait. Do not poll for the pointers to match.
+* The plugin’s `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`) does not describe it, and storing it might not change the plugin’s `updated_at` (java, php: `updatedAt`; csharp, go: `UpdatedAt`). Read the version itself, which is normally the newest one (see [Get a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-version)).
 
 The rules in this section describe organization-owned plugins. A member-owned plugin’s served version is controlled by its owner in claude.ai.
 
@@ -372,7 +386,9 @@ When the scan withholds a plugin, an earlier version is not served instead. Memb
 
 A version you upload through this API never waits for its content scan. The scan runs in the background, and you read the version to see its result. When the upload becomes the served version, members lose the plugin until its `content_scan` reads `completed` with `pass` or `warn`. To keep members on the current version while a new one is scanned, pin the plugin first. A pin cannot be undone (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
 
-While a version saved in claude.ai waits for its scan, the served version does not change. When your API upload becomes the served version, any wait ends: the waiting version is served only if someone chooses it. The plugin object shows only its served version’s scan. To see a waiting version’s scan, read the version (see [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions)).
+When your upload becomes the served version, it also cancels any wait (see [Versions and the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#versions-and-the-served-version)). The version that was waiting is then served only if someone chooses it.
+
+The plugin object shows only its served version’s scan. To see a waiting version’s scan, read the version (see [Get a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-version)).
 
 #### Failed scans allowed in claude.ai
 

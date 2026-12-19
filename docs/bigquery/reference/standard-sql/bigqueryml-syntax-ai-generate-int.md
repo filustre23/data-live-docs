@@ -158,6 +158,7 @@ AI.GENERATE_INT(
   control or know the region where your processing requests are handled.
 
   BigQuery supports the following models:
+  + `gemini-helium`
   + `gemini-4-neon`
   + `gemini-4-hydrogen`
   + `gemini-4-carbon`

@@ -201,19 +201,4 @@ gcs:
 
 其中，`MIGRATION_BUCKET` 是包含迁移文件的 Cloud Storage 存储桶的名称。
 
-### 以 Terraform 配置的形式应用权限
-
-如需应用迁移的权限，您还可以将目标权限文件转换为 Terraform 基础设施即代码 (IaC) 配置，并将其应用于 Cloud Storage。
-
-1. 验证您是否安装了 Python 3.7 或更高版本。
-2. [创建新的虚拟环境](http://docs.python.org/3/library/venv.html)并将其激活。
-3. 在 `permissions-migration/terraform` 目录中，使用以下命令通过 `requirements.txt` 文件安装依赖项：
-
-   ```
-   python -m pip install -r requirements.txt
-   ```
-4. 运行生成器命令：
-
-   ```
-   python
-   ```
+### 以 Terraform 配置的形式应

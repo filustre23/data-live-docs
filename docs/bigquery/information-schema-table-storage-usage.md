@@ -213,12 +213,5 @@ FROM
       ROW_NUMBER()
         OVER (PARTITION BY project_id, table_schema, table_name ORDER BY usage_date DESC) AS rank
     FROM
-      `region-REGION`.INFORMATION_SCHEMA.TABLE_STORAGE_USAGE_TIMELINE
-  )
-WHERE
-  rank = 1
-  AND project_id = 'PROJECT_ID'
-  AND table_schema ='DATASET_NAME'
-ORDER BY
-  usage_date;</
+      `region-REGION`.INFORMATION_SCHEMA.</
 ```

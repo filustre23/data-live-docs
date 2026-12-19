@@ -217,16 +217,3 @@ JSON 檔案中的 `condition` 欄位支援下列值，每個值都有特定的 `
 ## 排定 Hive Metastore 移轉作業
 
 選取下列選項之一：
-
-### 控制台
-
-1. 前往 Google Cloud 控制台的「資料移轉」頁面。
-
-   [前往「資料移轉」](https://console.cloud.google.com/bigquery/transfers?hl=zh-tw)
-2. 按一下「add 建立移轉作業」。
-3. 在「Source type」(來源類型) 部分，從「Source」(來源) 清單中選取「Hive Metastore」。
-4. 在「位置」部分，選取位置類型，然後選取區域。
-5. 在「Transfer config name」(轉移設定名稱) 部分，「Display name」(顯示名稱) 請輸入資料移轉作業名稱。
-6. 在「Schedule options」(排程選項) 部分執行下列操作：
-
-   * 在「Repeat frequency」(重複頻率) 清單選取選項，指定這項資料移轉作業的執行頻率。如要指定自訂重複頻率，請選取「Custom」(自訂)。如果選取「On-demand」(隨選)，這項移轉作業會在您

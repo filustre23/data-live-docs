@@ -85,12 +85,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `query_dialect` | `STRING` | 這個欄位將於 2025 年 5 月推出。 工作使用的查詢語言方言。有效值包括：   * `GOOGLE_SQL`：工作要求使用 GoogleSQL。 * `LEGACY_SQL`：工作要求使用 LegacySQL。 * `DEFAULT_LEGACY_SQL`：工作要求中未指定查詢語言方言。BigQuery 使用 LegacySQL 的預設值。 * `DEFAULT_GOOGLE_SQL`：工作要求中未指定查詢語言方言。BigQuery 使用 GoogleSQL 的預設值。   如果是使用者提交的工作，這個欄位只會填入查詢工作。 您可以透過[設定](https://docs.cloud.google.com/bigquery/docs/default-configuration?hl=zh-tw#configuration-settings)控制查詢語言方言的預設選項。  如果是背景工作，這個欄位的值不受預設查詢語言方言設定控制，也不會影響使用者提交的工作。如果是某些背景工作，系統會省略這個值。 |
 | `continuous` | `BOOLEAN` | 工作是否為[持續查詢](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw)。 |
 | `continuous_query_info.output_watermark` | `TIMESTAMP` | 代表持續查詢已成功處理資料的時間點。 |
-| `vector_search_statistics` | `RECORD` | [向量搜尋查詢的統計資料。](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#VectorSearchStatistics) |
-| `external_service_costs` | `RECORD` | 查詢工作的外部服務費用資訊陣列。 |
-| `ml_statistics.model_type` | `STRING` | 如果工作是 BigQuery ML 模型建立查詢，這個欄位會指定要建立的[模型類型](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models?hl=zh-tw#ModelType)。如果是其他工作，這個值會是 `NULL`。 |
-
-為確保穩定性，建議您在資訊結構定義查詢中明確列出資料欄，而非使用萬用字元 (`SELECT *`)。明確列出資料欄可避免查詢在基礎結構定義變更時中斷。
-
-## 資料保留
-
-這個檢視畫面會顯示執行中的工作，以及過去 180 天的工作記錄。如果專案從無組織或不同組織遷移至某個組織，則無法透過 `INFORMATIO`
+| `vector_search_statistics` | `RECORD` |  |

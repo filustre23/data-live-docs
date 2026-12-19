@@ -179,10 +179,4 @@ bq mk
 * DATA\_SOURCE：資料來源 (例如 `facebook-ads`)。
 * DISPLAY\_NAME：資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改移轉作業時，能夠據此識別即可。
 * DATASET：資料移轉設定的目標資料集。
-* PARAMETERS：JSON 格式的已建立資料移轉設定參數。例如：`--params='{"param":"param_value"}'`。以下是 Facebook 廣告移轉作業的參數：
-  + `connector.authentication.oauth.clientId`：OAuth 2.0 用戶端的應用程式 ID 名稱。
-  + `connector.authentication.oauth.clientSecret`：OAuth 2.0 用戶端的應用程式密鑰。
-  + `connector.authentication.oauth.refreshToken`：長期詞元 ID。
-  + `connector.authorizedAdAccountsOnly`：如果設為 `true`，連接器只會從授權給您 Facebook 應用程式的廣告帳戶擷取資料。您可以在「App Settings」(應用程式設定) >「Advanced」(進階) 的「Advanced accounts」(進階帳戶) 部分中，找到授權的廣告帳戶。
-  + `connector.actionCollections`：動作集合是指定使用者因應廣告而採取的不同動作類型的物件。如需 `actionCollections` 值的完整清單，請參閱「[動作集合](#action_collections)」。
-    - 詳情請參閱「[廣](https://developers.facebook.com/docs/marketing-api/reference/adgroup/insights)
+* PARAMETERS：JSON 格式的已建立資料移轉設定參數。例如：`--params='{"param":"param_value"}&`

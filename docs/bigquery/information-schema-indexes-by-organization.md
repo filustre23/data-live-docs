@@ -149,16 +149,5 @@ WHERE
   AND search_index.index_status != 'PERMANENTLY DISABLED'
   -- Excludes BASE_TABLE_TOO_SMALL search indexes whose base table size is
   -- less than 10 GB. These tables don't count toward limit.
- AND search_index.index_status_details.throttle_status != 'BASE_TABLE_TOO_SMALL'
-GROUP BY search_index.project_id, search_index.use_background_reservation
-```
-
-結果大致如下：
-
-```
-+---------------------+----------------------------+---------------------+
-|     project_id      | use_background_reservation | total_logical_bytes |
-+---------------------+----------------------------+---------------------+
-| projecta            |     true                   |     971329178274633 |
-+---------
+ AND
 ```

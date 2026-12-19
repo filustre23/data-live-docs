@@ -80,12 +80,12 @@ BigQuery 的[聯合查詢](https://docs.cloud.google.com/bigquery/docs/federated
 
 ### bq
 
-2. 在 Google Cloud 控制台啟用 Cloud Shell。
+1. 在 Google Cloud 控制台啟用 Cloud Shell。
 
    [啟用 Cloud Shell](https://console.cloud.google.com/?cloudshell=true&hl=zh-tw)
 
    Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works?hl=zh-tw) 工作階段，並顯示指令列提示。Cloud Shell 是已安裝 Google Cloud CLI 的殼層環境，並已設定適用於您目前專案的值。工作階段可能要幾秒鐘的時間才能初始化。
-3. 執行 [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_query) 指令並加上 `--use_legacy_sql=false` 旗標：
+2. 執行 [`bq query`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#bq_query) 指令並加上 `--use_legacy_sql=false` 旗標：
 
    ```
    bq query \
@@ -101,6 +101,58 @@ BigQuery 的[聯合查詢](https://docs.cloud.google.com/bigquery/docs/federated
    ```
 
    將 `CONNECTION_ID` 替換為 BigQuery 連線 ID。
+
+### Python
+
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+
+如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
+
+```
+from google.cloud import bigquery
+
+
+def federated_query_cloud_sql(
+    project_id: str,
+    connection_id: str,
+) -> None:
+    """Runs a federated query from BigQuery to Cloud SQL using EXTERNAL_QUERY.
+
+    Args:
+        project_id: Google Cloud project ID (for example, 'example-project').
+        connection_id: Fully qualified BigQuery Cloud SQL connection ID
+            (for example, 'example-project.us.example-cloudsql-conn').
+    """
+    client = bigquery.Client(project=project_id)
+    # EXTERNAL_QUERY pushes the order aggregation and filter down to Cloud SQL,
+    # then joins the summarized results with the public theLook eCommerce users table
+    # in bigquery-public-data (https://cloud.google.com/bigquery/public-data).
+    external_sql = (
+        "SELECT user_id, COUNT(order_id) AS completed_orders, "
+        "MIN(created_at) AS first_order_date "
+        "FROM orders WHERE status = 'Complete' GROUP BY user_id"
+    )
+    query = f"""
+        SELECT
+          u.id AS user_id,
+          u.country,
+          rq.completed_orders,
+          rq.first_order_date
+        FROM EXTERNAL_QUERY('{connection_id}', "{external_sql}") AS rq
+        INNER JOIN `bigquery-public-data.thelook_ecommerce.users` AS u
+          ON u.id = rq.user_id
+        ORDER BY user_id ASC
+        LIMIT 10;
+    """
+
+    print(f"Running Cloud SQL federated query via connection: {connection_id}")
+    query_job = client.query(query)
+    rows = list(query_job.result())
+
+    print(f"Resource ID: {connection_id}")
+    print(f"Job ID: {query_job.job_id}")
+    print(f"Rows Returned: {len(rows)}")
+```
 
 查詢範例包括 3 個部分：
 
@@ -285,11 +337,11 @@ Cloud SQL 的聯合查詢有下列限制：
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-16 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]

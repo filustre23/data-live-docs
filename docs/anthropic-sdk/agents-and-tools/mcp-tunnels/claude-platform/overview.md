@@ -4,7 +4,7 @@ url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-pla
 description: Call your private MCP servers from Claude Managed Agents or the Messages API.
 featureMetadata:
   status: research-preview
-  betaHeader: mcp-client-2026-09-15
+  betaHeader: mcp-client-2026-11-21
   zdr:
     eligibility: not-eligible
     note: Research preview. The Security model section of the MCP tunnels on Claude Platform page describes the data-flow boundary and subprocessor details.
@@ -487,7 +487,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | APIs |
 | ----- | ----- |
-| `mcp-client-2026-09-15` or `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) |
+| `mcp-client-2026-11-21` or `mcp-client-2026-09-15` or `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) |
 
 ### Data handling
 

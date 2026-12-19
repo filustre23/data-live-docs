@@ -1007,5 +1007,5 @@ public class CopyTable {
         return;
       }
       System.out.println("Table copied successfully.");
-    }
+    } catch (BigQueryException | InterruptedException e) {
 ```

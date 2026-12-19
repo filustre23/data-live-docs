@@ -27,6 +27,23 @@ To get the latest product updates delivered to you, add the URL of this page to 
 reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://docs.cloud.google.com/feeds/bigquery-release-notes.xml) directly.
 
+## December 18, 2026
+
+Feature
+
+BigQuery [generative AI functions](/bigquery/docs/generative-ai-overview#locations)
+now support the `gemini-helium` model. This model is
+[generally available](https://cloud.google.com/products#product-launch-stages).
+
+Announcement
+
+Data lineage reporting in Knowledge Catalog for BigQuery pipelines, announced on
+[November 12, 2026](/bigquery/docs/release-notes#November_12_2026),
+is disabled by default. To enable data lineage reporting for a pipeline, set the
+`lineage.enabled` property to `true` in the `workflow_settings.yaml` file. For
+prerequisites and setup steps, see
+[Enable data lineage](/bigquery/docs/manage-pipelines#enable-data-lineage).
+
 ## December 17, 2026
 
 Feature
@@ -5201,17 +5218,4 @@ Libraries
 ##### Dependencies
 
 * Update dependency com.google.api.grpc:proto-google-cloud-bigqueryconnection-v1 to v2.69.0 ([#3870](https://github.com/googleapis/java-bigquery/issues/3870)) ([a7f1007](https://github.com/googleapis/java-bigquery/commit/a7f1007b5242da2c0adebbb309a908d7d4db5974))
-* Update dependency com.google.apis:google-api-services-bigquery to v2-rev20250615-2.0.0 ([#3872](https://github.com/googleapis/java-bigquery/issues/3872)) ([f081589](https://github.com/googleapis/java-bigquery/commit/f08158955b7fec3c2ced6332b6e4d76cc13f2e90))
-* Update dependency com.google.cloud:sdk-platform-java-config to v3.50.1 ([#3878](https://github.com/googleapis/java-bigquery/issues/3878)) ([0e971b8](https://github.com/googleapis/java-bigquery/commit/0e971b8ace013caa31b8a02a21038e94bebae2a5))
-
-##### Documentation
-
-* Update maven format command ([#3877](https://github.com/googleapis/java-bigquery/issues/3877)) ([d2918da](https://github.com/googleapis/java-bigquery/commit/d2918da844cd20ca1602c6fcf9fa1df685f261fc))
-
-### Java
-
-#### [2.53.0](https://github.com/googleapis/java-bigquery/compare/v2.52.0...v2.53.0) (2025-07-14)
-
-##### Features
-
-* **bigquery:** Add OpenTelemetry support to BQ rpcs ([#3860](https://github.com/googleapis/java-bigquery/issues/3860))
+* Update dependency com.google.apis:google-api-services-bigquery to v2-rev20250615-2.0.0 ([#3872](https://github.com/googleapis/java-bigquery/issues/3872)) (

@@ -98,7 +98,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `projection_fields` | `STRING`  要載入的實體屬性清單。  適用於 Datastore 資料。 |
 | `quote` | `STRING`  在 CSV 檔案中用來引用資料區段的字串。如果資料包含引用的換行符號字元，請將 `allow_quoted_newlines` 屬性設為 `true`。  適用於 CSV 資料。 |
 | `reference_file_schema_uri` | `STRING`  使用者提供的參考檔案，內含資料表結構定義。  適用於 Parquet/ORC/AVRO 資料。  範例：`"gs://bucket/path/reference_schema_file.parquet"`。 |
-| `require_hive_partition_filter` | `BOOL`  如果 `true`，查詢這個資料表時，都需要可刪除分區的分區篩選器，才能讀取資料。僅適用於 Hive 分區外部資料表。  適用於 Avro、CSV、JSON、Parquet 和 ORC 資料。 |
-| `sheet_range` | `STRING`  要查詢的 Google 試算表範圍。  適用於 Google 試算表資料。  範例：`"sheet1!A1:B20"` |
-| `skip_leading_rows` | `INT64`  讀取資料時要略過檔案開頭的列數。  適用於 CSV 和 Google 試算表資料。 |
-| `source_column_match` | `STRING`  這項設定可控管策略，以便比對載入的資料欄與結構定義。  如未指定這個值，預設值會根據結構定義 |
+|  |

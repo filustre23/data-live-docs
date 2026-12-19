@@ -292,10 +292,15 @@ EXPORT DATA
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在查詢編輯器中，依序點選「編輯」>「查詢模式」>「持續查詢」。如要確認這項選擇，請按一下「Confirm」(確認)。
-3. 選用：如要控制查詢執行時間，請依序點選「Edit」(編輯) >「Query settings」(查詢設定)，然後設定「Job timeout」(工作逾時) (以毫秒為單位)。
-4. 在查詢編輯器中，輸入持續查詢的 SQL 陳述式。SQL 陳述式只能包含[支援的操作](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#supported_functionality)。
-5. 按一下「執行」。
+2. 在查詢編輯器中，點選「編輯」。
+3. 在「查詢模式」部分，按一下「持續查詢」。
+4. 按一下「確認」。
+5. 選用：如要控制查詢執行時間，請依序點選「Edit」(編輯) >「Query settings」(查詢設定)。
+
+   1. 在「Resource management」(資源管理) 區段中，在「Job timeout」(工作逾時) 欄位中輸入值 (以毫秒為單位)。
+   2. 按一下「儲存」。
+6. 在查詢編輯器中，輸入持續查詢的 SQL 陳述式。SQL 陳述式只能包含[支援的操作](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#supported_functionality)。
+7. 按一下「執行」。
 
 ### bq
 
@@ -346,13 +351,15 @@ curl --request POST \
 3. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-4. 在查詢編輯器中，依序點選「編輯」>「查詢模式」>「持續查詢」。按一下「確認」，確認這項選擇。
-5. 在查詢編輯器中，依序點選「編輯」>「查詢設定」。
-6. 在「Continuous query」(持續查詢) 區段，使用「Service account」(服務帳戶) 方塊選取您建立的服務帳戶。
-7. 選用：如要控管查詢執行時間，請以毫秒為單位設定「Job timeout」(工作逾時)。
-8. 按一下「儲存」。
-9. 在查詢編輯器中，輸入持續查詢的 SQL 陳述式。SQL 陳述式只能包含[支援的操作](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#supported_functionality)。
-10. 按一下「執行」。
+4. 在查詢編輯器中，點選「編輯」。
+5. 在「查詢模式」部分，按一下「持續查詢」。
+6. 按一下「確認」。
+7. 在查詢編輯器中，依序點選「編輯」>「查詢設定」。
+8. 在「Continuous query」(持續查詢) 區段，使用「Service account」(服務帳戶) 方塊選取您建立的服務帳戶。
+9. 選用：如要控管查詢執行時間，請以毫秒為單位設定「Job timeout」(工作逾時)。
+10. 按一下「儲存」。
+11. 在查詢編輯器中，輸入持續查詢的 SQL 陳述式。SQL 陳述式只能包含[支援的操作](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#supported_functionality)。
+12. 按一下「執行」。
 
 ### bq
 
@@ -416,11 +423,12 @@ curl --request POST \
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在查詢編輯器中，依序點選「編輯」>「查詢模式」>「持續查詢」。
-3. 按一下「確認」。
-4. 在查詢編輯器中，依序點選「編輯」>「查詢設定」。
-5. 在「Custom job ID prefix」(自訂工作 ID 前置字串) 部分，輸入自訂名稱前置字串。
-6. 按一下「儲存」。
+2. 在查詢編輯器中，點選「編輯」。
+3. 在「查詢模式」部分，按一下「持續查詢」。
+4. 按一下「確認」。
+5. 在查詢編輯器中，依序點選「編輯」>「查詢設定」。
+6. 在「Custom Job ID prefix」(自訂工作 ID 前置字串) 區段的「Name」(名稱) 欄位中，輸入自訂名稱前置字串。
+7. 按一下「儲存」。
 
 ## 使用 `JOIN` 和視窗匯總進行有狀態處理
 
@@ -429,7 +437,7 @@ curl --request POST \
 如要進一步瞭解如何使用這些有狀態作業，請參閱下列主題：
 
 * [串流對串流彙整](https://docs.cloud.google.com/bigquery/docs/continuous-query-joins?hl=zh-tw)會在多個時間導向的資料串流之間執行即時關聯。
-* [串流至資料表彙整](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins?hl=zh-tw)：在時間導向的資料串流和緩慢變化的資料表之間，執行即時關聯。
+* [串流至資料表彙整](https://docs.cloud.google.com/bigquery/docs/continuous-query-stream-to-table-joins?hl=zh-tw)會在時間導向的資料串流和緩慢變更的資料表之間執行即時關聯。
 * [視窗匯總](https://docs.cloud.google.com/bigquery/docs/window-aggregations?hl=zh-tw)會將串流資料分組為一致的時間間隔，以便使用匯總函式進行分析。
 
 ## 範例
@@ -783,11 +791,11 @@ WHERE
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-15 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]

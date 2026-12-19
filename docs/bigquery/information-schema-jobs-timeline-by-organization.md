@@ -126,18 +126,5 @@ WHERE
     BETWEEN TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
         AND CURRENT_TIMESTAMP()
   AND res.reservation_id = 'YOUR_RESERVATION_ID'
-  AND (jobs.statement_type != "SCRIPT" OR jobs.statement_type IS NULL)  -- Avoid duplicate byte counting in parent and children jobs.
-GROUP BY
-  period_start
-ORDER BY
-  period_start DESC;
-```
-
-結果大致如下：
-
-```
-+-----------------------+---------------------+--------------------------+------------------------------+
-|     period_start      | period_slot_seconds | estimated_slots_assigned | estimated_slots_max_assigned |
-+-----------------------+---------------------+--------------------------+------------------------------+
-|2021-06-08 21:33:59 UTC|       100.0
+  AND (jobs.statement_type != "SCRIPT" OR jobs
 ```

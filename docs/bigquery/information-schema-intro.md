@@ -120,11 +120,3 @@ SELECT * FROM region-us.INFORMATION_SCHEMA.SCHEMATA;
 ### 專案限定詞
 
 如果使用專案限定詞，結果會限制在指定專案。例如：
-
-```
--- Returns metadata for the specified project and region.
-SELECT * FROM myProject.`region-us`.INFORMATION_SCHEMA.TABLES;
-
--- Returns metadata for the specified project and dataset.
-SELECT * FROM myProject.myDataset.INFORMATION_SCHEMA
-```

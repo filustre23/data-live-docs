@@ -179,10 +179,3 @@ bq mk \
 * PARAMETERS 包含下列移轉設定的 JSON 參數：`--params='{"param":"param_value"}'`。
   + `customer_id`：輸入 Google Ads 客戶 ID，格式為 `1231231234` 或 `123-123-1234`。這是必填欄位。
   + `custom_report_table_names` (選用)：這項移轉作業包含的[自訂報表](#custom_reports)資料表名稱清單。這份清單對應 `custom_report_queries` 中的查詢。這份清單的長度必須與 `custom_report_queries` 中的清單長度相同。
-  + `custom_report_queries` (選用)：這項移轉作業中包含的自訂報表 [Google Ads 查詢語言 (GAQL) 查詢](#custom_reports)清單。這份清單對應 `custom_report_table_names` 中的名稱。這份清單的長度必須與 `custom_report_table_names` 中的清單長度相符。
-  + `exclude_removed_items` (選用)：將這個參數設為 `true`，可避免轉移已移除或停用的實體和指標。
-* DATA\_SOURCE 是資料來源：`google_ads`。
-* TABLES 是要納入或排除在資料移轉作業之外的資料表清單，以半形逗號分隔。
-* SCHEDULE 是您希望查詢執行的頻率。如未指定 `--schedule`，預設值為每 24 小時一次，從移轉作業建立時間開始計算。
-* REFRESH\_DAYS 是整數，用於指定移轉設定的重新整理時間範圍 (以天為單位)。預設值為 `7`。
-* SERVICE\_ACCOUNT\_NAME 是用於驗證移轉作業的服務帳戶名稱

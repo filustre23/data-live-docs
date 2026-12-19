@@ -222,4 +222,4 @@ Salesforce 增量移轉作業有下列限制：
    * 在「Client ID」(用戶端 ID)，輸入與 Salesforce 連結的應用程式用戶端金鑰。
    * 在「Client secret」(用戶端密鑰)，輸入與 Salesforce 連結的應用程式用戶端密鑰。
    * 在「Ingestion type」(擷取類型) 部分，選取「Full」(完整) 或「Incremental」(增量)。
-     + 如果「Write mode」(寫入模式) 選取「Incremental」(增量)
+     + 如果「Write mode」(寫入模式) 選取「Incremental」(增量)，請選取「Append」(附加)

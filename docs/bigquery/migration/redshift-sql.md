@@ -151,4 +151,4 @@ Amazon Redshift [`ORDER BY`](https://docs.amazonaws.cn/en_us/redshift/latest/dg/
 | Amazon Redshift | BigQuery |
 | --- | --- |
 | 在 Amazon Redshift 中，`NULL` 預設會排在最後 (遞增排序)。 | 在 BigQuery 中，`NULL` 預設會排在最前面 (遞增排序)。 |
-| `SELECT *   FROM table   ORDER BY` |
+|  |

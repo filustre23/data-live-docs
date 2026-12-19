@@ -192,19 +192,5 @@ SELECT
  -- Calculate the replication lag in minutes.
  TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), replication_time, MINUTE) AS replication_lag_minutes, -- RLM
  -- Show the last sync time for easier interpretation.
- replication_time AS secondary_replica_fully_synced_as_of_time,
-FROM
- `region-us`.INFORMATION_SCHEMA.SCHEMATA_REPLICAS
-```
-
-結果大致如下：
-
-```
-+---------------------+-------------+--------------+-----+-----+-------------------------------------------+
-|    catalog_name     | schema_name | replica_name | rls | rlm | secondary_replica_fully_synced_as_of_time |
-+---------------------+-------------+--------------+-----+-----+-------------------------------------------+
-| myproject           | my_schema1  | us-east4     |  23 |   0 |                       2023-06-15 00:18:49 |
-| myproject           | my_schema2  | us           |  67 |   1 |                       2023-06-15 00:22:49 |
-| myproject           | my_schema1  | my_replica   |  11 |   0 |                       2023-06-15 00:28:49 |
-| myproject           | my_schema2  | my_replica2  | 125 |   2 |                       2023-06-15 00
+ replication_time
 ```

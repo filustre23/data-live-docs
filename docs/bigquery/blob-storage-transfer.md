@@ -173,12 +173,4 @@ bq mk \
 ```
 bq mk \
   --transfer_config \
-  --data_source=azure_blob_storage \
-  --display_name=mytransfer \
-  --target_dataset=mydataset \
-  --destination_kms_key=projects/myproject/locations/us/keyRings/mykeyring/cryptoKeys/key1
-  --params={"destination_table_name_template":"mytable",
-      "storage_account":"myaccount",
-      "container":"mycontainer",
-      "data_path":"myfolder/*.c
 ```

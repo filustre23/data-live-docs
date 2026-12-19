@@ -106,4 +106,4 @@ behavior:
 | [`ST_SIMPLIFY`](/bigquery/docs/reference/standard-sql/geography_functions#st_simplify) | Converts a `GEOGRAPHY` value into a simplified `GEOGRAPHY` value, using tolerance. |
 | [`ST_SNAPTOGRID`](/bigquery/docs/reference/standard-sql/geography_functions#st_snaptogrid) | Produces a `GEOGRAPHY` value, where each vertex has been snapped to a longitude/latitude grid. |
 | [`ST_STARTPOINT`](/bigquery/docs/reference/standard-sql/geography_functions#st_startpoint) | Gets the first point of a linestring `GEOGRAPHY` value. |
-| [`ST_TOUCHES`](/bigquery/docs/reference/standard-sql/geography_functions#st_touches) | Checks if two `GEOGRAPHY` values intersect and their interiors |
+| [`ST_TOUCHES`](/bigquery/docs/reference/standard-sql/geography_functions#st_touches) | Checks if two `GEOGRAPHY` |

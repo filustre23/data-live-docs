@@ -953,4 +953,15 @@ extract_job.result()  # Waits for job to complete.
      OPTIONS (
        uri = 'gs://BUCKET/staging/RUN_ID/data_*.csv',
        format = 'CSV',
+       overwrite = false)
+   AS (
+     SELECT *
+     FROM DATASET.TABLE
+   );
    ```
+
+   更改下列內容：
+
+   * BUCKET：Cloud Storage bucket 的名稱。
+   * RUN\_ID：每次管道嘗試的專屬 ID，例如工作流程執行 ID 和重試次數。
+   * DATASET：來源 BigQuery 資料集的名稱。

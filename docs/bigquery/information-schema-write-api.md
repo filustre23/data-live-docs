@@ -191,17 +191,5 @@ SELECT
   SUM(total_rows) AS num_rows,
   SUM(total_input_bytes) AS num_bytes,
   SUM(total_requests) AS num_requests
-FROM
-  `region-us`.INFORMATION_SCHEMA.WRITE_API_TIMELINE_BY_PROJECT
-GROUP BY
-  project_id,
-  dataset_id,
-  table_id
-ORDER BY
-  num_bytes DESC
-LIMIT 10;
+FROM<
 ```
-
-**注意：** `INFORMATION_SCHEMA` 檢視表名稱會區分大小寫。
-
-結果大致如

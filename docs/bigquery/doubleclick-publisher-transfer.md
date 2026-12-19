@@ -165,17 +165,5 @@ bq mk --transfer_config \
 --project_id=project_id \
 --target_dataset=dataset \
 --display_name=name \
---params='parameters' \
---data_source=data_source \
---service_account_name=service_account_name
+--params='parame
 ```
-
-其中：
-
-* project\_id 是您的專案 ID。
-* dataset 是移轉設定的目標資料集。
-* name 是資料移轉設定的顯示名稱。移轉作業名稱可以是任意值，日後需要修改資料移轉時，能夠據此識別即可。
-* parameters 包含所建立移轉設定的參數，格式為 JSON。例如：`--params='{"param":"param_value"}'`。如果是 Google Ad Manager，則必須提供 `bucket` 和 `network_code` 參數。
-  + `bucket`：包含 Google Ad Manager DT 檔案的 Cloud Storage bucket。
-  + `network_code`：聯播網代碼
-  + `load_match_tables`：是否載入對照

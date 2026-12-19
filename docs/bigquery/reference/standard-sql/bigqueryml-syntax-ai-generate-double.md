@@ -160,6 +160,7 @@ AI.GENERATE_DOUBLE(
   control or know the region where your processing requests are handled.
 
   BigQuery supports the following models:
+  + `gemini-helium`
   + `gemini-4-neon`
   + `gemini-4-hydrogen`
   + `gemini-4-carbon`
@@ -307,4 +308,4 @@ WHERE
 ### Disable the thinking budget
 
 Disabling the thinking budget is useful for tasks that don't require
-complex reasoning. By setting the `thinking_budget` to `0`, you can redu
+complex reasoning. By setting the `thinking_budge`

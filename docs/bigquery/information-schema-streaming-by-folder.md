@@ -185,13 +185,4 @@ SELECT
   table_id,
   SUM(total_rows) AS num_rows,
   SUM(total_input_bytes) AS num_bytes,
-  SUM(total_requests) AS num_requests
-FROM
-  `region-us`.INFORMATION_SCHEMA.STREAMING_TIMELINE_BY_FOLDER
-GROUP BY
-  project_id,
-  dataset_id,
-  table_id
-ORDER BY
-  num_bytes
 ```

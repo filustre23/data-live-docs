@@ -187,9 +187,4 @@ GROUP BY
 SELECT
   job_id,
   period_slot_ms
-FROM
-  `reservation-admin-project.region-us`.INFORMATION_SCHEMA.JOBS_TIMELINE_BY_PROJECT
-WHERE
-  period_start = '2020-07-29 03:52:14'
-  AND (statement_type != 'SCRIPT' OR statement_type IS NULL
 ```

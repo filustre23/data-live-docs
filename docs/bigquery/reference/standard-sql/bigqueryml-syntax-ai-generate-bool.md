@@ -157,6 +157,7 @@ AI.GENERATE_BOOL(
   control or know the region where your processing requests are handled.
 
   BigQuery supports the following models:
+  + `gemini-helium`
   + `gemini-4-neon`
   + `gemini-4-hydrogen`
   + `gemini-4-carbon`
@@ -307,5 +308,5 @@ The result is similar to the following:
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
 |               title               |                                                                          result                                                                          |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Commodore finds new lease of life | Legendary Commodore brand sold to Yeahronimo Media Ventures for £17m, with plans for new computers and a global entertainment co
+| Commodore finds new lease of life | Legendary Commodore brand sold to Yeahronimo Media Ventures for
 ```

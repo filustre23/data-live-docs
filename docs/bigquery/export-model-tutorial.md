@@ -10,13 +10,15 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 匯出 BigQuery ML 模型以進行線上預測 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-**注意：**如果您使用 Vertex AI Model Registry，則不需匯出模型，即可在 Gemini Enterprise Agent Platform 部署。如要進一步瞭解登錄檔，請參閱「[在 Model Registry 中管理 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex?hl=zh-tw)」。
+**注意：**如果您使用 Vertex AI Model Registry，則不需匯出模型，即可在 Gemini Enterprise Agent Platform 部署模型。如要進一步瞭解登錄檔，請參閱「[在 Model Registry 中管理 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/managing-models-vertex?hl=zh-tw)」。
 
-本教學課程說明如何[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)，然後在 Agent Platform 或本機電腦上部署模型。您將使用 BigQuery 公開資料集中的 [`iris` 資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=iris&%3Bpage=table&hl=zh-tw)，並完成下列三個端對端情境：
+您可以將 [BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)匯出至 Cloud Storage，以便在 Gemini Enterprise Agent Platform 或本機電腦上提供線上預測。本教學課程說明如何匯出 BigQuery ML 模型，並部署以公開 [`iris` 資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=ml_datasets&%3Bt=iris&%3Bpage=table&hl=zh-tw)訓練的邏輯迴歸、強化型樹狀和 AutoML 模型。
 
-* 訓練及部署邏輯迴歸模型，也適用於 DNN 分類器、DNN 迴歸器、k-means、線性迴歸和矩陣分解模型。
-* 訓練及部署提升決策樹分類器模型 (也適用於提升決策樹迴歸器模型)。
-* 訓練及部署 AutoML 分類器模型 (也適用於 AutoML 迴歸器模型)。
+## 目標
+
+* 訓練及部署邏輯迴歸模型。DNN 分類器、DNN 迴歸器、k-means、線性迴歸和矩陣分解模型都遵循相同步驟。
+* 訓練及部署提升決策樹分類器模型。Boosted Tree 迴歸器模型也採用相同步驟。
+* 訓練及部署 AutoML 分類器模型。AutoML 迴歸器模型也採用相同的步驟。
 
 ## 費用
 
@@ -114,7 +116,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -215,7 +217,7 @@ curl -d '{"instances": [{"sepal_length":5.0, "sepal_width":2.0, "petal_length":3
 
 ### 線上部署和提供
 
-本節將使用 [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud?hl=zh-tw) 部署匯出的模型，並對模型執行預測。
+本節將使用 [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud?hl=zh-tw) 部署匯出的模型，並執行預測。
 
 如要進一步瞭解如何將模型部署至 Agent Platform，以便進行線上或批次預測，請參閱「[將模型部署至端點](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/deployment?hl=zh-tw)」。
 
@@ -266,7 +268,7 @@ state: READY
 
 #### 線上預測
 
-如要進一步瞭解如何對已部署的模型執行線上預測，請參閱「[透過自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
+如要進一步瞭解如何對已部署的模型執行線上預測，請參閱「[從自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
 
 1) 建立以換行符號分隔的 JSON 檔案做為輸入內容，例如含有下列內容的 `instances.json` 檔案：
 
@@ -316,9 +318,9 @@ bq extract --destination_format ML_XGBOOST_BOOSTER -m bqml_tutorial.boosted_tree
 
 ### 本機部署和服務
 
-匯出的檔案中，有一個用於本機執行的 `main.py` 檔案。
+匯出的檔案中，有一個 `main.py` 檔案用於本機執行。
 
-#### 將匯出的模型檔案下載到本機目錄
+#### 將匯出的模型檔案下載至本機目錄
 
 ```
 mkdir serving_dir
@@ -346,7 +348,7 @@ python main.py '[{"sepal_length":5.0, "sepal_width":2.0, "petal_length":3.5, "pe
 
 本節將使用 [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud?hl=zh-tw) 部署匯出的模型，並執行預測。詳情請參閱「[從自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
 
-**注意：**如要透過 [Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview?hl=zh-tw) Prediction 提供服務，請按照[要求預測](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-predictions?hl=zh-tw)一文的指示操作，並根據所在區域使用下列容器：
+**注意：**如要透過 [Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview?hl=zh-tw) Prediction 提供服務，請按照[要求預測](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-predictions?hl=zh-tw)一文的指示操作，並分別使用下列容器 (視所在區域而定)：
 1) us-docker.pkg.dev/vertex-ai/bigquery-ml/xgboost-cpu.1-2:latest
 2) europe-docker.pkg.dev/vertex-ai/bigquery-ml/xgboost-cpu.1-2:latest
 3) asia-docker.pkg.dev/vertex-ai/bigquery-ml/xgboost-cpu.1-2:latest
@@ -401,9 +403,9 @@ state: READY
 
 #### 線上預測
 
-如要進一步瞭解如何對已部署的模型執行線上預測，請參閱「[透過自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
+如要進一步瞭解如何對已部署的模型執行線上預測，請參閱「[從自訂訓練模型取得線上推論](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions?hl=zh-tw)」。
 
-1) 建立以換行符號分隔的 JSON 檔案，用於輸入內容。例如，`instances.json` 檔案包含下列內容：
+1) 建立以換行符號分隔的 JSON 檔案，用於輸入。例如，`instances.json` 檔案包含下列內容：
 
 ```
 {"sepal_length":5.0, "sepal_width":2.0, "petal_length":3.5, "petal_width":1.0}
@@ -443,7 +445,7 @@ bq query --use_legacy_sql=false \
 
 ### 匯出模型
 
-使用 [bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw)將模型匯出至 Cloud Storage bucket。如需其他匯出模型的方法，請參閱「[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)」。
+使用 [bq 指令列工具](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool?hl=zh-tw)將模型匯出至 Cloud Storage bucket。如要瞭解其他匯出模型的方法，請參閱「[匯出 BigQuery ML 模型](https://docs.cloud.google.com/bigquery/docs/exporting-models?hl=zh-tw)」。
 
 ```
 bq extract -m bqml_tutorial.automl_iris_model gs://some/gcs/path/automl_iris_model
@@ -451,7 +453,7 @@ bq extract -m bqml_tutorial.automl_iris_model gs://some/gcs/path/automl_iris_mod
 
 ### 本機部署和服務
 
-如要進一步瞭解如何建構 AutoML 容器，請參閱「[匯出 AutoML 表格模型](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/export/export-model-tabular?hl=zh-tw)」。您必須安裝 [Docker](https://hub.docker.com/search/?type=edition&offering=community)，才能執行下列步驟。
+如要進一步瞭解如何建構 AutoML 容器，請參閱「[匯出 AutoML 表格模型](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/export/export-model-tabular?hl=zh-tw)」。下列步驟需要安裝 [Docker](https://hub.docker.com/search/?type=edition&offering=community)。
 
 #### 將匯出的模型檔案複製到本機目錄
 
@@ -474,7 +476,7 @@ docker run -v `pwd`/automl_serving_dir:/models/default/0000001 -p 8080:8080 -it 
 
 #### 執行預測
 
-1) 建立以換行符號分隔的 JSON 檔案，用於輸入內容。例如，`input.json` 檔案包含下列內容：
+1) 建立以換行符號分隔的 JSON 檔案，用於輸入。例如，`input.json` 檔案包含下列內容：
 
 ```
 {"instances": [{"sepal_length":5.0, "sepal_width":2.0, "petal_length":3.5, "petal_width":1.0},
@@ -496,7 +498,7 @@ Agent Platform 不支援 AutoML 迴歸器和 AutoML 分類器模型的線上預�
 為避免因為本教學課程所用資源，導致系統向 Google Cloud 帳戶收取費用，請刪除含有相關資源的專案，或者保留專案但刪除個別資源。
 
 * 您可以刪除建立的專案。
-* 您也可以保留專案，並刪除資料集和 Cloud Storage bucket。
+* 或者，您也可以保留專案，並刪除資料集和 Cloud Storage bucket。
 
 ### 停止 Docker 容器
 
@@ -530,7 +532,7 @@ gcloud ai-platform models delete $MODEL_NAME
 
 刪除專案將移除專案中所有的資料集與資料表。若您希望重新使用專案，您可以刪除本教學課程中所建立的資料集。
 
-1. 如有需要，請在Google Cloud 控制台開啟 BigQuery 頁面。
+1. 如有需要，請在Google Cloud 控制台中開啟 BigQuery 頁面。
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在導覽窗格中，按一下您建立的 **bqml\_tutorial** 資料集。
@@ -579,11 +581,11 @@ gcloud ai-platform models delete $MODEL_NAME
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]
