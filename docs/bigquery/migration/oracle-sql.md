@@ -79,7 +79,3 @@ Oracle SQL 會使用一組預設格式做為參數，用於顯示運算式和資
 | `CURRENT_DATE   SYSDATE` | Oracle 使用 2 種日期類型：  * type 12 * type 13  Oracle 儲存日期時會使用類型 12。在內部，這些是固定長度的數字。`SYSDATE or CURRENT_DATE` 傳回日期時，Oracle 會使用類型 13 | BigQuery 具有獨立的 `DATE` 格式，一律會以 [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) 格式傳回日期。 `DATE_FROM_UNIX_DATE` 是以 1970 年為基準，因此無法使用。 | |
 | `CURRENT_DATE-3` | 日期值會以整數表示。Oracle 支援日期類型的算術運算子。 | 如果是日期類型，請使用 `DATE_ADD`() 或 `DATE_SUB`()。BigQuery 會對 `INT64`、`NUMERIC` 和 `FLOAT64` 資料類型使用算術運算子。 | |
 | `NLS_DATE_FORMAT` | 設定工作階段或系統日期格式。 | BigQuery 一律使用 [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)，因此請務必轉換 Oracle 日期和時間。 | |
-
-## 查詢語法
-
-本節

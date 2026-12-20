@@ -319,5 +319,4 @@ The result is similar to the following:
 ### Use structured output for entity extraction
 
 The following query extracts information about a person from an unstructured
-description. The query uses the `output_schema` argument to set custom fields in
-the output:
+description. The query uses the `output_schema` argument to

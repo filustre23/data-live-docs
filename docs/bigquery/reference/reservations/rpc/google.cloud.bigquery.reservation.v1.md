@@ -101,4 +101,4 @@ A capacity commitment is a way to purchase compute capacity for BigQuery jobs (i
 
 | DeleteReservationGroup |
 | --- |
-| `rpc DeleteReservationGroup(DeleteReservationGroupRequ` |
+| `rpc DeleteReservationGroup(DeleteReservationGroupRequest) returns (Empty)`  Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has assignments.  Authorization scopes  Requires one of the following OAuth scopes:   * `https://www.googleapis.com/auth/bigquery` * `https://www.googleapi` |

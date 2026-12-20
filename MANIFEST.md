@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-20T02:48+00:00_
+_Generated 2026-12-20T09:08+00:00_
 
-**9 sources, 5265 topics total**
+**9 sources, 5269 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1258 topics_
+_1262 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -246,6 +246,9 @@ _1258 topics_
 - `anthropic-sdk/api/beta/models/list`
 - `anthropic-sdk/api/beta/models/retrieve`
 - `anthropic-sdk/api/beta/organization`
+- `anthropic-sdk/api/beta/organization/academy`
+- `anthropic-sdk/api/beta/organization/academy/enrollments`
+- `anthropic-sdk/api/beta/organization/academy/enrollments/list`
 - `anthropic-sdk/api/beta/organization/analytics`
 - `anthropic-sdk/api/beta/organization/analytics/apps`
 - `anthropic-sdk/api/beta/organization/analytics/apps/chat`
@@ -278,7 +281,6 @@ _1258 topics_
 - `anthropic-sdk/api/beta/organization/analytics/users`
 - `anthropic-sdk/api/beta/organization/analytics/users/list`
 - `anthropic-sdk/api/beta/organization/api_keys`
-- `anthropic-sdk/api/beta/organization/api_keys/delete`
 - `anthropic-sdk/api/beta/organization/api_keys/list`
 - `anthropic-sdk/api/beta/organization/api_keys/retrieve`
 - `anthropic-sdk/api/beta/organization/api_keys/update`
@@ -697,6 +699,9 @@ _1258 topics_
 - `anthropic-sdk/api/models/retrieve`
 - `anthropic-sdk/api/opentelemetry/spans`
 - `anthropic-sdk/api/organization`
+- `anthropic-sdk/api/organization/academy`
+- `anthropic-sdk/api/organization/academy/enrollments`
+- `anthropic-sdk/api/organization/academy/enrollments/list`
 - `anthropic-sdk/api/organization/analytics`
 - `anthropic-sdk/api/organization/analytics/apps`
 - `anthropic-sdk/api/organization/analytics/apps/chat`
@@ -715,7 +720,6 @@ _1258 topics_
 - `anthropic-sdk/api/organization/analytics/users`
 - `anthropic-sdk/api/organization/analytics/users/list`
 - `anthropic-sdk/api/organization/api_keys`
-- `anthropic-sdk/api/organization/api_keys/delete`
 - `anthropic-sdk/api/organization/api_keys/list`
 - `anthropic-sdk/api/organization/api_keys/retrieve`
 - `anthropic-sdk/api/organization/api_keys/update`
