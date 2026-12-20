@@ -77,7 +77,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-analyticshub" % "0.102.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-analyticshub" % "0.103.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your
@@ -218,5 +218,5 @@ func main() {
 	flag.Parse()
 	// Perform simple validation of the specified flags.
 	if *projectID == "" {
-		log.Fatal(
+		log.Fatal("empty --project_id specified, pleas
 ```

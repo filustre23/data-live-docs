@@ -10,9 +10,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 透過 Gemini Enterprise Agent Platform 上的遠端模型進行預測 透過集合功能整理內容 您可以依據偏好儲存及分類內容。
 
-在本教學課程中，您會將 Gemini Enterprise Agent Platform 端點註冊為 BigQuery 中的遠端模型。接著，您可以使用 [`ML.PREDICT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw)，透過遠端模型進行預測。
-
-如果模型過大，無法匯入 BigQuery，您可以使用遠端模型。如想針對線上、批次和微批次用途使用單一推論點，這項功能也相當實用。
+如果模型太大，無法直接匯入 BigQuery，您可以將 Gemini Enterprise Agent Platform 端點註冊為遠端模型，對模型執行推論。本教學課程說明如何部署端點、在 BigQuery 中註冊端點，以及使用 [`ML.PREDICT` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict?hl=zh-tw)進行預測。遠端模型也提供單一推論點，適用於線上、批次和微批次用途。
 
 **注意：**如要查看在 BigQuery 筆記本中使用 Python 的教學課程版本，請參閱 GitHub 中的 [BQML 遠端模型教學課程](https://github.com/GoogleCloudPlatform/bigquery-ml-utils/blob/master/notebooks/bqml-inference-remote-model-tutorial.md)。
 
@@ -120,7 +118,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 3. 按一下person\_add「Grant access」(授予存取權)。
 4. 在「New principals」(新增主體) 欄位中，輸入您的使用者 ID。
    這通常是指 Google 帳戶的電子郵件地址。
-5. 按一下「Select a role」(選取角色)，然後搜尋角色。
+5. 按一下「請選擇角色」，然後搜尋角色。
 6. 如要授予其他角色，請按一下add「Add another role」(新增其他角色)，然後新增其他角色。
 7. 按一下「Save」(儲存)。
 
@@ -490,11 +488,11 @@ gcloud projects delete PROJECT_ID
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-16 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]

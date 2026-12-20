@@ -179,3 +179,4 @@ bq mk \
 * PARAMETERS 包含下列移轉設定的 JSON 參數：`--params='{"param":"param_value"}'`。
   + `customer_id`：輸入 Google Ads 客戶 ID，格式為 `1231231234` 或 `123-123-1234`。這是必填欄位。
   + `custom_report_table_names` (選用)：這項移轉作業包含的[自訂報表](#custom_reports)資料表名稱清單。這份清單對應 `custom_report_queries` 中的查詢。這份清單的長度必須與 `custom_report_queries` 中的清單長度相同。
+  + `custom_report`

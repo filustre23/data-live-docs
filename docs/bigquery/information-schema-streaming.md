@@ -191,5 +191,5 @@ FROM
   `region-us`.INFORMATION_SCHEMA.STREAMING_TIMELINE_BY_PROJECT
 GROUP BY
   project_id,
-  dataset_id,
+  dataset_id
 ```

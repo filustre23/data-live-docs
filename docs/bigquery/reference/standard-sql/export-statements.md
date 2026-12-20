@@ -224,5 +224,5 @@ bigtable_options="""{
 ) AS
 SELECT
 CAST(field1 as STRING) as rowkey,
-STRUCT(field2, field3, field4) as
+STRUCT(field2, field3, field4)
 ```

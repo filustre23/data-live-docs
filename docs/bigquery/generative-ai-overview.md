@@ -22,7 +22,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 BigQuery 提供下列類別的 AI 函式：
 
 * **[通用 AI 函式](#general_purpose_ai)：**這類函式可讓您完全掌控及瞭解要使用的模型、提示和參數。
-* **[代管 AI 函式](#managed_ai_functions)：**這類函式的語法簡潔，且經過最佳化，可兼顧成本和品質。在[最佳化模式](https://docs.cloud.google.com/bigquery/docs/optimize-ai-functions?hl=zh-tw)下，這些函式可擴充至數百萬或數十億個資料列。
+* **[代管 AI 函式](#managed_ai_functions)：**這類函式的語法簡化，且經過最佳化，可兼顧成本和品質。在[最佳化模式](https://docs.cloud.google.com/bigquery/docs/optimize-ai-functions?hl=zh-tw)下，這些函式可擴充至數百萬或數十億個資料列。
 * **公用函式：**執行查詢前，請使用 [`AI.COUNT_TOKENS` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-count-tokens?hl=zh-tw)估算輸入提示中的詞元數量。
 * **[特定工作函式](#task-specific_functions)：**這些函式使用 Cloud AI API，協助您執行自然語言處理、機器翻譯、文件處理、音訊轉錄和電腦視覺等工作。
 
@@ -46,7 +46,7 @@ BigQuery 提供下列類別的 AI 函式：
 * [使用 Gemini 模型分析圖片](https://docs.cloud.google.com/bigquery/docs/image-analysis?hl=zh-tw)。
 * [使用資料調整模型](https://docs.cloud.google.com/bigquery/docs/tune-evaluate?hl=zh-tw)。
 
-對於某些模型，您可以選擇設定[監督式調整](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-tuned?hl=zh-tw#supervised_tuning)，使用自己的資料訓練模型，使其更適合您的用途。所有推論作業都在 Agent Platform 執行。結果會儲存在 BigQuery。
+對於某些模型，您可以選擇設定[監督式調整](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-remote-model-tuned?hl=zh-tw#supervised_tuning)，使用自己的資料訓練模型，使其更適合您的用途。所有推論作業都會在 Agent Platform 執行。結果會儲存在 BigQuery。
 
 ### 生成結構化資料
 
@@ -57,31 +57,31 @@ BigQuery 提供下列類別的 AI 函式：
 * [`AI.GENERATE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate?hl=zh-tw)會呼叫 Agent Platform 端點，並可使用自訂結構定義產生 `STRUCT` 值。
 
   如要試用，請參閱如何在呼叫 `AI.GENERATE` 函式時[使用結構化輸出內容](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-generate?hl=zh-tw#use_structured_output)。
-* [`AI.GENERATE_TABLE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table?hl=zh-tw)會呼叫遠端模型，並以資料表值函式產生含有自訂結構定義的資料表。
+* [`AI.GENERATE_TABLE` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table?hl=zh-tw)會呼叫遠端模型，並產生含有自訂結構定義的資料表。
 
   如要嘗試建立結構化資料，請參閱「[使用 `AI.GENERATE_TABLE` 函式生成結構化資料](https://docs.cloud.google.com/bigquery/docs/generate-table?hl=zh-tw)」。
 
 ### 生成嵌入項目
 
-嵌入是高維度數值向量，代表特定實體，例如一段文字或音訊檔案。生成嵌入項目後，您就能擷取資料的語意，更輕鬆地推論及比較資料。
+嵌入是高維度數值向量，代表特定實體，例如文字片段或音訊檔案。生成嵌入項目後，您就能擷取資料的語意，更輕鬆地推論及比較資料。
 
-生成嵌入維度的常見用途如下：
+生成嵌入的常見用途如下：
 
 * 使用檢索增強生成 (RAG) 技術，參考可信來源的其他資料，強化模型對使用者查詢的回覆。RAG 可提高事實準確度和回覆一致性，並提供比模型訓練資料更新的資料。
 * 執行多模態搜尋。例如使用文字輸入內容搜尋圖片。
 * 執行語意搜尋，找出相似項目，用於推薦、替代和記錄簡化。
 * 建立嵌入，以便與 k-means 模型搭配使用，進行分群。
 
-如要進一步瞭解如何生成嵌入，並使用嵌入執行這些工作，請參閱「[嵌入和向量搜尋簡介](https://docs.cloud.google.com/bigquery/docs/vector-search-intro?hl=zh-tw)」。
+如要進一步瞭解如何生成嵌入項目，並使用這些項目執行上述工作，請參閱「[嵌入項目和向量搜尋簡介](https://docs.cloud.google.com/bigquery/docs/vector-search-intro?hl=zh-tw)」。
 
 ## 代管 AI 函式
 
 代管 AI 函式可簡化篩選、分類或匯總等例行工作。這些函式可以分析文字、圖片、音訊、影片或 PDF 資料。這些函式會使用 Gemini，不需要自訂。BigQuery 會使用提示工程，並選取適當的模型和參數，用於特定工作，以最佳化結果的品質和一致性。每個函式都會傳回純量值，例如 `BOOL`、`FLOAT64` 或 `STRING`，且不含模型的其他狀態資訊。可用的代管 AI 函式如下：
 
 * [`AI.IF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if?hl=zh-tw)：根據提示篩選文字或多模態資料，例如在 `WHERE` 或 `JOIN` 子句中。舉例來說，你可以篩選出適合做為禮物的產品說明。
-* [`AI.SCORE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-score?hl=zh-tw)：根據提示為輸入內容評分，以便依品質、相似度或其他條件為資料列排名。您可以在 `ORDER BY` 子句中使用這個函式，根據分數擷取前 K 個項目。舉例來說，您可以找出某項產品最正面或最負面的前 10 則使用者評論。
+* [`AI.SCORE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-score?hl=zh-tw)：根據提示為輸入內容評分，以便依品質、相似度或其他條件為資料列排名。您可以在 `ORDER BY` 子句中使用這個函式，根據分數擷取前 K 個項目。舉例來說，您可以找出產品最正面或最負面的前 10 則使用者評論。
 * [`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify?hl=zh-tw)：將文字分類至使用者定義的類別。您可以在 `GROUP BY` 子句中使用這個函式，根據定義的類別將輸入內容分組。舉例來說，您可以根據支援單是否與帳單、運送、產品品質或其他事項相關，將支援單分類。
-* [`AI.AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-agg?hl=zh-tw)：根據自然語言指示匯總輸入內容，摘要或分析資料。例如，您可以掃描使用者應用程式工作階段的記錄，判斷客戶遇到困難的地方，也可以總結大量圖片的內容。
+* [`AI.AGG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-agg?hl=zh-tw)：根據自然語言指令匯總輸入內容，摘要或分析資料。例如，您可以掃描使用者應用程式工作階段的記錄，判斷客戶遇到困難的地方，也可以總結大量圖片的內容。
 
 **注意：**如要更有效率地處理大型資料集，可以對 `AI.IF` 和 `AI.CLASSIFY` 函式使用*最佳化模式*。這個模式會使用資料樣本訓練輕量蒸餾模型，然後使用該模型對大部分資料列進行推論。這種方法可避免為每個資料列呼叫 LLM，在處理數千甚至數十億個資料列時，[減少詞元消耗量和延遲時間](https://docs.cloud.google.com/bigquery/docs/optimize-ai-functions?hl=zh-tw)。
 
@@ -103,10 +103,11 @@ BigQuery 提供下列類別的 AI 函式：
 
 ## 位置
 
-文字生成和嵌入模型支援的位置，會因您使用的模型類型和版本而異。詳情請參閱「[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#bqml-loc)」。
+文字生成和嵌入模型支援的位置，會因使用的模型類型和版本而異。詳情請參閱「[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#bqml-loc)」。
 
 BigQuery 支援下列模型：
 
+* `gemini-helium`
 * `gemini-4-neon`
 * `gemini-4-hydrogen`
 * `gemini-4-carbon`
@@ -118,7 +119,7 @@ BigQuery 支援下列模型：
 * `gemini-3.5-flash`
 * `gemini-3.1-flash-lite`
 
-對於大多數模型，Agent Platform 僅支援多區域端點。如要查看各模型在哪些區域支援的完整清單，請參閱「[Google 模型端點位置](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations?hl=zh-tw#google-models)」。如果指定的端點名稱簡短且省略區域 (例如 `gemini-4-argon`)，BigQuery 會根據下列規則選取端點：
+對於大多數模型，Agent Platform 僅支援多區域端點。如要查看各模型在哪些區域支援的完整清單，請參閱「[Google 模型端點位置](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations?hl=zh-tw#google-models)」。如果指定的端點名稱簡短，省略了區域 (例如 `gemini-4-argon`)，BigQuery 會根據下列規則選取端點：
 
 * 如果查詢是在 `us` 區域或美國境內的任何單一區域執行，BigQuery 會使用 `us` 端點。
 * 如果查詢是在 `eu` 區域或歐盟境內 `europe-west2` 或 `europe-west6` 以外的任何單一區域執行，BigQuery 會使用 `eu` 端點。
@@ -150,7 +151,7 @@ BigQuery 支援下列模型：
 
 呼叫生成式 AI 函式時，如果使用的 Gemini 模型不是嵌入模型，您可以查看查詢處理的各類詞元總數。在「Query results」(查詢結果) 窗格中，按一下「Job information」(工作資訊)。系統會顯示下列計數，並視情況依模態細分：
 
-* **輸入詞元數：**查詢中呼叫的所有生成式 AI 函式，其輸入詞元總數。
+* **輸入詞元數量：**查詢中呼叫的所有生成式 AI 函式，其輸入詞元總數。
 * **輸出詞元數**：查詢生成的所有候選回覆中，詞元總數。
 * **思考詞元數。**模型生成思考過程時使用的詞元總數 (如適用)。
 * **快取詞元數。**查詢[隱含快取](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview?hl=zh-tw#implicit-caching)的輸入詞元總數。
@@ -165,7 +166,7 @@ BigQuery 的生成式 AI 函式會向 Gemini Enterprise Agent Platform 傳送要
    在「服務」部分，選取「Vertex AI」。
 3. 如要查看特定工作的費用，請[依標籤篩選](https://docs.cloud.google.com/billing/docs/how-to/reports?hl=zh-tw#filter-by-labels)。
 
-   將鍵設為 `bigquery_job_id_prefix`，並將值設為工作的[工作 ID](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#view-job)。如果工作 ID 超過 63 個字元，請只使用前 63 個字元。如果工作 ID 包含任何大寫字元，請將其變更為小寫。或者，您也可以[將工作與自訂標籤建立關聯](https://docs.cloud.google.com/bigquery/docs/adding-labels?hl=zh-tw#adding-label-to-session)，方便日後查詢。
+   將鍵設為 `bigquery_job_id_prefix`，並將值設為工作的[工作 ID](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#view-job)。如果工作 ID 超過 63 個字元，請只使用前 63 個字元。如果工作 ID 包含任何大寫字元，請改為小寫。或者，您也可以[將工作與自訂標籤建立關聯](https://docs.cloud.google.com/bigquery/docs/adding-labels?hl=zh-tw#adding-label-to-session)，以便日後查詢。
 
 部分費用最多可能需要 24 小時才會顯示在 Cloud Billing。
 
@@ -173,10 +174,10 @@ BigQuery 的生成式 AI 函式會向 Gemini Enterprise Agent Platform 傳送要
 
 如要進一步瞭解在 BigQuery 中呼叫的 AI 函式行為，可以啟用要求和回應記錄功能。如要記錄傳送至 Agent Platform 的完整要求，以及從 Agent Platform 收到的完整回覆，請按照下列步驟操作：
 
-1. 在 Gemini Enterprise Agent Platform [啟用要求/回應記錄](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/request-response-logging?hl=zh-tw)。記錄會儲存在 BigQuery。您必須分別為每個基礎模型和區域啟用記錄功能。如要記錄在 `us` 區域中執行的查詢，請在要求中指定 `us-central1` 區域。如要記錄在 `eu` 區域中執行的查詢，請在要求中指定
+1. 在 Gemini Enterprise Agent Platform 中[啟用要求/回應記錄](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/request-response-logging?hl=zh-tw)。記錄會儲存在 BigQuery 中。您必須分別為每個基礎模型和區域啟用記錄功能。如要記錄在 `us` 區域中執行的查詢，請在要求中指定 `us-central1` 區域。如要記錄在 `eu` 區域中執行的查詢，請在要求中指定
    `europe-west4` 區域。
-2. 使用 AI 函式執行查詢，並透過您在上一步啟用記錄功能的模型，呼叫 Agent Platform。
-3. 如要查看完整的 Agent Platform 要求和回應，請查詢記錄資料表，找出 `full_request` 欄的 `labels.bigquery_job_id_prefix` 欄位與[工作 ID](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#view-job) 前 63 個字元相符的資料列。您也可以[使用自訂查詢標籤](https://docs.cloud.google.com/bigquery/docs/adding-labels?hl=zh-tw#adding-label-to-session)，在記錄中隨手查查詢。
+2. 使用 AI 函式執行查詢，呼叫 Agent Platform，並使用您在上一步啟用記錄功能的模型。
+3. 如要查看完整的 Agent Platform 要求和回應，請查詢記錄資料表，找出 `full_request` 欄的 `labels.bigquery_job_id_prefix` 欄位與[工作 ID](https://docs.cloud.google.com/bigquery/docs/managing-jobs?hl=zh-tw#view-job) 前 63 個字元相符的資料列。您也可以[使用自訂查詢標籤](https://docs.cloud.google.com/bigquery/docs/adding-labels?hl=zh-tw#adding-label-to-session)，在記錄中查詢。
 
    例如，您可以使用類似下列的查詢：
 
@@ -192,7 +193,7 @@ BigQuery 的生成式 AI 函式會向 Gemini Enterprise Agent Platform 傳送要
 
 所有 AI 函式都可能發生這些錯誤。不過，代管 AI 函式 (`AI.IF`、`AI.CLASSIFY` 和 `AI.SCORE`) 支援 `max_error_ratio` 引數，可協助您管理函式。使用這個引數設定失敗門檻，即使發生資料列層級失敗，查詢仍可成功。
 
-`max_error_ratio` 的預設值為 `1.0`。如要降低錯誤容許值，請將其設為較小的值 (例如 `0.2`)，這樣查詢就會失敗，而不是部分失敗但仍成功。如需語法詳細資料，請參閱 [`AI.IF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if?hl=zh-tw#arguments)、[`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify?hl=zh-tw#arguments) 或 [`AI.SCORE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-score?hl=zh-tw#arguments) 的參考文件。
+`max_error_ratio` 的預設值為 `1.0`。如要降低容錯率，請將容錯率設為較小的值 (例如 `0.2`)，這樣查詢就會失敗，而不是部分失敗但仍成功。如需語法詳細資料，請參閱 [`AI.IF`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-if?hl=zh-tw#arguments)、[`AI.CLASSIFY`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-classify?hl=zh-tw#arguments) 或 [`AI.SCORE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-score?hl=zh-tw#arguments) 的參考文件。
 
 如果查詢成功，但有部分失敗，BigQuery 會傳回警告。如要進一步瞭解函式錯誤，請前往 Google Cloud 控制台，在查詢結果的「Job information」(工作資訊) 分頁中，查看「Gen AI function errors」(生成式 AI 函式錯誤) 欄位。
 
@@ -216,11 +217,11 @@ BigQuery 的生成式 AI 函式會向 Gemini Enterprise Agent Platform 傳送要
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-16 (世界標準時間)。
+上次更新時間：2026-12-19 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-16 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-19 (世界標準時間)。"],[],[]]

@@ -172,5 +172,5 @@ bq mk \
 
 ```
 bq mk \
-  --transfer_config \
+  --transfer_config
 ```

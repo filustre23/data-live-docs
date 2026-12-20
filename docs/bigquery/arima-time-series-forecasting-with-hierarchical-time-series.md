@@ -17,15 +17,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用 ARIMA\_PLUS 單變數模型預測階層式時間序列
 
-本教學課程說明如何使用 [`ARIMA_PLUS` 單變數時間序列模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw)預測階層式時間序列。這項功能會根據指定資料欄的歷來值，預測該資料欄的未來值，並計算該資料欄一或多個相關維度的匯總值。
+BigQuery ML 的階層式時間序列預測功能，可將元件預測結果與巢狀維度中的匯總父項總計值進行協調。本教學課程說明如何訓練及比較標準和階層式 [`ARIMA_PLUS` 單變量時間序列模型](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw)。
 
-系統會針對每個時間點，以及指定相關維度的一或多個資料欄中的每個值，計算預測值。舉例來說，如果您想預測每日交通事故，並指定包含州資料的維度欄，則預測資料會包含州 A 每天的值、州 B 每天的值，依此類推。舉例來說，如果您想預測每日交通事件，並指定包含州和城市資料的維度欄，則預測資料會包含州 A 和城市 A 每天的值，然後是州 A 和城市 B 每天的值，依此類推。在階層式時間序列模型中，[階層式協調](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#hierarchical_reconciliation)用於匯總及協調每個子時間序列與其父項。舉例來說，A 州所有城市的預測值總和必須等於 A 州的預測值。
+系統會針對每個時間點，以及指定相關維度的一或多個資料欄中的每個值，計算預測值。舉例來說，如果您想預測每日交通事故，並指定包含州資料的維度欄，則預測資料會包含 A 州每天的值，然後是 B 州每天的值，依此類推。舉例來說，如果您想預測每日交通事件，並指定包含州和城市資料的維度欄，預測資料就會包含州 A 和城市 A 每天的值，然後是州 A 和城市 B 每天的值，依此類推。在階層式時間序列模型中，[階層式協調](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#hierarchical_reconciliation)用於匯總及協調每個子時間序列與其父項。舉例來說，A 州所有城市的預測值總和必須等於 A 州的預測值。
 
-在本教學課程中，您將使用相同資料建立兩個時間序列模型，一個使用階層式預測，另一個則不使用。方便您比較模型傳回的結果。
+本教學課程會使用公開 [`bigquery-public-data.iowa_liquor.sales.sales`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=iowa_liquor_sales&%3Bt=sales&%3Bpage=table&hl=zh-tw) 資料表中的資料。
 
-本教學課程會使用公開 [`bigquery-public-data.iowa_liquor.sales.sales`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=iowa_liquor_sales&%3Bt=sales&%3Bpage=table&hl=zh-tw) 資料表中的資料。這個資料表包含超過 100 萬種酒類產品的資訊，這些產品來自不同商店，使用的是愛荷華州酒類銷售量的公開資料。
-
-強烈建議您先閱讀「[使用單變數模型預測多個時間序列](https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial?hl=zh-tw)」，再閱讀本教學課程。
+開始之前，請先參閱「[使用單變數模型預測多個時間序列](https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial?hl=zh-tw)」。
 
 ## 所需權限
 
@@ -45,9 +43,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 目標
 
-在本教學課程中，您會使用下列項目：
-
-* 使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series?hl=zh-tw)建立多個時間序列模型和多個階層式時間序列模型，預測瓶裝酒銷售值。
+* 使用 [`CREATE MODEL` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-multivariate-time-series?hl=zh-tw)建立多個時間序列模型和多個階層式時間序列模型，預測瓶裝銷售值。
 * 使用 [`ML.FORECAST` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast?hl=zh-tw)，從模型擷取預測的瓶裝銷售值。
 
 ## 費用
@@ -133,7 +129,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    * 在「Dataset ID」(資料集 ID) 中輸入 `bqml_tutorial`。
    * 在「資料位置」部分，選取「US」。
 
-   其餘設定均保留預設值。
+   其餘預設設定則保持不變。
 6. 點選「建立資料集」。
 
 ### bq
@@ -172,7 +168,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 下列 GoogleSQL 查詢會建立模型，預測 2015 年 Polk、Linn 和 Scott 郡每日售出的酒瓶總數。
 
-在下列查詢中，`OPTIONS(model_type='ARIMA_PLUS', time_series_timestamp_col='date', ...)` 子句表示您要建立以 [ARIMA](https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average) 為基礎的時間序列模型。您可以使用 `CREATE MODEL` 陳述式的 [`TIME_SERIES_ID` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#time_series_id_col)，指定輸入資料中要取得預測的一或多個資料欄。`CREATE MODEL` 陳述式的[`auto_arima_max_order` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#auto_arima_max_order)可控制 `auto.ARIMA` 演算法中超參數調整的搜尋空間。`CREATE MODEL` 陳述式的 [`decompose_time_series` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#decompose_time_series)預設為 `TRUE`，因此在下一個步驟評估模型時，系統會傳回時間序列資料的相關資訊。
+在下列查詢中，`OPTIONS(model_type='ARIMA_PLUS', time_series_timestamp_col='date', ...)` 子句表示您正在建立以 [ARIMA](https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average) 為基礎的時間序列模型。您可以使用 `CREATE MODEL` 陳述式的 [`TIME_SERIES_ID` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#time_series_id_col)，指定輸入資料中要取得預測的一或多個資料欄。`CREATE MODEL` 陳述式的 [`auto_arima_max_order` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#auto_arima_max_order)，可控制 `auto.ARIMA` 演算法中超參數調整的搜尋空間。`CREATE MODEL` 陳述式的 [`decompose_time_series` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#decompose_time_series)預設為 `TRUE`，因此在下一個步驟評估模型時，系統會傳回時間序列資料的相關資訊。
 
 `OPTIONS(model_type='ARIMA_PLUS', time_series_timestamp_col='date', ...)` 子句表示您正在建立以 [ARIMA](https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average) 為基礎的時間序列模型。根據預設，[`auto_arima=TRUE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#auto_arima)，因此 `auto.ARIMA` 演算法會自動調整 `ARIMA_PLUS` 模型中的超參數。演算法會擬合數十個候選模型，並選擇最佳模型，也就是[赤池資訊準則 (AIC)](https://en.wikipedia.org/wiki/Akaike_information_criterion) 最低的模型。如果時間序列中有美國節日模式，將 [`holiday_region` 選項](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-time-series?hl=zh-tw#holiday_region)設為 `US`，即可在這些美國節日時間點進行更準確的模擬。
 
@@ -314,7 +310,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 刪除專案將移除專案中所有的資料集與資料表。若您希望重新使用專案，您可以刪除本教學課程中所建立的資料集。
 
-1. 如有需要，請在Google Cloud 控制台開啟 BigQuery 頁面。
+1. 如有需要，請在Google Cloud 控制台中開啟 BigQuery 頁面。
 
    [前往「BigQuery」頁面](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在導覽窗格中，按一下您建立的 **bqml\_tutorial** 資料集。
@@ -344,7 +340,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * 瞭解如何[使用單變數模型預測多個時間序列](https://docs.cloud.google.com/bigquery/docs/arima-multiple-time-series-forecasting-tutorial?hl=zh-tw)
 * 瞭解如何[在預測多個資料列的多個時間序列時，擴充單變數模型](https://docs.cloud.google.com/bigquery/docs/arima-speed-up-tutorial?hl=zh-tw)。
 * 瞭解如何[使用多變數模型預測單一時間序列](https://docs.cloud.google.com/bigquery/docs/arima-plus-xreg-single-time-series-forecasting-tutorial?hl=zh-tw)
-* 如要概略瞭解 BigQuery ML，請參閱「[簡介：在 BigQuery 使用 AI 與機器學習](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
+* 如要瞭解 BigQuery ML，請參閱「[簡介：在 BigQuery 使用 AI 與機器學習](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)」。
 
 
 
@@ -354,11 +350,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-18 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]

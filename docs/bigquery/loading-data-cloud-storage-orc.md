@@ -884,5 +884,3 @@ public class LoadOrcFromGcsTruncate {
 ```
 
 ### Node.js
-
-在試用這個範例之前，請先按

@@ -11,8 +11,6 @@ Send feedback
 * [JSON representation](#SCHEMA_REPRESENTATION)
 * [Binding](#Binding)
   + [JSON representation](#Binding.SCHEMA_REPRESENTATION)
-* [Expr](#Expr)
-  + [JSON representation](#Expr.SCHEMA_REPRESENTATION)
 * [AuditConfig](#AuditConfig)
   + [JSON representation](#AuditConfig.SCHEMA_REPRESENTATION)
 * [AuditLogConfig](#AuditLogConfig)
@@ -104,55 +102,6 @@ Associates `members`, or principals, with a `role`.
 | `members[]` | `string`  Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values:   * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` .  * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`.  * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`.  * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{groupId}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{groupId}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. |
 | `condition` | `object (Expr)`  The condition that is associated with this binding.  If the condition evaluates to `true`, then this binding applies to the current request.  If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding.  To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). |
 
-## Expr
-
-Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at <https://github.com/google/cel-spec>.
-
-Example (Comparison):
-
-```
-title: "Summary size limit"
-description: "Determines if a summary is less than 100 chars"
-expression: "document.summary.size() < 100"
-```
-
-Example (Equality):
-
-```
-title: "Requestor is owner"
-description: "Determines if requestor is the document owner"
-expression: "document.owner == request.auth.claims.email"
-```
-
-Example (Logic):
-
-```
-title: "Public documents"
-description: "Determine whether the document should be publicly visible"
-expression: "document.type != 'private' && document.type != 'internal'"
-```
-
-Example (Data Manipulation):
-
-```
-title: "Notification string"
-description: "Create a notification string with a timestamp."
-expression: "'New message received at ' + string(document.create_time)"
-```
-
-The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-
-| JSON representation |
-| --- |
-| ``` {   "expression": string,   "title": string,   "description": string,   "location": string } ``` |
-
-| Fields | |
-| --- | --- |
-| `expression` | `string`  Textual representation of an expression in Common Expression Language syntax. |
-| `title` | `string`  Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. |
-| `description` | `string`  Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. |
-| `location` | `string`  Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. |
-
 ## AuditConfig
 
 Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs.
@@ -207,4 +156,45 @@ For sampleservice, this policy enables DATA\_READ, DATA\_WRITE and ADMIN\_READ l
 
 | Fields | |
 | --- | --- |
-| `service` | `string`  Specifies a service that will be enabled for audit logging. For example, |
+| `service` | `string`  Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. |
+| `auditLogConfigs[]` | `object (AuditLogConfig)`  The configuration for logging of each type of permission. |
+
+## AuditLogConfig
+
+Provides the configuration for logging a type of permissions. Example:
+
+```
+{
+  "auditLogConfigs": [
+    {
+      "logType": "DATA_READ",
+      "exemptedMembers": [
+        "user:jose@example.com"
+      ]
+    },
+    {
+      "logType": "DATA_WRITE"
+    }
+  ]
+}
+```
+
+This enables 'DATA\_READ' and 'DATA\_WRITE' logging, while exempting [jose@example.com](mailto:jose@example.com) from DATA\_READ logging.
+
+| JSON representation |
+| --- |
+| ``` {   "logType": enum (LogType),   "exemptedMembers": [     string   ] } ``` |
+
+| Fields | |
+| --- | --- |
+| `logType` | `enum (LogType)`  The log type that this config enables. |
+| `exemptedMembers[]` | `string`  Specifies the identities that do not cause logging for this type of permission. Follows the same format of `Binding.members`. |
+
+## LogType
+
+The list of valid permission types for which logging can be configured. Admin writes are always logged, and are not configurable.
+
+| Enums | |
+| --- | --- |
+| `LOG_TYPE_UNSPECIFIED` | Default case. Should never be this. |
+| `ADMIN_READ`</ |

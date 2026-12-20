@@ -17,7 +17,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 管理工作負載預留項目
 
-BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使用合約](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」)、建立運算單元集區 (稱為「[預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」)，以及將專案、資料夾和組織指派給這些預留項目。
+BigQuery Reservation API 可讓您購買專用運算單元 (稱為「
+[*承諾使用合約*](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」)、建立運算單元集區 (稱為「[*預留項目*](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」)，
+以及將專案、資料夾和組織指派給這些預留項目。
 
 本文說明如何建立、更新及刪除專屬和可預測的預留項目。此外，您也會瞭解如何啟用預留項目公平性機制和 BigQuery 流暢擴充功能、使用預留項目群組設定閒置的運算單元並排定優先順序，以及控管預留項目存取權。如需概念詳情，請參閱「[瞭解預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw)」。
 
@@ -31,7 +33,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 
 * [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.create`，該專案會保留承諾使用合約的擁有權。
 
-下列每個預先定義的 IAM 角色都包含這項權限：
+下列各項預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Resource Editor`
 * `BigQuery Resource Admin`
@@ -751,7 +753,7 @@ bq ls --reservation \
 
 ### bq
 
-請使用 `bq update` 指令，並加上 `--edition` 旗標。
+請使用 `bq update` 指令，並加上 `--edition` 旗標。`--edition`、`--reservations` 和 `--capacity_commitments` 旗標需要 [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install?hl=zh-tw) `596.0.0` 以上版本 (請使用 `gcloud version` 檢查版本)。
 
 ```
 bq update \
@@ -777,6 +779,8 @@ bq update \
   + 舉例來說，如果您在 Enterprise 版本中有 100 個承諾運算單元 (屬於運算資源承諾使用合約)，且在 Enterprise 版本的預留項目中有 150 個基準運算單元，則須支付 50 個彈性運算單元的費用。
   + 如果嘗試將 Enterprise 版本的預留項目全部升級至 Enterprise Plus 版本，但「不」升級任何容量承諾使用合約，作業就會失敗，因為升級後的預留項目會從 Enterprise Plus 集區提取。由於該集區中沒有承諾使用運算單元，這項作業會增加彈性運算單元 (現在您需要支付 Enterprise Plus 版 150 個彈性運算單元的費用)。
 * 您必須同時升級預留項目群組中的所有預留項目，包括階層中任何巢狀結構的預留項目。您無法只升級群組中的部分預留項目。
+* 具有`CONTINUOUS`[指派項目](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw)的預留項目無法就地升級。
+* [BigQuery Omni 區域](https://docs.cloud.google.com/bigquery/docs/omni-introduction?hl=zh-tw#locations)不支援升級至 Enterprise Plus 版本 (`ENTERPRISE_PLUS`)。
 * 在Google Cloud 控制台的「Monitoring」(監控) 頁面，或「Workload management」(工作負載管理) 頁面的「Slot estimator」(運算單元估算工具) 分頁中查看運算單元用量時，如果依新版本篩選，系統不會顯示版本升級前的歷來用量資料。
 * 如果查詢在版本升級時執行，工作統計資料 (例如 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)) 只會回報工作啟動時的原始版本。
 
@@ -790,7 +794,7 @@ bq update \
 
 * [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.delete`，該專案會保留承諾使用合約的擁有權。
 
-下列每個預先定義的 IAM 角色都包含這項權限：
+下列各項預先定義的 IAM 角色都包含這項權限：
 
 * `BigQuery Admin`
 * `BigQuery Resource Admin`
@@ -1406,11 +1410,11 @@ bq rm \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-15 (世界標準時間)。
+上次更新時間：2026-12-19 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-15 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-19 (世界標準時間)。"],[],[]]

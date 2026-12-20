@@ -227,4 +227,4 @@ BigQuery 資料政策的 Cloud 稽核記錄可讓您追蹤資源的管理和資�
   + `bigquery.dataPolicies.update - ADMIN_WRITE`
 * **方法的作業種類**：
   非長時間執行或串流作業。
-* **篩選條件**：`pro`
+* **篩選條件**：`protoPayload.methodName="google.cloud.bigquery.data`

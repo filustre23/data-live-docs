@@ -211,4 +211,3 @@ bq mk
 每次執行移轉作業時，Salesforce Marketing Cloud 連接器都會根據 REST 介面，將 Salesforce Marketing Cloud 中的所有可用資料移轉至 BigQuery 的下列資料表：
 
 * `Assets`
-* `CampaignAssets`

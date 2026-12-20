@@ -449,4 +449,5 @@ SELECT TEXT_ANALYZE(
         }
       },
       {
+        "stop_words": ["pies", "2"]
 ```

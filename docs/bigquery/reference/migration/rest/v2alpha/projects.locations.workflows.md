@@ -163,4 +163,4 @@ A single task for a migration which has details about the configuration of the t
 | `resourceErrorCount` | `integer`  Output only. The number or resources with errors. Note: This is not the total number of errors as each resource can have more than one error. This is used to indicate truncation by having a `resourceErrorCount` that is higher than the size of `resourceErrorDetails`. |
 | `metrics[]` | `object (TimeSeries)`  Output only. The metrics for the task. |
 | `taskResult` | `object (MigrationTaskResult)`  Output only. The result of the task. |
-| `totalProcessingErrorCount` | `integer`  Output only. Count of all the processing errors in this task and its subtasks. < |
+| `totalProcessingErrorCount` | `integer`  Output only. Count of all the processing errors in this task and its subtasks. |
