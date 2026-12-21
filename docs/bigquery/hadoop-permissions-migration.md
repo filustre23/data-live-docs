@@ -200,5 +200,3 @@ gcs:
 ```
 
 其中，`MIGRATION_BUCKET` 是包含迁移文件的 Cloud Storage 存储桶的名称。
-
-### 以 Terraform 配置的形式应

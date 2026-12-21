@@ -166,4 +166,4 @@ Search Ads 360 連接器的 BigQuery 資料移轉服務支援下列資料移轉�
       }]
       ```
    5. 選用：在「Table Filter」(資料表篩選器) 欄位中，輸入要納入的資料表清單 (以半形逗號分隔)，例如 `Campaign, AdGroup`。您可以為這份清單加上 `-` 前置字元，藉此排除特定資料表，例如 `-Campaign, AdGroup`。預設會加入所有資料表。
-   6. 選用步驟：選取「Include PMax Campaign Data」(納入最高成效廣告活動資料)
+   6. 選用步驟：選取「Include PMax Campaign Data」(納入最高成效廣告活動資料)，藉此加入最高成效廣告活動資料

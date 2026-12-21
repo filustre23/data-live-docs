@@ -443,3 +443,7 @@ training results.
 ### `HPARAM_TUNING_ALGORITHM`
 
 **Syntax**
+
+```
+HPARAM_TUNING_ALGORITHM = { 'VIZIER_DEFAULT' | 'RANDOM_SEARCH' |
+```

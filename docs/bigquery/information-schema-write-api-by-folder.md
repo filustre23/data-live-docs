@@ -187,5 +187,5 @@ SELECT
   project_id,
   dataset_id,
   table_id,
-  SUM(total_rows
+  SUM(
 ```

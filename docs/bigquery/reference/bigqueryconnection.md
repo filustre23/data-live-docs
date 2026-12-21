@@ -210,5 +210,4 @@ func main() {
 	s, err := reportConnections(ctx, connClient, *projectID, *location)
 	if err != nil {
 		log.Fatalf("printCapacityCommitments: %v", err)
-	
 ```

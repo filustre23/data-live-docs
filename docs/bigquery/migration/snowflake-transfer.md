@@ -178,4 +178,4 @@ Snowflake 連接器會與 Google Kubernetes Engine 中的遷移代理程式互�
 
 您無法從服務帳戶電子郵件地址衍生 Snowflake 的 Google Workspace 客戶 ID。透過下列任一方式取得客戶 ID：
 
-* 如果 Snowflake 帳戶託管於 Google Cloud，請在 Snowflake 中以 `ACCOUNTADMIN` 角色執行
+* 如果 Snowflake 帳戶託管於 Google Cloud，請在 Snowflake 中以

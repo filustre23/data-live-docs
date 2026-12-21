@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 更新標籤
 
-本頁面說明如何為 BigQuery 資源更新標籤。
+您可以新增或修改 BigQuery 資料集、資料表、檢視表和預留項目的標籤，確保資源中繼資料保持最新狀態。本文說明如何更新這些資源的標籤、重新提交工作來變更工作標籤，以及將資料集、資料表或檢視表標籤轉換為標記。
 
 ## 事前準備
 
@@ -52,7 +52,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ### 控制台
 
-1. 在 Google Cloud 控制台選取資料集。
+1. 在 Google Cloud 控制台中選取資料集。
 2. 按一下「Details」(詳細資料) 分頁標籤，然後點選 mode\_edit「Edit details」(編輯詳細資料)。
 3. 在「Labels」(標籤) 區段中，修改現有的「Key」(鍵) 或「Value」(值) 欄位，即可更新標籤。如要套用其他標籤，請按一下「Add labels」(新增標籤)。每個鍵在每個資料集中只能使用一次，但您可以在相同專案的不同資料集裡使用同一個鍵。
 4. 按一下「儲存」。
@@ -116,7 +116,7 @@ Dataset 'myotherproject:mydataset' successfully updated.
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -158,7 +158,7 @@ func addDatasetLabel(projectID, datasetID string) error {
 
 這個範例使用 [Java 專用 Google HTTP 用戶端程式庫](https://developers.google.com/api-client-library/java/google-http-java-client/?hl=zh-tw)，將要求傳送至 BigQuery API。
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -202,7 +202,7 @@ public class LabelDataset {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -234,7 +234,7 @@ async function labelDataset() {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -268,7 +268,7 @@ print("Labels added to {}".format(dataset_id))
 
 如要更新資料表或檢視表標籤，您必須具備 `bigquery.tables.update` IAM 權限。
 
-下列各項預先定義的 IAM 角色，都包含更新資料表或檢視表標籤所需的權限：
+下列各項預先定義的 IAM 角色，都具備更新資料表或檢視表標籤所需的權限：
 
 * `roles/bigquery.dataEditor`
 * `roles/bigquery.dataOwner`
@@ -285,13 +285,13 @@ print("Labels added to {}".format(dataset_id))
 ### 控制台
 
 1. 在 Google Cloud 控制台中，選取資料表或檢視表。
-2. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
+2. 在詳細資料窗格中，依序按一下**「編輯」>「編輯詳細資料」**。
 3. 在「Labels」(標籤) 區段中，修改現有的「Key」(鍵) 或「Value」(值) 欄位，即可更新標籤。如要套用其他標籤，請按一下「Add labels」(新增標籤)。每個鍵在每個資料表或檢視表中只能使用一次，但您可以在不同資料集的資料表或檢視表中使用同一個鍵。
 4. 按一下「儲存」。
 
 ### SQL
 
-使用 [`ALTER TABLE SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_set_options_statement)設定現有資料表的標籤，或使用 [`ALTER VIEW SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_view_set_options_statement)設定現有檢視表的標籤。設定標籤會覆寫資料表或檢視表中的任何現有標籤。以下範例會在資料表 `mytable` 上設定兩個標籤：
+使用 [`ALTER TABLE SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_set_options_statement)設定現有資料表的標籤，或使用 [`ALTER VIEW SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_view_set_options_statement)設定現有檢視表的標籤。設定標籤會覆寫資料表或檢視表中的任何現有標籤。以下範例會在資料表 `mytable` 設定兩個標籤：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -324,7 +324,7 @@ project_id:dataset.table_or_view
 
 * key:value 對應至要新增或更新的標籤鍵/值組合。如果您指定與現有標籤相同的鍵，系統就會更新現有標籤的值。鍵不得重複。
 * project\_id 是您的專案 ID。
-* dataset 是包含要更新的資料表或檢視表的資料集。
+* dataset 是資料集，包含您要更新的資料表或檢視表。
 * table\_or\_view 是您要更新之資料表或視圖的名稱。
 
 範例：
@@ -353,7 +353,7 @@ Table 'myotherproject:mydataset.mytable' successfully updated.
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -396,7 +396,7 @@ func addTableLabel(projectID, datasetID, tableID string) error {
 
 這個範例使用 [Java 專用 Google HTTP 用戶端程式庫](https://developers.google.com/api-client-library/java/google-http-java-client/?hl=zh-tw)，將要求傳送至 BigQuery API。
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -442,7 +442,7 @@ public class LabelTable {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -477,7 +477,7 @@ async function labelTable() {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -534,7 +534,7 @@ assert table.labels == labels
 
 ### bq
 
-如要更新預留項目的標籤，請執行 `bq update` 指令，並加上 `set_label` 旗標和 `--reservation` 旗標。如要更新多個標籤，請重複使用旗標。
+如要更新預留項目的標籤，請執行 `bq update` 指令，並加上 `set_label` 旗標和 `--reservation` 旗標。如要更新多個標籤，請重複使用標記。
 
 ```
 bq update --set_label KEY:VALUE  --reservation RESERVATION_NAME
@@ -600,7 +600,7 @@ bq update --set_label KEY:VALUE  --reservation RESERVATION_NAME
 1. 在 Google Cloud 控制台中，選取資料集、資料表或檢視表。
 2. 開啟「編輯詳細資料」窗格：
 
-   * 在資料集頁面中，依序點選「Details」(詳細資料) 分頁標籤和 mode\_edit「Edit details」(編輯詳細資料)。
+   * 在資料集頁面中，依序點選「Details」(詳細資料) 分頁標籤和「Edit details」(編輯詳細資料) 圖示 mode\_edit。
    * 如為資料表或檢視表，請在詳細資料窗格中，依序點選
      **「Edit」(編輯) >「Edit details」(編輯詳細資料)**。
 3. 在「Labels」(標籤) 部分，刪除要更新的標籤「Value」(值) 欄位中的值。
@@ -657,11 +657,11 @@ Dataset 'myotherproject:mydataset' successfully updated.
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-21 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-21 (世界標準時間)。"],[],[]]

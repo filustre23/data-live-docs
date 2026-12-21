@@ -17,11 +17,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用舊版運算單元預留項目
 
-**注意：**舊版預留項目 (包括固定費率計費或特定承諾使用合約效期) 僅適用於許可清單中的客戶。如要確認您是否能存取這些舊版功能，請與管理員聯絡。固定費率計費模式會定義運算資源的計費方式，但固定費率預留項目和承諾使用合約會做為 Enterprise 版運算單元。
+**注意：**舊版預留項目 (包括固定費率計費或特定承諾使用合約長度) 僅適用於許可清單中的客戶。如要確認您是否能存取這些舊版功能，請與管理員聯絡。固定費率計費模式會定義運算資源的計費方式，但固定費率預留項目和承諾使用合約會做為 Enterprise 版運算單元。
 
-BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使用合約](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」)、建立運算單元集區 (稱為「[預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」)，以及將專案、資料夾和組織指派給這些預留項目。
+BigQuery Reservation API 可讓您購買專用運算單元 (稱為「
+[*承諾使用合約*](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」)、建立運算單元集區 (稱為「[*預留項目*](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」)，
+以及將專案、資料夾和組織指派給這些預留項目。
 
-您可以透過預留項目，為工作負載指派專屬的運算單元數量。舉例來說，您可能不希望正式環境工作負載與測試工作負載競爭運算單元。您可以建立名為 `prod` 的預留項目，並將正式環境工作負載指派給這個預留項目。詳情請參閱「[預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」一文。
+透過舊版預留項目，您可以將專屬運算單元分配給特定工作負載，例如將正式版查詢與測試工作負載區隔開來。本文說明如何建立、更新及刪除舊版預留項目，以及將 BigQuery Reservation API 新增至 VPC Service Controls。如需概念詳情，請參閱「[預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」。
 
 ## 建立預留項目
 
@@ -29,7 +31,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 
 如要建立預留項目，您必須具備下列 Identity and Access Management (IAM) 權限：
 
-* [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.create`，該專案會維護承諾使用合約的擁有權。
+* [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.create`，該專案會保留承諾使用合約的擁有權。
 
 下列各項預先定義的 IAM 角色都包含這項權限：
 
@@ -56,14 +58,14 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
 7. 如果選取「Flat-Rate」(固定費率) 選項，請在「Baseline slots」(基準運算單元) 下方輸入預留項目的運算單元數量。
 
    1. 在「Max reservation size selector」(預留項目大小選取器) 清單中，選取預留項目大小上限。
-   2. 選用：在「Baseline slots」(基準運算單元) 欄位中，輸入保留項目的基準運算單元數量。如要只使用指定的運算單元容量，請按一下「忽略閒置的運算單元」 切換鈕。
+   2. 選用：在「Baseline slots」(基準運算單元) 欄位中，輸入預留項目的基準運算單元數量。如要僅使用指定的運算單元容量，請按一下「Ignore idle slots」(忽略閒置的運算單元) 切換鈕。
 
-      可用自動調度資源運算單元的數量，取決於預留項目大小上限值減去基準運算單元值。舉例來說，如果您建立的預留項目有 100 個基準運算單元，且預留項目大小上限為 400，則預留項目會有 300 個自動調度資源運算單元。如要進一步瞭解基準運算單元，請參閱「[使用預留項目搭配基準和自動調度資源運算單元](https://docs.cloud.google.com/bigquery/docs/slots-autoscaling-intro?hl=zh-tw#using_reservations_with_baseline_and_autoscaling_slots)」。
+      可用的自動調度資源運算單元數量，取決於預留項目大小上限值減去基準運算單元值。舉例來說，如果您建立的預留項目有 100 個基準運算單元，且預留項目大小上限為 400，則預留項目會有 300 個自動調度資源運算單元。如要進一步瞭解基準運算單元，請參閱「[使用預留項目搭配基準和自動調度資源運算單元](https://docs.cloud.google.com/bigquery/docs/slots-autoscaling-intro?hl=zh-tw#using_reservations_with_baseline_and_autoscaling_slots)」。
 8. 如要停用[閒置的運算單元共用功能](https://docs.cloud.google.com/bigquery/docs/slots?hl=zh-tw#idle_slots)，請按一下「Ignore idle slots」(忽略閒置運算單元) 切換鈕。
 9. 「Cost estimate」(費用預估) 表格會顯示運算單元細目。「Capacity summary」(運算能力摘要) 表格會顯示預留項目摘要。
 10. 按一下「儲存」。
 
-新的預留項目會顯示在「預留項目」分頁中。
+新的預留項目會顯示在「Reservations」(預留項目) 分頁中。
 
 ### SQL
 
@@ -89,7 +91,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「[承諾使�
    * `RESERVATION_NAME`：預留項目名稱
 
      開頭和結尾必須是小寫英文字母或數字，且只能包含小寫英文字母、數字和破折號。
-   * `NUMBER_OF_BASELINE_SLOTS`：要分配給預留項目的基準運算單元數量。您無法在同一個預留項目中設定 `slot_capacity` 選項和 `edition` 選項。
+   * `NUMBER_OF_BASELINE_SLOTS`：要分配給預留項目的基準運算單元數量。您無法在同一預留項目中設定 `slot_capacity` 選項和 `edition` 選項。
    * `EDITION`：預留項目的版本。將預留項目指派給版本後，功能和定價會有所變動。詳情請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
    * `NUMBER_OF_AUTOSCALING_SLOTS`：指派給預留項目的自動調度資源運算單元數量。這個值等於預留項目大小上限減去基準運算單元數量。
 3. 按一下「play\_circle 執行」。
@@ -123,7 +125,7 @@ bq mk \
 
 ### Python
 
-使用這個程式碼範例前，請先[安裝 google-cloud-bigquery-reservation 套件](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest?hl=zh-tw)。
+使用這個程式碼範例前，請先安裝 [google-cloud-bigquery-reservation 套件](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest?hl=zh-tw)。
 建構 [ReservationServiceClient](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.services.reservation_service.ReservationServiceClient?hl=zh-tw#google_cloud_bigquery_reservation_v1_services_reservation_service_ReservationServiceClient)。使用[預留項目](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.types.Reservation?hl=zh-tw)描述要建立的預留項目。使用 [create\_reservation](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.services.reservation_service.ReservationServiceClient?hl=zh-tw#google_cloud_bigquery_reservation_v1_services_reservation_service_ReservationServiceClient_create_reservation) 方法建立預留項目。
 
 ```
@@ -171,7 +173,7 @@ print(f"Created reservation: {reservation.name}")
 
 ## 更新預留項目
 
-您可以對預訂進行下列更新：
+您可以對預留項目進行下列更新：
 
 * 新增或移除運算單元，變更預留項目大小。
 * 設定這個預留項目中的查詢是否使用閒置的運算單元。
@@ -181,7 +183,7 @@ print(f"Created reservation: {reservation.name}")
 
 如要更新預留項目，您必須具備下列 Identity and Access Management (IAM) 權限：
 
-* [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.update`，該專案會維護承諾使用合約的擁有權。
+* [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.update`，該專案會保留承諾使用合約的擁有權。
 
 下列各項預先定義的 IAM 角色都包含這項權限：
 
@@ -230,7 +232,7 @@ print(f"Created reservation: {reservation.name}")
 
    * `ADMIN_PROJECT_ID`：擁有預留資源的[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project) 專案 ID
    * `LOCATION`：預留項目的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)，例如 `europe-west9`。
-   * `RESERVATION_NAME`：預留項目的名稱。開頭和結尾必須是小寫英文字母或數字，且只能包含小寫英文字母、數字和破折號。
+   * `RESERVATION_NAME`：預留項目名稱。開頭和結尾必須是小寫英文字母或數字，且只能包含小寫英文字母、數字和破折號。
    * `NUMBER_OF_BASELINE_SLOTS`：要分配給預留項目的基準運算單元數量。
 3. 按一下「play\_circle 執行」。
 
@@ -257,7 +259,7 @@ bq update \
 
 ### Python
 
-使用這個程式碼範例前，請先[安裝 google-cloud-bigquery-reservation 套件](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest?hl=zh-tw)。
+使用這個程式碼範例前，請先安裝 [google-cloud-bigquery-reservation 套件](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest?hl=zh-tw)。
 建構 [ReservationServiceClient](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.services.reservation_service.ReservationServiceClient?hl=zh-tw#google_cloud_bigquery_reservation_v1_services_reservation_service_ReservationServiceClient)。使用[預訂](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.types.Reservation?hl=zh-tw)和 [FieldMask.paths](https://googleapis.dev/python/protobuf/latest/google/protobuf/field_mask_pb2.html#google.protobuf.field_mask_pb2.FieldMask.paths) 屬性說明更新後的屬性。使用 [update\_reservation](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.services.reservation_service.ReservationServiceClient?hl=zh-tw#google_cloud_bigquery_reservation_v1_services_reservation_service_ReservationServiceClient_update_reservation) 方法更新預留項目。
 
 ```
@@ -376,13 +378,13 @@ bq ls --reservation \
 
 ## 刪除預留項目
 
-刪除預留項目時，目前使用該預留項目運算單元執行的工作都會失敗。為避免發生錯誤，請先讓執行中的工作完成，再刪除預留項目。
+刪除預留項目後，目前使用該預留項目運算單元執行的工作都會失敗。為避免發生錯誤，請先讓執行中的工作完成，再刪除預留項目。
 
 ### 所需權限
 
 如要刪除預留項目，您必須具備下列 Identity and Access Management (IAM) 權限：
 
-* [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.delete`，該專案會維護承諾使用合約的擁有權。
+* [管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)的 `bigquery.reservations.delete`，該專案會保留承諾使用合約的擁有權。
 
 下列各項預先定義的 IAM 角色都包含這項權限：
 
@@ -448,7 +450,7 @@ bq rm \
 
 ### Python
 
-使用這個程式碼範例前，請先[安裝 google-cloud-bigquery-reservation 套件](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest?hl=zh-tw)。
+使用這個程式碼範例前，請先安裝 [google-cloud-bigquery-reservation 套件](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest?hl=zh-tw)。
 建構 [ReservationServiceClient](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.services.reservation_service.ReservationServiceClient?hl=zh-tw#google_cloud_bigquery_reservation_v1_services_reservation_service_ReservationServiceClient)。使用 [delete\_reservation](https://docs.cloud.google.com/python/docs/reference/bigqueryreservation/latest/google.cloud.bigquery_reservation_v1.services.reservation_service.ReservationServiceClient?hl=zh-tw#google_cloud_bigquery_reservation_v1_services_reservation_service_ReservationServiceClient_delete_reservation) 方法刪除預留項目。
 
 ```
@@ -484,7 +486,7 @@ print(f"Deleted reservation: {reservation_name}")
 
 ## 將 BigQuery Reservation API 新增至 VPC Service Controls
 
-**注意：**如果預留項目是以特定 BigQuery 版本建立，可能無法使用這項功能。如要進一步瞭解各版本啟用的功能，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
+**注意：**如果預留項目是透過特定 BigQuery 版本建立，可能無法使用這項功能。如要進一步瞭解各版本啟用的功能，請參閱「[BigQuery 版本簡介](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)」。
 
 BigQuery Reservation API 支援 [VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls?hl=zh-tw)。如要將 BigQuery Reservation API 與 VPC Service Controls 整合，請按照「[建立 service perimeter](https://docs.cloud.google.com/vpc-service-controls/docs/create-service-perimeters?hl=zh-tw)」中的操作說明，將 BigQuery Reservation API 新增至受保護的服務。
 
@@ -498,11 +500,11 @@ service perimeter 可保護對 perimeter 中指定管理專案內預留項目、
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-21 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-21 (世界標準時間)。"],[],[]]

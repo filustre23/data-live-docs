@@ -96,4 +96,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `transferred_bytes` | `INTEGER` | BigQuery Omni 查詢 (例如 BigQuery Omni 移轉工作) 移轉的總位元組數。 |
 | `materialized_view_statistics` | `RECORD` | 查詢工作中考量的[materialized view 統計資料](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#MaterializedViewStatistics)。([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)) |
 | `metadata_cache_statistics` | `RECORD` | 查詢工作中參照的[資料表中繼資料欄索引使用情形統計資料](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#metadatacachestatistics)。 |
-| `search_statistics` | `RECOR` |
+| `search_statistics` |

@@ -206,4 +206,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
       * IP 位址必須先以自訂路徑的形式 advertise。詳情請參閱「[將保留的 IP 設為自訂路由 advertise](#advertise-routes)」。
       * 格式為 `VPC_network_name:CIDR`，例如 `my_vpc:10.251.1.0/24`。
-      * 請使用 CIDR 標記法中的標準私人虛擬私有雲網路位
+      * 請使用 CIDR 標

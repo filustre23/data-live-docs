@@ -266,4 +266,4 @@ The `ML.VALIDATE_DATA_DRIFT` function uses
 
 * For more information about model monitoring in BigQuery ML, see
   [Model monitoring overview](/bigquery/docs/model-monitoring-overview).
-* For more information about supported SQL statements an
+* For mo

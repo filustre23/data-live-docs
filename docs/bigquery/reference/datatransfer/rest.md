@@ -135,4 +135,4 @@ global asia-south1 asia-south2 europe-west1 europe-west10 europe-west2 europe-we
 
 | Methods | |
 | --- | --- |
-| `list` |  |
+| `list` | `GET /v1/{parent=projec` |
