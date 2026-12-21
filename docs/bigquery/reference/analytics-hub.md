@@ -218,5 +218,5 @@ func main() {
 	flag.Parse()
 	// Perform simple validation of the specified flags.
 	if *projectID == "" {
-		log.Fatal(
+		log.Fatal("empty --project_id specified, pleas
 ```

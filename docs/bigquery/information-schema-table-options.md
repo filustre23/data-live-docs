@@ -98,4 +98,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `projection_fields` | `STRING`  要載入的實體屬性清單。  適用於 Datastore 資料。 |
 | `quote` | `STRING`  在 CSV 檔案中用來引用資料區段的字串。如果資料包含引用的換行符號字元，請將 `allow_quoted_newlines` 屬性設為 `true`。  適用於 CSV 資料。 |
 | `reference_file_schema_uri` | `STRING`  使用者提供的參考檔案，內含資料表結構定義。  適用於 Parquet/ORC/AVRO 資料。  範例：`"gs://bucket/path/reference_schema_file.parquet"`。 |
-| `require_hive_partition_filter` |
+|  |

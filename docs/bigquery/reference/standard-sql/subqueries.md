@@ -300,5 +300,5 @@ assigned to the red team are returned.
 SELECT
   username
 FROM (
-  WITH red_team AS (SELECT * FROM NPCs WHERE
+  WITH red_team AS (SELECT * FROM NPCs
 ```

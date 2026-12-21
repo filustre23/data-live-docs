@@ -447,4 +447,4 @@ type is `LOG`.
 
 ### `L2_REG`
 
-**Syntax**
+<

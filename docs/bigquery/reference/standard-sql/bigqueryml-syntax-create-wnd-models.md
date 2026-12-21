@@ -383,4 +383,4 @@ sequence, respectively.
 hidden_units=hparam_candidates([struct([8]), struct([8, 16]), struct([16, 32, 64])])
 ```
 
-The valid range for the `INT64` arrays is `[1, ∞)`.
+The valid range for the `INT64` arrays is

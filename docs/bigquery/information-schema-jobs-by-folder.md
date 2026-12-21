@@ -82,4 +82,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 | `materialized_view_statistics` | `RECORD` | 查詢工作中考量的[materialized view 統計資料](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#MaterializedViewStatistics)。([預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)) |
 | `metadata_cache_statistics` | `RECORD` | 查詢工作中參照的[資料表中繼資料欄索引使用情形統計資料](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#metadatacachestatistics)。 |
 | `search_statistics` | `RECORD` | [搜尋查詢的統計資料。](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#SearchStatistics) |
-| `query_dialect` | `STRING` | 這個欄位將於 2025 年 5 月推出。 |
+| `query_dialect` | `STRING` |  |

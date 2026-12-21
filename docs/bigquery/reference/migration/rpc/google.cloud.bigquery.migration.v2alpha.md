@@ -121,4 +121,4 @@ Service to handle EDW migrations.
 
 | GetMigrationWorkflow |
 | --- |
-| `rpc GetMigrationWorkflow(GetMigrationWorkflowRequest) returns (MigrationWorkflow)`  Gets a previously created migration workflow.  < |
+| `rpc GetMigrationWorkflow(GetMigrationWorkflowRequest) returns (MigrationWorkflow)`  Gets a previously created migration workflow.< |

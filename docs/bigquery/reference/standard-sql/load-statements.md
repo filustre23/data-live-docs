@@ -296,4 +296,4 @@ option.
 
 ### `partition_expression`
 
-`PARTI`
+`PARTITION BY` is an optional clause that contro

@@ -370,3 +370,5 @@ The following audit logs are associated with methods belonging to
 * **Method is a long-running or streaming operation**:
   No.
 * **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.TableDataService.List"`
+
+### `google.cloud.b`
