@@ -519,5 +519,3 @@ model. For more information, see
 ```
 ENDPOINT = 'vertex_ai_endpoint'
 ```
-
-**Description**

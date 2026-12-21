@@ -416,4 +416,4 @@ ML.EVALUATE(
 
   The default value is `1024`.
 
-  The `MAX_OUTPUT_TOKENS` value must be in the range
+  The `MAX_OUTPUT_TOKENS</`

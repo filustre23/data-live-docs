@@ -171,5 +171,5 @@ WITH finishers AS
   TIMESTAMP '2016-10-18 2:51:45' as finish_time,
   'F30-34' as division
   UNION ALL SELECT 'Lisa Stelzner', TIMESTAMP '2016-10-18 2:54:11', 'F35-39'
-  UNION ALL SELECT 'Nikki Leith',
+  UNION ALL SELECT 'Nikki Leith'
 ```

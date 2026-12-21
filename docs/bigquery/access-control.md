@@ -158,4 +158,4 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 
 | Role | Permissions |
 | --- | --- |
-| BigQuery Migration Service Agent (`roles/bigquerymigration.serviceAgent`)  Access required for the BigQuery Migration Service to perform data discovery, metadata registration, and manage data transfers.   **Warning:** Do not grant service agent roles to any principals except |
+| BigQuery Migration Service Agent (`roles/bigquerymigration.serviceAgent`)  Access required for the BigQuery Migration Service to perform data discovery, metadata registration, and manage data transfers.   **Warning:** Do not grant service agent r |

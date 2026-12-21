@@ -71,4 +71,4 @@ Represents a BigQuery dataset.
 | `satisfiesPzi` | `boolean`  Output only. Reserved for future use. |
 | `type` | `string`  Output only. Same as `type` in `ListFormatDataset`. The type of the dataset, one of:   * DEFAULT - only accessible by owner and authorized accounts, * PUBLIC - accessible by everyone, * LINKED - linked dataset, * EXTERNAL - dataset with definition in external metadata catalog, * BIGLAKE\_ICEBERG - a Biglake dataset accessible through the Iceberg API, * BIGLAKE\_HIVE - a Biglake dataset accessible through the Hive API. |
 | `linkedDatasetSource` | `object (LinkedDatasetSource)`  Optional. The source dataset reference when the dataset is of type LINKED. For all other dataset types it is not set. This field cannot be updated once it is set. Any attempt to update this field using Update and Patch API Operations will be ignored. |
-| `linkedD` |
+| `linkedDatasetMetadata` |  |

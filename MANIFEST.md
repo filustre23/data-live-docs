@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-21T02:59+00:00_
+_Generated 2026-12-21T09:30+00:00_
 
-**9 sources, 5269 topics total**
+**9 sources, 5312 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1262 topics_
+_1305 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -896,7 +896,13 @@ _1262 topics_
 - `anthropic-sdk/build-with-claude/effort-per-message`
 - `anthropic-sdk/build-with-claude/embeddings`
 - `anthropic-sdk/build-with-claude/extended-thinking`
+- `anthropic-sdk/build-with-claude/extended-thinking/migration`
+- `anthropic-sdk/build-with-claude/extended-thinking/reference`
+- `anthropic-sdk/build-with-claude/extended-thinking/troubleshooting`
 - `anthropic-sdk/build-with-claude/fallback-credit`
+- `anthropic-sdk/build-with-claude/fallback-credit/pricing`
+- `anthropic-sdk/build-with-claude/fallback-credit/redemption`
+- `anthropic-sdk/build-with-claude/fallback-credit/troubleshooting`
 - `anthropic-sdk/build-with-claude/fast-mode`
 - `anthropic-sdk/build-with-claude/files`
 - `anthropic-sdk/build-with-claude/handling-stop-reasons`
@@ -923,6 +929,26 @@ _1262 topics_
 - `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-sonnet-5`
 - `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5`
 - `anthropic-sdk/build-with-claude/refusals-and-fallback`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/client-side-fallback`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/client-side-fallback/reference`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/examples`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/examples/streaming-a-response-with-server-side-fallback`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/pricing`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/reference`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/reference/categories`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/reference/fallback-models`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/reference/fast-mode`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/reference/responses`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/server-side-fallback`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/server-side-fallback/pricing`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/server-side-fallback/requests`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/server-side-fallback/responses`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting`
+- `anthropic-sdk/build-with-claude/refusals-and-fallback/troubleshooting`
 - `anthropic-sdk/build-with-claude/search-results`
 - `anthropic-sdk/build-with-claude/skills-guide`
 - `anthropic-sdk/build-with-claude/streaming`
@@ -938,9 +964,26 @@ _1262 topics_
 - `anthropic-sdk/build-with-claude/task-budgets`
 - `anthropic-sdk/build-with-claude/text-watermark`
 - `anthropic-sdk/build-with-claude/thinking`
-- `anthropic-sdk/build-with-claude/thinking-steering-and-cost`
-- `anthropic-sdk/build-with-claude/thinking-tool-workflows`
 - `anthropic-sdk/build-with-claude/thinking-troubleshooting`
+- `anthropic-sdk/build-with-claude/thinking/adaptive`
+- `anthropic-sdk/build-with-claude/thinking/examples`
+- `anthropic-sdk/build-with-claude/thinking/examples/comparing-effort-levels`
+- `anthropic-sdk/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop`
+- `anthropic-sdk/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates`
+- `anthropic-sdk/build-with-claude/thinking/examples/streaming-thinking-summaries`
+- `anthropic-sdk/build-with-claude/thinking/examples/think-with-tools-across-turns`
+- `anthropic-sdk/build-with-claude/thinking/faq`
+- `anthropic-sdk/build-with-claude/thinking/interleaved`
+- `anthropic-sdk/build-with-claude/thinking/pricing`
+- `anthropic-sdk/build-with-claude/thinking/progress-updates`
+- `anthropic-sdk/build-with-claude/thinking/progress-updates/reference`
+- `anthropic-sdk/build-with-claude/thinking/reference`
+- `anthropic-sdk/build-with-claude/thinking/reference/blocks`
+- `anthropic-sdk/build-with-claude/thinking/reference/configuration`
+- `anthropic-sdk/build-with-claude/thinking/reference/context-and-caching`
+- `anthropic-sdk/build-with-claude/thinking/reference/tool-use`
+- `anthropic-sdk/build-with-claude/thinking/turn-off`
+- `anthropic-sdk/build-with-claude/thinking/turn-off/troubleshooting`
 - `anthropic-sdk/build-with-claude/token-counting`
 - `anthropic-sdk/build-with-claude/vision`
 - `anthropic-sdk/build-with-claude/vision-coordinates`

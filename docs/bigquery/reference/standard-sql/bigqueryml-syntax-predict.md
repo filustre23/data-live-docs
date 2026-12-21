@@ -375,5 +375,5 @@ schema expected by `my_model`. See
 for more information.
 
 ```
-SELECT
+SELECT *
 ```

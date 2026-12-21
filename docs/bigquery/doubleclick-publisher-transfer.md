@@ -165,5 +165,5 @@ bq mk --transfer_config \
 --project_id=project_id \
 --target_dataset=dataset \
 --display_name=name \
---params='parameters'
+--params='parame
 ```

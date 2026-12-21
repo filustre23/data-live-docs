@@ -283,6 +283,5 @@ SELECT * FROM my_dataset.regional_sales_view;
 
 /*----------+--------+--------+
  | order_id | region | amount |
- +----------+--------+--------+
- | 10
+ +----------+--------+------
 ```

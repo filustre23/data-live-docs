@@ -146,5 +146,5 @@ using the `AGG` function:
 
 ```
 SELECT * EXCEPT(L_total_population)
-FROM
+FROM G
 ```
