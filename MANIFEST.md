@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-22T05:40+00:00_
+_Generated 2026-12-22T19:18+00:00_
 
-**9 sources, 5328 topics total**
+**9 sources, 5355 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1321 topics_
+_1331 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -1033,6 +1033,20 @@ _1321 topics_
 - `anthropic-sdk/manage-claude/authentication`
 - `anthropic-sdk/manage-claude/claude-code-analytics-api`
 - `anthropic-sdk/manage-claude/claude-tag-api`
+- `anthropic-sdk/manage-claude/claude-tag-api/activity-feed-events`
+- `anthropic-sdk/manage-claude/claude-tag-api/audit`
+- `anthropic-sdk/manage-claude/claude-tag-api/bundle-rules-and-limits`
+- `anthropic-sdk/manage-claude/claude-tag-api/bundles`
+- `anthropic-sdk/manage-claude/claude-tag-api/channel-rules`
+- `anthropic-sdk/manage-claude/claude-tag-api/read-only-mode`
+- `anthropic-sdk/manage-claude/claude-tag-api/read-only-mode-rules`
+- `anthropic-sdk/manage-claude/claude-tag-api/remove-a-channel`
+- `anthropic-sdk/manage-claude/claude-tag-api/rules-and-limits`
+- `anthropic-sdk/manage-claude/claude-tag-api/setting-values`
+- `anthropic-sdk/manage-claude/claude-tag-api/settings`
+- `anthropic-sdk/manage-claude/claude-tag-api/terraform`
+- `anthropic-sdk/manage-claude/claude-tag-api/terraform-rules`
+- `anthropic-sdk/manage-claude/claude-tag-api/troubleshooting`
 - `anthropic-sdk/manage-claude/claude-tag-bundle-plugins`
 - `anthropic-sdk/manage-claude/claude-tag-bundle-repositories`
 - `anthropic-sdk/manage-claude/cmek`
@@ -1288,18 +1302,14 @@ _1321 topics_
 - `anthropic-sdk/models/opus-4-6/overview`
 - `anthropic-sdk/models/opus-4-7/overview`
 - `anthropic-sdk/models/opus-4-8/overview`
-- `anthropic-sdk/models/opus-5-5/migration-guide`
 - `anthropic-sdk/models/opus-5-5/overview`
-- `anthropic-sdk/models/opus-5-5/whats-new-opus-5-5`
 - `anthropic-sdk/models/opus-5-6/migration-guide`
 - `anthropic-sdk/models/opus-5-6/overview`
 - `anthropic-sdk/models/opus-5-6/whats-new-opus-5-6`
 - `anthropic-sdk/models/opus-5/overview`
 - `anthropic-sdk/models/overview`
 - `anthropic-sdk/models/sonnet-4-6/overview`
-- `anthropic-sdk/models/sonnet-5-5/migration-guide`
 - `anthropic-sdk/models/sonnet-5-5/overview`
-- `anthropic-sdk/models/sonnet-5-5/whats-new-sonnet-5-5`
 - `anthropic-sdk/models/sonnet-5-6/migration-guide`
 - `anthropic-sdk/models/sonnet-5-6/overview`
 - `anthropic-sdk/models/sonnet-5-6/whats-new-sonnet-5-6`
@@ -3091,7 +3101,7 @@ _236 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1205 topics_
+_1206 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -3303,6 +3313,7 @@ _1205 topics_
 - `dbt-core/docs/dbt-apis/project-state`
 - `dbt-core/docs/dbt-apis/rate-limits`
 - `dbt-core/docs/dbt-apis/schema-discovery-about`
+- `dbt-core/docs/dbt-apis/service-principals`
 - `dbt-core/docs/dbt-apis/service-tokens`
 - `dbt-core/docs/dbt-apis/sl-api-overview`
 - `dbt-core/docs/dbt-apis/sl-graphql`
@@ -4894,8 +4905,11 @@ _418 topics_
 
 Upstream: <https://openai.github.io/openai-agents-python/>
 
-_400 topics_
+_416 topics_
 
+- `openai-agents/a2a/client`
+- `openai-agents/a2a/executor`
+- `openai-agents/a2a/index`
 - `openai-agents/agents`
 - `openai-agents/config`
 - `openai-agents/context`
@@ -4904,6 +4918,9 @@ _400 topics_
 - `openai-agents/handoffs`
 - `openai-agents/human_in_the_loop`
 - `openai-agents/index`
+- `openai-agents/ja/a2a/client`
+- `openai-agents/ja/a2a/executor`
+- `openai-agents/ja/a2a/index`
 - `openai-agents/ja/agents`
 - `openai-agents/ja/config`
 - `openai-agents/ja/context`
@@ -4942,6 +4959,9 @@ _400 topics_
 - `openai-agents/ja/voice/pipeline`
 - `openai-agents/ja/voice/quickstart`
 - `openai-agents/ja/voice/tracing`
+- `openai-agents/ko/a2a/client`
+- `openai-agents/ko/a2a/executor`
+- `openai-agents/ko/a2a/index`
 - `openai-agents/ko/agents`
 - `openai-agents/ko/config`
 - `openai-agents/ko/context`
@@ -4997,6 +5017,8 @@ _400 topics_
 - `openai-agents/ref/decorators`
 - `openai-agents/ref/editor`
 - `openai-agents/ref/exceptions`
+- `openai-agents/ref/extensions/a2a/client`
+- `openai-agents/ref/extensions/a2a/executor`
 - `openai-agents/ref/extensions/experimental/codex/codex`
 - `openai-agents/ref/extensions/experimental/codex/codex_options`
 - `openai-agents/ref/extensions/experimental/codex/codex_tool`
@@ -5103,6 +5125,8 @@ _400 topics_
 - `openai-agents/ref/run_internal/model_retry`
 - `openai-agents/ref/run_internal/oai_conversation`
 - `openai-agents/ref/run_internal/prompt_cache_key`
+- `openai-agents/ref/run_internal/resume_progress`
+- `openai-agents/ref/run_internal/run_cancellation`
 - `openai-agents/ref/run_internal/run_grouping`
 - `openai-agents/ref/run_internal/run_loop`
 - `openai-agents/ref/run_internal/run_steps`
@@ -5258,6 +5282,9 @@ _400 topics_
 - `openai-agents/voice/pipeline`
 - `openai-agents/voice/quickstart`
 - `openai-agents/voice/tracing`
+- `openai-agents/zh/a2a/client`
+- `openai-agents/zh/a2a/executor`
+- `openai-agents/zh/a2a/index`
 - `openai-agents/zh/agents`
 - `openai-agents/zh/config`
 - `openai-agents/zh/context`

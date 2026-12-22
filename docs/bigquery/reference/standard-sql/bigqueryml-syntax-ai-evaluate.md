@@ -343,5 +343,5 @@ for multiple time series:
 ```
 WITH
   citibike_trips AS (
-    SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS
+    SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*)
 ```

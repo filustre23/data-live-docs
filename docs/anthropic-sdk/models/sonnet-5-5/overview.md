@@ -6,9 +6,7 @@ description: "Claude Sonnet 5.5 reference: lifecycle status, model IDs on every 
 
 **Legacy.** Released September 28, 2026.
 
-The best combination of speed and intelligence
-
-Although Claude Sonnet 5.5 is still available, you should consider migrating to Claude Sonnet 5.6. [See Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) · [Migrate to Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide)
+Although Claude Sonnet 5.5 is still available, you should consider migrating to Claude Sonnet 5.6. [See Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) · [Migrate to Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migrating-from-claude-sonnet-5-5)
 
 Model ID: `claude-sonnet-5-5`
 

@@ -174,7 +174,7 @@ The new thread starts from a copy, and the original is archived:
 >
 > You can't stop the 14-day deletion for a chat. To keep a cloud session, unarchive the original within 14 days of the move.
 
-If you delete the project, or choose **Delete thread** in the thread's menu, the archived chat or cloud session is usually deleted too. If it's still in your archive, delete it there. If you delete only the original, the thread and its files stay in the project.
+If you delete the project, or choose **Delete** in the thread's menu, the archived chat or cloud session is usually deleted too. If it's still in your archive, delete it there. If you delete only the original, the thread and its files stay in the project.
 
 If you delete the thread, the project conversation and other threads keep what Claude already read from it.
 
@@ -306,9 +306,9 @@ Threads run in [auto mode](https://code.claude.com/docs/en/permission-modes.md#e
 
 ### Run a thread on your own computer
 
-Some tasks need something only your computer has, such as a local database, a device emulator, or an API behind your VPN. For a task like that, ask Claude to run its thread on your computer instead of in the cloud. That thread is a Claude Code session in a folder on your computer, connected through [Remote Control](https://code.claude.com/docs/en/remote-control.md).
+Some tasks need something only your computer has, such as a local database, a device emulator, or an API behind your VPN. For a task like that, ask Claude to run its thread on your computer. When Claude starts it as a [Remote Control](https://code.claude.com/docs/en/remote-control.md) session, that thread is a Claude Code session in a folder on your computer.
 
-Compared with a cloud thread, a thread on your computer:
+Compared with a cloud thread, a thread that runs through Remote Control:
 
 * Works with the files, tools, MCP servers, and Claude Code settings on that machine, including its hooks and permission rules, instead of the project's cloud environment
 * Starts with the project's instructions, but not with its memory files loaded

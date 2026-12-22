@@ -6,9 +6,7 @@ description: "Claude Opus 5.5 reference: lifecycle status, model IDs on every pl
 
 **Legacy.** Released September 22, 2026.
 
-For long-running agentic coding and knowledge work
-
-Although Claude Opus 5.5 is still available, you should consider migrating to Claude Opus 5.6. [See Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) · [Migrate to Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+Although Claude Opus 5.5 is still available, you should consider migrating to Claude Opus 5.6. [See Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) · [Migrate to Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#migrating-from-claude-opus-5-5)
 
 Model ID: `claude-opus-5-5`
 

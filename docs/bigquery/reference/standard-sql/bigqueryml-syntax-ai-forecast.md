@@ -398,3 +398,4 @@ support multiple targets:
 
 * `id_cols`: one or more values that contain the identifiers of a time
   series. `id_cols` can be an `INT64`, `STRING`, `ARRAY<INT64>`, or
+  `ARRAY<STRING>` value. The colum

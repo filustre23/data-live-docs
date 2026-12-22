@@ -217,4 +217,4 @@ the cast. You can use the format clause in this section if `expression` is a
 
 | From | To | Rule(s) when casting `x` |
 | --- | --- | --- |
-| `STRING` | `DATE` | When casting from string to date, the string must co |
+| `STRING` | `DATE` | When casting from string to date, the string must conform to the supported date literal format |

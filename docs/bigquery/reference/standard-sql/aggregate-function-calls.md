@@ -228,4 +228,5 @@ FROM UNNEST([1, 2, 3, 4, 5, NULL]) AS x;
 
 You can also exclude or replace `NULL` values in one of the following ways:
 
-* Add a `WHERE` clause inside the aggregate function call; for example, `COUNT(* WHERE x IS NOT NUL`
+* Add a `WHERE` clause inside the aggregate function call; for example, `COUNT(* WHERE x IS NOT NULL)`.
+* Use the
