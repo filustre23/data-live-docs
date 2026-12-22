@@ -105,4 +105,4 @@ Configuration parameters to establish connection with an external data source, e
 | `friendly_name` | `string`  User provided display name for the connection. |
 | `description` | `string`  User provided description. |
 | `creation_time` | `int64`  Output only. The creation timestamp of the connection. |
-| `last_modified_time` | `int64`  Output only. The la |
+| `last_modified_time` | `int64`  Output only. The last update timestamp of the connection. |

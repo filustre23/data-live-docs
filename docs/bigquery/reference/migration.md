@@ -196,5 +196,5 @@ func main() {
 	}
 	defer migClient.Close()
 
-	workflow, err := executeTranslationWorkflow(<
+	workflow, err := executeTranslationWorkflow
 ```

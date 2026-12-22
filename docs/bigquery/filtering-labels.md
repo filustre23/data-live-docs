@@ -17,10 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用標籤篩選資源
 
-如要使用標籤篩選資源，請採取下列任一做法：
-
-* 使用 Google Cloud 控制台中的搜尋列。
-* 建立篩選器規格，以便在 API、bq 指令列工具或用戶端程式庫中使用。
+如要找出特定資料集、資料表和檢視表，可以依標籤篩選資源。本文說明如何使用Google Cloud 控制台搜尋列，或 API、bq 指令列工具或用戶端程式庫中的篩選器規格，篩選資源。
 
 ## 限制
 
@@ -38,7 +35,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * `bigquery.datasets.get` (可篩選資料集)
 * `bigquery.tables.get` (可篩選資料表和檢視表)
 
-下列各項預先定義的 IAM 角色包含篩選資料集所需的權限：
+下列各項預先定義的 IAM 角色，都包含篩選資料集所需的權限：
 
 * `roles/bigquery.user`
 * `roles/bigquery.metadataViewer`
@@ -47,7 +44,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * `roles/bigquery.dataEditor`
 * `roles/bigquery.admin`
 
-下列預先定義的 IAM 角色，都具備篩選資料表和檢視表所需的權限：
+下列各項預先定義的 IAM 角色包含篩選資料表和檢視表所需的權限：
 
 * `roles/bigquery.metadataViewer`
 * `roles/bigquery.dataViewer`
@@ -74,7 +71,7 @@ API、bq 指令列工具和用戶端程式庫僅支援篩選資料集。
 
 如要使用 API、bq 工具或用戶端程式庫篩選資料集，請建立篩選器規格，並使用該規格：
 
-* 做為 bq 工具中 `--filter` 旗標的參數
+* 在 bq 工具中做為 `--filter` 旗標的參數
 * 做為 API `datasets.list` 方法中 `filter` 屬性的值
 
 ### 篩選規格的限制
@@ -123,7 +120,7 @@ API、bq 指令列工具和用戶端程式庫僅支援篩選資料集。
 
 ### 在 bq 指令列工具和 API 中篩選資料集
 
-如要使用 API、bq 指令列工具或用戶端程式庫篩選資料集，請按照下列指示操作：
+如要使用 API、bq 指令列工具或用戶端程式庫篩選資料集，請按照下列步驟操作：
 
 ### bq
 
@@ -177,7 +174,7 @@ bq ls --filter "labels.department:shipping" --project_id myotherproject
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -220,7 +217,7 @@ func listDatasetsByLabel(w io.Writer, projectID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -269,7 +266,7 @@ public class ListDatasetsByLabel {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -294,7 +291,7 @@ async function listDatasetsByLabel() {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -332,11 +329,11 @@ else:
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-21 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-21 (世界標準時間)。"],[],[]]

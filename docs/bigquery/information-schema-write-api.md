@@ -191,5 +191,5 @@ SELECT
   SUM(total_rows) AS num_rows,
   SUM(total_input_bytes) AS num_bytes,
   SUM(total_requests) AS num_requests
-FROM<
+FRO
 ```

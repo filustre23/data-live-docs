@@ -33,18 +33,18 @@ BigQuery 可讓您將 Cloud Storage 中以換行符號分隔的 JSON (ndJSON) �
 * 您無法在同一個載入工作中同時包含壓縮和未壓縮的檔案。
 * gzip 檔案的大小上限為 4 GB。
 * 即使在擷取時不知道結構定義資訊，BigQuery 也支援 `JSON` 類型。宣告為 `JSON` 類型的欄位會載入原始 JSON 值。
-* 如果您使用 BigQuery API 將超出 [-253+1, 253-1] 範圍的整數 (通常是指大於 9,007,199,254,740,991) 載入整數 (INT64) 資料欄，請將其做為字串傳遞，以免資料損毀。這是因為 JSON 或 ECMAScript 的整數大小限制所致。詳情請參閱 [RFC 7159 的「數字」一節](https://www.rfc-editor.org/rfc/rfc7159.html#section-6)。
+* 如果您使用 BigQuery API 將 [-253+1, 253-1] 範圍以外的整數 (通常是指大於 9,007,199,254,740,991 的整數) 載入整數 (INT64) 資料欄，請以字串形式傳遞，以免資料損毀。這是因為 JSON 或 ECMAScript 的整數大小有限制。詳情請參閱 [RFC 7159 的「數字」一節](https://www.rfc-editor.org/rfc/rfc7159.html#section-6)。
 * 載入 CSV 或 JSON 資料時，`DATE` 資料欄中的值必須使用連字號 (`-`) 分隔符，且必須採用下列日期格式：`YYYY-MM-DD` (年-月-日)。
-* 載入 JSON 或 CSV 資料時，`TIMESTAMP` 欄中的值必須使用破折號 (`-`) 或斜線 (`/`) 分隔符號來分隔時間戳記的日期部分，且日期必須採用下列其中一種格式：`YYYY-MM-DD` (年-月-日) 或 `YYYY/MM/DD` (年/月/日)。時間戳記的 `hh:mm:ss` (時-分-秒) 部分必須使用半形冒號 (`:`) 分隔符。
+* 載入 JSON 或 CSV 資料時，`TIMESTAMP` 欄中的值必須使用破折號 (`-`) 或斜線 (`/`) 分隔符號，分隔時間戳記的日期部分，且日期必須採用下列其中一種格式：`YYYY-MM-DD` (年-月-日) 或 `YYYY/MM/DD` (年/月/日)。時間戳記的 `hh:mm:ss` (時-分-秒) 部分必須使用半形冒號 (`:`) 分隔符。
 * 檔案必須符合[載入工作限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#load_jobs)中說明的 JSON 檔案大小限制。
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限，並建立資料集來儲存資料。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件各項工作所需的權限，並建立資料集來儲存資料。
 
 ### 所需權限
 
-如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如要從 Cloud Storage 載入資料，您也需要 IAM 權限，才能存取含有資料的 bucket。
+如要將資料載入 BigQuery，您必須具備 IAM 權限，才能執行載入工作，並將資料載入 BigQuery 資料表和分區。如果您是從 Cloud Storage 載入資料，也需要 IAM 權限，才能存取含有資料的 bucket。
 
 #### 將資料載入 BigQuery 的權限
 
@@ -69,7 +69,7 @@ BigQuery 可讓您將 Cloud Storage 中以換行符號分隔的 JSON (ndJSON) �
 
 ### 從 Cloud Storage 載入資料的權限
 
-如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予您 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
+如要取得從 Cloud Storage bucket 載入資料所需的權限，請要求管理員授予 bucket 的 [Storage 管理員](https://docs.cloud.google.com/iam/docs/roles-permissions/storage?hl=zh-tw#storage.admin) (`roles/storage.admin`) IAM 角色。如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 這個預先定義的角色具備從 Cloud Storage bucket 載入資料所需的權限。如要查看確切的必要權限，請展開「Required permissions」(必要權限) 部分：
 
@@ -89,7 +89,7 @@ BigQuery 可讓您將 Cloud Storage 中以換行符號分隔的 JSON (ndJSON) �
 
 ## JSON 壓縮
 
-您可以使用 `gzip` 公用程式壓縮 JSON 檔案。請注意，`gzip` 會執行完整檔案壓縮，這與其他檔案格式 (例如 Avro) 的壓縮轉碼器執行的檔案內容壓縮不同。使用 `gzip` 壓縮 JSON 檔案可能會影響效能。如要進一步瞭解相關取捨，請參閱「[載入壓縮和未壓縮的資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#loading_compressed_and_uncompressed_data)」。
+您可以使用 `gzip` 公用程式壓縮 JSON 檔案。請注意，`gzip` 會執行完整的檔案壓縮，這與其他檔案格式 (例如 Avro) 的壓縮轉碼器執行的檔案內容壓縮不同。使用 `gzip` 壓縮 JSON 檔案可能會影響效能。如要進一步瞭解利弊，請參閱「[載入壓縮和未壓縮的資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#loading_compressed_and_uncompressed_data)」。
 
 ## 將 JSON 資料載入至新的資料表
 
@@ -100,40 +100,45 @@ BigQuery 可讓您將 Cloud Storage 中以換行符號分隔的 JSON (ndJSON) �
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 點選左側窗格中的 explore「Explorer」。
+2. 點選左側窗格中的 explore「Explorer」。如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
-5. 在「建立資料表」窗格中，指定下列詳細資料：
+4. 在資料集詳細資料窗格中，點選「add\_box 建立資料表」。
+5. 在「Create table」(建立資料表) 窗格中，指定下列詳細資料：
 
 1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Google Cloud Storage」。接著，按照下列步驟操作：
    1. 從 Cloud Storage bucket 選取檔案，或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且該資料集包含您要建立、附加或覆寫的資料表。
-   2. 在「File format」(檔案格式) 部分，選取「JSONL (Newline delimited JSON)」(JSONL (以換行符號分隔的 JSON))。
+   2. 在「File format」(檔案格式) 中，選取「JSONL (Newline delimited JSON)」(JSONL (以換行符號分隔的 JSON))。
 2. 在「Destination」(目的地) 部分，指定下列詳細資料：
    1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
-3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。如要啟用結構定義[自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw)功能，請選取「自動偵測」。
+3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。如要啟用結構定義[自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw)功能，請選取「Auto detect」(自動偵測)。
    您可以使用下列任一方法，手動輸入結構定義資訊：
-   * 方法 1：按一下「Edit as text」(以文字形式編輯)，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
+   * 選項 1：按一下「Edit as text」(以文字形式編輯) 切換鈕，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
 
      ```
          bq show --format=prettyjson dataset.table
      ```
-   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「Name」(名稱)、[「Type」(類型)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types) 和[「Mode」(模式)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)。
-4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
+   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「**Field name**」(欄位名稱)、
+     「[**Type**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types)」(類型)、
+     和「[**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)」(模式)。
+4. 選用：指定「分區設定」和「叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。
 5. 按一下「進階選項」，然後執行下列操作：
    * 讓「Write preference」(寫入偏好設定) 的 [Write if empty] (空白時寫入) 選項維持在已選取狀態。這個選項會建立新資料表，並將資料載入其中。
    * 在「Number of errors allowed」(允許的錯誤數量) 部分，接受預設值 `0`，或輸入可忽略的含錯誤列數上限。如果含錯誤的列數超過這個值，工作就會顯示 `invalid` 訊息並停止執行。這個選項僅適用於 CSV 和 JSON 檔案。
    * 在「Time zone」(時區) 部分，輸入剖析未指定時區的時間戳記值時，要套用的預設時區。如要查看更多有效的時區名稱，請按[這裡](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#time_zone_name)。如果沒有這個值，系統會使用預設時區 (世界標準時間) 剖析未指定時區的時間戳記值。
-   * 在「Date Format」(日期格式) 輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATE 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY`。如果這個值存在，則這個格式是唯一相容的 DATE 格式。[自動偵測結構定義](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 DATE 欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATE 欄位。
-   * 在「Datetime Format」(日期時間格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATETIME 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果這個值存在，則這個格式是唯一相容的 DATETIME 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 DATETIME 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATETIME 欄位。
+   * 在「Date Format」(日期格式) 輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATE 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY`。如果這個值存在，則這個格式是唯一相容的 DATE 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)功能也會根據這個格式 (而非現有格式) 決定 DATE 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATE 欄位。
+   * 在「Datetime Format」(日期時間格式) 部分，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATETIME 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果這個值存在，則這個格式是唯一相容的 DATETIME 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 DATETIME 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATETIME 欄位。
    * 在「Time Format」(時間格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 TIME 值格式。這個欄位應採用 SQL 樣式，例如 `HH24:MI:SS.FF3`。如果這個值存在，這個格式就是唯一相容的時間格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 TIME 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 TIME 欄位。
-   * 在「Timestamp Format」(時間戳記格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 TIMESTAMP 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果提供這個值，則只有這個格式與 TIMESTAMP 相容。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 TIMESTAMP 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 TIMESTAMP 欄位。
+   * 在「Timestamp Format」(時間戳記格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 TIMESTAMP 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果這個值存在，則這個格式是唯一相容的 TIMESTAMP 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 TIMESTAMP 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 TIMESTAMP 欄位。
    * 如要忽略資料列中未出現在資料表結構定義的值，請選取「Unknown values」(不明的值)。
-   * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，即可使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
+   * 在「Encryption」(加密) 部分，如要使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)，請選取「Cloud KMS key」(Cloud KMS 金鑰)，然後在「Select a Cloud KMS key」(選取 Cloud KMS 金鑰) 清單中選取金鑰。如果保留
+     「**Google-managed encryption key**」，
+     BigQuery 會
+     [加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 6. 點選「建立資料表」。
 
-**注意：**使用Google Cloud 控制台將資料載入空白資料表時，無法新增標籤、說明、資料表到期日或分區到期日。  
+**注意：**使用Google Cloud 控制台將資料載入空白資料表時，您無法新增標籤、說明、資料表到期日或分區到期日。  
   
 資料表建立後，您可以更新資料表的到期時間、說明和標籤，但無法在使用 Google Cloud 控制台建立資料表後新增分區到期時間。詳情請參閱「[管理資料表](https://docs.cloud.google.com/bigquery/docs/managing-tables?hl=zh-tw)」。
 
@@ -169,14 +174,14 @@ BigQuery 可讓您將 Cloud Storage 中以換行符號分隔的 JSON (ndJSON) �
 * `--ignore_unknown_values`：如果指定，CSV 或 JSON 資料中就可以含有其他無法辨識的值 (但系統會予以忽略)。
 * `--time_zone`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的預設時區，在剖析 CSV 或 JSON 資料中沒有特定時區的時間戳記值時，會套用這個時區。
 * `--date_format`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 DATE 值的格式。
-* `--datetime_format`：(預先發布版) 選用的自訂字串，定義 CSV 或 JSON 資料中 DATETIME 值的格式。
-* `--time_format`：(預先發布版) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 TIME 值的格式。
-* `--timestamp_format`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 TIMESTAMP 值的格式。
+* `--datetime_format`：(預先發布版) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 DATETIME 值的格式。
+* `--time_format`：(預先發布版) 選用的自訂字串，定義 CSV 或 JSON 資料中 TIME 值的格式。
+* `--timestamp_format`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的自訂字串，定義 CSV 或 JSON 資料中 TIMESTAMP 值的格式。
 * `--autodetect`：如果指定，系統就會針對 CSV 和 JSON 資料啟用結構定義自動偵測功能。
 * `--time_partitioning_type`：針對資料表啟用時間分區並設定分區類型。可能的值為 `HOUR`、`DAY`、`MONTH` 和 `YEAR`。建立依 `DATE`、`DATETIME` 或 `TIMESTAMP` 資料欄分區的資料表時，這個旗標為選用。時間分區的預設分區類型為 `DAY`。您無法變更現有資料表的分區規格。
 * `--time_partitioning_expiration`：這是一個整數，用來指定系統應在何時刪除時間分區 (以秒為單位)。到期時間為分區的世界標準時間日期加上整數值。
-* `--time_partitioning_field`：用於建立分區資料表的 `DATE` 或 `TIMESTAMP` 欄。如果啟用時間分區，但未提供這個值，系統會建立擷取時間分區資料表。
-* `--require_partition_filter`：這個選項啟用後，系統會要求使用者加入 `WHERE` 子句，以指定要查詢的分區。規定必須使用分區篩選器，可降低費用並提高成效。詳情請參閱「[在查詢中要求分區篩選器](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw)」。
+* `--time_partitioning_field`：用於建立分區資料表的 `DATE` 或 `TIMESTAMP` 欄。如果啟用時間分區功能，但未提供這個值，系統會建立擷取時間分區資料表。
+* `--require_partition_filter`：這個選項啟用後，系統會要求使用者加入 `WHERE` 子句，以指定要查詢的分區。規定必須使用分區篩選器，可降低費用及提高成效。詳情請參閱「[在查詢中要求分區篩選器](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables?hl=zh-tw)」。
 * `--clustering_fields`：以半形逗號分隔的清單，最多列出四個用於建立[分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)的資料欄名稱。
 * `--destination_kms_key`：用於加密資料表資料的 Cloud KMS 金鑰。
 
@@ -208,7 +213,7 @@ SCHEMA
 * `FORMAT`: `NEWLINE_DELIMITED_JSON`.
 * `DATASET`：現有資料集。
 * `TABLE`：要載入資料的資料表名稱。
-* `PATH_TO_SOURCE`：完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
+* `PATH_TO_SOURCE`：完整 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
 * `SCHEMA`：有效的結構定義。結構定義可以是本機 JSON 檔案，也可以在指令中內嵌輸入。如果使用結構定義檔案，請勿加上副檔名。您也可以使用 `--autodetect` 旗標，而不提供結構定義定義。
 
 範例：
@@ -223,7 +228,7 @@ SCHEMA
     ./myschema
 ```
 
-下列指令會將 `gs://mybucket/mydata.json` 中的資料載入 `mydataset` 中名為 `mytable` 的新擷取時間分區資料表。結構定義是在名為 `myschema` 的本機結構定義檔中定義。
+下列指令會將 `gs://mybucket/mydata.json` 中的資料，載入 `mydataset` 中名為 `mytable` 的新擷取時間分區資料表。結構定義是在名為 `myschema` 的本機結構定義檔中定義。
 
 ```
     bq load \
@@ -296,18 +301,18 @@ SCHEMA
 5. 如要檢查工作狀態，請呼叫 [`jobs.get(JOB_ID*)`](https://docs.cloud.google.com/bigquery/docs/reference/v2/jobs/get?hl=zh-tw)，並將 `JOB_ID` 替換為初始要求傳回的工作 ID。
 
    * 如果是 `status.state = DONE`，代表工作已順利完成。
-   * 如果出現 `status.errorResult` 屬性，表示要求失敗，且該物件會包含錯誤資訊。如果要求執行失敗，系統就不會建立任何資料表，也不會載入任何資料。
-   * 如果沒有 `status.errorResult`，代表工作已順利完成，但可能發生一些非嚴重錯誤，例如匯入幾列資料時發生問題。非嚴重錯誤會列在傳回的工作物件 `status.errors` 屬性中。
+   * 如果出現 `status.errorResult` 屬性，表示要求失敗，且該物件包含說明錯誤原因的資訊。如果要求執行失敗，系統就不會建立任何資料表，也不會載入任何資料。
+   * 如果沒有 `status.errorResult`，代表工作已順利完成，但可能發生一些非致命錯誤，例如匯入幾列資料時發生問題。非嚴重錯誤會列在傳回的工作物件 `status.errors` 屬性中。
 
 **API 附註：**
 
 * 載入工作不可部分完成，且資料狀態具一致性。如果載入工作失敗，所有資料都無法使用；如果載入工作成功，則所有資料都可以使用。
 * 最佳做法是產生專屬 ID，並在呼叫 `jobs.insert` 建立載入工作時，將該 ID 做為 `jobReference.jobId` 傳遞。這個方法較不受網路故障問題的影響，因為用戶端可使用已知的工作 ID 進行輪詢或重試。
-* 對指定的工作 ID 呼叫 `jobs.insert` 是一種冪等作業。您可以對同一個工作 ID 重試任意次數，但最多只有一項作業會成功。
+* 對指定的工作 ID 呼叫 `jobs.insert` 是一種冪等作業。您可以對同一個工作 ID 重試任意次數，最多只有一項作業會成功。
 
 ### C#
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 C# 設定操作說明進行操作。詳情請參閱 [BigQuery C# API 參考文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.BigQuery.V2/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 C# 設定說明操作。詳情請參閱 [BigQuery C# API 參考文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.BigQuery.V2/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -354,7 +359,7 @@ public class BigQueryLoadTableGcsJson
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -406,7 +411,7 @@ func importJSONExplicitSchema(projectID, datasetID, tableID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -474,7 +479,7 @@ public class LoadJsonFromGCS {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -536,7 +541,7 @@ async function loadJSONFromGCS() {
 
 ### PHP
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 PHP 設定操作說明進行操作。詳情請參閱 [BigQuery PHP API 參考文件](https://docs.cloud.google.com/php/docs/reference/cloud-bigquery/latest/BigQueryClient?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 PHP 設定說明操作。詳情請參閱 [BigQuery PHP API 參考文件](https://docs.cloud.google.com/php/docs/reference/cloud-bigquery/latest/BigQueryClient?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -585,7 +590,7 @@ if (isset($job->info()['status']['errorResult'])) {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -624,7 +629,7 @@ print("Loaded {} rows.".format(destination_table.num_rows))
 
 ### Ruby
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Ruby 設定操作說明進行操作。詳情請參閱 [BigQuery Ruby API 參考文件](https://googleapis.dev/ruby/google-cloud-bigquery/latest/Google/Cloud/Bigquery.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Ruby 設定說明操作。詳情請參閱 [BigQuery Ruby API 參考文件](https://googleapis.dev/ruby/google-cloud-bigquery/latest/Google/Cloud/Bigquery.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -655,7 +660,7 @@ end
 
 ## 載入巢狀和重複的 JSON 資料
 
-BigQuery 支援從支援物件架構的來源格式載入巢狀和重複資料，例如 JSON、Avro、ORC、Parquet、Firestore 和 Datastore。
+BigQuery 支援從支援物件式結構定義的來源格式 (例如 JSON、Avro、ORC、Parquet、Firestore 和 Datastore) 載入巢狀和重複資料。
 
 每行必須有一個 [JSON](http://www.json.org) 物件，包括任何巢狀或重複欄位。
 
@@ -748,7 +753,7 @@ JSON 資料檔案會與以下內容類似。請注意，地址欄位含有值陣
 
 ## 載入半結構化 JSON 資料
 
-BigQuery 支援載入半結構化資料，其中欄位可採用不同類型的值。以下範例顯示的資料與上述[巢狀和重複 JSON 資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json?hl=zh-tw#loading_nested_and_repeated_json_data)範例類似，但 `address` 欄位可以是 `STRING`、`STRUCT` 或 `ARRAY`：
+BigQuery 支援載入半結構化資料，其中欄位可採用不同類型的值。以下範例顯示的資料與前述[巢狀和重複 JSON 資料](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json?hl=zh-tw#loading_nested_and_repeated_json_data)範例類似，但 `address` 欄位可以是 `STRING`、`STRUCT` 或 `ARRAY`：
 
 ```
 {"id":"1","first_name":"John","last_name":"Doe","dob":"1968-01-22","address":"123 First Avenue, Seattle WA 11111"}
@@ -790,13 +795,13 @@ BigQuery 支援載入半結構化資料，其中欄位可採用不同類型的�
 ]
 ```
 
-`address` 欄位會載入類型為 [`JSON`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#json_type) 的資料欄，以便保留範例中的混合類型。無論資料是否包含混合類型，您都可以將資料擷取為 `JSON`。舉例來說，您可以指定 `JSON`，而非 `STRING` 做為 `first_name` 欄位的類型。詳情請參閱「[在 GoogleSQL 中使用 JSON 資料](https://docs.cloud.google.com/bigquery/docs/json-data?hl=zh-tw)」。
+`address` 欄位會載入至類型為 [`JSON`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#json_type) 的資料欄，以便保留範例中的混合類型。無論是否包含混合類型，您都可以將資料擷取為 `JSON`。舉例來說，您可以指定 `JSON`，而不是 `STRING` 做為 `first_name` 欄位的類型。詳情請參閱「[在 GoogleSQL 中使用 JSON 資料](https://docs.cloud.google.com/bigquery/docs/json-data?hl=zh-tw)」。
 
 ## 將 JSON 資料附加或覆寫至資料表
 
 如要將其他資料載入資料表，您可以指定來源檔案或附加查詢結果。
 
-在 Google Cloud 控制台中，使用「Write preference」(寫入偏好設定) 選項，指定從來源檔案或查詢結果載入資料時要採取的動作。
+在 Google Cloud 控制台，使用「Write preference」(寫入偏好設定) 選項，指定從來源檔案或查詢結果載入資料時要採取的動作。
 
 將額外資料載入資料表時，可以選擇下列選項：
 
@@ -808,7 +813,7 @@ BigQuery 支援載入半結構化資料，其中欄位可採用不同類型的�
 
 如果您將資料載入現有資料表，該載入工作可附加資料，或覆寫資料表。
 
-您可以使用下列任一方法附加或覆寫資料表：
+您可以使用下列任一方式附加或覆寫資料表：
 
 * Google Cloud 控制台
 * bq 指令列工具的 `bq load` 指令
@@ -822,43 +827,48 @@ BigQuery 支援載入半結構化資料，其中欄位可採用不同類型的�
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 點選左側窗格中的 explore「Explorer」。
+2. 點選左側窗格中的 explore「Explorer」。如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
-5. 在「建立資料表」窗格中，指定下列詳細資料：
+4. 在資料集詳細資料窗格中，點選「add\_box 建立資料表」。
+5. 在「Create table」(建立資料表) 窗格中，指定下列詳細資料：
 
 1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Google Cloud Storage」。接著，按照下列步驟操作：
    1. 從 Cloud Storage bucket 選取檔案，或輸入 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)。您無法在 Google Cloud 控制台中加入多個 URI，但可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。Cloud Storage bucket 必須與資料集位於相同位置，且該資料集包含您要建立、附加或覆寫的資料表。
-   2. 在「File format」(檔案格式) 部分，選取「JSONL (Newline delimited JSON)」(JSONL (以換行符號分隔的 JSON))。
+   2. 在「File format」(檔案格式) 中，選取「JSONL (Newline delimited JSON)」(JSONL (以換行符號分隔的 JSON))。
 **注意：**附加或覆寫資料表時，可以修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。2. 在「Destination」(目的地) 部分，指定下列詳細資料：
    1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
-3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。如要啟用結構定義[自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw)功能，請選取「自動偵測」。
+3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。如要啟用結構定義[自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw)功能，請選取「Auto detect」(自動偵測)。
    您可以使用下列任一方法，手動輸入結構定義資訊：
-   * 方法 1：按一下「Edit as text」(以文字形式編輯)，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
+   * 選項 1：按一下「Edit as text」(以文字形式編輯) 切換鈕，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
 
      ```
          bq show --format=prettyjson dataset.table
      ```
-   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「Name」(名稱)、[「Type」(類型)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types) 和[「Mode」(模式)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)。
+   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「**Field name**」(欄位名稱)、
+     「[**Type**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types)」(類型)、
+     和「[**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)」(模式)。
    **注意：**附加或覆寫資料表時，可以修改資料表的結構定義。如要進一步瞭解載入作業期間支援的結構定義變更，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。
-4. 選用：指定「分區與叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。您無法透過附加或覆寫的方式，將資料表轉換為分區或分群資料表。 Google Cloud 控制台不支援在載入工作中附加或覆寫分區或分群資料表。
+4. 選用：指定「分區設定」和「叢集設定」。詳情請參閱「[建立分區資料表](https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables?hl=zh-tw)」和「[建立及使用分群資料表](https://docs.cloud.google.com/bigquery/docs/creating-clustered-tables?hl=zh-tw)」。您無法透過附加或覆寫的方式，將資料表轉換為分區或分群資料表。 Google Cloud 控制台不支援在載入工作中，附加或覆寫分區或分群資料表。
 5. 按一下「進階選項」，然後執行下列操作：
    * 在「Write preference」(寫入偏好設定) 部分，選擇「Append to table」(附加至資料表) 或「Overwrite table」(覆寫資料表)。
    * 在「Number of errors allowed」(允許的錯誤數量) 部分，接受預設值 `0`，或輸入可忽略的含錯誤列數上限。如果含錯誤的列數超過這個值，工作就會顯示 `invalid` 訊息並停止執行。這個選項僅適用於 CSV 和 JSON 檔案。
    * 在「Time zone」(時區) 部分，輸入剖析未指定時區的時間戳記值時，要套用的預設時區。如要查看更多有效的時區名稱，請按[這裡](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types?hl=zh-tw#time_zone_name)。如果沒有這個值，系統會使用預設時區 (世界標準時間) 剖析未指定時區的時間戳記值。
-   * 在「Date Format」(日期格式) 輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATE 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY`。如果這個值存在，則這個格式是唯一相容的 DATE 格式。[自動偵測結構定義](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 DATE 欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATE 欄位。
-   * 在「Datetime Format」(日期時間格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATETIME 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果這個值存在，則這個格式是唯一相容的 DATETIME 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 DATETIME 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATETIME 欄位。
+   * 在「Date Format」(日期格式) 輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATE 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY`。如果這個值存在，則這個格式是唯一相容的 DATE 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)功能也會根據這個格式 (而非現有格式) 決定 DATE 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATE 欄位。
+   * 在「Datetime Format」(日期時間格式) 部分，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 DATETIME 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果這個值存在，則這個格式是唯一相容的 DATETIME 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 DATETIME 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 DATETIME 欄位。
    * 在「Time Format」(時間格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 TIME 值格式。這個欄位應採用 SQL 樣式，例如 `HH24:MI:SS.FF3`。如果這個值存在，這個格式就是唯一相容的時間格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 TIME 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 TIME 欄位。
-   * 在「Timestamp Format」(時間戳記格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 TIMESTAMP 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果提供這個值，則只有這個格式與 TIMESTAMP 相容。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 TIMESTAMP 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 TIMESTAMP 欄位。
+   * 在「Timestamp Format」(時間戳記格式) 中，輸入[格式元素](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/format-elements?hl=zh-tw#format_string_as_datetime)，定義輸入檔案中的 TIMESTAMP 值格式。這個欄位應採用 SQL 樣式，例如 `MM/DD/YYYY HH24:MI:SS.FF3`。如果這個值存在，則這個格式是唯一相容的 TIMESTAMP 格式。[結構定義自動偵測](https://docs.cloud.google.com/bigquery/docs/schema-detect?hl=zh-tw#date_and_time_values)也會根據這個格式 (而非現有格式) 決定 TIMESTAMP 資料欄類型。如果沒有這個值，系統會使用[預設格式](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv?hl=zh-tw#data_types)剖析 TIMESTAMP 欄位。
    * 如要忽略資料列中未出現在資料表結構定義的值，請選取「Unknown values」(不明的值)。
-   * 在「Encryption」(加密) 部分，按一下「Customer-managed key」(客戶自行管理的金鑰)，即可使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)。如果保留 **Google-managed key** 設定，BigQuery 會[加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
+   * 在「Encryption」(加密) 部分，如要使用 [Cloud Key Management Service 金鑰](https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption?hl=zh-tw)，請選取「Cloud KMS key」(Cloud KMS 金鑰)，然後在「Select a Cloud KMS key」(選取 Cloud KMS 金鑰) 清單中選取金鑰。如果保留
+     「**Google-managed encryption key**」，
+     BigQuery 會
+     [加密靜態資料](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 6. 點選「建立資料表」。
 
 ### SQL
 
-使用 [`LOAD DATA` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements?hl=zh-tw)。以下範例會將 JSON 檔案附加至資料表 `mytable`：
+使用 [`LOAD DATA` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/load-statements?hl=zh-tw)。下列範例會將 JSON 檔案附加至資料表 `mytable`：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -893,9 +903,9 @@ BigQuery 支援載入半結構化資料，其中欄位可採用不同類型的�
 * `--ignore_unknown_values`：如果指定，CSV 或 JSON 資料中就可以含有其他無法辨識的值 (但系統會予以忽略)。
 * `--time_zone`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的預設時區，在剖析 CSV 或 JSON 資料中沒有特定時區的時間戳記值時，會套用這個時區。
 * `--date_format`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 DATE 值的格式。
-* `--datetime_format`：(預先發布版) 選用的自訂字串，定義 CSV 或 JSON 資料中 DATETIME 值的格式。
-* `--time_format`：(預先發布版) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 TIME 值的格式。
-* `--timestamp_format`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 TIMESTAMP 值的格式。
+* `--datetime_format`：(預先發布版) 選用的自訂字串，用於定義 CSV 或 JSON 資料中 DATETIME 值的格式。
+* `--time_format`：(預先發布版) 選用的自訂字串，定義 CSV 或 JSON 資料中 TIME 值的格式。
+* `--timestamp_format`：([預先發布版](https://cloud.google.com/products/?hl=zh-tw#product-launch-stages)) 選用的自訂字串，定義 CSV 或 JSON 資料中 TIMESTAMP 值的格式。
 * `--autodetect`：如果指定，系統就會針對 CSV 和 JSON 資料啟用結構定義自動偵測功能。
 * `--destination_kms_key`：用於加密資料表資料的 Cloud KMS 金鑰。
 
@@ -914,7 +924,7 @@ SCHEMA
 * `FORMAT`: `NEWLINE_DELIMITED_JSON`.
 * `DATASET`：現有資料集。
 * `TABLE`：要載入資料的資料表名稱。
-* `PATH_TO_SOURCE`：完整的 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
+* `PATH_TO_SOURCE`：完整 [Cloud Storage URI](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#gcs-uri)，或以半形逗號分隔的 URI 清單。您也可以使用[萬用字元](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#load-wildcards)。
 * `SCHEMA`：有效的結構定義。結構定義可以是本機 JSON 檔案，也可以在指令中內嵌輸入。您也可以使用 `--autodetect` 旗標，而不提供結構定義定義。
 
 範例：
@@ -951,7 +961,7 @@ SCHEMA
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -976,6 +986,5 @@ func importJSONTruncate(projectID, datasetID, tableID string) error {
 	}
 	defer client.Close()
 
-	gcsRef := bigquery.NewGCSReference("gs://cloud-samples-data/bigquery/us-states/us-states.json")
-	gcsRef.SourceFormat
+	gcsRef := bigquery.
 ```

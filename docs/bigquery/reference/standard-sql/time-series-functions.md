@@ -306,4 +306,4 @@ record of the new row with an `UPDATE` change type are produced.
 
 The `CHANGES` function returns a table with the following columns:
 
-* All columns of the input table at the time that the query is
+* All columns of the input table at the time that the query

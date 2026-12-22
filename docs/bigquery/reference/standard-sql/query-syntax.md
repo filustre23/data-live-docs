@@ -256,5 +256,5 @@ WITH PlayerStats AS (
   SELECT ['Coolidge', 'Adams'] as Name, 3 as PointsScored UNION ALL
   SELECT ['Adams', 'Buchanan'], 0 UNION ALL
   SELECT ['Coolidge', 'Adams'], 1 UNION ALL
-  SELECT [
+  SELECT
 ```

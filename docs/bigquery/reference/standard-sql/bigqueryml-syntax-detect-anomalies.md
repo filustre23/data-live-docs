@@ -338,5 +338,3 @@ If the `TIME_SERIES_ID_COL` column names are `state`, `city`, and
 `TIME_SERIES_TIMESTAMP_COL`, and the `TIME_SERIES_DATA_COL` column names are
 `date` and `temperature`, and one additional column `weather` is in the input
 data table, then this query returns results similar to the following:
-
-<

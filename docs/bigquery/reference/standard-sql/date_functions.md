@@ -292,4 +292,4 @@ SELECT
  +-----------+------------*/
 ```
 
-The example above shows the result of `DATE_DIFF` for two days in succession.
+The example above shows the result of `DATE_DIFF` for

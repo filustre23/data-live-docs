@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-21T19:57+00:00_
+_Generated 2026-12-22T05:40+00:00_
 
-**9 sources, 5312 topics total**
+**9 sources, 5328 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1305 topics_
+_1321 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -926,8 +926,10 @@ _1305 topics_
 - `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-opus-4-8`
 - `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-opus-5`
 - `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-opus-5-5`
+- `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-opus-5-6`
 - `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-sonnet-5`
 - `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5`
+- `anthropic-sdk/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6`
 - `anthropic-sdk/build-with-claude/refusals-and-fallback`
 - `anthropic-sdk/build-with-claude/refusals-and-fallback/client-side-fallback`
 - `anthropic-sdk/build-with-claude/refusals-and-fallback/client-side-fallback/reference`
@@ -957,6 +959,8 @@ _1305 topics_
 - `anthropic-sdk/build-with-claude/structured-outputs/combine-with-strict-tool-use`
 - `anthropic-sdk/build-with-claude/structured-outputs/extract-data`
 - `anthropic-sdk/build-with-claude/structured-outputs/format-api-responses`
+- `anthropic-sdk/build-with-claude/structured-outputs/later-models`
+- `anthropic-sdk/build-with-claude/structured-outputs/output-that-never-matches`
 - `anthropic-sdk/build-with-claude/structured-outputs/raw-json-schema`
 - `anthropic-sdk/build-with-claude/structured-outputs/schema-rules`
 - `anthropic-sdk/build-with-claude/structured-outputs/sdk-helpers`
@@ -982,6 +986,7 @@ _1305 topics_
 - `anthropic-sdk/build-with-claude/thinking/reference/configuration`
 - `anthropic-sdk/build-with-claude/thinking/reference/context-and-caching`
 - `anthropic-sdk/build-with-claude/thinking/reference/tool-use`
+- `anthropic-sdk/build-with-claude/thinking/titles`
 - `anthropic-sdk/build-with-claude/thinking/turn-off`
 - `anthropic-sdk/build-with-claude/thinking/turn-off/troubleshooting`
 - `anthropic-sdk/build-with-claude/token-counting`
@@ -1014,6 +1019,8 @@ _1305 topics_
 - `anthropic-sdk/get-api-key`
 - `anthropic-sdk/get-started`
 - `anthropic-sdk/home`
+- `anthropic-sdk/manage-claude/academy-enrollments`
+- `anthropic-sdk/manage-claude/academy-enrollments/fields-and-rules`
 - `anthropic-sdk/manage-claude/access-transparency`
 - `anthropic-sdk/manage-claude/access-transparency-log`
 - `anthropic-sdk/manage-claude/admin-api`
@@ -1153,6 +1160,7 @@ _1305 topics_
 - `anthropic-sdk/manage-claude/user-profiles/end-customer-applications`
 - `anthropic-sdk/manage-claude/user-profiles/how-user-profiles-work`
 - `anthropic-sdk/manage-claude/user-profiles/manage-profiles`
+- `anthropic-sdk/manage-claude/user-profiles/offer-zero-data-retention`
 - `anthropic-sdk/manage-claude/user-profiles/platforms`
 - `anthropic-sdk/manage-claude/user-profiles/promptable-offerings`
 - `anthropic-sdk/manage-claude/user-profiles/promptable-offerings/examples`
@@ -1283,12 +1291,18 @@ _1305 topics_
 - `anthropic-sdk/models/opus-5-5/migration-guide`
 - `anthropic-sdk/models/opus-5-5/overview`
 - `anthropic-sdk/models/opus-5-5/whats-new-opus-5-5`
+- `anthropic-sdk/models/opus-5-6/migration-guide`
+- `anthropic-sdk/models/opus-5-6/overview`
+- `anthropic-sdk/models/opus-5-6/whats-new-opus-5-6`
 - `anthropic-sdk/models/opus-5/overview`
 - `anthropic-sdk/models/overview`
 - `anthropic-sdk/models/sonnet-4-6/overview`
 - `anthropic-sdk/models/sonnet-5-5/migration-guide`
 - `anthropic-sdk/models/sonnet-5-5/overview`
 - `anthropic-sdk/models/sonnet-5-5/whats-new-sonnet-5-5`
+- `anthropic-sdk/models/sonnet-5-6/migration-guide`
+- `anthropic-sdk/models/sonnet-5-6/overview`
+- `anthropic-sdk/models/sonnet-5-6/whats-new-sonnet-5-6`
 - `anthropic-sdk/models/sonnet-5/overview`
 - `anthropic-sdk/release-notes/overview`
 - `anthropic-sdk/release-notes/system-prompts/claude-fable-5`
@@ -1307,6 +1321,7 @@ _1305 topics_
 - `anthropic-sdk/release-notes/system-prompts/claude-opus-4-8`
 - `anthropic-sdk/release-notes/system-prompts/claude-opus-5`
 - `anthropic-sdk/release-notes/system-prompts/claude-opus-5-5`
+- `anthropic-sdk/release-notes/system-prompts/claude-opus-5-6`
 - `anthropic-sdk/release-notes/system-prompts/claude-sonnet-3-5`
 - `anthropic-sdk/release-notes/system-prompts/claude-sonnet-3-7`
 - `anthropic-sdk/release-notes/system-prompts/claude-sonnet-4`
@@ -1314,6 +1329,7 @@ _1305 topics_
 - `anthropic-sdk/release-notes/system-prompts/claude-sonnet-4-6`
 - `anthropic-sdk/release-notes/system-prompts/claude-sonnet-5`
 - `anthropic-sdk/release-notes/system-prompts/claude-sonnet-5-5`
+- `anthropic-sdk/release-notes/system-prompts/claude-sonnet-5-6`
 - `anthropic-sdk/release-notes/system-prompts/overview`
 - `anthropic-sdk/resources/overview`
 - `anthropic-sdk/test-and-evaluate/develop-tests`

@@ -213,5 +213,5 @@ FROM
       ROW_NUMBER()
         OVER (PARTITION BY project_id, table_schema, table_name ORDER BY usage_date DESC) AS rank
     FROM
-      `region-REGION`.INFORMATION_SCHEMA.</
+      `region-REGION`.INFORMATION_SCHEMA.
 ```

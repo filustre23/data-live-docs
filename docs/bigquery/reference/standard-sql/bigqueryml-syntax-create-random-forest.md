@@ -444,3 +444,5 @@ If you are running hyperparameter tuning, use one of the following options:
 
 When running hyperparameter tuning, the valid range is `[0, ∞)`, there
 is no default range, and the scale type is `LINEAR`.
+
+###

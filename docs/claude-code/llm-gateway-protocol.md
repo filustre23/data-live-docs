@@ -339,7 +339,7 @@ When your gateway or its upstream rejects pre-release `anthropic-beta` values or
 * The beta tool schema fields, such as `strict` and `defer_loading`. The standard `name`, `description`, `input_schema`, and `cache_control` tool fields stay
 * The structured-output `output_config.format` field. Requires Claude Code v2.1.287 or later
 * The `output_config.task_budget` field
-* [MCP tool search](https://code.claude.com/docs/en/mcp.md#scale-with-mcp-tool-search), so every MCP tool loads upfront unless your organization keeps it on through managed settings
+* [MCP tool search](https://code.claude.com/docs/en/mcp.md#scale-with-mcp-tool-search), so every MCP tool loads upfront, except where [tool search stays on](https://code.claude.com/docs/en/mcp.md#configure-tool-search)
 
 The variable doesn't strip every `anthropic-beta` value. What it leaves in place includes:
 

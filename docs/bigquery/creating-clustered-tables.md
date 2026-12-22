@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 建立分群資料表
 
-BigQuery 中的分群資料表可減少查詢處理的資料量。由於資料表資料是依分群資料欄的值排序，因此篩選這些資料欄的查詢只會掃描相關區塊。
+BigQuery 中的分群資料表可減少查詢處理的資料量。由於資料表資料會依分群資料欄的值排序，因此篩選這些資料欄的查詢只會掃描相關區塊。
 
 本文說明如何建立分群資料表，包括建立具有結構定義定義的空白資料表、從查詢結果建立，或在載入資料時建立。詳情請參閱「[分群資料表簡介](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)」和「[管理分群資料表](https://docs.cloud.google.com/bigquery/docs/manage-clustered-tables?hl=zh-tw)」。
 
@@ -28,7 +28,7 @@ BigQuery 中的分群資料表可減少查詢處理的資料量。由於資料�
 如要取得建立資料表所需的權限，請要求管理員授予您下列 IAM 角色：
 
 * 如要透過載入資料或將已儲存的查詢結果儲存至資料表的方式建立資料表，則須具備專案的 [BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`) 角色。
-* 在您要建立資料表的資料集，具備 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) 角色。
+* 您要在其中建立資料表的資料集，須具備 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) 角色。
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -36,16 +36,16 @@ BigQuery 中的分群資料表可減少查詢處理的資料量。由於資料�
 
 #### 所需權限
 
-您必須具備下列權限，才能建立資料表：
+必須具備下列權限，才能建立資料表：
 
 * `bigquery.tables.create`
   ，用於建立資料表的資料集。
 * `bigquery.tables.getData`
-  (如果您將查詢結果儲存為資料表，則須具備查詢參照的所有資料表和檢視表的權限)。
+  (如果您將查詢結果儲存為資料表，則須具備查詢參照的所有資料表和檢視表的這項權限)。
 * `bigquery.jobs.create`
-  ：如要透過載入資料或將查詢結果儲存至資料表的方式建立資料表，則須具備這項權限。
+  ，如果您是透過載入資料或將已儲存的查詢結果儲存至資料表的方式建立資料表。
 * `bigquery.tables.updateData`
-  ，如果使用查詢結果附加或覆寫資料表，則需要資料表的
+  ，如果使用查詢結果附加或覆寫資料表，則需要資料表的這項權限。
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
@@ -67,14 +67,14 @@ BigQuery 中的分群資料表可減少查詢處理的資料量。由於資料�
   例如：
   `project_name....dataset_name..table_name`
 
-  會變成：
+  變成：
   `project_name.dataset_name.table_name`
 
-### 分群資料欄需求
+### 分群資料欄規定
 
 在 BigQuery 建立資料表時，您可以指定要用來建立分群資料表的資料欄。資料表建立後，您可以修改用於建立分群資料表的資料欄。詳情請參閱「[修改叢集規格](https://docs.cloud.google.com/bigquery/docs/manage-clustered-tables?hl=zh-tw#modifying-cluster-spec)」。
 
-分群欄必須是頂層、非重複的資料欄，且必須是下列其中一種資料類型：
+分群欄必須是頂層非重複欄，且必須是下列其中一種資料類型：
 
 * `BIGNUMERIC`
 * `BOOL`
@@ -87,7 +87,7 @@ BigQuery 中的分群資料表可減少查詢處理的資料量。由於資料�
 * `STRING`
 * `TIMESTAMP`
 
-您最多可指定四個叢集資料欄，當您指定多個叢集資料欄時，資料欄的順序將決定資料的排序方式。舉例來說，如果資料表依 a、b 和 c 欄分群，資料會依相同順序排序：先依 a 欄排序，再依 b 欄排序，最後依 c 欄排序。按照最佳做法，最常用以進行資料篩選或匯總的資料欄應排在第一順位。
+您最多可指定四個叢集資料欄，當您指定多個叢集資料欄時，資料欄的順序將決定資料的排序方式。舉例來說，如果資料表依資料欄 a、b 和 c 分群，資料會依相同順序排序：先依資料欄 a 排序，再依資料欄 b 排序，最後依資料欄 c 排序。按照最佳做法，最常用以進行資料篩選或匯總的資料欄應排在第一順位。
 
 叢集資料欄順序亦會影響資料查詢的效能與定價。如要進一步瞭解分群資料表的查詢最佳做法，請參閱「[查詢分群資料表](https://docs.cloud.google.com/bigquery/docs/querying-clustered-tables?hl=zh-tw)」。
 
@@ -100,25 +100,31 @@ BigQuery 中的分群資料表可減少查詢處理的資料量。由於資料�
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 點選左側窗格中的 explore「Explorer」。
+2. 點選左側窗格中的 explore「Explorer」。如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
-5. 在「建立資料表」窗格中，指定下列詳細資料：
+4. 在資料集詳細資料窗格中，點選「add\_box 建立資料表」。
+5. 在「Create table」(建立資料表) 窗格中，指定下列詳細資料：
 
-1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單選取「Empty table」(空白資料表)。
+1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Empty table」(空白資料表)。
 2. 在「Destination」(目的地) 部分，指定下列詳細資料：
    1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
 3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。您可以使用下列任一方法，手動輸入結構定義資訊：
-   * 方法 1：按一下「Edit as text」(以文字形式編輯)，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
+   * 選項 1：按一下「Edit as text」(以文字形式編輯) 切換鈕，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
 
      ```
          bq show --format=prettyjson dataset.table
      ```
-   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「Name」(名稱)、[「Type」(類型)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types) 和[「Mode」(模式)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)。
+   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「**Field name**」(欄位名稱)
+     、「[**Type**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types)」(類型)
+     和「[**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)」(模式)。
 4. 在「Clustering order」(分群順序) 中，輸入一到四個以半形逗號分隔的資料欄名稱。
-5. 選用步驟：在「Advanced options」(進階選項) 部分，如要使用客戶自行管理的加密金鑰，請選取「Use a customer-managed encryption key (CMEK)」(使用客戶自行管理的加密金鑰 (CMEK)) 選項。根據預設，BigQuery 會使用 Google-owned and Google-managed encryption key[加密靜態儲存的客戶內容](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
+5. 選用：如要使用客戶自行管理的加密金鑰，請展開「Advanced options」(進階選項) 部分，然後執行下列操作：
+   1. 在「Encryption」(加密) 部分，選取「Cloud KMS key」(Cloud KMS 金鑰)。
+   2. 在「Select a Cloud KMS key」(選取 Cloud KMS 金鑰) 清單中，選取金鑰。
+
+   根據預設，BigQuery 會使用 Google-owned and Google-managed encryption key[加密靜態儲存的客戶內容](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
 6. 點選「建立資料表」。
 
 ### SQL
@@ -176,7 +182,7 @@ bq mk \
 
 * `INTEGER1`：資料表的預設生命週期，以秒為單位。最小值是 3,600 秒 (1 小時)。到期時間為目前世界標準時間加整數值。如果在建立資料表時設定資料表的到期時間，系統會忽略資料集的預設資料表到期時間設定。設定這個值後，資料表會在指定時間後刪除。
 * `SCHEMA`：內嵌結構定義定義，格式為 `COLUMN:DATA_TYPE,COLUMN:DATA_TYPE`，或本機電腦上的 JSON 結構定義檔案路徑。
-* `CLUSTER_COLUMNS`：以半形逗號分隔的清單，最多可列出四個分群欄。清單中不得有任何空格。
+* `CLUSTER_COLUMNS`：以半形逗號分隔的清單，最多可列出四個分群欄。清單不得包含任何空格。
 * `DESCRIPTION`：資料表的說明，以引號括住。
 * `KEY:VALUE`：代表[標籤](https://docs.cloud.google.com/bigquery/docs/labels?hl=zh-tw)的鍵/值組合。您可以用逗號分隔的清單輸入多個標籤。
 * `PROJECT_ID`：您的專案 ID。
@@ -189,7 +195,7 @@ bq mk \
 
 輸入下列指令，在預設專案的 `mydataset` 中建立名為 `myclusteredtable` 的分群資料表。資料表的到期時間設為 2,592,000 (1 個月，30 天)，說明設為 `This is my clustered table`，標籤設為 `organization:development`。此指令使用 `-t` 捷徑，而非 `--table`。
 
-結構定義以內嵌方式指定為：`timestamp:timestamp,customer_id:string,transaction_amount:float`。系統會使用指定的叢集欄位 `customer_id`，將資料表分群。
+結構定義以內嵌方式指定為：`timestamp:timestamp,customer_id:string,transaction_amount:float`。系統會使用指定的分群欄位 `customer_id`，將資料表分群。
 
 ```
 bq mk \
@@ -296,7 +302,7 @@ EOF
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -331,7 +337,7 @@ EOF
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -341,7 +347,7 @@ EOF
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -372,7 +378,7 @@ print(
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -425,7 +431,7 @@ func createTableClustered(projectID, datasetID, tableID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -487,7 +493,7 @@ public class CreateClusteredTable {
 }
 ```
 
-## 從查詢結果建立分群資料表
+## 根據查詢結果建立分群資料表
 
 從查詢結果建立分群資料表的方法有兩種：
 
@@ -500,7 +506,7 @@ public class CreateClusteredTable {
 
 ### SQL
 
-如要根據查詢結果建立分群資料表，請使用 [`CREATE TABLE` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)和 `CLUSTER BY` 選項。以下範例會查詢現有的未分群資料表，建立依 `customer_id` 分群的新資料表：
+如要根據查詢結果建立分群資料表，請使用 [`CREATE TABLE` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)和 `CLUSTER BY` 選項。以下範例會查詢現有的非分群資料表，建立依 `customer_id` 分群的新資料表：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -559,13 +565,13 @@ bq query --use_legacy_sql=false \
 
 ### API
 
-如要將查詢結果儲存至分群資料表，請呼叫 [`jobs.insert` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw)、設定 [`query` 工作](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#JobConfigurationQuery)，並加入建立分群資料表的 `CREATE TABLE` [DDL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw) 陳述式。
+如要將查詢結果儲存至分群資料表，請呼叫 [`jobs.insert` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw)、設定 [`query` 工作](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job?hl=zh-tw#JobConfigurationQuery)，並加入 `CREATE TABLE` [DDL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw) 陳述式來建立分群資料表。
 
 在[工作資源](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs?hl=zh-tw)的 `jobReference` 區段中，利用 `location` 屬性指定您的位置。
 
 ## 載入資料時建立分群資料表
 
-將資料載入新資料表時，您可以指定分群欄，建立分群資料表。您不必在資料載入資料表之前，事先建立空白的資料表，您可以建立分群資料表，並同時載入資料。
+將資料載入新資料表時，您可以指定分群資料欄，建立分群資料表。您不必在資料載入資料表之前，事先建立空白的資料表，您可以建立分群資料表，並同時載入資料。
 
 有關如何載入資料的詳情，請參閱[將資料載入 BigQuery 的簡介](https://docs.cloud.google.com/bigquery/docs/loading-data?hl=zh-tw)。
 
@@ -600,7 +606,7 @@ bq query --use_legacy_sql=false \
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -660,7 +666,7 @@ func importClusteredTable(projectID, destDatasetID, destTableID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -744,7 +750,7 @@ public class LoadTableClustered {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -802,11 +808,11 @@ print(
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-21 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-21 (世界標準時間)。"],[],[]]

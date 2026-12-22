@@ -185,5 +185,4 @@ recorded days for that station in 2015.
 
 ### Correlated subqueries
 
-In GoogleSQL, subqueries can reference correlated columns; that is, columns
-that originate
+In GoogleSQL, subqueries can reference co

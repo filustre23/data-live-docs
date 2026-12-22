@@ -149,4 +149,4 @@ Assessment task config.
 | --- | --- |
 | `inputPath` | `string`  Required. The Cloud Storage path for assessment input files. |
 | `outputDataset` | `string`  Required. The BigQuery dataset for output. |
-| `querylogsPath` | `string`  Optional. An optional Cloud |
+| `querylogsPath` | `string`  Optional. An optional Clou |

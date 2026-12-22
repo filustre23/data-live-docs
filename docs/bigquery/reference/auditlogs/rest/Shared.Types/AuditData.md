@@ -139,3 +139,4 @@ Table insert request.
 | Fields | |
 | --- | --- |
 | `resource` | `object (Table)`  The new table. |
+</

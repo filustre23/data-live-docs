@@ -443,4 +443,4 @@ the more conservative the algorithm is.
 
 **Arguments**
 
-If you aren't running hyperparameter tuning, th
+If you aren't running hyperparameter tuning,

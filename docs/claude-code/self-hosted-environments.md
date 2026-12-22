@@ -60,6 +60,7 @@ Check these before planning a rollout:
   * **GitHub Enterprise Server**: see its [network requirements](https://code.claude.com/docs/en/github-enterprise-server.md#network-requirements).
   * **Another git host**: see the [requirements for starting a session with `--environment`](https://code.claude.com/docs/en/self-hosted-environments-deploy#start-a-session-on-a-repository-outside-github).
 * **Billing**: sessions in a self-hosted environment consume your organization's Claude Code usage the same way sessions in Anthropic-hosted environments do.
+* **Ultrareview**: Claude Code refuses to start [ultrareview](https://code.claude.com/docs/en/ultrareview.md#requirements) while the **Allow self-hosted environments** setting is on.
 
 ## Why self-host
 

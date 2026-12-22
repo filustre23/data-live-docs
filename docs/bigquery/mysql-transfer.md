@@ -194,5 +194,5 @@ bq mk
     --target_dataset=mydataset
     --data_source=mysql
     --display_name='My Transfer'
-    --params='{"assets":["DB1/DEPARTMENT","DB1/EMPLOYEES"],</
+    --params='{"assets":["DB1/DEPARTMENT","DB1/EMPLOYEES"],
 ```

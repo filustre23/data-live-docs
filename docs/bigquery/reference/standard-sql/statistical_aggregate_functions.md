@@ -207,5 +207,5 @@ COVAR_POP(
   X1, X2
   [ WHERE where_expression ]
 )
-[ OVER over_
+[ OVER ove
 ```

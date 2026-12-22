@@ -199,4 +199,4 @@ ATAN(X)
 **Description**
 
 Computes the principal value of the inverse tangent of X. The return value is
-in th
+in

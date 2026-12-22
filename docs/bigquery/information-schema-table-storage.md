@@ -176,5 +176,5 @@ SELECT
   table_schema AS dataset_name,
   -- Logical
   SUM(total_logical_bytes) / power(1024, 3) AS total_logical_gib,
-  SUM(active_logical_bytes) / power(
+  SUM(active_logical_bytes) / power
 ```

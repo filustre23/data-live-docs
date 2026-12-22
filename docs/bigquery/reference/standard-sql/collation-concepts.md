@@ -297,4 +297,4 @@ and conditional expressions.
 | Scalar | [`STRPOS`](/bigquery/docs/reference/standard-sql/string_functions#strpos) |  |
 | Aggregate | [`COUNT`](/bigquery/docs/reference/standard-sql/aggregate_functions#count) | This operator is only affected by collation when the input includes the `DISTINCT` argument. |
 | Aggregate | [`MAX`](/bigquery/docs/reference/standard-sql/aggregate_functions#max) |  |
-| Aggregate |<
+| Aggregate |

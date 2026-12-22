@@ -400,4 +400,4 @@ total_input_rows / (input_rows_for_class_n * number_of_unique_classes)
 
 **Arguments**
 
-A `BOOL` value. The default valu
+A

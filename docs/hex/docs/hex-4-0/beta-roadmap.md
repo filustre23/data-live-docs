@@ -49,32 +49,32 @@ You can also open this list in Hex from the **Help** menu in any 4.0 project.
   Dec 15
 * Shipped
 
-  SecretsKeep your sensitive values, like API tokens or passwords, secret.
+  [Secrets](https://learn.hex.tech/docs/hex-4-0/project-settings-in-hex-4-0#secrets)Keep your sensitive values, like API tokens or passwords, secret.
 
   Dec 15
 * Shipped
 
-  Saving and restoring versionsSave a version of a project and restore an earlier one.
+  [Saving and restoring versions](https://learn.hex.tech/docs/hex-4-0/project-settings-in-hex-4-0#version-history)Save a version of a project and restore an earlier one.
 
   Dec 14
 * Shipped
 
-  TemplatesStart a new project from an app your team published as a template.
+  [Templates](https://learn.hex.tech/docs/hex-4-0/templates)Start a new project from an app your team published as a template.
 
   Dec 14
 * Shipped
 
-  App view statsSee how many people view a published app, and who viewed it recently.
+  [App view stats](https://learn.hex.tech/docs/hex-4-0/project-settings-in-hex-4-0#app-view-stats)See how many people view a published app, and who viewed it recently.
 
   Dec 8
 * Shipped
 
-  App file downloadsDownload PDFs, PPTX files, and CSVs from a published app.
+  [App file downloads](https://learn.hex.tech/docs/hex-4-0/projects-in-hex-4-0#generative-apps)Download PDFs, PPTX files, and CSVs from a published app.
 
   Dec 8
 * Shipped
 
-  File exports in appsExport files in formats such as PPTX and XLSX.
+  [File exports in apps](https://learn.hex.tech/docs/hex-4-0/projects-in-hex-4-0#generative-apps)Export files in formats such as PPTX and XLSX.
 
   Nov 23
 * Shipped
@@ -109,6 +109,6 @@ You can also open this list in Hex from the **Help** menu in any 4.0 project.
   Oct 22
 * Shipped
 
-  Semantic models in the agentThe agent can query your workspace's semantic models to answer questions.
+  [Semantic models in the agent](https://learn.hex.tech/docs/hex-4-0/projects-in-hex-4-0#query-semantic-models)The agent can query your workspace's semantic models to answer questions.
 
   Oct 20

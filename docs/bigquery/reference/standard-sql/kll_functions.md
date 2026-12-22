@@ -270,5 +270,5 @@ KLL sketch. The results are converted to quantiles.
 
 ```
 WITH points AS (
-  SELECT 1 AS x,
+  SELECT 1 AS x,<
 ```

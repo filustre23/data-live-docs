@@ -296,4 +296,4 @@ option.
 
 ### `partition_expression`
 
-`PARTI`
+`PAR`

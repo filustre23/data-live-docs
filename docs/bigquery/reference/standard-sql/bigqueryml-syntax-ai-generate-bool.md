@@ -308,5 +308,5 @@ The result is similar to the following:
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
 |               title               |                                                                          result                                                                          |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Commodore finds new lease of life | Legendary Commodore brand sold to Yeahronimo Media Ventures for
+| Commodore finds new lease of life | Legendary Commodore brand sold to Yeahronimo Media Ventures fo
 ```

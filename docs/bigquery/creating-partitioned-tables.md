@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 建立分區資料表
 
-對 BigQuery 資料表進行分區，可提升查詢效能並控管成本，因為篩選分區資料欄的查詢只會讀取相關分區。本文說明如何建立空白分區資料表、依據查詢結果建立分區資料表，以及將日期 sharded 資料表轉換為擷取時間分區資料表。
+對 BigQuery 資料表進行分區，可提升查詢效能並控管成本，因為篩選分區資料欄的查詢只會讀取相關分區。本文說明如何建立空白分區資料表、依據查詢結果建立分區資料表，以及將日期資料分割資料表轉換為擷取時間分區資料表。
 
 如需總覽，請參閱「[分區資料表簡介](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw)」。
 
@@ -32,7 +32,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 如要取得建立資料表所需的權限，請要求管理員授予您下列 IAM 角色：
 
 * 如要透過載入資料或將已儲存的查詢結果儲存至資料表的方式建立資料表，則須具備專案的 [BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`) 角色。
-* 在您要建立資料表的資料集，具備 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) 角色。
+* 您要在其中建立資料表的資料集，須具備 [BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`) 角色。
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -40,54 +40,61 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 #### 所需權限
 
-您必須具備下列權限，才能建立資料表：
+必須具備下列權限，才能建立資料表：
 
 * `bigquery.tables.create`
   ，用於建立資料表的資料集。
 * `bigquery.tables.getData`
-  (如果您將查詢結果儲存為資料表，則須具備查詢參照的所有資料表和檢視表的權限)。
+  (如果您將查詢結果儲存為資料表，則須具備查詢參照的所有資料表和檢視表的這項權限)。
 * `bigquery.jobs.create`
-  ：如要透過載入資料或將查詢結果儲存至資料表的方式建立資料表，則須具備這項權限。
+  ，如果您是透過載入資料或將已儲存的查詢結果儲存至資料表的方式建立資料表。
 * `bigquery.tables.updateData`
-  ，如果使用查詢結果附加或覆寫資料表，則需要資料表的
+  ，如果使用查詢結果附加或覆寫資料表，則需要資料表的這項權限。
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
 ## 建立空白分區資料表
 
-在 BigQuery 建立分區資料表的步驟與建立[標準資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw)類似，差別在於您需要指定分區選項和其他資料表選項。
+在 BigQuery 建立分區資料表的步驟與建立[標準資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw)類似，但您必須指定分區選項和其他資料表選項。
 
 ### 建立時間單位資料欄分區資料表
 
-如要建立含有結構定義定義的空白時間單位資料欄分區資料表，請按照下列步驟操作：
+如要建立空白的時間單位資料欄分區資料表，並定義結構定義，請按照下列步驟操作：
 
 ### 控制台
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往 BigQuery](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 點選左側窗格中的 explore「Explorer」。
+2. 點選左側窗格中的 explore「Explorer」。如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中展開專案，點選「資料集」，然後選取資料集。
-4. 在「Dataset info」(資料集資訊) 部分，按一下add\_box「Create table」(建立資料表)。
-5. 在「建立資料表」窗格中，指定下列詳細資料：
+4. 在資料集詳細資料窗格中，點選「add\_box 建立資料表」。
+5. 在「Create table」(建立資料表) 窗格中，指定下列詳細資料：
 
-1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單選取「Empty table」(空白資料表)。
+1. 在「Source」(來源) 部分，從「Create table from」(建立資料表來源) 清單中選取「Empty table」(空白資料表)。
 2. 在「Destination」(目的地) 部分，指定下列詳細資料：
    1. 在「Dataset」(資料集) 部分，選取要建立資料表的資料集。
    2. 在「Table」(資料表) 欄位中，輸入要建立的資料表名稱。
    3. 確認「資料表類型」欄位設為「原生資料表」。
 3. 在「Schema」(結構定義) 部分，輸入[結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)。結構定義必須包含 `DATE`、`TIMESTAMP` 或 `DATETIME` 資料欄，做為分區欄。詳情請參閱「[指定結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)」。您可以使用下列任一方法，手動輸入結構定義資訊：
-   * 方法 1：按一下「Edit as text」(以文字形式編輯)，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
+   * 選項 1：按一下「Edit as text」(以文字形式編輯) 切換鈕，然後以 JSON 陣列的形式貼上結構定義。使用 JSON 陣列時，您會按照[建立 JSON 結構定義檔案](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#specifying_a_json_schema_file)的相同程序產生結構定義。輸入下列指令，即可查看現有資料表的 JSON 格式結構定義：
 
      ```
          bq show --format=prettyjson dataset.table
      ```
-   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「Name」(名稱)、[「Type」(類型)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types) 和[「Mode」(模式)](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)。
-4. 在「Partition and cluster settings」(分區與叢集設定) 區段的「Partitioning」(分區) 清單中，選取「Partition by field」(依欄位分區)，然後選擇分區欄。只有在結構定義包含 `DATE`、`TIMESTAMP` 或 `DATETIME` 資料欄時，才能使用這個選項。
-5. 選用：如要對這個資料表的所有查詢要求分區篩選器，請勾選「Require partition filter」(必須使用分區篩選器) 核取方塊。分區篩選器可降低費用及提高成效。詳情請參閱「[設定分區篩選器規定](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#require-filter)」。
-6. 選取「Partitioning type」(分區類型)。
-7. 選用步驟：在「Advanced options」(進階選項) 部分，如要使用客戶自行管理的加密金鑰，請選取「Use a customer-managed encryption key (CMEK)」(使用客戶自行管理的加密金鑰 (CMEK)) 選項。根據預設，BigQuery 會使用 Google-owned and Google-managed encryption key[加密靜態儲存的客戶內容](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
-8. 點選「建立資料表」。
+   * 方法 2：按一下「Add field」(新增欄位)add\_box，然後輸入資料表結構定義。指定每個欄位的「**Field name**」(欄位名稱)、
+     「[**Type**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#standard_sql_data_types)」(類型)、
+     和「[**Mode**](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#modes)」(模式)。
+4. 在「Partitioning settings」(分區設定) 部分，選取「Partition by field」(依欄位分區)。只有在結構定義包含 `DATE`、`TIMESTAMP` 或 `DATETIME` 欄時，才能使用這個選項。
+5. 在「Select field」(選取欄位) 清單中，選取分區欄。
+6. 選用：如要對這個資料表的所有查詢要求分區篩選器，請勾選「Require WHERE clause to query data」(必須使用 WHERE 子句來查詢資料) 核取方塊。分區篩選器可以降低費用及提高成效。詳情請參閱「[設定分區篩選器規定](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#require-filter)」。
+7. 選取「Partitioning type」(分區類型)。
+8. 選用：如要使用客戶自行管理的加密金鑰，請展開「Advanced options」(進階選項) 部分，然後執行下列操作：
+   1. 在「Encryption」(加密) 部分，選取「Cloud KMS key」(Cloud KMS 金鑰)。
+   2. 在「Select a Cloud KMS key」(選取 Cloud KMS 金鑰) 清單中，選取金鑰。
+
+   根據預設，BigQuery 會使用 Google-owned and Google-managed encryption key[加密靜態儲存的客戶內容](https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=zh-tw)。
+9. 點選「建立資料表」。
 
 **注意：**您無法在 Google Cloud 控制台中設定分區到期時間。如要在建立資料表後設定分區，請參閱「[更新分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)」。
 
@@ -166,8 +173,7 @@ PARTITION BY
    * SCHEMA：格式為 `column:data_type,column:data_type` 的結構定義定義，或本機電腦上的 JSON 結構定義檔案路徑。詳情請參閱「[指定結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)」。
    * COLUMN：分區資料欄的名稱。在資料表結構定義中，這個資料欄必須是 `TIMESTAMP`、`DATETIME` 或 `DATE` 類型。
    * UNIT\_TIME：分區類型。支援的值包括 `DAY`、`HOUR`、`MONTH` 或 `YEAR`。
-   * EXPIRATION\_TIME：：資料表
-     分區的到期時間，以秒為單位。`--time_partitioning_expiration` 是選用旗標。詳情請參閱「[設定分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)」。
+   * EXPIRATION\_TIME：資料表分區的到期時間，以秒為單位。`--time_partitioning_expiration` 是選用旗標。詳情請參閱「[設定分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)」。
    * BOOLEAN：如果為 `true`，則這個資料表的查詢必須包含分區篩選器。`--require_partition_filter` 旗標為選用。詳情請參閱「[設定分區篩選器規定](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#require-filter)」。
    * PROJECT\_ID：專案 ID。如果省略，系統會使用預設專案。
    * DATASET：專案中的資料集名稱。
@@ -175,7 +181,7 @@ PARTITION BY
 
    如需其他指令列選項，請參閱 [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-table)。
 
-   下列範例會建立名為 `mytable` 的資料表，並使用每小時分區，在 `ts` 資料欄上分區。分區效期為 259,200 秒 (3 天)。
+   以下範例會建立名為 `mytable` 的資料表，並使用每小時分區，依 `ts` 資料欄分區。分區效期為 259,200 秒 (3 天)。
 
    ```
    bq mk \
@@ -271,7 +277,7 @@ EOF
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -306,7 +312,7 @@ EOF
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -316,7 +322,7 @@ EOF
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -364,7 +370,7 @@ func createTablePartitioned(projectID, datasetID, tableID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -427,7 +433,7 @@ public class CreatePartitionedTable {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -468,7 +474,7 @@ async function createTablePartitioned() {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -526,7 +532,7 @@ print(
 
 ### SQL
 
-如要建立擷取時間分區資料表，請使用 [`CREATE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)，並加入 [`PARTITION BY` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#partition_expression)，依 `_PARTITIONDATE` 分區。
+如要建立擷取時間分區資料表，請使用 [`CREATE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)，並搭配 [`PARTITION BY` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#partition_expression)，依 `_PARTITIONDATE` 分區。
 
 以下範例會建立依日期分區的資料表：
 
@@ -550,7 +556,7 @@ print(
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
 
-擷取時間分區的預設分區類型為每日分區。如要指定其他分區類型，請在 `PARTITION BY` 子句中加入 [`DATE_TRUNC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions?hl=zh-tw#date_trunc) 函式。舉例來說，下列查詢會建立每月分區的資料表：
+擷取時間分區的預設分區類型是每日分區。如要指定其他分區類型，請在 `PARTITION BY` 子句中加入 [`DATE_TRUNC`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions?hl=zh-tw#date_trunc) 函式。舉例來說，下列查詢會建立每月分區的資料表：
 
 ```
 CREATE TABLE
@@ -585,8 +591,7 @@ PARTITION BY
 
    * SCHEMA：格式為 `column:data_type,column:data_type` 的定義，或本機電腦上的 JSON 結構定義檔案路徑。詳情請參閱「[指定結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)」。
    * UNIT\_TIME：分區類型。支援的值包括 `DAY`、`HOUR`、`MONTH` 或 `YEAR`。
-   * EXPIRATION\_TIME：：資料表
-     分區的到期時間，以秒為單位。`--time_partitioning_expiration` 是選用旗標。詳情請參閱「[設定分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)」。
+   * EXPIRATION\_TIME：資料表分區的到期時間，以秒為單位。`--time_partitioning_expiration` 是選用旗標。詳情請參閱「[設定分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)」。
    * BOOLEAN：如果為 `true`，則這個資料表的查詢必須包含分區篩選器。`--require_partition_filter` 旗標為選用。詳情請參閱「[設定分區篩選器規定](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#require-filter)」。
    * PROJECT\_ID：專案 ID。如果省略，系統會使用預設專案。
    * DATASET：專案中的資料集名稱。
@@ -594,7 +599,7 @@ PARTITION BY
 
    如需其他指令列選項，請參閱 [`bq mk`](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw#mk-table)。
 
-   下列範例會建立名為 `mytable` 的擷取時間分區資料表。資料表會每日分區，分區到期時間為 259,200 秒 (3 天)。
+   以下範例會建立名為 `mytable` 的擷取時間分區資料表。資料表會每日分區，分區到期時間為 259,200 秒 (3 天)。
 
    ```
    bq mk \
@@ -683,7 +688,7 @@ EOF
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -718,7 +723,7 @@ EOF
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -745,8 +750,8 @@ EOF
    * 在「Table name」(資料表名稱) 欄位中，輸入資料表名稱。
    * 確認「Table type」(資料表類型) 設為「Native table」(原生資料表)。
 7. 在「Schema」(結構定義) 部分，輸入結構定義。請確認結構定義包含分區欄的 `INTEGER` 欄。詳情請參閱「[指定結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)」。
-8. 在「Partition and cluster settings」(分區與叢集設定) 區段中，選取「Partitioning」(分區) 下拉式選單中的「Partition by field」(依欄位分區)，然後選擇分區資料欄。只有在結構定義包含 `INTEGER` 欄時，才能使用這個選項。
-9. 提供「Start」(起始)、「End」(結束) 和「Interval」(間隔) 的值：
+8. 在「Partition and cluster settings」(分區與叢集設定) 區段的「Partitioning」(分區) 下拉式選單中，選取「Partition by field」(依欄位分區)，然後選擇分區欄。只有在結構定義包含 `INTEGER` 欄時，才能使用這個選項。
+9. 提供「Start」、「End」和「Interval」的值：
 
    * **Start** 是第一個分區範圍的起點 (含)。
    * **End** 是最後一個分區範圍的終點 (不含)。
@@ -760,9 +765,9 @@ EOF
 
 ### SQL
 
-如要建立整數範圍分區資料表，請使用 [`CREATE TABLE` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)和 [`PARTITION BY` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#partition_expression)。
+如要建立按整數範圍分區的資料表，請使用 [`CREATE TABLE` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)和 [`PARTITION BY` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#partition_expression)。
 
-以下範例建立的資料表會依 `customer_id` 資料欄分區，起點為 0，終點為 100，間隔為 10：
+以下範例建立的資料表會依 `customer_id` 資料欄分區，起點為 0、終點為 100，間隔為 10：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -777,7 +782,7 @@ EOF
        require_partition_filter = TRUE);
    ```
 
-   使用 [`OPTIONS` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#table_option_list)設定資料表選項，例如[分區篩選器需求](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#require-filter)。
+   使用 [`OPTIONS` 子句](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#table_option_list)設定資料表選項，例如[分區篩選器需求條件](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#require-filter)。
 3. 按一下「play\_circle 執行」。
 
 如要進一步瞭解如何執行查詢，請參閱「[執行互動式查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#queries)」。
@@ -802,8 +807,8 @@ EOF
    更改下列內容：
 
    * SCHEMA：格式為 `column:data_type,column:data_type` 的內嵌結構定義定義，或本機電腦上的 JSON 結構定義檔案路徑。詳情請參閱「[指定結構定義](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw)」。
-   * COLUMN\_NAME：分區資料欄的名稱。在資料表結構定義中，這個資料欄必須是 `INTEGER` 類型。
-   * START：第一個分區範圍的起點 (含)。
+   * COLUMN\_NAME：分區資料欄的名稱。在資料表架構中，這個資料欄必須是 `INTEGER` 類型。
+   * START：第一個分區範圍的起始值 (含)。
    * END：最後一個分區範圍的結尾 (不含)。
    * INTERVAL：每個分區範圍的寬度。
    * BOOLEAN：如果為 `true`，則這個資料表的查詢必須包含分區篩選器。`--require_partition_filter` 旗標為選用。詳情請參閱「[設定分區篩選器規定](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#require-filter)」。
@@ -906,7 +911,7 @@ EOF
    ```
    mkdir DIRECTORY && cd DIRECTORY && touch main.tf
    ```
-2. 如果您正在進行教學課程，可以複製每個章節或步驟中的程式碼範例。
+2. 如果您正在按照教學課程操作，可以複製每個章節或步驟中的程式碼範例。
 
    將程式碼範例複製到新建立的 `main.tf`。
 
@@ -941,7 +946,7 @@ EOF
    ```
 
    等待 Terraform 顯示「Apply complete!」訊息。
-3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的 UI 中前往資源，確認 Terraform 已建立或更新資源。
+3. [開啟 Google Cloud 專案](https://console.cloud.google.com/?hl=zh-tw)即可查看結果。在 Google Cloud 控制台的使用者介面中，前往資源頁面，確認 Terraform 已建立或更新資源。
 
 **注意：**Terraform 範例通常會假設 Google Cloud 專案已啟用必要的 API。
 
@@ -951,7 +956,7 @@ EOF
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -1023,7 +1028,7 @@ public class CreateRangePartitionedTable {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -1079,7 +1084,7 @@ async function createTableRangePartitioned() {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -1115,8 +1120,8 @@ print(
 
 您可以透過下列方式，從查詢結果建立分區資料表：
 
-* 在 SQL 中，請使用 `CREATE TABLE ... AS SELECT` 陳述式。您可以透過這種方法，建立依時間單位欄或整數範圍分區的資料表，但無法依擷取時間分區。
-* 使用 bq 指令列工具或 BigQuery API，為查詢設定目的地資料表。查詢執行時，BigQuery 會將結果寫入目的地資料表。您可以對任何分區類型使用這種方法。
+* 在 SQL 中，請使用 `CREATE TABLE ... AS SELECT` 陳述式。您可以使用這種方法，建立依時間單位欄或整數範圍分區的資料表，但無法依擷取時間分區。
+* 使用 bq 指令列工具或 BigQuery API，為查詢設定目的地資料表。查詢執行時，BigQuery 會將結果寫入目的地資料表。您可以將這種方法用於任何分區類型。
 * 呼叫 `jobs.insert` API 方法，並在 `timePartitioning` 屬性或 `rangePartitioning` 屬性中指定分區。
 
 ### SQL
@@ -1132,6 +1137,5 @@ print(
 
    ```
    CREATE TABLE
-     mydataset.newtable (transaction_id INT64, transaction_date DATE)
-   PARTITION BY
+     mydataset.newtable (transaction_id INT64
    ```

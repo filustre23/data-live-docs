@@ -490,4 +490,4 @@ Google Ads API resource (v26.0.0):
 Google Ads tables:
 :   p\_ads\_PlacementBasicStats\_customer\_id  
     p\_ads\_PlacementNonClickStats\_customer\_id  
-    p\_ads
+    p\_a

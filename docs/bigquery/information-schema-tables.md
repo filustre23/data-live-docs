@@ -140,5 +140,5 @@ FROM
 
 ```
   SELECT
-    table_name, table_type
+    table_name, table_type, </
 ```

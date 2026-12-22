@@ -446,5 +446,3 @@ When running hyperparameter tuning, the valid range is
 type is `LOG`.
 
 ### `L2_REG`
-
-<
