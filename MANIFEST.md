@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-22T19:18+00:00_
+_Generated 2026-12-23T04:21+00:00_
 
-**9 sources, 5355 topics total**
+**9 sources, 5379 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1331 topics_
+_1355 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -310,6 +310,19 @@ _1331 topics_
 - `anthropic-sdk/api/beta/organization/claude_code/managed_settings/rbac_groups/set`
 - `anthropic-sdk/api/beta/organization/claude_tag`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/create`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/credentials`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/credentials/create`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/credentials/delete`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/credentials/list`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/credentials/retrieve`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/credentials/update`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/domains`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/domains/create`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/domains/delete`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/domains/list`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/domains/retrieve`
+- `anthropic-sdk/api/beta/organization/claude_tag/bundles/domains/update`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles/list`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles/plugins`
 - `anthropic-sdk/api/beta/organization/claude_tag/bundles/plugins/retrieve`
@@ -951,6 +964,13 @@ _1331 topics_
 - `anthropic-sdk/build-with-claude/refusals-and-fallback/server-side-fallback/responses`
 - `anthropic-sdk/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting`
 - `anthropic-sdk/build-with-claude/refusals-and-fallback/troubleshooting`
+- `anthropic-sdk/build-with-claude/resumption`
+- `anthropic-sdk/build-with-claude/resumption-pricing`
+- `anthropic-sdk/build-with-claude/resumption-refusals`
+- `anthropic-sdk/build-with-claude/resumption-requests`
+- `anthropic-sdk/build-with-claude/resumption-responses`
+- `anthropic-sdk/build-with-claude/resumption-special-cases`
+- `anthropic-sdk/build-with-claude/resumption-troubleshooting`
 - `anthropic-sdk/build-with-claude/search-results`
 - `anthropic-sdk/build-with-claude/skills-guide`
 - `anthropic-sdk/build-with-claude/streaming`
@@ -1038,6 +1058,10 @@ _1331 topics_
 - `anthropic-sdk/manage-claude/claude-tag-api/bundle-rules-and-limits`
 - `anthropic-sdk/manage-claude/claude-tag-api/bundles`
 - `anthropic-sdk/manage-claude/claude-tag-api/channel-rules`
+- `anthropic-sdk/manage-claude/claude-tag-api/credential-rules`
+- `anthropic-sdk/manage-claude/claude-tag-api/credentials`
+- `anthropic-sdk/manage-claude/claude-tag-api/domain-rules`
+- `anthropic-sdk/manage-claude/claude-tag-api/domains`
 - `anthropic-sdk/manage-claude/claude-tag-api/read-only-mode`
 - `anthropic-sdk/manage-claude/claude-tag-api/read-only-mode-rules`
 - `anthropic-sdk/manage-claude/claude-tag-api/remove-a-channel`

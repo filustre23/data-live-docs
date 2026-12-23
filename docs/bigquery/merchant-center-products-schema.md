@@ -107,5 +107,5 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 SELECT
   _PARTITIONDATE AS date,
   COUNT(*) AS num_products,
-  COUNTIF(ARRAY_LENGTH(issues) > 0)
+  COUNTIF(ARRAY_LENGTH(issues) > 0
 ```

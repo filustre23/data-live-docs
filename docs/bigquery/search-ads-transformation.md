@@ -428,4 +428,4 @@ Search Ads 360 API 資源：[客戶](https://developers.google.com/search-ads/re
 | customer\_id | 客戶 ID。 |
 | metrics\_all\_conversions | 轉換總數。這包括所有轉換，無論 include\_in\_conversions\_metric 的值為何。 |
 | metrics\_all\_conversions\_value | 所有轉換的價值。 |
-| metrics\_cross\_device\_conversions | 顧客在某裝置上點按廣告，然後使用其他裝置或瀏覽器完成轉換 |
+| metrics\_cross\_device\_conversions | 顧客在某裝置上點按廣告， |

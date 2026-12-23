@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用多陳述式查詢
 
-在 BigQuery 中，多陳述式查詢可讓您依序執行一組 SQL 陳述式，並共用狀態。您可以將標準 SQL 與[程序語言陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw)結合，在單一要求中定義變數、實作控制流程，以及執行複雜的資料定義語言 (DDL) 和 data manipulation language (DML) 作業。多重陳述式查詢通常用於[預存程序](https://docs.cloud.google.com/bigquery/docs/procedures?hl=zh-tw)。
+在 BigQuery 中，多陳述式查詢可讓您按照共用狀態的序列，執行多個 SQL 陳述式。您可以將標準 SQL 與[程序語言陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw)結合，在單一要求中定義變數、實作控制流程，以及執行複雜的資料定義語言 (DDL) 和 data manipulation language (DML) 作業。多重陳述式查詢通常用於[預存程序](https://docs.cloud.google.com/bigquery/docs/procedures?hl=zh-tw)。
 
 ## 編寫、執行及儲存多陳述式查詢
 
@@ -50,27 +50,27 @@ SELECT Add(3, 4);
 
 ### 查看多陳述式查詢結果
 
-在 BigQuery Studio 執行多陳述式查詢時，「Query results」(查詢結果) 窗格會以階層式執行記錄樹狀結構，顯示各陳述式的結果。多重陳述式查詢執行作業會顯示為記錄樹狀結構中的父項節點，而多重陳述式查詢中的每個個別陳述式 (子項工作) 則會顯示為子節點。您可以點選個別子節點，查看多重陳述式查詢中該部分傳回的特定資料，不必離開編輯器。
+在 BigQuery Studio 執行多陳述式查詢時，「Query results」(查詢結果) 窗格會以階層式執行記錄樹狀結構，顯示各個陳述式的結果。多陳述式查詢執行作業會顯示為記錄樹狀結構中的父節點，而多陳述式查詢中的每個個別陳述式 (子工作) 則會顯示為子節點。您可以點選個別子節點，查看多重陳述式查詢中該部分傳回的特定資料，不必離開編輯器。
 
-### 模擬測試多陳述式查詢
+### 對多陳述式查詢執行模擬測試
 
 如要估算多陳述式查詢讀取的位元組數，請考慮執行[模擬測試](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#dry-run)。如果多陳述式查詢只包含 `SELECT` 陳述式，模擬測試結果最準確。
 
-模擬測試會對下列查詢和陳述式類型進行特殊處理：
+模擬測試會以特殊方式處理下列查詢和陳述式類型：
 
 * `CALL` 陳述式：模擬測試會驗證呼叫的程序是否存在，且簽章與提供的引數相符。系統不會驗證呼叫程序和 `CALL` 陳述式後方所有陳述式的內容。
 * [DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw)：模擬測試會驗證第一個 DDL 陳述式，然後停止。系統會略過所有後續陳述式。不支援 `CREATE TEMP TABLE` 陳述式的模擬測試。
-* [DML 陳述式](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw)：模擬測試會驗證 DML 陳述式，然後繼續驗證後續陳述式。在這種情況下，系統會根據原始資料表大小估算位元組，不會考量 DML 陳述式的結果。
+* [DML 陳述式](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw)：模擬測試會驗證 DML 陳述式，然後繼續驗證後續陳述式。在這種情況下，位元組預估值會根據原始資料表大小計算，不會考量 DML 陳述式的結果。
 * `EXECUTE IMMEDIATE` 陳述式：模擬測試會驗證查詢運算式，但不會評估動態查詢本身。系統會略過 `EXECUTE IMMEDIATE` 陳述式後的所有陳述式。
-* 在分區篩選器中使用變數的查詢：模擬測試會驗證初始查詢和後續陳述式。不過，模擬測試無法計算分區篩選器中變數的執行階段值。這會影響讀取的位元組預估值。
-* 在 `FOR SYSTEM TIME AS OF` 子句的時間戳記運算式中使用變數的查詢：模擬測試會使用資料表的目前內容，並忽略 `FOR SYSTEM TIME AS OF` 子句。如果目前資料表與先前疊代資料表的大小不同，就會影響讀取的位元組預估值。
+* 在分區篩選器中使用變數的查詢：模擬測試會驗證初始查詢和後續陳述式。不過，模擬測試無法計算分區篩選器中變數的執行階段值。這會影響讀取位元組數的預估值。
+* 在 `FOR SYSTEM TIME AS OF` 子句的時間戳記運算式中使用變數的查詢：模擬測試會使用資料表的目前內容，並忽略 `FOR SYSTEM TIME AS OF` 子句。如果目前資料表與先前疊代的資料表大小不同，這項操作會影響讀取的位元組估計值。
 * `FOR`、`IF` 和 `WHILE` 控制陳述式：模擬測試會立即停止。條件運算式、控制陳述式的主體和所有後續陳述式都不會經過驗證。
 
 系統會盡力執行模擬測試，基礎程序可能會有變動。模擬測試須遵守下列規定：
 
 * 即使查詢成功完成模擬測試，也可能無法順利執行。例如，查詢可能會在執行階段失敗，原因可能是模擬測試未偵測到。
-* 成功執行的查詢不一定能順利完成模擬測試。例如，查詢可能因執行時發現的原因而無法模擬測試。
-* 今天成功執行的模擬測試不保證日後一律能執行。例如，模擬測試實作方式的變更可能會偵測到先前未偵測到的查詢錯誤。
+* 成功執行的查詢不一定能順利完成模擬測試。舉例來說，查詢可能因執行時發現的問題而無法模擬測試。
+* 今天成功執行的模擬測試不保證日後一律能執行。舉例來說，模擬測試實作方式的變更可能會偵測到先前未偵測到的查詢錯誤。
 
 ### 儲存多重陳述式查詢
 
@@ -78,10 +78,10 @@ SELECT Add(3, 4);
 
 ## 在多陳述式查詢中使用變數
 
-多陳述式查詢可以包含[使用者建立的變數](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#declare)和[系統變數](https://docs.cloud.google.com/bigquery/docs/reference/system-variables?hl=zh-tw)。
+多重陳述式查詢可以包含[使用者建立的變數](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#declare)和[系統變數](https://docs.cloud.google.com/bigquery/docs/reference/system-variables?hl=zh-tw)。
 
 * 您可以宣告使用者建立的變數、為變數指派值，並在整個查詢中參照這些變數。
-* 您可以在查詢中參照系統變數，並為部分變數指派值，但與使用者定義變數不同，您不必宣告系統變數。系統變數內建於 BigQuery。
+* 您可以在查詢中參照系統變數，並為部分變數指派值，但與使用者定義變數不同，您不需要宣告系統變數。系統變數內建於 BigQuery。
 
 ### 宣告使用者建立的變數
 
@@ -199,7 +199,7 @@ SELECT (y+x) AS result FROM Numbers;
 
 ### 建立暫時資料表
 
-您可以使用 [`CREATE TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement) 陳述式，為多陳述式查詢建立臨時資料表。以下範例會建立臨時資料表來儲存查詢結果，然後在子查詢中使用該臨時資料表：
+您可以使用 [`CREATE TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement) 陳述式，為多陳述式查詢建立臨時資料表。下列範例會建立臨時資料表來儲存查詢結果，並在子查詢中使用該臨時資料表：
 
 ```
 -- Find the top 100 names from the year 2017.
@@ -226,11 +226,11 @@ WHERE name IN (
 
 ### 參照臨時資料表
 
-在目前的多重陳述式查詢期間，您可以依名稱參照臨時資料表。包括多重陳述式查詢中，由程序建立的臨時資料表。您無法共用臨時資料表。臨時資料表位於隱藏的 `_script%` 資料集中，名稱為隨機產生。[列出資料集](https://docs.cloud.google.com/bigquery/docs/listing-datasets?hl=zh-tw#bq)一文說明如何列出隱藏的資料集。
+在目前的多重陳述式查詢期間，您可以依名稱參照臨時資料表。這包括多重陳述式查詢中，由程序建立的臨時資料表。您無法共用臨時資料表。臨時資料表位於隱藏的 `_script%` 資料集中，名稱為隨機產生。[列出資料集](https://docs.cloud.google.com/bigquery/docs/listing-datasets?hl=zh-tw#bq)一文說明如何列出隱藏的資料集。
 
 ### 刪除臨時資料表
 
-您可以使用 [`DROP TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#drop_table_statement) 陳述式，在多陳述式查詢完成前明確刪除臨時資料表：
+您可以使用 [`DROP TABLE`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#drop_table_statement) 陳述式，在多重陳述式查詢完成前明確刪除臨時資料表：
 
 ```
 CREATE TEMP TABLE table1(x INT64);
@@ -239,7 +239,7 @@ DROP TABLE table1;
 SELECT * FROM table1;  -- Results in an error
 ```
 
-多重陳述式查詢完成後，臨時資料表最多會存在 24 小時。
+多重陳述式查詢完成後，臨時資料表最多會保留 24 小時。
 
 ### 查看臨時資料表資料
 
@@ -253,15 +253,15 @@ SELECT * FROM table1;  -- Results in an error
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 在「Explorer」窗格中，點選「工作記錄」。
 4. 在「Personal history」(個人記錄) 或「Project history」(專案記錄) 分頁中，按一下建立暫存資料表的查詢。
-5. 在「Destination table」(目的地資料表) 列中，按一下「Temporary table」(臨時資料表)。
+5. 在「目的地資料表」列中，按一下「臨時資料表」。
 
-   **注意：** 多陳述式查詢中使用的臨時資料表名稱不會保留。在 Google Cloud 控制台中，這個服務帳戶會隨機命名。
+   **注意：**多陳述式查詢中使用的臨時資料表名稱不會保留。在 Google Cloud 控制台中，這個名稱是隨機產生的。
 
 ### 使用 `_SESSION` 限定臨時資料表
 
 如果臨時資料表與預設資料集搭配使用，不完整的資料表名稱會參照臨時資料表 (如有)，或預設資料集中的資料表。`CREATE TABLE` 陳述式是例外狀況，只有在出現 `TEMP` 或 `TEMPORARY` 關鍵字時，目標資料表才會視為暫存資料表。
 
-以下列多陳述式查詢為例：
+舉例來說，請考慮下列多陳述式查詢：
 
 ```
 -- Create table t1 in the default dataset
@@ -308,17 +308,17 @@ CREATE TABLE _SESSION.t4 (x INT64);  -- Fails
 
 ### 傳回上次執行的陳述式
 
-[`jobs.getQueryResults`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults?hl=zh-tw) 方法會傳回多陳述式查詢中最後一個陳述式的查詢結果。如果未執行任何陳述式，系統就不會傳回任何結果。
+[`jobs.getQueryResults`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults?hl=zh-tw) 方法會傳回多陳述式查詢中最後一個陳述式的查詢結果。如果未執行任何陳述式，就不會傳回任何結果。
 
 ### 傳回所有已執行的陳述式
 
 如要取得多陳述式查詢中所有陳述式的結果，請[列舉子工作](#enumerate_child_jobs_of_a_multi-statement_query)，並對每個子工作呼叫 [`jobs.getQueryResults`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults?hl=zh-tw)。
 
-### 列舉子項工作
+### 列舉子工作
 
-多陳述式查詢會使用 [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 在 BigQuery 中執行，與其他查詢類似，多陳述式查詢會指定為查詢文字。執行多陳述式查詢時，系統會為多陳述式查詢中的每個陳述式建立額外工作，稱為子工作。您可以呼叫 [`jobs.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list?hl=zh-tw)，並傳入多陳述式查詢工作 ID 做為 `parentJobId` 參數，列舉多陳述式查詢的子項工作。
+在 BigQuery 中，多陳述式查詢是使用 [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) 執行，與其他查詢類似，多陳述式查詢會指定為查詢文字。執行多陳述式查詢時，系統會為多陳述式查詢中的每個陳述式建立額外工作，稱為子工作。您可以呼叫 [`jobs.list`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list?hl=zh-tw)，並傳入多陳述式查詢工作 ID 做為 `parentJobId` 參數，列舉多陳述式查詢的子工作。
 
-子項工作也會產生自己的稽核記錄項目。`TableDataRead` 和 `TableDataChange` 等資料存取事件會記錄在執行陳述式的子項工作，而非父項工作。詳情請參閱「[BigQuery 稽核記錄總覽](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw#data_access)」。
+子項工作也會產生自己的稽核記錄項目。`TableDataRead` 和 `TableDataChange` 等資料存取事件會記錄在執行陳述式的子項工作，而非父項工作。詳情請參閱「[BigQuery 稽核記錄參考資料](https://docs.cloud.google.com/bigquery/docs/reference/auditlogs?hl=zh-tw#data_access)」。
 
 ## 對多陳述式查詢進行偵錯
 
@@ -332,7 +332,7 @@ CREATE TABLE _SESSION.t4 (x INT64);  -- Fails
 
 ## 權限
 
-系統會在執行時檢查資料表、模型或其他資源的存取權限。如果未執行陳述式，或未評估運算式，BigQuery 就不會檢查執行多陳述式查詢的使用者，是否能存取查詢參照的任何資源。
+系統會在執行時檢查資料表、模型或其他資源的存取權限。如果未執行陳述式，或未評估運算式，BigQuery 就不會檢查執行多陳述式查詢的使用者，是否有權存取查詢參照的任何資源。
 
 在多陳述式查詢中，系統會分別驗證每個運算式或陳述式的權限。例如：
 
@@ -343,7 +343,7 @@ SELECT * FROM dataset_without_access.table2;
 
 如果執行查詢的使用者有權存取 `table1`，但無權存取 `table2`，則第一個查詢會成功，第二個查詢會失敗。多陳述式查詢工作本身也會失敗。
 
-## 安全性限制
+## 安全限制
 
 在多陳述式查詢中，您可以使用[動態 SQL](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language?hl=zh-tw#execute_immediate) 在執行階段建構 SQL 陳述式。這雖然方便，但也可能帶來新的濫用機會。舉例來說，執行下列查詢可能會造成 [SQL 注入](https://en.wikipedia.org/wiki/SQL_injection)安全威脅，因為資料表參數可能未正確篩選，導致非預期的資料表遭到存取及執行。
 
@@ -352,7 +352,7 @@ SELECT * FROM dataset_without_access.table2;
 EXECUTE IMMEDIATE CONCAT('SELECT * FROM SensitiveTable WHERE id = ', @id);
 ```
 
-為避免資料表中的機密資料外洩，或執行 `DROP TABLE` 等指令刪除資料表中的資料，BigQuery 的動態程序陳述式支援多項安全措施，可減少 SQL 注入式攻擊的風險，包括：
+為避免資料表中的機密資料外洩，或執行 `DROP TABLE` 等指令刪除資料表中的資料，BigQuery 的動態程序陳述式支援多項安全措施，可降低 SQL 注入式攻擊的風險，包括：
 
 * `EXECUTE IMMEDIATE` 陳述式不允許其查詢 (以查詢參數和變數展開) 嵌入多個 SQL 陳述式。
 * 下列指令無法動態執行：`BEGIN`/`END`、`CALL`、`CASE`、`IF`、`LOOP`、`WHILE` 和 `EXECUTE IMMEDIATE`。
@@ -377,11 +377,11 @@ EXECUTE IMMEDIATE CONCAT('SELECT * FROM SensitiveTable WHERE id = ', @id);
 
 ### 隨選查詢大小計算
 
-如果您採用隨選計費模式，BigQuery 會根據執行多重陳述式查詢期間處理的位元組數，收取多重陳述式查詢費用。
+如果您採用隨選計價模式，BigQuery 會根據執行多重陳述式查詢期間處理的位元組數，收取多重陳述式查詢費用。
 
 如要估算多重陳述式查詢可能處理的位元組數，可以執行[模擬測試](#dryrun_multi_statement_queries)。
 
-**注意：** 多重陳述式查詢掃描的位元組數，通常在執行前無法得知。為避免產生非預期的查詢費用，建議您使用[以運算資源為基礎的計價模式](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)。或者，您也可以使用 BigQuery [沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw)，享有有限的免費查詢執行服務。
+**注意：**多重陳述式查詢掃描的位元組數，通常在執行前無法得知。為避免產生非預期的查詢費用，建議您採用[按處理能力計費](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)模式。或者，您也可以使用 BigQuery [沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw)，在一定額度內免費執行查詢。
 
 這類多重陳述式查詢的定價如下：
 
@@ -393,7 +393,7 @@ EXECUTE IMMEDIATE CONCAT('SELECT * FROM SensitiveTable WHERE id = ', @id);
 * `BREAK` 或 `LEAVE`：沒有相關費用。
 * `BEGIN` 或 `END`：沒有相關費用。
 
-如果多重陳述式查詢失敗，系統仍會收取失敗前所有陳述式的費用。失敗的陳述式則不會產生任何費用。
+如果多陳述式查詢失敗，系統仍會收取失敗前所有陳述式的費用。失敗的陳述式則不會產生任何費用。
 
 舉例來說，下列程式碼範例在每個陳述式前都加上註解，說明每個陳述式產生的費用 (如有)：
 
@@ -402,9 +402,9 @@ EXECUTE IMMEDIATE CONCAT('SELECT * FROM SensitiveTable WHERE id = ', @id);
 DECLARE x DATE DEFAULT CURRENT_DATE();
 -- Incurs the cost of scanning string_col from dataset.table.
 DECLARE y STRING DEFAULT (SELECT MAX(string_col) FROM dataset.table);
--- Incurs the cost of copying the data from dataset.big_table.  Once the
--- table is created, you are not charged for storage while the rest of the
--- multi-statement query runs.
+-- Incurs the cost of copying the data from dataset.big_table. You are charged
+-- for storing the temporary table until you drop it or it expires after 24
+-- hours.
 CREATE TEMP TABLE t AS SELECT * FROM dataset.big_table;
 -- Incurs the cost of scanning column1 from temporary table t.
 SELECT column1 FROM t;
@@ -440,7 +440,7 @@ END WHILE;
 
 ### 儲存空間定價
 
-系統會針對多陳述式查詢建立的[臨時資料表](#temporary_tables)收費。您可以使用 [`TABLE_STORAGE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage?hl=zh-tw) 或 [`TABLE_STORAGE_USAGE_TIMELINE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage-usage?hl=zh-tw) 檢視表，查看這些臨時資料表使用的儲存空間。臨時資料表位於隱藏的 `_script%` 資料集中，名稱為隨機產生。
+系統會針對多陳述式查詢建立的[臨時資料表](#temporary_tables)收費。您可以使用 [`TABLE_STORAGE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage?hl=zh-tw) 或 [`TABLE_STORAGE_USAGE_TIMELINE`](https://docs.cloud.google.com/bigquery/docs/information-schema-table-storage-usage?hl=zh-tw) 檢視表，查看這些臨時資料表使用的儲存空間。臨時資料表位於名稱隨機產生的隱藏 `_script%` 資料集中。
 
 ## 配額
 
@@ -472,11 +472,11 @@ AND statement_type = 'SCRIPT'
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-22 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-22 (世界標準時間)。"],[],[]]

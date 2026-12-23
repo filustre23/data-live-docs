@@ -305,5 +305,5 @@ running the following query:
 SELECT
   uri,
   OBJ.GET_READ_URL(ref).url AS signed_url,
-  AI.GENERATE_IN
+  AI.GENERATE_INT((
 ```

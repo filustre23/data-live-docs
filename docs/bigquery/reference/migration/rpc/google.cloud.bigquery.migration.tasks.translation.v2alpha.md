@@ -110,3 +110,4 @@ DEPRECATED! Use TranslationTaskDetails defined in com.google.cloud.bigquery.migr
 | Union field `language_options`. The language specific settings for the translation task. `language_options` can be only one of the following: | |
 | `teradata_options` | `TeradataOptions`  The Teradata SQL specific settings for the translation task. |
 | `bteq_options` | `BteqOptions`  The BTEQ specific settings for the translation task. |
+<

@@ -94,7 +94,9 @@ Each item in the `SELECT` list is one of:
 ### `SELECT *`
 
 `SELECT *`, often referred to as *select star*, produces one output column for
-each column that's visible after executing the full query.
+each column that the `FROM` clause output returns. For
+example, in a `USING` join, `SELECT *` emits a single combined column per listed
+name rather than duplicate columns from each input.
 
 ```
 SELECT * FROM (SELECT "apple" AS fruit, "carrot" AS vegetable);
@@ -255,6 +257,5 @@ In the following example, `SELECT DISTINCT` is used to produce distinct arrays:
 WITH PlayerStats AS (
   SELECT ['Coolidge', 'Adams'] as Name, 3 as PointsScored UNION ALL
   SELECT ['Adams', 'Buchanan'], 0 UNION ALL
-  SELECT ['Coolidge', 'Adams'], 1 UNION ALL
-  SELECT
+  SELECT ['Coolidge', 'Adams'], 1
 ```

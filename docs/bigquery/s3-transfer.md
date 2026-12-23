@@ -175,4 +175,4 @@ bq mk \
   + file\_format：選用。指出要移轉的檔案類型：`CSV`、`JSON`、`AVRO`、`PARQUET` 或 `ORC`。預設值為 `CSV`。
   + write\_disposition：選用。`WRITE_APPEND` 只會移轉上次成功執行後修改過的檔案。`WRITE_TRUNCATE` 會轉移所有相符的檔案，包括先前執行時轉移的檔案。預設值為 `WRITE_APPEND`。
   + max\_bad\_records：選用。允許的不良記錄數量。預設值為 `0`。
-  + decimal\_target\_types：選用。以半形逗號分隔的清單，內含來源小數值可能轉換成的 SQL 資料類型。如果未提供這個欄位，ORC 的資料類型預設為「
+  + decimal\_target\_types：選用。以半形逗號分隔的清單，內含來源小數值可能轉換成的 SQL 資料類型。如果未提
