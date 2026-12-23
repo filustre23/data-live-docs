@@ -45,6 +45,7 @@ Send feedback
 * `MoveAssignmentRequest` (message)
 * `Reservation` (message)
 * `Reservation.Autoscale` (message)
+* `Reservation.FailoverEvent` (message)
 * `Reservation.ReplicationStatus` (message)
 * `Reservation.ScalingMode` (enum)
 * `ReservationGroup` (message)
@@ -53,6 +54,8 @@ Send feedback
 * `SearchAllAssignmentsResponse` (message)
 * `SearchAssignmentsRequest` (message)
 * `SearchAssignmentsResponse` (message)
+* `SoftFailoverStatus` (message)
+* `SoftFailoverStatus.State` (enum)
 * `SplitCapacityCommitmentRequest` (message)
 * `SplitCapacityCommitmentResponse` (message)
 * `TableReference` (message)
@@ -98,7 +101,3 @@ A capacity commitment is a way to purchase compute capacity for BigQuery jobs (i
 | DeleteReservation |
 | --- |
 | `rpc DeleteReservation(DeleteReservationRequest) returns (Empty)`  Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has assignments.  Authorization scopes  Requires one of the following OAuth scopes:   * `https://www.googleapis.com/auth/bigquery` * `https://www.googleapis.com/auth/cloud-platform`   For more information, see the [Authentication Overview](/docs/authentication#authorization-gcp). |
-
-| DeleteReservationGroup |
-| --- |
-| `rpc DeleteReservationGroup(DeleteReservationGroupRe` |

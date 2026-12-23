@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-23T04:21+00:00_
+_Generated 2026-12-23T18:57+00:00_
 
-**9 sources, 5379 topics total**
+**9 sources, 5377 topics total**
 
 ## airflow
 
@@ -16,7 +16,7 @@ _1 topics_
 
 Upstream: <https://platform.claude.com/docs/en/>
 
-_1355 topics_
+_1353 topics_
 
 - `anthropic-sdk/about-claude/additional-resources`
 - `anthropic-sdk/about-claude/api-credits-for-subscribers`
@@ -976,11 +976,9 @@ _1355 topics_
 - `anthropic-sdk/build-with-claude/streaming`
 - `anthropic-sdk/build-with-claude/structured-outputs`
 - `anthropic-sdk/build-with-claude/structured-outputs/classify-content`
-- `anthropic-sdk/build-with-claude/structured-outputs/combine-with-strict-tool-use`
+- `anthropic-sdk/build-with-claude/structured-outputs/earlier-models`
 - `anthropic-sdk/build-with-claude/structured-outputs/extract-data`
 - `anthropic-sdk/build-with-claude/structured-outputs/format-api-responses`
-- `anthropic-sdk/build-with-claude/structured-outputs/later-models`
-- `anthropic-sdk/build-with-claude/structured-outputs/output-that-never-matches`
 - `anthropic-sdk/build-with-claude/structured-outputs/raw-json-schema`
 - `anthropic-sdk/build-with-claude/structured-outputs/schema-rules`
 - `anthropic-sdk/build-with-claude/structured-outputs/sdk-helpers`

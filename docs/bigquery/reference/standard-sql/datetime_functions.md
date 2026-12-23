@@ -271,4 +271,5 @@ The following example shows the result of `DATETIME_DIFF` for two dates in
 different years. `DATETIME_DIFF` with the date part `YEAR` returns 3 because it
 counts the number of Gregorian calendar year boundaries between the two
 `DATETIME`s. `DATETIME_DIFF` with the date part `ISOYEAR` returns 2 because the
-second `DATETIME` belongs to the ISO year 2015. The first Thursday of the 20
+second `DATETIME` belongs to the ISO year 2015. The first Thursday of the 2015
+calendar year was 2015-01-01, so the ISO year
