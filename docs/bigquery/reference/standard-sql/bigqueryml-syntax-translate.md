@@ -197,5 +197,5 @@ CREATE TABLE
     ml_translate_status as `Status`
   FROM ML.TRANSLATE(
     MODEL `mydataset.mytranslatemodel`,
-    (SELECT `Original Text` AS
+    (SELECT `Original Text`
 ```

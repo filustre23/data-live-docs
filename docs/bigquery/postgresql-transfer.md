@@ -197,5 +197,5 @@ bq mk
     --target_dataset=mydataset
     --data_source=postgresql
     --display_name='My Transfer'
-    --params='{"assets"
+    --params=<
 ```

@@ -335,6 +335,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * [API 參考文件](https://docs.cloud.google.com/ruby/docs/reference/google-cloud-bigquery-data_exchange/latest?hl=zh-tw)
 * [原始碼](https://github.com/googleapis/google-cloud-ruby/tree/main/google-cloud-bigquery-data_exchange)
 
-## BigQuery 資料移轉服務 API
-
-這個 API 用
+## BigQuery
