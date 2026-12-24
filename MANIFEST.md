@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-23T18:57+00:00_
+_Generated 2026-12-24T04:28+00:00_
 
-**9 sources, 5377 topics total**
+**9 sources, 5379 topics total**
 
 ## airflow
 
@@ -3123,7 +3123,7 @@ _236 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1206 topics_
+_1207 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -3350,6 +3350,7 @@ _1206 topics_
 - `dbt-core/docs/dbt-versions/2023-release-notes`
 - `dbt-core/docs/dbt-versions/2024-release-notes`
 - `dbt-core/docs/dbt-versions/2025-release-notes`
+- `dbt-core/docs/dbt-versions/2025-single-tenant-release-notes`
 - `dbt-core/docs/dbt-versions/about-versions`
 - `dbt-core/docs/dbt-versions/compatible-track-changelog`
 - `dbt-core/docs/dbt-versions/dbt-platform-release-notes-gen`
@@ -4502,7 +4503,7 @@ _159 topics_
 
 Upstream: <https://learn.hex.tech/>
 
-_418 topics_
+_419 topics_
 
 - `hex/changelog`
 - `hex/changelog/2020-12-17`
@@ -4827,6 +4828,7 @@ _418 topics_
 - `hex/docs/legal/website-terms-of-use`
 - `hex/docs/migrate-to-hex`
 - `hex/docs/migrate-to-hex/migrate-from-looker`
+- `hex/docs/migrate-to-hex/migrate-from-mode`
 - `hex/docs/migrate-to-hex/migrate-from-tableau`
 - `hex/docs/organize-content/archive`
 - `hex/docs/organize-content/collections`

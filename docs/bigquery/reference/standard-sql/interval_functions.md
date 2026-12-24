@@ -212,5 +212,5 @@ optional, `0` by default, and can be [named arguments](/bigquery/docs/reference/
 
 ```
 SELECT
-  MAKE_INTERVAL(1,
+  MAKE_INTERVAL(1
 ```

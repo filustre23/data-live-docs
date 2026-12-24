@@ -201,6 +201,27 @@ number of times the value was returned.
 
 Returns `NULL` if there are zero input rows.
 
+`APPROX_TOP_COUNT` doesn't guarantee a
+specific approximation algorithm or a maximum error bound.
+
+Estimation accuracy depends on the distribution of
+the input data:
+
+* If the input data is
+  skewed, where a small number of values occur much more frequently than the rest,
+  `APPROX_TOP_COUNT` produces more accurate results for those top items.
+* If the input data is
+  close to a uniform distribution, where most values have similar
+  frequencies, estimation
+  error increases. In uniform or near-uniform distributions, the function can
+  significantly overestimate counts or
+  produce inaccurate rankings.
+
+If you need exact counts or your data is
+uniformly distributed, use [exact aggregation](/bigquery/docs/reference/standard-sql/aggregate_functions) with
+`COUNT(*)`, `GROUP BY`, and
+`ORDER BY COUNT(*) DESC LIMIT number` instead of `APPROX_TOP_COUNT`.
+
 To learn more about the optional aggregate clauses that you can pass
 into this function, see
 [Aggregate function calls](/bigquery/docs/reference/standard-sql/aggregate-function-calls).
@@ -220,19 +241,5 @@ into this function, see
 
 ```
 SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
-FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x;
-
-/*-------------------------+
- | approx_top_count        |
- +-------------------------+
- | [{pear, 3}, {apple, 2}] |
- +-------------------------*/
-```
-
-**NULL handling**
-
-`APPROX_TOP_COUNT` doesn't ignore `NULL`s in the input. For example:
-
-```
-SELECT APPROX_TOP_COUNT(x, 2
+FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as
 ```

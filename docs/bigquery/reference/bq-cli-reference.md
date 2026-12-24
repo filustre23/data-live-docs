@@ -258,4 +258,4 @@ gcloud config unset auth/impersonate_service_account
 
     * 檔案路徑：記錄會寫入指定檔案
     * `stdout`：將記錄輸出至標準輸出內容
-    * `stderr`：將記錄寫入
+    * `stderr`：將記錄寫入標準錯誤

@@ -230,7 +230,7 @@ For single-tenant, EU multi-tenant, or HIPAA multi-tenant customers, replace `ap
 
 Once the MCP action pack is published, users can ask data questions or search for projects in Glean Assistant, or add Hex tools to agent workflows in Agent Builder. On first use, each user completes the OAuth flow to connect their Hex workspace.
 
-### Connect Hex to Figma[​](#connect-hex-to-figma "Direct link to Connect Hex to Figma")
+### Connect Hex to Figma[ ​](#connect-hex-to-figma "Direct link to Connect Hex to Figma")
 
 #### Add the Hex Connector in Figma[​](#add-the-hex-connector-in-figma "Direct link to Add the Hex Connector in Figma")
 

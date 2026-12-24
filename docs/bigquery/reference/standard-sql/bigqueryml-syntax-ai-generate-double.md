@@ -308,4 +308,4 @@ WHERE
 ### Disable the thinking budget
 
 Disabling the thinking budget is useful for tasks that don't require
-complex reasoning. By setting the `thinking_bud`
+complex reasoning. By setting the `thinking_budget` to `0</`

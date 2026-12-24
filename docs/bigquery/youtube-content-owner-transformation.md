@@ -475,3 +475,5 @@ BigQuery view：
 
 YouTube 報表：
 [每週全球廣告收益摘要](https://developers.google.com/youtube/reporting/v1/reports/system_managed/ads?hl=zh-tw#weekly-global-ad-revenue-summary)
+
+BigQuery 資料表：

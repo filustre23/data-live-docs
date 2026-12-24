@@ -116,7 +116,7 @@ You don't have to write a `design.md` by hand. Hand the two files below to an ag
 
 The zip contains two files:
 
-* **`creating-a-design-md.md`**  — the instructions the agent follows to build your file.
+* **`creating-a-design-md.md`** — the instructions the agent follows to build your file.
 * **`design.example.md`** — a complete, working example the agent uses as the token vocabulary.
 
 Then point the agent at your brand. Anything you have helps: **brand guidelines** (a hosted styleguide page or a document), a **design system** (a hosted token reference, a CSS/SCSS file, a Figma export, a Tailwind config, or a repo link), or other artifacts like a logo and color palette. A prompt looks like:

@@ -51,7 +51,8 @@ see the following documents:
 * [Audit log entry structure](/logging/docs/audit#audit_log_entry_structure)
 * [Storing and routing audit logs](/logging/docs/audit#storing_and_routing_audit_logs)
 * [Cloud Logging pricing summary](/stackdriver/pricing#logs-pricing-summary)
-* [Enable Data Access audit logs](/logging/docs/audit/configure-data-access)
+
+**Note:** Data Access audit logs for BigQuery are enabled by default and can't be disabled using IAM `AuditConfig`. To exclude these logs from being ingested into Cloud Logging, add an [exclusion filter](/logging/docs/routing/overview#exclusions) to your `_Default` sink (for example, `LOG_ID("cloudaudit.googleapis.com/data_access") AND protoPayload.serviceName="bigquery.googleapis.com"`).
 
 ## Service name
 
@@ -85,10 +86,12 @@ API methods in the following list that are marked with (LRO) are long-running op
 These methods usually generate two audit log entries: one when the operation starts and
 another when it ends. For more information see [Audit logs for long-running operations](/logging/docs/audit/understanding-audit-logs#lro).
 
+API methods marked with (enabled by default) generate Data Access audit logs automatically and can't be disabled using IAM `AuditConfig`.
+
 | Permission type | Methods |
 | --- | --- |
 | `ADMIN_WRITE` | `datasetservice.delete` `datasetservice.insert` `datasetservice.update` `google.cloud.bigquery.v2.DatasetService.DeleteDataset` `google.cloud.bigquery.v2.DatasetService.InsertDataset` `google.cloud.bigquery.v2.DatasetService.PatchDataset` `google.cloud.bigquery.v2.DatasetService.UndeleteDataset` `google.cloud.bigquery.v2.JobService.CancelJob` `google.cloud.bigquery.v2.JobService.InsertJob` (LRO) `google.cloud.bigquery.v2.JobService.Query` (LRO) `google.cloud.bigquery.v2.RoutineService.DeleteRoutine` `google.cloud.bigquery.v2.RoutineService.InsertRoutine` `google.cloud.bigquery.v2.RowAccessPolicyService.BatchDeleteRowAccessPolicies` `google.cloud.bigquery.v2.RowAccessPolicyService.CreateRowAccessPolicy` `google.cloud.bigquery.v2.RowAccessPolicyService.DeleteRowAccessPolicy` `google.cloud.bigquery.v2.RowAccessPolicyService.UpdateRowAccessPolicy` `google.cloud.bigquery.v2.TableService.DeleteTable` `google.cloud.bigquery.v2.TableService.InsertTable` `google.cloud.bigquery.v2.TableService.PatchTable` `google.cloud.bigquery.v2.TableService.UpdateTable` `google.iam.v1.IAMPolicy.SetIamPolicy` `jobservice.getqueryresults` `jobservice.insert` `jobservice.query` `tabledataservice.list` `tableservice.delete` `tableservice.insert` `tableservice.update` |
-| `DATA_READ` | `google.cloud.bigquery.v2.JobService.GetQueryResults` `google.cloud.bigquery.v2.TableDataService.List` |
+| `DATA_READ` | `google.cloud.bigquery.v2.JobService.GetQueryResults` (enabled by default) `google.cloud.bigquery.v2.TableDataService.List` (enabled by default) |
 
 ## API interface audit logs
 
@@ -197,7 +200,7 @@ The following audit logs are associated with methods belonging to
 #### `CancelJob`
 
 * **Method**: `google.cloud.bigquery.v2.JobService.CancelJob`
-* **Audit log type**: [Data access](/logging/docs/audit#data-access)
+* **Audit log type**: [Data access](/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)
 * **Permissions**:
   + `bigquery.jobs.create - ADMIN_WRITE`
   + `bigquery.jobs.update - ADMIN_WRITE`
@@ -208,7 +211,7 @@ The following audit logs are associated with methods belonging to
 #### `DeleteJob`
 
 * **Method**: `google.cloud.bigquery.v2.JobService.DeleteJob`
-* **Audit log type**: [Data access](/logging/docs/audit#data-access)
+* **Audit log type**: [Data access](/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)
 * **Permissions**:
 * **Method is a long-running or streaming operation**:
   No.
@@ -217,7 +220,7 @@ The following audit logs are associated with methods belonging to
 #### `GetQueryResults`
 
 * **Method**: `google.cloud.bigquery.v2.JobService.GetQueryResults`
-* **Audit log type**: [Data access](/logging/docs/audit#data-access)
+* **Audit log type**: [Data access](/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)
 * **Permissions**:
   + `bigquery.tables.getData - DATA_READ`
 * **Method is a long-running or streaming operation**:
@@ -227,7 +230,7 @@ The following audit logs are associated with methods belonging to
 #### `InsertJob`
 
 * **Method**: `google.cloud.bigquery.v2.JobService.InsertJob`
-* **Audit log type**: [Data access](/logging/docs/audit#data-access)
+* **Audit log type**: [Data access](/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)
 * **Permissions**:
   + `bigquery.jobs.create - ADMIN_WRITE`
   + `bigquery.tables.getData - DATA_READ`
@@ -239,7 +242,7 @@ The following audit logs are associated with methods belonging to
 #### `Query`
 
 * **Method**: `google.cloud.bigquery.v2.JobService.Query`
-* **Audit log type**: [Data access](/logging/docs/audit#data-access)
+* **Audit log type**: [Data access](/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)
 * **Permissions**:
   + `bigquery.jobs.create - ADMIN_WRITE`
   + `bigquery.tables.getData - DATA_READ`
@@ -359,14 +362,3 @@ The following audit logs are associated with methods belonging to
 ### `google.cloud.bigquery.v2.TableDataService`
 
 The following audit logs are associated with methods belonging to
-`google.cloud.bigquery.v2.TableDataService`.
-
-#### `List`
-
-* **Method**: `google.cloud.bigquery.v2.TableDataService.List`
-* **Audit log type**: [Data access](/logging/docs/audit#data-access)
-* **Permissions**:
-  + `bigquery.tables.getData - DATA_READ`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.TableDataService.List"`

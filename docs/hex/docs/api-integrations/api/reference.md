@@ -2608,6 +2608,4 @@ This endpoint is subject to the following rate limits:
 
 |  |  |
 | --- | --- |
-| cellId required | string |
-
-##### Request Body schema: applic
+| cellId required |  |
