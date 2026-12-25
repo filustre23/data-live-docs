@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-24T19:02+00:00_
+_Generated 2026-12-25T04:07+00:00_
 
-**9 sources, 5379 topics total**
+**9 sources, 5399 topics total**
 
 ## airflow
 
@@ -3123,7 +3123,7 @@ _236 topics_
 
 Upstream: <https://docs.getdbt.com/docs/>
 
-_1207 topics_
+_1227 topics_
 
 - `dbt-core/best-practices/best-practice-workflows`
 - `dbt-core/best-practices/clone-incremental-models`
@@ -4131,8 +4131,19 @@ _1207 topics_
 - `dbt-core/reference/resource-configs/azuresynapse-configs`
 - `dbt-core/reference/resource-configs/batch_size`
 - `dbt-core/reference/resource-configs/begin`
+- `dbt-core/reference/resource-configs/bigquery-authorized-views`
 - `dbt-core/reference/resource-configs/bigquery-configs`
 - `dbt-core/reference/resource-configs/bigquery-function-support`
+- `dbt-core/reference/resource-configs/bigquery-kms-encryption`
+- `dbt-core/reference/resource-configs/bigquery-labels-and-tags`
+- `dbt-core/reference/resource-configs/bigquery-materialized-views`
+- `dbt-core/reference/resource-configs/bigquery-merge-behavior`
+- `dbt-core/reference/resource-configs/bigquery-partitioning-and-clustering`
+- `dbt-core/reference/resource-configs/bigquery-project-and-dataset`
+- `dbt-core/reference/resource-configs/bigquery-python-model-configuration`
+- `dbt-core/reference/resource-configs/bigquery-reservations`
+- `dbt-core/reference/resource-configs/bigquery-table-expiration`
+- `dbt-core/reference/resource-configs/bigquery-unit-tests`
 - `dbt-core/reference/resource-configs/check_cols`
 - `dbt-core/reference/resource-configs/clickhouse-configs`
 - `dbt-core/reference/resource-configs/column_types`
@@ -4141,7 +4152,16 @@ _1207 topics_
 - `dbt-core/reference/resource-configs/confluent-configs`
 - `dbt-core/reference/resource-configs/contract`
 - `dbt-core/reference/resource-configs/database`
+- `dbt-core/reference/resource-configs/databricks-columns`
+- `dbt-core/reference/resource-configs/databricks-compute`
 - `dbt-core/reference/resource-configs/databricks-configs`
+- `dbt-core/reference/resource-configs/databricks-file-formats`
+- `dbt-core/reference/resource-configs/databricks-incremental-models`
+- `dbt-core/reference/resource-configs/databricks-materialized-views`
+- `dbt-core/reference/resource-configs/databricks-metric-views`
+- `dbt-core/reference/resource-configs/databricks-python-model-configuration`
+- `dbt-core/reference/resource-configs/databricks-query-tags`
+- `dbt-core/reference/resource-configs/databricks-tables`
 - `dbt-core/reference/resource-configs/dbt-state-configs`
 - `dbt-core/reference/resource-configs/dbt_valid_to_current`
 - `dbt-core/reference/resource-configs/defer-to-target`

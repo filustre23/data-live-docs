@@ -241,5 +241,5 @@ into this function, see
 
 ```
 SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
-FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x
+FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as
 ```
