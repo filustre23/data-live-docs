@@ -207,5 +207,4 @@ SELECT
     (SELECT keyset
      FROM CustomerKeysets AS ck
      WHERE ck.customer_id = pcd.customer_id),
-    pcd
 ```
