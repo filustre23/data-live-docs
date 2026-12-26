@@ -257,5 +257,5 @@ In the following example, `SELECT DISTINCT` is used to produce distinct arrays:
 WITH PlayerStats AS (
   SELECT ['Coolidge', 'Adams'] as Name, 3 as PointsScored UNION ALL
   SELECT ['Adams', 'Buchanan'], 0 UNION ALL
-  SELECT ['Coolidge', 'Adams'], 1
+  SELECT ['Coolidge', 'Adams'], 1 UNION
 ```

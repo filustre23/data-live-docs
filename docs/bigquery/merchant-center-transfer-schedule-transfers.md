@@ -198,5 +198,5 @@ bq mk \
 --transfer_config \
 --target_dataset=mydataset \
 --display_name='My Transfer' \
---params='{"merchant_id":"1234","export_products":"true","export_regional_inventories":"true","export_local_inventories":"true","export_price_benchmarks":"true","export_best_sellers":"true"}'
+--params='{"merchant_id":"1234","export_products":"true","export_regional_inventories":"true","export_local_inventories":"true","export_price_benchmarks":"true","export_best_sellers":"true"}' \
 ```

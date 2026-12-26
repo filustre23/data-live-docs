@@ -601,5 +601,5 @@ public class WritePendingStream {
       }
 
       public void onSuccess(AppendRowsResponse response) {
-        System.out
+        System.out.format
 ```
