@@ -187,4 +187,5 @@ GROUP BY
 SELECT
   job_id,
   period_slot_ms
+FROM
 ```

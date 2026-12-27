@@ -187,5 +187,3 @@ gcloud CLI 會自動執行複製作業，並結合多執行緒和多重處理。
 ### 將資料載入 BigQuery
 
 資料在 Google Cloud中暫存後，您可以選擇幾種方式將資料載入 BigQuery。詳情請參閱「[將結構定義和資料載入 BigQuery](https://docs.cloud.google.com/bigquery/docs/migration/schema-data-overview?hl=zh-tw#loading_the_data_into_bigquery)」。
-
-### 合作夥伴工具和支

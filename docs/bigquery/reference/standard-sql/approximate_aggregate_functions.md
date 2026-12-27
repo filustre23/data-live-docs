@@ -241,15 +241,5 @@ into this function, see
 
 ```
 SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
-FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x;
-
-/*-------------------------+
- | approx_top_count        |
- +-------------------------+
- | [{pear, 3}, {apple, 2}] |
- +-------------------------*/
+FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as
 ```
-
-**NULL handling**
-
-`APPROX_TOP_COUNT` doesn't ignore `NULL`s in the inpu

@@ -314,4 +314,3 @@ clause, so you can drop columns appearing in `query_statement` by omitting
 them from the `TRANSFORM` clause.
 
 You can transform inputs from `query_statement` by using expressions in
-`select_list`.
