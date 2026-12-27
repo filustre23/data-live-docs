@@ -296,5 +296,5 @@ numeric_preceding:
   numeric_expression PRECEDING
 
 unbounded_following:
-  UNBOUNDED
+  UNBOUNDED FOLLOWING
 ```

@@ -370,5 +370,3 @@ SELECT BIGNUMERIC '-9.876e-3';
 
 A `BIGNUMERIC` literal represents a constant value of the
 [`BIGNUMERIC` data type](/bigquery/docs/reference/standard-sql/data-types#decimal_types).
-
-### Floating point literals

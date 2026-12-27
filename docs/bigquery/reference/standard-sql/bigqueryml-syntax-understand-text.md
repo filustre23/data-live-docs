@@ -217,5 +217,5 @@ CREATE TABLE
   SELECT
     text_content AS `Original Input`,
     STRING(ml_understand_text_result.categories[0].name) AS `Classified Name`,
-    FLOAT64(ml_understand_text_result.categories[
+    FLOAT64(ml_understand_text_result.cate
 ```
