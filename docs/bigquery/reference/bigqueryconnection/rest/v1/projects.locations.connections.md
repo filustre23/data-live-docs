@@ -143,5 +143,5 @@ Authentication method for Amazon Web Services (AWS) that uses Google owned Googl
 | --- |
 | ``` {   "iamRoleId": string,   "identity": string } ``` |
 
-| Fields | |
+| Fields | |<
 | --- | --- |

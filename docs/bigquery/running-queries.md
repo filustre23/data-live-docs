@@ -1056,4 +1056,5 @@ public class QueryBatch {
       System.out.println("Query batch not performed \n" + e.toString());
     }
   }
+}
 ```

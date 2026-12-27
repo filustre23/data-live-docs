@@ -273,5 +273,5 @@ FROM
       HLL_COUNT.INIT(customer_id) AS hll_sketch
     FROM
       UNNEST(
-        ARRAY<STRUCT<country STRING, customer_id STRING, invoice_id STRING>>[
+        ARRAY<STRUCT<country STRING, customer_id STRING, invoice_id STRING>>
 ```

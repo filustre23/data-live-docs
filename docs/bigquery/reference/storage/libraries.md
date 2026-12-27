@@ -211,5 +211,5 @@ int main(int argc, char* argv[]) try {
   // "projects/<project-table-resides-in>/datasets/<dataset-table_resides-in>/tables/<table
   // name>" The project values in project_name and table_name do not have to be
   // identical.
-  std::string const table_name = argv[2
+  std::string const table_name = argv[
 ```
