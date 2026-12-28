@@ -222,4 +222,4 @@ BigQuery 共用功能的 Cloud 稽核記錄可讓您追蹤資源的管理和資�
   非長時間執行或串流作業。
 * **篩選條件**：`protoPayload.methodName="google.cloud.bigquery.analyticshub.v1.AnalyticsHubService.RevokeSubscription"`
 
-####
+#### `SetIamPolicy`

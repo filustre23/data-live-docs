@@ -1137,5 +1137,5 @@ print(
 
    ```
    CREATE TABLE
-     mydataset.newtable (transaction_id INT64
+     mydataset.newtable (transaction_id INT64,
    ```
