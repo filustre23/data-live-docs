@@ -884,4 +884,11 @@ public class LoadOrcFromGcsTruncate {
       }
     } catch (BigQueryException | InterruptedException e) {
       System.out.println("Column not added during load append \n" + e.toString());
+    }
+  }
+}
 ```
+
+### Node.js
+
+在試用這個範例之前，請先按照「

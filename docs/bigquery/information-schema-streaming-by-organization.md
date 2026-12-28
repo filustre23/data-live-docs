@@ -186,5 +186,5 @@ SELECT
   SUM(total_input_bytes) AS num_bytes,
   SUM(total_requests) AS num_requests
 FROM
-  `region-us`.
+  `region-us`
 ```

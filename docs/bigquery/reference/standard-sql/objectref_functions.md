@@ -290,5 +290,5 @@ struct in the `ObjectRef` schema. The URLs expire in 45 minutes.
 
 ```
 SELECT
-  OBJ.GET_ACCESS_URL(poster, 'r', INTERVAL 45 MINUTE) AS read_ur
+  OBJ.GET_ACCESS_URL(poster, 'r', INTERVAL 45 MINUTE) AS
 ```

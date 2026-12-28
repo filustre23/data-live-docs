@@ -17,8 +17,8 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 管理工作負載指派項目
 
-BigQuery Reservation API 可讓您購買專用運算單元 (稱為「
-[*承諾使用合約*](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」)、建立運算單元集區 (稱為「[*預留項目*](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」)，
+BigQuery Reservation API 可讓您購買專用運算單元 (稱為
+「[*承諾使用合約*](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#slot_commitments)」)、建立運算單元集區 (稱為「[*預留項目*](https://docs.cloud.google.com/bigquery/docs/reservations-intro?hl=zh-tw#reservations)」)，
 以及將專案、資料夾和組織指派給這些預留項目。
 
 本文說明如何為組織、資料夾、專案和個別主體建立、尋找、更新、移動及刪除預留項目指派作業。此外，本實驗室也會說明如何使用[條件式指派和優先順序](#conditional-assignments)轉送工作，以及如何設定專案上限和排程政策覆寫。如需概念詳細資料，請參閱「[瞭解預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw)」。
@@ -84,7 +84,7 @@ BigQuery Reservation API 可讓您購買專用運算單元 (稱為「
 
      如要進一步瞭解工作類型，請參閱「[預留項目指派作業](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#assignments)」。
 
-     如要進一步瞭解如何允許使用者透過 Enterprise Plus 版本指派項目，使用 Gemini in BigQuery，請參閱「[設定 Gemini in BigQuery](https://docs.cloud.google.com/bigquery/docs/gemini-set-up?hl=zh-tw)」。
+     如要進一步瞭解如何允許使用者透過 Enterprise Plus 版本使用 Gemini，請參閱「[啟用 Gemini](https://docs.cloud.google.com/bigquery/docs/gemini-set-up?hl=zh-tw)」。
    * 選用：在「User (optional)」(使用者 (選用)) 欄位中，輸入使用者、服務帳戶或第三方身分的電子郵件地址。
 6. 按一下「繼續」。
 7. 在「Reservation」(預留項目) 清單中，確認或選取預留項目。
@@ -170,7 +170,7 @@ bq mk \
 
 其他類型的預留項目指派作業會決定專案使用的預留項目，而專案上限則是指派資源，只會控管特定專案的排程行為。
 
-建立專案上限時，須遵守下列限制：
+設定專案上限時，須遵守下列限制：
 
 * *指派對象*必須是 Google Cloud 專案。不支援資料夾和組織。
 * *工作類型*必須取消設定，或明確設為 `JOB_TYPE_UNSPECIFIED`。
@@ -426,7 +426,7 @@ resource "google_bigquery_reservation_assignment" "default" {
    將程式碼範例複製到新建立的 `main.tf`。
 
    您也可以從 GitHub 複製程式碼。如果 Terraform 程式碼片段是端對端解決方案的一部分，建議您採用這種做法。
-3. 請查看並修改範例參數，以便套用至您的環境。
+3. 查看並修改範例取樣參數，以便套用至您的環境。
 4. 儲存變更。
 5. 初始化 Terraform。每個目錄只需執行一次這項操作。
 
@@ -470,7 +470,7 @@ resource "google_bigquery_reservation_assignment" "default" {
 
 您可以將預留項目指派給特定主體，例如專案、資料夾或組織中的使用者或服務帳戶。這項功能可將特定使用者的工作負載轉送至專屬預留項目。
 
-決定要將哪項預留項目用於工作時，BigQuery 會按照下列順序評估指派項目：
+決定要用於工作的預留項目時，BigQuery 會按照下列順序評估指派項目：
 
 1. 評估資源階層，從專案開始，接著是上層資料夾，然後是機構。
 2. 在階層的每個層級，BigQuery 會先檢查是否有與執行工作的委託人相符的指派項目。
@@ -651,7 +651,7 @@ resource "google_bigquery_reservation_assignment" "default" {
    將程式碼範例複製到新建立的 `main.tf`。
 
    您也可以從 GitHub 複製程式碼。如果 Terraform 程式碼片段是端對端解決方案的一部分，建議您採用這種做法。
-3. 請查看並修改範例參數，以便套用至您的環境。
+3. 查看並修改範例取樣參數，以便套用至您的環境。
 4. 儲存變更。
 5. 初始化 Terraform。每個目錄只需執行一次這項操作。
 
@@ -1300,7 +1300,7 @@ bq query \
 
 ### bq
 
-**注意：**這項指令無法在 Cloud Shell 執行。如要使用這個指令，請從本機指令列執行。
+**注意：**這項指令無法在 Cloud Shell 執行。如要使用這個指令，請在本機指令列執行。
 
 如要查看專案的查詢工作指派給哪項預留項目，請使用 `bq show` 指令並加上 `--reservation_assignment` 旗標：
 
@@ -1344,12 +1344,24 @@ bq show \
 
 ### 將指派項目移至其他預留項目
 
-您可以將指派作業從一個預留項目移至另一個預留項目。
+您可以將指派作業從一個預留項目移至相同區域或多區域位置中的另一個預留項目。
 
-如要移動預留項目指派作業，您必須具備[管理專案](https://docs.cloud.google.com/bigquery/docs/reservations-workload-management?hl=zh-tw#admin-project)和指派對象的下列 Identity and Access Management (IAM) 權限。
+您可以在下列情況移動作業：
 
-* `bigquery.reservationAssignments.create`
-* `bigquery.reservationAssignments.delete`
+* **相同專案和位置**：您可以在相同管理專案和位置的預留項目之間移動指派作業。
+* **不同專案，相同位置**：您可以將指派項目移至不同管理專案中的預留項目，前提是這兩個預留項目位於相同位置，且目的地管理專案與指派對象位於相同組織。
+
+預留項目和指派作業的範圍僅限於單一位置，因此不支援在不同位置的預留項目之間移動指派作業。如要將工作負載移至其他位置的預留項目，請在目標位置為該處執行的工作負載建立新指派項目，並在來源位置不再需要現有指派項目時，才刪除該指派項目。如果先刪除現有指派項目，來源位置的新工作會沿用任何上層資料夾或組織指派項目，或在沒有上層指派項目時使用隨選定價 (如果沒有預留指派項目，`CONTINUOUS` 工作會失敗)。
+
+如要移動預留項目指派作業，您必須具備下列 Identity and Access Management (IAM) 權限：
+
+* 在來源管理專案中：
+  `bigquery.reservationAssignments.delete`
+* 在目的地管理專案中：
+  `bigquery.reservationAssignments.create`
+* 指派對象：`bigquery.reservationAssignments.create`和`bigquery.reservationAssignments.delete`
+
+如果兩個預留項目位於同一個管理專案，您必須具備該管理專案和受指派者的這些權限。
 
 下列每個預先定義的 IAM 角色都包含這些權限：
 
@@ -1372,13 +1384,11 @@ bq update \
 
 更改下列內容：
 
-* `ADMIN_PROJECT_ID`：預留資源所屬專案的 ID
-* `LOCATION`：新預留項目的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)
-* `RESERVATION_NAME`：要從中移出指派作業的預留項目
-* `DESTINATION_RESERVATION`：要將指派作業移至哪個預留項目
-* `ASSIGNMENT_ID`：作業 ID
-
-  如要取得指派作業 ID，請參閱「[列出專案的預留項目指派作業](#list-assignment)」。
+* `ADMIN_PROJECT_ID`：來源預留資源所屬管理專案的 ID。
+* `LOCATION`：預留項目的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。來源和目的地預留項目必須位於相同位置。
+* `DESTINATION_RESERVATION`：要將指派作業移至哪個預留項目。如果目的地預留項目位於同一個管理專案，請指定目的地預留項目名稱。如果目的地預留項目位於相同位置的不同管理專案中，請指定 `DESTINATION_ADMIN_PROJECT_ID:LOCATION.DESTINATION_RESERVATION_NAME`。
+* `RESERVATION_NAME`：要從哪個預留項目移出指派作業。
+* `ASSIGNMENT_ID`：作業 ID。如要取得指派作業 ID，請參閱「[尋找專案的預留項目指派作業](#list-assignment)」。
 
 **注意：**更新後的預留項目指派作業僅適用於新工作。現有工作會繼續使用原本的預留項目指派作業。
 
@@ -1386,7 +1396,7 @@ bq update \
 
 如要從預留項目中移除專案，請刪除預留項目指派作業。如果專案未指派給任何預留項目，則會沿用上層資料夾或組織中的任何指派項目；如果沒有上層指派項目，則會採用隨選計價模式。
 
-刪除預留項目指派作業時，使用該預留項目中運算單元執行的工作會繼續執行，直到完成為止。
+刪除預留項目指派作業後，使用該預留項目中運算單元執行的工作會繼續執行，直到完成為止。
 
 ### 所需權限
 
@@ -1469,11 +1479,11 @@ bq rm \
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-21 (世界標準時間)。
+上次更新時間：2026-12-28 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-21 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-28 (世界標準時間)。"],[],[]]

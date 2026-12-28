@@ -15,7 +15,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您可以依據偏好儲存及分類內容。
 
-# Cloud SQL 聯合查詢
+# Cloud SQL 聯合式查詢
 
 BigQuery 的[聯合查詢](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro?hl=zh-tw)功能可讓您即時查詢 Cloud SQL 中的資料，不必複製或移動資料。聯合查詢支援 Cloud SQL 中的 MySQL 適用的 Cloud SQL 和 PostgreSQL 適用的 Cloud SQL 執行個體。
 
@@ -27,7 +27,7 @@ BigQuery 的[聯合查詢](https://docs.cloud.google.com/bigquery/docs/federated
 
 1. 確認 BigQuery 管理員已[建立 Cloud SQL 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw#create-sql-connection)，並[與您共用連線](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw#share_connections)。
 2. 確認 BigQuery 連線服務代理已具備 Cloud SQL 用戶端 (`roles/cloudsql.client`) 角色。詳情請參閱「[授予服務代理存取權](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw#access-sql)」。
-3. 如果 Cloud SQL 執行個體使用私人 IP 位址，請確認已啟用私人路徑。您可以在建立執行個體時或在現有執行個體上啟用私人路徑。詳情請參閱「[連線至 Cloud SQL](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw)」、「[為 MySQL 設定私人服務存取權](https://docs.cloud.google.com/sql/docs/mysql/configure-private-services-access?hl=zh-tw)」或「[為 PostgreSQL 設定私人服務存取權](https://docs.cloud.google.com/sql/docs/postgres/configure-private-services-access?hl=zh-tw)」。
+3. 如果 Cloud SQL 執行個體使用私人 IP 位址，請確認已啟用私人路徑。您可以在建立執行個體時或在現有執行個體上啟用私人路徑。詳情請參閱「[連線至 Cloud SQL](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw)」、「[為 MySQL 設定私人服務連線](https://docs.cloud.google.com/sql/docs/mysql/configure-private-services-access?hl=zh-tw)」或「[為 PostgreSQL 設定私人服務連線](https://docs.cloud.google.com/sql/docs/postgres/configure-private-services-access?hl=zh-tw)」。
 
 ### 必要的角色
 
@@ -104,7 +104,7 @@ BigQuery 的[聯合查詢](https://docs.cloud.google.com/bigquery/docs/federated
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -156,7 +156,7 @@ def federated_query_cloud_sql(
 
 查詢範例包括 3 個部分：
 
-1. 在營運 Cloud SQL 資料庫中執行外部查詢 `SELECT customer_id, MIN(order_date) AS first_order_date FROM orders GROUP BY customer_id`，透過 `EXTERNAL_QUERY()` 函式取得每位顧客的第一筆訂單日期。
+1. 在作業 Cloud SQL 資料庫中執行外部查詢 `SELECT customer_id, MIN(order_date) AS first_order_date FROM orders GROUP BY customer_id`，透過 `EXTERNAL_QUERY()` 函式取得每位顧客的第一筆訂單日期。
 2. 依 `customer_id` 將外部查詢結果資料表與 BigQuery 中的客戶資料表彙整。
 3. 選取顧客個人資訊和首筆訂單日期。
 
@@ -191,15 +191,16 @@ SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID",
 1. 前往 Google Cloud 控制台的「Logs Explorer」頁面。
 
    [前往 Logs Explorer](https://console.cloud.google.com/logs/query?hl=zh-tw)
-2. 在「查詢」分頁中，輸入下列查詢：
+2. 如果「Query」(查詢) 窗格中未顯示查詢編輯器，請按一下「Show query」(顯示查詢)。
+3. 在查詢編輯器中輸入下列查詢：
 
    ```
    resource.type="cloudsql_database"
    textPayload=~"Federated query from BigQuery"
    ```
-3. 點選「執行查詢」。
+4. 點選「執行查詢」。
 
-   如果有可用於 BigQuery 聯合查詢的記錄，「Query results」(查詢結果) 中會顯示類似下方的記錄清單：
+   如果有可用於 BigQuery 聯合查詢的記錄，「Query results」(查詢結果) 窗格中會顯示類似下方的記錄清單：
 
    ```
    YYYY-MM-DD hh:mm:ss.millis UTC [3210064]: [4-1]
@@ -226,12 +227,12 @@ SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID",
 | --- | --- | --- |
 | `name` | 字串 | 連線資源名稱，格式為：`projects/PROJECT_ID/locations/LOCATION/connections/CONNECTION_ID`。 |
 | `location` | 字串 | 連線位置必須與 Cloud SQL 執行個體位置相符，或是相應管轄區的多區域。舉例來說，`us-east4` 中的 Cloud SQL 執行個體可以使用 `US`，而 `europe-north1` 中的 Cloud SQL 執行個體可以使用 `EU`。只有在這個位置執行的 BigQuery 查詢，才能使用這個連線。 |
-| `friendlyName` | 字串 | 連線的容易使用顯示名稱。 |
+| `friendlyName` | 字串 | 容易使用的連線顯示名稱。 |
 | `description` | 字串 | 連線說明。 |
 | `cloudSql.type` | 字串 | 可以是 `POSTGRES` 或 `MYSQL`。 |
 | `cloudSql.instanceId` | 字串 | [Cloud SQL 執行個體](https://docs.cloud.google.com/sql/docs/mysql/instance-settings?hl=zh-tw#instance-id-2ndgen)的名稱，通常格式為 `PROJECT_ID:LOCATION:INSTANCE_ID`。您可以在「Cloud SQL 執行個體」頁面找到執行個體 ID。 |
 | `cloudSql.database` | 字串 | 要連線的 Cloud SQL 資料庫。 |
-| `cloudSql.serviceAccountId` | 字串 | 設定為存取 Cloud SQL 資料庫的服務帳戶。 |
+| `cloudSql.serviceAccountId` | 字串 | 設定用來存取 Cloud SQL 資料庫的服務帳戶。 |
 
 下表列出 Cloud SQL 執行個體憑證的屬性：
 
@@ -242,12 +243,12 @@ SELECT * FROM EXTERNAL_QUERY("CONNECTION_ID",
 
 ## 查詢效能和最佳做法
 
-為提升聯合查詢的效能，並避免對 Cloud SQL 執行個體造成不必要的負載，請考慮採用下列最佳做法：
+為提升聯合查詢的效能，並避免對 Cloud SQL 執行個體造成不必要的負載，建議您採用下列最佳做法：
 
 * **在外部查詢中提早篩選**：在 `EXTERNAL_QUERY` SQL 陳述式中套用 `WHERE` 篩選器和 `GROUP BY` 匯總，而不是在外部 BigQuery 查詢中篩選。在 Cloud SQL 中執行篩選器，可減少透過網路傳輸至 BigQuery 的資料量。
-* **刪減資料欄**：在 `EXTERNAL_QUERY` 陳述式中只選取需要的特定資料欄，而非使用 `SELECT *`。這可減少網路傳輸量和查詢執行時間。
-* **使用唯讀副本**：如要將分析查詢工作負載與主要正式資料庫隔離，請建立 [Cloud SQL 唯讀副本](https://docs.cloud.google.com/sql/docs/mysql/replication?hl=zh-tw#read-replicas)，並設定 BigQuery 連線來查詢副本。
-* **將資料集和執行個體放在相同位置**：為盡可能降低延遲，請將 BigQuery 資料集和連線放在 Cloud SQL 執行個體所在的區域，或對應的多區域 (例如 `US` 或 `EU`)。詳情請參閱「[支援的區域](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro?hl=zh-tw#supported_region_alloy_sql)」。
+* **刪除資料欄**：在 `EXTERNAL_QUERY` 陳述式中只選取需要的特定資料欄，而非使用 `SELECT *`。這可減少網路傳輸量和查詢執行時間。
+* **使用唯讀副本**：如要將分析查詢工作負載與主要正式資料庫區隔，請建立 [Cloud SQL 唯讀副本](https://docs.cloud.google.com/sql/docs/mysql/replication?hl=zh-tw#read-replicas)，並設定 BigQuery 連線來查詢副本。
+* **將資料集和執行個體放在相同位置**：為盡可能縮短延遲時間，請將 BigQuery 資料集和連線放在 Cloud SQL 執行個體所在的區域，或對應的多區域 (例如 `US` 或 `EU`)。詳情請參閱「[支援的區域](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro?hl=zh-tw#supported_region_alloy_sql)」。
 
 ## 疑難排解
 
@@ -267,11 +268,11 @@ Invalid table-valued function EXTERNAL_QUERY Failed to connect to MySQL database
 Invalid table-valued function EXTERNAL_QUERY Connect to PostgreSQL server failed: server closed the connection unexpectedly This probably means the server terminated abnormally before or while processing the request.
 ```
 
-**解決方式**
+**解析度**
 
 如要解決這個問題，請確認下列必要條件：
 
-1. [建立 Cloud SQL 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw)時，請務必使用有效的憑證，並按照所有設定步驟操作。
+1. [建立 Cloud SQL 連線](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw)時，請務必使用有效憑證，並按照所有設定步驟操作。
 2. 確認 BigQuery 連線服務代理已具備 Cloud SQL 用戶端 (`roles/cloudsql.client`) 角色。服務代理電子郵件地址的格式如下：
 
    ```
@@ -279,24 +280,24 @@ Invalid table-valued function EXTERNAL_QUERY Connect to PostgreSQL server failed
    ```
 
    如需詳細操作說明，請參閱「[授予服務代理存取權](https://docs.cloud.google.com/bigquery/docs/connect-to-sql?hl=zh-tw#access-sql)」。
-3. 如果 Cloud SQL 執行個體使用私人 IP 位址，請確認已選取「Enable private path」(啟用私人路徑)，這樣 BigQuery 才能透過私人連線存取 Cloud SQL 中的資料並執行查詢：
+3. 如果 Cloud SQL 執行個體使用私人 IP 位址，請確認已選取「Enable private path」(啟用私人路徑)，BigQuery 才能透過私人連線存取 Cloud SQL 中的資料並執行查詢：
 
-   * 如要檢查設定，請執行 [`gcloud sql instances describe` 指令](https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/describe?hl=zh-tw)，並確認 `settings.ipConfiguration.enablePrivatePathForGoogleCloudServices` 為 `true`。或者，您也可以在 Google Cloud 控制台開啟執行個體，在 Cloud SQL 導覽選單中選取「Connections」(連線)，然後確認「Networking」(網路) 分頁中的「Enable private path」(啟用私人路徑) 核取方塊已勾選。
-   * 如要為現有執行個體啟用私人路徑，請參閱「[設定 MySQL 的私人 IP](https://docs.cloud.google.com/sql/docs/mysql/configure-private-services-access?hl=zh-tw#existing-private-instance)」或「[設定 PostgreSQL 的私人 IP](https://docs.cloud.google.com/sql/docs/postgres/configure-private-services-access?hl=zh-tw#existing-private-instance)」。
+   * 如要檢查設定，請執行 [`gcloud sql instances describe` 指令](https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/describe?hl=zh-tw)，並確認 `settings.ipConfiguration.enablePrivatePathForGoogleCloudServices` 為 `true`。或者，您也可以在 Google Cloud 控制台中開啟執行個體，在 Cloud SQL 導覽選單中選取「Connections」(連線)，然後確認「Networking」(網路) 分頁中的「Enable private path」(啟用私人路徑) 核取方塊已勾選。
+   * 如要在現有執行個體上啟用私人路徑，請參閱「[為 MySQL 設定私人 IP](https://docs.cloud.google.com/sql/docs/mysql/configure-private-services-access?hl=zh-tw#existing-private-instance)」或「[為 PostgreSQL 設定私人 IP](https://docs.cloud.google.com/sql/docs/postgres/configure-private-services-access?hl=zh-tw#existing-private-instance)」。
 
 ### 因驗證外掛程式而無法連線至 MySQL 資料庫
 
-對 MySQL 執行個體執行聯合查詢時，可能會遇到下列錯誤：
+對 MySQL 執行個體執行聯合查詢時，可能會發生下列錯誤：
 
 ```
 Invalid table-valued function EXTERNAL_QUERY Failed to connect to MySQL database. Error: MysqlErrorCode(2059): Authentication plugin 'caching_sha2_password' cannot be loaded: /usr/lib/plugin/caching_sha2_password.so: cannot open shared object file: No such file or directory at [1:15]
 ```
 
-**解決方式**
+**解析度**
 
 如果資料庫使用者帳戶設定為 [caching\_sha2\_password 驗證](https://dev.mysql.com/doc/refman/8.4/en/native-pluggable-authentication.html)，就會發生這項錯誤，因為聯合查詢不支援這項驗證。
 
-如果 Cloud SQL 執行個體執行的是 MySQL 8.0 以下版本，您可以變更 BigQuery 使用者帳戶的驗證外掛程式。在 Cloud SQL 執行個體上執行下列指令：
+如果 Cloud SQL 執行個體執行 MySQL 8.0 以下版本，您可以變更 BigQuery 使用者帳戶的驗證外掛程式。在 Cloud SQL 執行個體上執行下列指令：
 
 ```
 ALTER USER 'USERNAME'@'%' IDENTIFIED WITH mysql_native_password BY 'PASSWORD';
@@ -320,7 +321,7 @@ Cloud SQL 的聯合查詢有下列限制：
 * **區域限制**：BigQuery 查詢處理位置必須與 Cloud SQL 執行個體位置相符或相容。詳情請參閱「[支援的地區](https://docs.cloud.google.com/bigquery/docs/federated-queries-intro?hl=zh-tw#supported_region_alloy_sql)」。
 * **不支援的資料類型**：如果外部查詢傳回 BigQuery 不支援的資料類型，查詢就會失敗。您可以在外部查詢中，將不支援的資料類型轉換為支援的資料類型。詳情請參閱「[資料類型對應](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/federated_query_functions?hl=zh-tw#mysql_mapping)」。
 * **連線數量上限**：聯合查詢最多可參照 10 個不重複連線。
-* **驗證外掛程式限制**：MySQL `caching_sha2_password` 外掛程式不支援聯合查詢。詳情請參閱「[疑難排解](#mysql_auth_plugin)」一節。
+* **驗證外掛程式限制**：MySQL `caching_sha2_password` 外掛程式不支援聯合查詢。詳情請參閱「[疑難排解](#mysql_auth_plugin)」。
 
 ## 後續步驟
 
@@ -337,11 +338,11 @@ Cloud SQL 的聯合查詢有下列限制：
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-18 (世界標準時間)。
+上次更新時間：2026-12-28 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-18 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-28 (世界標準時間)。"],[],[]]

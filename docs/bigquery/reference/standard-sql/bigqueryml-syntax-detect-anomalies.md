@@ -338,3 +338,11 @@ If the `TIME_SERIES_ID_COL` column names are `state`, `city`, and
 `TIME_SERIES_TIMESTAMP_COL`, and the `TIME_SERIES_DATA_COL` column names are
 `date` and `temperature`, and one additional column `weather` is in the input
 data table, then this query returns results similar to the following:
+
+```
++-------+------------+-------------------------+-------------+------------+-------------+-------------+---------------------+---------+
+| state |   city     |           date          | temperature | is_anomaly | lower_bound | upper_bound | anomaly_probability | weather |
++-------+------------+-------------------------+-------------+------------+-------------+-------------+---------------------+---------+
+| "WA"  | "Kirkland" | 2021-01-01 00:00:00 UTC |   38.1      |   FALSE    |     36.4    |    42.0     |        0.8293       | "sunny" |
+| "WA"  | "Kirkland" | 2021-01-0
+```

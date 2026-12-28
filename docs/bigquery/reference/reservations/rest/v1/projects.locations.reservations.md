@@ -85,4 +85,4 @@ Disaster Recovery(DR) replication status of the reservation.
 | Fields | |
 | --- | --- |
 | `error` | `object (Status)`  Output only. The last error encountered while trying to replicate changes from the primary to the secondary. This field is only available if the replication has not succeeded since. |
-| `lastErrorTime` | `string (Timestamp format)`  Output only. The time at which the last error was encountered while trying to replicate changes from the primary to the secondary. This field is only available if the replication has not succeeded since.  Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-` |
+| `lastErrorTime` | `string (Timestamp format)`  Output only. The time at which the last error was encountered while trying to replicate changes from the primary to the secondary. This field is only available if the replication has not succeeded since.  Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Exam |

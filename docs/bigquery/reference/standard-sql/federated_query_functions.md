@@ -316,5 +316,4 @@ types.
 | --- | --- | --- |
 | `ARRAY` | - | `ARRAY` |
 | `BOOL` | `bool` | `BOOL` |
-| `BYTES` | `bytea` | `BYTES` |
-|  |
+| `BYTES` | `bytea` |  |

@@ -355,5 +355,5 @@ FROM `nyc-tlc.yellow.trips`
 WHERE ABS(MOD(FARM_FINGERPRINT(CAST(pickup_datetime AS STRING)), 100000)) = 1
 AND
   trip_distance > 0
-  AND fare_amount >= 2.5 AND fare_amount
+  AND fare_amount >= 2.5 AND fare_amount <=
 ```

@@ -822,5 +822,6 @@ with open(schema_path, "r", encoding="utf-8") as schema_file:
     schema_contents = schema_file.read()
 
 # View table properties
-print(f"Got table '{table.<
+print(f"Got table '{table.project}.{table.dataset_id}.{table.table_id}'.")
+print(f"Table schema: {schema_contents}
 ```

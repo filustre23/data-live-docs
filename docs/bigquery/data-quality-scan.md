@@ -1002,5 +1002,16 @@ with DAG(
       task_id="run_dataplex_dq_scan",
       project_id="PROJECT_ID",
       region="REGION",
-      data_scan_id="
+      data_scan_id="DATASCAN_ID",
+  )
 ```
+
+更改下列內容：
+
+* `PROJECT_ID`： Google Cloud 專案 ID。
+* `REGION`：建立資料品質掃描作業的 Google Cloud 區域。
+* `DATASCAN_ID`：資料品質掃描作業的 ID。
+
+**注意：**如果資料品質掃描作業的時間表為一次性，則不支援執行。
+
+## 查看資料品質掃描結果

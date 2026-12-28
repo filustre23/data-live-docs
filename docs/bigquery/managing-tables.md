@@ -23,7 +23,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 事前準備
 
-授予 Identity and Access Management (IAM) 角色，讓使用者具備必要權限，可執行本文件中的各項工作。執行工作所需的權限 (如有) 會列在工作的「必要權限」部分。
+授予 Identity and Access Management (IAM) 角色，讓使用者具備執行本文件中各項工作所需的權限。執行工作所需的權限 (如有) 會列在工作的「必要權限」部分。
 
 ## 更新表格屬性
 
@@ -62,7 +62,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * 使用 bq 指令列工具的 `bq update` 指令。
 * 呼叫 [`tables.patch`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch?hl=zh-tw) API 方法
 * 使用用戶端程式庫。
-* 使用 Gemini in BigQuery 生成說明。
+* 使用 Gemini 生成說明。
 
 如何更新資料表的說明：
 
@@ -75,7 +75,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 2. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
 3. 依序點選**「總覽」>「資料表」**，然後選取資料表。
-4. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
+4. 在詳細資料窗格中，依序按一下**「編輯」>「編輯詳細資料」**。
 5. 在「Description」(說明) 部分，新增說明或編輯現有說明。
 6. 按一下「儲存」。
 
@@ -141,7 +141,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -182,7 +182,7 @@ func updateTableDescription(projectID, datasetID, tableID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -221,7 +221,7 @@ public class UpdateTableDescription {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -247,15 +247,15 @@ assert table.description == "Updated description."
 
 您可以使用 Gemini in BigQuery，透過資料洞察生成資料表說明。資料洞察功能可自動探索、瞭解及整理資料。
 
-如要進一步瞭解資料洞察，包括設定步驟、必要的 IAM 角色，以及提高生成的洞察資料準確度的最佳做法，請參閱「[在 BigQuery 中生成資料洞察](https://docs.cloud.google.com/bigquery/docs/data-insights?hl=zh-tw)」。
+如要進一步瞭解資料洞察，包括設定步驟、必要的 IAM 角色，以及提高生成的洞察資料準確率的最佳做法，請參閱「[在 BigQuery 中生成資料洞察](https://docs.cloud.google.com/bigquery/docs/data-insights?hl=zh-tw)」。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案和資料集，然後選取資料表。
+3. 在「Explorer」窗格中，展開專案和資料集，然後選取資料表。
 4. 在詳細資料窗格中，按一下「Details」(詳細資料) 分頁標籤。
-5. 按一下「資料表資訊」旁的「描述資料」。
+5. 按一下「資料表資訊」旁邊的「描述資料」。
 
    Gemini 會生成資料表說明和相關洞察。資訊會在幾分鐘內填入。您可以在資料表的「Insights」(洞察) 分頁查看生成的洞察資料。
 6. 如要編輯並儲存生成的資料表說明，請按照下列步驟操作：
@@ -274,7 +274,7 @@ assert table.description == "Updated description."
 
 您可以設定資料集層級的預設資料表到期時間，也可以在建立資料表時設定資料表的到期時間。資料表的到期時間通常稱為「存留時間」或 TTL。
 
-資料表到期後，系統會刪除資料表和其中的所有資料。如有需要，您可以在資料集指定的時光旅行時間範圍內，取消刪除過期的資料表，詳情請參閱「[還原已刪除的資料表](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw)」。
+資料表到期後，系統會刪除資料表和當中的所有資料。如有需要，您可以在資料集指定的時光旅行時間範圍內，取消刪除過期的資料表，詳情請參閱「[還原已刪除的資料表](https://docs.cloud.google.com/bigquery/docs/restore-deleted-tables?hl=zh-tw)」。
 
 如果您在建立資料表時設定了到期時間，系統將會忽略資料集的資料表預設到期時間。如果您未在資料集層級設定資料表的預設到期時間，也未在建立資料表時設定到期時間，則資料表將永遠不會過期，您必須以手動方式才能[刪除](#deleting_a_table)。
 
@@ -297,8 +297,8 @@ assert table.description == "Updated description."
 1. 點選左側窗格中的 explore「Explorer」。
 2. 在「Explorer」窗格中展開專案，點選「Datasets」(資料集)，然後選取資料集。
 3. 依序點選**「總覽」>「資料表」**，然後選取資料表。
-4. 在詳細資料窗格中，依序點選**「編輯」>「編輯詳細資料」**。
-5. 在「到期時間」部分，選取「指定日期」。然後使用日曆小工具選取到期日。
+4. 在詳細資料窗格中，依序按一下**「編輯」>「編輯詳細資料」**。
+5. 在「Expiration time」(到期時間) 部分，選取「Specify date」(指定日期)。然後使用日曆小工具選取到期日。
 6. 按一下 [儲存]。已更新的到期時間會顯示在「Table info」(資料表資訊) 區段。
 
 ### SQL
@@ -337,20 +337,20 @@ assert table.description == "Updated description."
 
    更改下列內容：
 
-   * `integer`：資料表的預設生命週期 (以秒為單位)。最小值是 3600 秒 (1 小時)。到期時間為目前時間加整數值。如果指定 `0`，系統會移除資料表到期時間，資料表也永不失效。沒有到期日的資料表則必須手動刪除。
+   * `integer`：資料表的預設生命週期 (以秒為單位)。最小值是 3600 秒 (1 小時)。到期時間為目前時間加整數值。如果指定 `0`，系統會移除資料表到期時間，資料表也永不到期。沒有到期日的資料表則必須手動刪除。
    * `project_id`：您的專案 ID。
-   * `dataset`：資料集名稱，其中包含您要更新的資料表。
+   * `dataset`：資料集名稱，其中包含要更新的資料表。
    * `table`：要更新的資料表名稱。
 
    範例：
 
-   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432,000 秒)，請輸入下列指令。`mydataset` 資料集位於預設專案中。
+   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432000 秒)，請輸入下列指令。`mydataset` 資料集位於預設專案中。
 
    ```
    bq update --expiration 432000 mydataset.mytable
    ```
 
-   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432,000 秒)，請輸入下列指令。`mydataset` 資料集位於 `myotherproject` 專案，而非預設專案。
+   如要將 `mydataset` 資料集中 `mytable` 資料表的到期時間更新為 5 天 (432000 秒)，請輸入下列指令。`mydataset` 資料集位於 `myotherproject` 專案，而非預設專案。
 
    ```
    bq update --expiration 432000 myotherproject:mydataset.mytable
@@ -362,7 +362,7 @@ assert table.description == "Updated description."
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -405,7 +405,7 @@ func updateTableExpiration(projectID, datasetID, tableID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -448,7 +448,7 @@ public class UpdateTableExpiration {
 
 ### Node.js
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定操作說明進行操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Node.js 設定說明操作。詳情請參閱 [BigQuery Node.js API 參考文件](https://googleapis.dev/nodejs/bigquery/latest/index.html)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -482,7 +482,7 @@ async function updateTableExpiration() {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -536,7 +536,7 @@ def update_table_expiration(table_id, expiration):
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -578,7 +578,7 @@ public class UpdateDatasetPartitionExpiration {
 
 ### Python
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定操作說明進行操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Python 設定說明操作。詳情請參閱 [BigQuery Python API 參考文件](https://docs.cloud.google.com/python/docs/reference/bigquery/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -625,7 +625,7 @@ def update_dataset_default_partition_expiration(dataset_id: str) -> None:
     )
 ```
 
-### 更新資料表的捨入模式
+### 更新表格的捨入模式
 
 您可以使用 [`ALTER TABLE SET OPTIONS` DDL 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_set_options_statement)，更新資料表的[預設捨入模式](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables?hl=zh-tw#Table.FIELDS.default_rounding_mode)。以下範例會將 `mytable` 的預設捨入模式更新為 `ROUND_HALF_EVEN`：
 
@@ -635,13 +635,13 @@ SET OPTIONS (
   default_rounding_mode = "ROUND_HALF_EVEN");
 ```
 
-在資料表中新增 `NUMERIC` 或 `BIGNUMERIC` 欄位，但未指定[進位模式](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#rounding_mode)時，系統會自動將進位模式設為資料表的預設進位模式。變更資料表的預設捨入模式，不會影響現有欄位的捨入模式。
+在資料表中新增 `NUMERIC` 或 `BIGNUMERIC` 欄位時，如未指定[進位模式](https://docs.cloud.google.com/bigquery/docs/schemas?hl=zh-tw#rounding_mode)，系統會自動將進位模式設為資料表的預設進位模式。變更資料表的預設捨入模式，不會影響現有欄位的捨入模式。
 
 ### 更新資料表的結構定義
 
 如要進一步瞭解如何更新資料表的結構定義，請參閱「[修改資料表結構定義](https://docs.cloud.google.com/bigquery/docs/managing-table-schemas?hl=zh-tw)」。
 
-### 重新命名資料表
+### 重新命名表格
 
 資料表建立後，您可以使用 [`ALTER TABLE RENAME TO` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#alter_table_rename_to_statement)重新命名。以下範例會將 `mytable` 重新命名為 `mynewtable`：
 
@@ -650,7 +650,7 @@ ALTER TABLE mydataset.mytable
 RENAME TO mynewtable;
 ```
 
-`ALTER TABLE RENAME TO` 陳述式會使用原始資料表的建立時間戳記，在目的地資料集中重新建立資料表。如果您已設定[資料集層級資料表到期時間](https://docs.cloud.google.com/bigquery/docs/updating-datasets?hl=zh-tw#table-expiration)，且重新命名的資料表原始建立時間戳記超出到期時間範圍，則該資料表可能會立即刪除。
+`ALTER TABLE RENAME TO` 陳述式會使用原始資料表的建立時間戳記，在目的地資料集中重新建立資料表。如果您已設定[資料集層級資料表到期時間](https://docs.cloud.google.com/bigquery/docs/updating-datasets?hl=zh-tw#table-expiration)，且重新命名的資料表原始建立時間戳記超出到期時間範圍，系統可能會立即刪除該資料表。
 
 #### 重新命名資料表的限制
 
@@ -678,17 +678,17 @@ RENAME TO mynewtable;
 
 資料表複製工作有下列限制：
 
-* 資料表複製作業一旦開始就無法停止。資料表複製作業會以非同步方式執行，即使您取消工作，作業也不會停止。此外，您也需要支付跨區域資料表複製的資料移轉費用，以及目的地區域的儲存空間費用。
+* 資料表複製作業啟動後即無法停止。資料表複製作業會以非同步方式執行，即使您取消工作，也不會停止。此外，您也需要支付跨區域資料表複製的資料移轉費用，以及目的地區域的儲存空間費用。
 * 當您複製資料表時，目的地資料表的名稱必須遵循您[建立資料表](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#create-table)時所使用的命名慣例。
-* 資料表副本須遵守 BigQuery 複製工作的[限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#copy_jobs)。
+* 資料表副本須遵守 BigQuery 的複製工作[限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#copy_jobs)。
 * Google Cloud 控制台一次只能複製一個資料表。您無法覆寫目的地資料集中的現有資料表。資料表在目的地資料集中的名稱不得重複。
 * Google Cloud 控制台不支援將多個來源資料表複製到目的地資料表。
-* 使用 API、bq 指令列工具或用戶端程式庫，將多個來源資料表複製到目的地資料表時，所有來源資料表都必須具有相同的結構定義，包括任何分區或叢集。
+* 使用 API、bq 指令列工具或用戶端程式庫，將多個來源資料表複製到目的地資料表時，所有來源資料表都必須具有相同的結構定義，包括任何分區或分群。
 
-  某些資料表結構定義更新 (例如捨棄或重新命名資料欄)，可能會導致資料表具有明顯相同的結構定義，但內部表示法不同。這可能會導致資料表複製工作失敗，並顯示 `Maximum limit on diverging physical schemas reached` 錯誤。在這種情況下，您可以使用 [`CREATE TABLE LIKE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_like)，確保來源資料表的結構定義與目的地資料表的結構定義完全相符。
+  某些資料表結構定義更新 (例如捨棄或重新命名資料欄)，可能會導致資料表具有明顯相同的結構定義，但內部表示法不同。這可能會導致資料表複製工作失敗，並顯示錯誤 `Maximum limit on diverging physical schemas reached`。在這種情況下，您可以使用 [`CREATE TABLE LIKE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_like)，確保來源資料表的結構定義與目的地資料表的結構定義完全相符。
 * 由於基礎儲存空間是動態管理，BigQuery 複製資料表所需的時間可能會因執行作業而有顯著差異。
-* 如果目的地資料表的資料欄數量多於來源資料表，且額外資料欄有[預設值](https://docs.cloud.google.com/bigquery/docs/default-values?hl=zh-tw)，則無法複製來源資料表並附加至目的地資料表。您可以改為執行 `INSERT destination_table SELECT * FROM source_table` 來複製資料。
-* 如果複製作業會覆寫現有資料表，則會保留現有資料表的資料表層級存取權。來源資料表的[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)不會複製到覆寫的資料表，但現有資料表的標記會保留。不過，跨區域複製資料表時，現有資料表上的標記會遭到移除。
+* 如果目的地資料表的資料欄數量多於來源資料表，且額外資料欄有[預設值](https://docs.cloud.google.com/bigquery/docs/default-values?hl=zh-tw)，則無法將來源資料表複製並附加至目的地資料表。您可以改為執行 `INSERT destination_table SELECT * FROM source_table` 來複製資料。
+* 如果複製作業會覆寫現有資料表，則會保留現有資料表的資料表層級存取權。來源資料表的[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)不會複製到覆寫的資料表，但現有資料表的標記會保留。不過，跨區域複製資料表時，現有資料表的標記會遭到移除。
 * 如果複製作業會建立新資料表，則新資料表的資料表層級存取權，取決於建立新資料表的資料集存取權政策。此外，[標記](https://docs.cloud.google.com/bigquery/docs/tags?hl=zh-tw)也會從來源資料表複製到新資料表。
 * 將多個來源資料表複製到目的地資料表時，所有來源資料表都必須具有相同的標記。
 * 除非您附加至現有資料表，否則無法將具有[外鍵限制](https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys?hl=zh-tw#limitations)的單一來源資料表複製到同一區域中的其他專案。如果將資料表複製到其他區域，BigQuery 會從目的地資料表捨棄外鍵限制。
@@ -705,14 +705,16 @@ RENAME TO mynewtable;
 
 #### 所需權限
 
-必須具備下列權限，才能複製資料表和分區：
+您必須具備下列權限，才能複製資料表和分區：
 
 * `bigquery.tables.getData`
   來源和目的地資料集
 * `bigquery.tables.get`
   來源和目的地資料集
-* 目的地資料集的 `bigquery.tables.create`
-* 目的地資料集的 `bigquery.tables.update`
+* `bigquery.tables.create`
+  目的地資料集
+* `bigquery.tables.update`
+  目的地資料集
 
 您或許還可透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)取得這些權限。
 
@@ -734,7 +736,7 @@ RENAME TO mynewtable;
 * 呼叫 [`jobs.insert`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw) API 方法、設定 `copy` 工作，以及指定 `sourceTable` 屬性。
 * 使用用戶端程式庫。
 
-Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅支援一個來源資料表和一個目的地資料表。如要將[多個來源檔案複製](#copying_multiple_source_tables)到目的地資料表，您必須使用 bq 指令列工具或 API。
+Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅支援一個來源資料表和一個目的地資料表。如要[複製多個來源檔案](#copying_multiple_source_tables)至目的地資料表，您必須使用 bq 指令列工具或 API。
 
 如要複製單一來源資料表：
 
@@ -748,7 +750,7 @@ Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅�
 
    * 在「Project」(專案) 部分，選擇要儲存複製資料表的專案。
    * 在「Dataset」(資料集) 部分，選取要儲存複製資料表的資料集。來源與目的地資料集必須位於相同的[位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw)。
-   * 在「Table」(資料表) 部分，輸入新資料表的名稱。目標資料集中的資料表名稱不得重複。您無法使用 Google Cloud 控制台覆寫目的地資料集中的現有資料表。如要進一步瞭解資料表名稱規定，請參閱「[資料表命名](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#table_naming)」。
+   * 在「Table」(資料表) 中，輸入新資料表的名稱。目標資料集中的資料表名稱不得重複。您無法使用 Google Cloud 控制台覆寫目的地資料集中的現有資料表。如要進一步瞭解資料表名稱規定，請參閱「[資料表命名](https://docs.cloud.google.com/bigquery/docs/tables?hl=zh-tw#table_naming)」。
 6. 按一下 [Copy] (複製) 即可開始複製工作。
 
 ### SQL
@@ -811,7 +813,7 @@ Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅�
    bq cp mydataset.mytable mydataset2.mytable2
    ```
 
-   如要複製 `mydataset.mytable` 資料表，並覆寫同名的目的地資料表，請輸入下列指令。來源資料集位於預設專案中。目的地資料集位於 `myotherproject` 專案中。`-f` 捷徑可用來在無提示的情況下覆寫目的地資料表。
+   如要複製 `mydataset.mytable` 資料表，並覆寫同名的目的地資料表，請輸入下列指令。來源資料集位於預設專案中。目的地資料集位於 `myotherproject` 專案中。`-f` 捷徑用於覆寫目的地資料表，不會顯示提示。
 
    ```
    bq cp -f \
@@ -827,7 +829,7 @@ Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅�
    myotherproject:myotherdataset.mytable
    ```
 
-   如要複製 `mydataset.mytable` 資料表，並將資料附加至同名的目的地資料表，請輸入下列指令。來源資料集位於預設專案中。目的地資料集位於 `myotherproject` 專案中。`- a` 快速指令用於附加至目的地資料表。
+   如要複製 `mydataset.mytable` 資料表，並將資料附加至同名的目的地資料表，請輸入下列指令。來源資料集位於預設專案中。目的地資料集位於 `myotherproject` 專案中。`- a` 捷徑用於附加至目的地資料表。
 
    ```
    bq cp -a mydataset.mytable myotherproject:myotherdataset.mytable
@@ -860,7 +862,7 @@ Google Cloud 控制台和 `CREATE TABLE COPY` 陳述式在複製工作中，僅�
 
 ### C#
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 C# 設定操作說明進行操作。詳情請參閱 [BigQuery C# API 參考文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.BigQuery.V2/latest?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 C# 設定說明操作。詳情請參閱 [BigQuery C# API 參考文件](https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.BigQuery.V2/latest?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -903,7 +905,7 @@ public class BigQueryCopyTable
 
 ### Go
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定操作說明進行操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Go 設定說明操作。詳情請參閱 [BigQuery Go API 參考文件](https://godoc.org/cloud.google.com/go/bigquery)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -949,7 +951,7 @@ func copyTable(projectID, datasetID, srcID, dstID string) error {
 
 ### Java
 
-在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定操作說明進行操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
+在試用這個範例之前，請先按照「[使用用戶端程式庫的 BigQuery 快速入門導覽課程](https://docs.cloud.google.com/bigquery/docs/quickstarts/quickstart-client-libraries?hl=zh-tw)」中的 Java 設定說明操作。詳情請參閱 [BigQuery Java API 參考文件](https://docs.cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/overview?hl=zh-tw)。
 
 如要向 BigQuery 進行驗證，請設定應用程式預設憑證。詳情請參閱「[設定用戶端程式庫的驗證機制](https://docs.cloud.google.com/bigquery/docs/authentication?hl=zh-tw#client-libs)」。
 
@@ -1008,4 +1010,8 @@ public class CopyTable {
       }
       System.out.println("Table copied successfully.");
     } catch (BigQueryException | InterruptedException e) {
+      System.out.println("Table copying job was interrupted. \n" + e.toString());
+    }
+  }
+}
 ```
