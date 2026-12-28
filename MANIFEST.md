@@ -1,8 +1,8 @@
 # data-live-docs — index
 
-_Generated 2026-12-27T18:29+00:00_
+_Generated 2026-12-28T03:46+00:00_
 
-**9 sources, 5399 topics total**
+**9 sources, 5400 topics total**
 
 ## airflow
 
@@ -4357,7 +4357,7 @@ _1227 topics_
 
 Upstream: <https://fastapi.tiangolo.com/>
 
-_159 topics_
+_160 topics_
 
 - `fastapi/_llm-test`
 - `fastapi/about/index`
@@ -4492,6 +4492,7 @@ _159 topics_
 - `fastapi/tutorial/header-param-models`
 - `fastapi/tutorial/header-params`
 - `fastapi/tutorial/index`
+- `fastapi/tutorial/mcp`
 - `fastapi/tutorial/metadata`
 - `fastapi/tutorial/middleware`
 - `fastapi/tutorial/path-operation-configuration`

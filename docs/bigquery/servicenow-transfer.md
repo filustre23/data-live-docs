@@ -203,5 +203,5 @@ bq mk
 * `DATASET`：移轉設定的目標資料集。
 * `PARAMETERS`：JSON 格式的已建立移轉設定參數。例如：`--params='{"param":"param_value"}'`。ServiceNow 資料移轉作業的參數如下：
 
-  | ServiceNow 參數 | 必要或選填 |  |
-  | --- | --- | --- |
+  | ServiceNow |
+  | --- |

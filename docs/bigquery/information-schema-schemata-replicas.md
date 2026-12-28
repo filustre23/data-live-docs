@@ -192,5 +192,5 @@ SELECT
  -- Calculate the replication lag in minutes.
  TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), replication_time, MINUTE) AS replication_lag_minutes, -- RLM
  -- Show the last sync time for easier interpretation.
- replication_time AS
+ replication_time
 ```

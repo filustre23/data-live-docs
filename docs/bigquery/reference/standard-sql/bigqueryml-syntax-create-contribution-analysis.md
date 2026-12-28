@@ -434,5 +434,5 @@ The following example creates a contribution analysis model that uses a
 summable metric:
 
 ```
-CREATE (OR REPLACE) MODEL `myproject
+CREATE (OR REPLACE) MODEL `
 ```

@@ -841,4 +841,5 @@ func queryWithArrayParams(w io.Writer, projectID string) error {
 		return err
 	}
 	status, err := job.Wait(ctx)
+	if
 ```

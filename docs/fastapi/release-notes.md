@@ -7,6 +7,18 @@ hide:
 
 ## Latest Changes
 
+## 0.169.1 (2026-12-27)
+
+### Fixes
+
+* 🐛 Validate individual request parameters using Pydantic's string mode. PR [#17043](https://github.com/fastapi/fastapi/pull/17043) by [@tiangolo](https://github.com/tiangolo).
+
+## 0.169.0 (2026-12-27)
+
+### Features
+
+* ✨ Add MCP support with `app.mcp()` and FastMCP. PR [#17036](https://github.com/fastapi/fastapi/pull/17036) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.168.5 (2026-12-25)
 
 This release includes significant **performance improvements** for applications with many routes. ⚡

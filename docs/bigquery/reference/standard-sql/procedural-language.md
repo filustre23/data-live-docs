@@ -260,5 +260,5 @@ EXECUTE IMMEDIATE
 -- Add a row for Ulysses, using the variables declared and the ? placeholder.
 EXECUTE IMMEDIATE
   "INSERT INTO Books (title, publish_date) VALUES(?, ?)"
-  USING
+  USING book_name
 ```

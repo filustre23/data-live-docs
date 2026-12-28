@@ -186,4 +186,15 @@ recorded days for that station in 2015.
 ### Correlated subqueries
 
 In GoogleSQL, subqueries can reference correlated columns; that is, columns
-that originat
+that originate from the outer query. For example, consider the following
+GoogleSQL query:
+
+```
+#GoogleSQL
+WITH WashingtonStations AS (
+  SELECT weather.stn AS station_id, ANY_VALUE(station.name) AS name
+  FROM `bigquery-public-data.noaa_gsod.stations` AS station
+  INNER JOIN `bigquery-public-data.noaa_gsod.gsod2015` AS weather
+  ON station.usaf = weather.stn
+  WHERE station.state
+```

@@ -1001,6 +1001,5 @@ with DAG(
   run_dq_scan = DataplexRunDataQualityScanOperator(
       task_id="run_dataplex_dq_scan",
       project_id="PROJECT_ID",
-      region="REGION",
-      data_scan_id="
+      region="
 ```

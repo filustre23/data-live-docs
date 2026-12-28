@@ -170,4 +170,4 @@ BigQuery 也會對下列常值執行隱含轉換：
 | `MIN` | `MIN` |
 | `REGR_AVGX` | `AVG(` `IF(dep_var_expr is NULL`  `OR ind_var_expr is NULL,`  `NULL, ind_var_expr)`  `)` |
 | `REGR_AVGY` | `AVG(` `IF(dep_var_expr is NULL`  `OR ind_var_expr is NULL,`  `NULL, dep_var_expr)`  `)` |
-| `REGR_COUNT` | `SUM(` |
+| `REGR_COUNT` | `SUM(` `IF(dep_var_expr is NULL` |
