@@ -205,5 +205,5 @@ bigquery.defineFunction(
 
 ```
 // The UDF
-function urlD
+function</
 ```

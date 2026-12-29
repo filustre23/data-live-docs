@@ -305,6 +305,5 @@ running the following query:
 SELECT
   uri,
   OBJ.GET_READ_URL(ref).url AS signed_url,
-  AI.GENERATE_INT(('How many pet products are shown in this image?', ref)).result AS item_count
-FROM bq
+  AI.GENERATE_IN
 ```

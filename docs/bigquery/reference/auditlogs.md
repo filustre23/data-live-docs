@@ -362,4 +362,3 @@ The following audit logs are associated with methods belonging to
 ### `google.cloud.bigquery.v2.TableDataService`
 
 The following audit logs are associated with methods belonging to
-`google.cloud.big`

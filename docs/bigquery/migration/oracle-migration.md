@@ -147,7 +147,3 @@ BigQuery 可讓您查詢資料表的歷來快照，並使用[時間旅行](https
 BigQuery 提供每位使用者[快取](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw)，如果資料未變更，查詢結果會快取約 24 小時。如果結果是從快取擷取，查詢就不會產生費用。
 
 Oracle 提供多種資料和查詢結果快取，例如[緩衝區快取](https://docs.oracle.com/database/121/TGDBA/tune_buffer_cache.htm#TGDBA294)、[結果快取](https://docs.oracle.com/database/121/TGDBA/tune_result_cache.htm#TGDBA616)、[Exadata Flash 快取](http://www.oracle.com/us/solutions/exadata-smart-flash-cache-366203.pdf)和記憶體內資料欄儲存庫。
-
-#### 連線
-
-BigQuery 會

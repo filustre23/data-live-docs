@@ -314,5 +314,5 @@ This query shows the email address of the users who purchased slots.
     protopayload_auditlog.authenticationInfo.principalEmail,
     JSON_QUERY(protopayload_auditlog.requestJson , "$.capacityCommitment.slotCount") slots,
   FROM
-    `my-project-id.auditlog_dataset
+    `my-project-id.auditlog_dataset.
 ```

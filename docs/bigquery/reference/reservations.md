@@ -210,5 +210,5 @@ func main() {
 	ctx := context.Background()
 	bqResClient, err := reservation.NewClient(ctx)
 	if err != nil {
-		log.Fatalf("NewClient: %v", err)
+		log.Fatalf("NewClient: %v", err
 ```

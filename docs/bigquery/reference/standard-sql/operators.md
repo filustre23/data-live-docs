@@ -251,6 +251,5 @@ keyword that begins with `SAFE` isn't included, an error is produced.
 For example:
 
 ```
--- Error. Array index 6 is out of bounds.
-<
+--
 ```

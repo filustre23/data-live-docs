@@ -124,6 +124,7 @@ These queries use window specifications:
 * [Compute a cumulative sum](#compute_a_cumulative_sum)
 * [Compute a moving average](#compute_a_moving_average)
 * [Compute the number of items within a range](#compute_the_number_of_items_within_a_range)
+* [Compute the number of items within a time range](#compute_items_within_a_time_range)
 * [Get the most popular item in each category](#get_the_most_popular_item_in_each_category)
 * [Get the last value in a range](#get_the_last_value_in_a_range)
 * [Compute rank](#compute_rank)
@@ -255,6 +256,7 @@ These queries define how rows are ordered in a partition:
 * [Compute a cumulative sum](#compute_a_cumulative_sum)
 * [Compute a moving average](#compute_a_moving_average)
 * [Compute the number of items within a range](#compute_the_number_of_items_within_a_range)
+* [Compute the number of items within a time range](#compute_items_within_a_time_range)
 * [Get the most popular item in each category](#get_the_most_popular_item_in_each_category)
 * [Get the last value in a range](#get_the_last_value_in_a_range)
 * [Compute rank](#compute_rank)
@@ -295,6 +297,5 @@ unbounded_preceding:
 numeric_preceding:
   numeric_expression PRECEDING
 
-unbounded_following:
-  UNBOUNDED
+unbounded_following
 ```

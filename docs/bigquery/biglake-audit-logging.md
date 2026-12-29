@@ -96,4 +96,4 @@ Lakehouse 的 Cloud 稽核記錄可讓您追蹤資源的管理和資料存取作
 * **權限**：
   + `biglake.catalogs.create - ADMIN_WRITE`
 * **方法的作業種類**：
-  非長時
+  非長時間執行或串流作業。
