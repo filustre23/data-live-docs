@@ -21,7 +21,7 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 
 ## 事前準備
 
-- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗實際使用我們產品的成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，請[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，評估產品的實際應用成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
 
@@ -82,8 +82,8 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 * DSA 支援下列資料來源：
   + CSV 檔案
   + BigQuery 資料表
-* DSA 產生的程式碼只會在筆記本的執行階段中執行。
-* 使用 `@mention` 函式搜尋 BigQuery 資料表時，僅限於目前專案。使用資料表選取器，跨專案搜尋。
+* DSA 生成的程式碼只會在筆記本的執行階段中執行。
+* 使用 `@mention` 功能搜尋 BigQuery 資料表時，搜尋範圍僅限於目前專案。使用資料表選取器，即可跨專案搜尋。
 * `@mention` 函式只會搜尋 BigQuery 資料表。如要搜尋可上傳的資料檔案，請使用 `+` 符號。
 * DSA 中的 PySpark 只會生成 Managed Service for Apache Spark 4.0 程式碼。DSA 可協助您升級至 Managed Service for Apache Spark 4.0。如需舊版，請改為[直接在筆記本中編寫及執行 PySpark 程式碼](https://docs.cloud.google.com/bigquery/docs/use-spark?hl=zh-tw)。
 * 不支援[客戶自行管理的加密金鑰 (CMEK)](https://docs.cloud.google.com/kms/docs/cmek?hl=zh-tw)。
@@ -99,7 +99,7 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
    * 在資料表選取器中，從目前專案或您有權存取的其他專案，選擇一或多個 BigQuery 資料表。
    * 在提示中參照 BigQuery 資料表名稱，格式如下：`project_id:dataset.table`。
    * 輸入 `@` 符號，使用 `@mention` 函式搜尋 BigQuery 資料表名稱。
-3. 輸入[提示詞](#sample-prompts)，說明要執行的資料分析或要建構的原型。預設行為是使用 sklearn 等開放原始碼程式庫生成 Python 程式碼，以完成複雜的機器學習任務。如要使用特定工具，請在提示中加入下列關鍵字：
+3. 輸入[提示詞](#sample-prompts)，說明要執行的資料分析或要建構的原型。預設行為是使用 sklearn 等開放原始碼程式庫生成 Python 程式碼，以完成複雜的機器學習工作。如要使用特定工具，請在提示中加入下列關鍵字：
 
    * 如要使用 BigQuery ML，請加入「SQL」關鍵字。
    * 如要使用「BigQuery DataFrames」，請指定「BigFrames」或「BigQuery DataFrames」關鍵字。
@@ -117,24 +117,24 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 2. 在左側窗格中展開專案，然後按一下「Notebooks」。
 3. 依序點選**「新增筆記本」>「空白筆記本」**。
 
-   或者，在分頁列中，按一下「arrow\_drop\_down
-   **新增**」圖示旁的「
+   或者，在分頁列中，按一下 arrow\_drop\_down
+   **「Add」**圖示旁的
    arrow\_drop\_down
-   」下拉式箭頭，然後依序點選**「筆記本」>「空白筆記本」**。
-4. 點選「Toggle Gemini in Colab」按鈕，開啟對話方塊。
+   下拉式箭頭，然後依序點選**「Notebook」>「Empty notebook」**。
+4. 點選「Toggle Gemini in Colab」按鈕 (閃亮圖示)，開啟對話方塊。
 
-   **注意：**按一下 collapse\_content「Move」(移動) 圖示，即可切換在個別面板或筆記本中顯示對話方塊。
+   **注意：**按一下 collapse\_content「Move」(移動) 圖示，即可切換對話方塊的顯示方式，選擇在個別面板或筆記本中顯示。
 5. 上傳 CSV 檔案。
 
-   1. 在對話方塊中，依序點按「新增至 Gemini」圖示 add\_circle\_outline**>「上傳」**。
+   1. 在對話方塊中，依序點選 add\_circle\_outline「Add to Gemini」(新增至 Gemini)**>「Upload」(上傳)**。
    2. 視需要授權 Google 帳戶。
    3. 找到 CSV 檔案的位置，然後按一下「開啟」。
 6. 或者，在提示中輸入 `+` 符號，搜尋可上傳的檔案。
-7. 在對話視窗中輸入提示詞。例如：`Identify trends and
+7. 在對話視窗輸入提示詞。例如：`Identify trends and
    anomalies in this file.`
 8. 選擇模型。預設模型為 Gemini 3.0 Flash。
-9. 按一下「傳送」send。結果會顯示在對話視窗中。
-10. 您可以要求代理變更計畫，也可以點選「Accept & run」(接受並執行) 執行計畫。計畫執行時，生成的程式碼和文字會顯示在筆記本中。按一下「取消」即可停止。
+9. 按一下「傳送」圖示 send。結果會顯示在對話視窗中。
+10. 您可以要求代理變更計畫，也可以點選「Accept & run」(接受並執行) 執行計畫。執行計畫時，生成的程式碼和文字會顯示在筆記本中。按一下「取消」即可停止。
 
 ### 分析 BigQuery 資料表
 
@@ -146,21 +146,21 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 2. 在左側窗格中展開專案，然後按一下「Notebooks」。
 3. 依序點選**「新增筆記本」>「空白筆記本」**。
 
-   或者，在分頁列中，按一下「arrow\_drop\_down
-    **新增**」圖示旁的
-   「arrow\_drop\_down」
-   下拉式箭頭，然後依序點選**「筆記本」>「空白筆記本」**。
-4. 點選「Toggle Gemini in Colab」按鈕，開啟對話方塊。
+   或者，在分頁列中，按一下 arrow\_drop\_down
+   **「Add」**圖示旁的
+   arrow\_drop\_down
+   下拉式箭頭，然後依序點選**「Notebook」>「Empty notebook」**。
+4. 點選「Toggle Gemini in Colab」按鈕 (閃亮圖示)，開啟對話方塊。
 
-   **注意：**按一下 collapse\_content「Move」(移動) 圖示，即可切換在個別面板或筆記本中顯示對話方塊。
+   **注意：**按一下 collapse\_content「Move」(移動) 圖示，即可切換對話方塊的顯示方式，選擇在個別面板或筆記本中顯示。
 5. 在對話視窗輸入提示詞。
-6. 請透過下列任一方式參照資料：
+6. 請透過下列其中一種方式參照資料：
 
-   1. 使用資料表選取器選擇一或多個資料表：
+   1. 使用表格選取器選擇一或多個表格：
 
-      1. 依序點選「add\_circle\_outline 新增至 Gemini」**>「BigQuery 資料表」**。
-      2. 在「BigQuery tables」(BigQuery 資料表) 視窗中，選取專案中的一或多個資料表。您可以使用搜尋列，跨專案搜尋資料表，並篩選資料表。
-   2. 直接在提示中加入 BigQuery 資料表名稱。例如：「幫我執行探索性資料分析，並取得這個資料表中資料的洞察資訊：`project_id:dataset.table`。」
+      1. 按一下「add\_circle\_outline 新增至 Gemini」**>「BigQuery 資料表」**。
+      2. 在「BigQuery tables」(BigQuery 資料表) 視窗中，選取專案中的一或多個資料表。您可以使用搜尋列，跨專案搜尋資料表，以及篩選資料表。
+   2. 直接在提示中加入 BigQuery 資料表名稱。例如：「請協助我執行探索性資料分析，並取得這個資料表中資料的洞察資訊：`project_id:dataset.table`。」
 
       更改下列內容：
 
@@ -172,7 +172,7 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 8. 按一下「傳送」send。
 
    結果會顯示在對話視窗中。
-9. 您可以要求代理變更計畫，也可以點選「Accept & run」(接受並執行) 執行計畫。計畫執行時，生成的程式碼和文字會顯示在筆記本中。如要執行計畫中的其他步驟，您可能需要再次按一下「Accept & run」(接受並執行)。按一下「取消」即可停止。
+9. 您可以要求代理變更計畫，也可以點選「Accept & run」(接受並執行) 執行計畫。執行計畫時，生成的程式碼和文字會顯示在筆記本中。如需執行計畫中的其他步驟，您可能需要再次按一下「Accept & run」(接受並執行)。按一下「取消」即可停止。
 
 ## 提示範例
 
@@ -184,9 +184,9 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 
 除非您在提示中使用特定關鍵字 (例如「BigQuery ML」或「SQL」)，否則系統預設會生成 Python 程式碼。
 
-* 「使用 k-Nearest Neighbors (KNN) 機器學習演算法，調查並填補遺漏值。」
+* 「使用 K 近鄰 (KNN) 機器學習演算法，調查並填補遺漏值。」
 * 「依工作經驗繪製薪資圖表。請使用 `experience_level` 欄將薪資分組，並為每個群組建立盒鬚圖，顯示 `salary_in_usd` 欄的值。」
-* 「使用 XGBoost 演算法建立模型，判斷特定水果的 `class` 變數。將資料分割為訓練和測試資料集，以便產生模型並判斷模型準確度。建立混淆矩陣，顯示每個類別的預測結果，包括所有正確和不正確的預測結果。
+* 「使用 XGBoost 演算法建立模型，判斷特定水果的 `class` 變數。將資料分割為訓練和測試資料集，以產生模型並判斷模型的準確度。建立混淆矩陣，顯示每個類別的預測結果，包括所有正確和不正確的預測結果。」
 * 「預測 `filename.csv` 的 `target_variable` 在未來六個月的表現。」
 
 ### SQL 和 BigQuery ML 提示
@@ -197,35 +197,41 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
   `bigquery-public-data.ml_datasets.census_adult_income`。」
 * 「使用 `bigquery-public-data.imdb.reviews` 中的評論內容，在 BigQuery ML 中生成文字嵌入。」
 
-如需支援的模型和機器學習工作清單，請參閱 [BigQuery ML 說明文件](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)。
+如需支援的模型和機器學習任務清單，請參閱 [BigQuery ML 說明文件](https://docs.cloud.google.com/bigquery/docs/bqml-introduction?hl=zh-tw)。
 
 ### DataFrame 提示
 
 * 「針對 `project_id:dataset.table` 中的資料，建立 pandas DataFrame。分析資料中的空值，然後使用圖表類型繪製每個資料欄的分布情形。測量值用小提琴圖呈現，類別則用長條圖。」
-* 「讀取 `filename.csv` 並建構 DataFrame。對 DataFrame 執行分析，判斷如何處理值。例如，是否有遺漏值需要替換或移除，或是否有重複的資料列需要處理。請使用資料檔案，判斷每個城市位置投資金額 (美元) 的分布情形。使用長條圖繪製前 20 名結果，並依「位置」和「平均投資金額 (美元)」遞減排序。」
+* 「讀取 `filename.csv` 並建構 DataFrame。對 DataFrame 執行分析，判斷如何處理值。例如，是否有需要替換或移除的遺漏值，或需要處理的重複資料列。請使用資料檔案，判斷每個城市位置投資金額 (美元) 的分布情形。使用長條圖繪製前 20 項結果，並依「位置」和「平均投資金額 (美元)」遞減排序。」
 * 「使用 BigQuery DataFrames，在 `project_id:dataset.table` 建立及評估分類模型。」
-* 「使用 BigQuery DataFrames，在 `project_id:dataset.table` 建立時間序列預測模型，並以圖表呈現模型評估結果。」
+* 「使用 BigQuery DataFrames 在 `project_id:dataset.table` 建立時間序列預測模型，並以圖表呈現模型評估結果。」
 * 「使用 BigQuery DataFrames，以圖表呈現 BigQuery 資料表 `project_id:dataset.table` 過去一年的銷售數據。」
 * 「使用 BigQuery DataFrames，從資料表 `bigquery-public_data.ml_datasets.penguins` 找出最能預測企鵝物種的特徵。」
 
 ### PySpark 提示
 
 * 「使用 Managed Service for Apache Spark，在 `project_id:dataset.table` 建立及評估分類模型。」
-* 將相似的客戶歸為一組，建立指定目標行銷廣告活動，但首先要使用 PCA 模型降低維度。請使用 PySpark 對資料表 `project_id:dataset.table` 執行這項操作。」
+* 將類似的客戶歸為一組，建立指定目標市場的行銷廣告活動，但首先要使用 PCA 模型進行降維。請使用 PySpark 對資料表 `project_id:dataset.table` 執行這項操作。」
 
-## 關閉 Gemini in BigQuery
+## 關閉 Gemini
 
 如要為 Google Cloud 專案停用 Gemini in BigQuery，管理員必須停用 Gemini for Google Cloud API。詳情請參閱[停用服務](https://docs.cloud.google.com/service-usage/docs/enable-disable?hl=zh-tw#disabling)的相關說明。
 
-如要為特定使用者停用 Gemini in BigQuery，管理員必須撤銷該名使用者的「Gemini for Google Cloud 使用者」(`roles/cloudaicompanion.user`) 角色。請參閱「[撤銷單一 IAM 角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw#revoke-single-role)」一節。
+如要為特定使用者停用 Gemini in BigQuery，管理員必須撤銷該名使用者的「Gemini for Google Cloud 使用者」(`roles/cloudaicompanion.user`) 角色。請參閱[撤銷單一 IAM 角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw#revoke-single-role)的相關說明。
 
 ## 定價
 
 資料科學代理的定價取決於輸入和輸出資料。詳情請參閱「[BigQuery 定價模式](https://cloud.google.com/bigquery?hl=zh-tw#pricing)」中的代理程式定價。
 
-## 支援的地區
+## 位置
 
-如要查看 Colab Enterprise 資料科學代理支援的地區，請參閱「[位置](https://docs.cloud.google.com/colab/docs/locations?hl=zh-tw)」。
+BigQuery 資料科學代理僅在部分 Colab Enterprise 區域提供。系統會根據 Colab Enterprise 筆記本的位置，自動決定區域。詳情請參閱「[Colab Enterprise 位置](https://docs.cloud.google.com/colab/docs/locations?hl=zh-tw)」。
+
+在 Google Cloud 控制台與資料科學代理互動時，工作階段資料 (包括對話記錄和對話內容的暫存資料) 會儲存在筆記本所在的區域。Notebook 中靜態儲存的資料也會儲存在 Notebook 的位置。
+
+Gemini 模型要求會根據模型版本和區域，轉送至區域或全域端點。這項轉送作業會動態調整，並可能隨著新模型版本發布而變更。舉例來說，較新的模型版本一開始可能使用全域端點，之後再擴展至區域或多區域端點。
+
+如要進一步瞭解資料落地，請參閱「[資料落地](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency?hl=zh-tw)」。
 
 
 
@@ -235,11 +241,11 @@ Colab Enterprise 和 BigQuery 的資料科學代理 (DSA) 可在 Colab Enterpris
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-11 (世界標準時間)。
+上次更新時間：2026-12-28 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-11 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-28 (世界標準時間)。"],[],[]]

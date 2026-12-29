@@ -172,4 +172,4 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 選用標記：
 
-* `--destination_kms_key`：如果您在這項資料移轉作業中使用客戶自行管理的加
+* `--destination_kms_key`：如果您在這項資

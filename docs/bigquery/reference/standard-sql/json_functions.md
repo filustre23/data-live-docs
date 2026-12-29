@@ -207,5 +207,5 @@ SELECT FLOAT64(JSON 'null') AS result;
 
 -- An error is thrown because `wide_number_mode` is case-sensitive and not "exact" or "round".
 SELECT FLOAT64(JSON '123.4', wide_number_mode=>'EXACT') as result;
-SELECT FLOAT64(JSON '123.4', wide_number_mode
+SELECT FLOAT64(JSON '123.4', wide_number_mode=>
 ```

@@ -921,5 +921,4 @@ def update_transfer_config(
         name=transfer_config_name,
         display_name="My New Transfer Config display name",
     )
-    update_mask
 ```

@@ -1165,5 +1165,7 @@ func revokeAccessToDataset(w io.Writer, projectID, datasetID, entity string) err
 
 	// Create new access entry list by copying the existing and omiting the access entry entity value
 	var newAccessList []*bigquery.AccessEntry
-	for _, entry := range meta.
+	for _, entry := range meta.Access {
+		if entry.Entity != entity {
+			newAccessList = append(
 ```

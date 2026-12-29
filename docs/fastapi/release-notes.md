@@ -7,6 +7,22 @@ hide:
 
 ## Latest Changes
 
+## 0.170.1 (2026-12-28)
+
+### Fixes
+
+* 🐛 Fix `Content-Length` for `205 Reset Content` responses. PR [#17054](https://github.com/fastapi/fastapi/pull/17054) by [@tiangolo](https://github.com/tiangolo).
+
+## 0.170.0 (2026-12-28)
+
+### Features
+
+* ✨ Add automatic `HEAD` support for `GET` routes. PR [#17052](https://github.com/fastapi/fastapi/pull/17052) by [@tiangolo](https://github.com/tiangolo).
+
+### Internal
+
+* 🔒 Generate attestations for PyPI releases. PR [#17051](https://github.com/fastapi/fastapi/pull/17051) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.169.1 (2026-12-27)
 
 ### Fixes

@@ -805,5 +805,6 @@ public class GetIamPolicy {
   public static void getIamPolicy(String projectId, String location, String dataPolicyId) {
     DataPolicyName resourceName = DataPolicyName.of(projectId, location, dataPolicyId);
 
-    GetIamPolicyRequest
+    GetIamPolicyRequest request =
+        GetIamPolicyRequest.newBuilder().
 ```

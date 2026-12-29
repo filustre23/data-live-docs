@@ -1137,5 +1137,10 @@ print(
 
    ```
    CREATE TABLE
-     mydataset.newtable (transaction_id INT64
+     mydataset.newtable (transaction_id INT64, transaction_date DATE)
+   PARTITION BY
+     transaction_date
+   AS (
+     SELECT
+       transaction_id, transaction_date
    ```

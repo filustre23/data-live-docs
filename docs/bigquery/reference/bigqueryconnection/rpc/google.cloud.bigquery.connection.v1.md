@@ -110,3 +110,5 @@ Container for connection properties specific to Azure.
 | `identity` | `string`  Output only. A unique Google-owned and Google-generated identity for the Connection. This identity will be used to access the user's Azure Active Directory Application. |
 
 ## CloudResourceProperties
+
+Container for c

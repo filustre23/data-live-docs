@@ -343,5 +343,7 @@ for multiple time series:
 ```
 WITH
   citibike_trips AS (
-    SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*)
+    SELECT EXTRACT(DATE FROM starttime) AS date, usertype, COUNT(*) AS num_trips
+    FROM `bigquery-public-data.new_york.citibike_trips`
+    GROUP BY date
 ```

@@ -114,4 +114,4 @@ Input/output argument of a function or a stored procedure.
 
 | JSON representation |
 | --- |
-| ``` {   "name": string,   "argumentKind": enum (ArgumentKind),   "mode": enum (Mode),   "dataType": {     object (StandardSqlDataType)   },   "tableType": {     object (StandardSqlTableType)   } } ``` |
+| ``` {   "name": string,   "argumentKind": enum (ArgumentKind),   "mode": enum (Mode),   "dataType": {     object (StandardSqlDataType)   },   "tableType": {     object (StandardSqlTableType)   } }</ ``` |

@@ -455,4 +455,4 @@ A `BOOL` value. The default value is `FALSE`.
 
 **Syntax**
 
-`HOLIDAY_REGION = st`
+`HOLIDAY_REGION = string_value | string_ar`
