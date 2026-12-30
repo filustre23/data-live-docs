@@ -191,5 +191,7 @@ CREATE TABLE
   FROM
     ML.ANNOTATE_IMAGE( MODEL `mydataset.myvisionmodel`,
       TABLE `mydataset.mytable`,
-      STRUCT(['label_detection'] AS
+      STRUCT(['label_detection'] AS vision_features))
+  WHERE uri NOT IN (
+    SELECT
 ```

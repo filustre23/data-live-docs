@@ -29,13 +29,10 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 使用 Gemini Cloud Assist 分析 SQL 查詢，並取得最佳化建議。Gemini Cloud Assist 會分析查詢結構，並建議改善方式，盡可能縮短查詢運算單元時間。您可以透過下列任一方式與 Gemini Cloud Assist 互動：
 
-* 在「查詢結果」窗格中，依序選取「分析」>「SQL 最佳化」。這個選項僅適用於 [BigQuery 版本](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)。
-
-  1. 前往「BigQuery Studio」頁面。
-
-     [前往 BigQuery Studio](https://console.cloud.google.com/bigquery?hl=zh-tw)
-  2. 在查詢編輯器中輸入 SQL 查詢，然後點選「執行」。
-  3. 在「查詢結果」窗格中，依序點選「分析」>「SQL 最佳化」。Gemini Cloud Assist 會分析執行的查詢，並在「Cloud Assist」面板中顯示建議。
+* 執行查詢後，在**「Query results」(查詢結果)** 工具列上，依序選取
+  astrophotography\_mode
+  **「Analyze」(分析) >「SQL Optimization」(SQL 最佳化)**。
+  Gemini Cloud Assist 會分析執行的查詢，並在「Cloud Assist」面板中顯示建議。這個選項僅適用於 [BigQuery 版本](https://docs.cloud.google.com/bigquery/docs/editions-intro?hl=zh-tw)。
 * 使用 Cloud Assist 面板。您可以在使用中的分頁開啟查詢，或直接將 SQL 程式碼貼到「Cloud Assist」面板，然後要求最佳化。無論是採用運算資源定價 (BigQuery 版本) 或隨選定價模式，所有客戶都能使用這項功能。
 
 **注意：**最佳化建議旨在提升查詢效能和效率。雖然這些最佳化措施通常能減少運算單元毫秒數，進而降低成本，但最佳化查詢不一定能直接降低成本，具體取決於特定定價模式的限制 (例如結算起付額度)。
@@ -434,11 +431,11 @@ WHERE
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-28 (世界標準時間)。
+上次更新時間：2026-12-29 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-28 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-29 (世界標準時間)。"],[],[]]

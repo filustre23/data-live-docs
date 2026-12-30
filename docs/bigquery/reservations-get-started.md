@@ -17,15 +17,11 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 開始使用預留項目功能
 
-瞭解如何在 BigQuery 建立及指派預留項目。
+如要以可預測的費用和穩定的效能執行 BigQuery 工作負載，可以使用預留項目購買專屬處理容量 (運算單元)。在本教學課程中，您將建立具備自動調度資源運算單元的 Standard 版本預留項目，並將專案指派給該預留項目。
 
-BigQuery 預留項目可讓您購買專屬處理容量 (以運算單元為單位)，而非依處理的每位元組資料支付*按需求*定價。使用預留項目時，費用更容易預測，工作負載效能通常也更穩定。預留項目與版本相關聯，可提供彈性定價，並滿足不同組織的需求。
+完成本文所述工作後，您可以刪除建立的資源，避免繼續計費，詳情請參閱「[清除所用資源](#clean-up)」一節。
 
-使用預留項目時，您可以建立指派作業，將特定Google Cloud 專案、資料夾或整個組織連結至特定預留項目。這樣一來，您就能隔離工作負載、確保重要工作有足夠資源，並更有效地管理 BigQuery 支出。
-
-在本教學課程中，您將建立含有 100 個自動調度資源運算單元的 Standard 版本預留項目，並將專案指派給該預留項目。接著，您可以選擇刪除預留項目，以免產生費用。
-
-**注意：**這個教學課程會產生費用。購買運算單元之前，請先瞭解[預留項目定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#capacity_compute_analysis_pricing)。為避免在完成本教學課程後產生費用，請務必按照「[清除所用資源](#clean-up)」一節的說明刪除預留項目。
+**注意：**為避免產生非預期費用，請詳閱 [BigQuery 定價](https://docs.cloud.google.com/bigquery/pricing?hl=zh-tw)，並[清除專案和預留項目](#clean-up)。
 
 
 ---
@@ -42,7 +38,7 @@ BigQuery 預留項目可讓您購買專屬處理容量 (以運算單元為單位
 
    **選取或建立專案所需的角色**
 
-   * **選取專案**：選取專案時，不需具備特定 IAM 角色，只要您已獲派角色，即可選取任何專案。
+   * **選取專案**：選取專案不需要特定 IAM 角色，只要您獲派某個專案的角色，即可選取該專案。
    * **建立專案**：如要建立專案，您必須具備專案建立者角色 (`roles/resourcemanager.projectCreator`)，其中包含 `resourcemanager.projects.create` 權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
    **注意**：如果您不打算保留在這項程序中建立的資源，請建立新專案，不要選取現有專案。如果採用這種做法，當您完成這些步驟後，就可以直接刪除該專案，並移除相關聯的所有資源。
 
@@ -101,13 +97,13 @@ BigQuery 預留項目可讓您購買專屬處理容量 (以運算單元為單位
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 在導覽選單中，按一下「Workload management」(工作負載管理)。
 3. 點選「Slot reservations」(運算單元預留項目) 分頁標籤。
-4. 在「Actions」(動作) 欄中找到名為 **`test`** 的預留項目，然後點選 more\_vert「Actions」(動作)。
+4. 在「Actions」(動作) 欄找到預留項目 **`test`**，然後點選 more\_vert「Actions」(動作)。
 5. 按一下「建立作業」。
 6. 在「Select an organization, folder or project」(選取組織、資料夾或專案) 部分，點選「Browse」(瀏覽)。
 7. 瀏覽或搜尋專案，並選取所需項目。
 8. 點選「建立」。
 
-建立預留項目指派作業後，請至少等待 5 分鐘再執行查詢。否則，系統可能會依據以量計價模式收取查詢費用。
+建立預留項目指派作業後，請至少等待 5 分鐘再執行查詢。否則，系統可能會依據隨選定價模式收取查詢費用。
 
 如要瞭解如何使用 SQL 或 bq 工具將專案指派給預留項目，請參閱「[將專案或資料夾指派給預留項目](https://docs.cloud.google.com/bigquery/docs/reservations-assignments?hl=zh-tw#assign_my_prod_project_to_prod_reservation)」。
 
@@ -136,7 +132,7 @@ BigQuery 預留項目可讓您購買專屬處理容量 (以運算單元為單位
 
 ### 刪除保留項目
 
-刪除預留項目時，目前使用該預留項目運算單元執行的工作都會失敗。為避免發生錯誤，請先讓執行中的工作完成，再刪除預留項目。
+刪除預留項目後，目前使用該預留項目運算單元執行的工作都會失敗。為避免發生錯誤，請先讓執行中的工作完成，再刪除預留項目。
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -165,11 +161,11 @@ BigQuery 預留項目可讓您購買專屬處理容量 (以運算單元為單位
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2026-12-29 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-29 (世界標準時間)。"],[],[]]

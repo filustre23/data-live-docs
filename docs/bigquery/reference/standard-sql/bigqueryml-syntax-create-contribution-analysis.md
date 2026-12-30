@@ -434,5 +434,7 @@ The following example creates a contribution analysis model that uses a
 summable metric:
 
 ```
-CREATE (OR REPLACE) MODEL `
+CREATE (OR REPLACE) MODEL `myproject.mydataset.ca_model`
+  OPTIONS(
+    MODEL_TYPE = 'CONTRIBUTION_ANALYSIS'
 ```

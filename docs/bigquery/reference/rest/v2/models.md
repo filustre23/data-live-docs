@@ -163,4 +163,4 @@ Id path of a model.
 | Fields | |
 | --- | --- |
 | `projectId` | `string`  Required. The ID of the project containing this model. |
-| `datasetId` | `string`  Require |
+| `datasetId` |  |

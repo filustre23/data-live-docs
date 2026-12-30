@@ -70,6 +70,8 @@ To view the BigQuery audit logs, do the following:
 
 ## Methods by permission type
 
+Some BigQuery methods listed under `ADMIN_WRITE` below (including job methods such as `InsertJob`, `Query`, and `CancelJob`, and legacy `tabledataservice.list`) emit Data Access audit logs. Excluding `cloudaudit.googleapis.com/data_access` in a `_Default` sink also drops those logs.
+
 Each IAM permission has a `type` property, whose value is an enum
 that can be one of four values: `ADMIN_READ`, `ADMIN_WRITE`,
 `DATA_READ`, or `DATA_WRITE`. When you call a method,
@@ -355,10 +357,3 @@ The following audit logs are associated with methods belonging to
   + `bigquery.rowAccessPolicies.setIamPolicy - ADMIN_WRITE`
   + `bigquery.rowAccessPolicies.update - ADMIN_WRITE`
   + `bigquery.tables.getData - DATA_READ`
-* **Method is a long-running or streaming operation**:
-  No.
-* **Filter for this method**: `protoPayload.methodName="google.cloud.bigquery.v2.RowAccessPolicyService.UpdateRowAccessPolicy"`
-
-### `google.cloud.bigquery.v2.TableDataService`
-
-The following audit logs are associated with methods belonging to
