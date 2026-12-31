@@ -139,7 +139,4 @@ Table insert request.
 | Fields | |
 | --- | --- |
 | `resource` | `object (Table)`  The new table. |
-
-## Table
-
-Describes a BigQuery table. See the [Table](/bigquery/docs/reference/v2/tables) API resource for more details on individual fields. Note: `Table.schema` has been deprecated in favor of `Table.schemaJson`. `Table.schema` may continue to be present in your logs during this transition.
+</

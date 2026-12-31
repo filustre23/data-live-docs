@@ -233,11 +233,5 @@ ARRAY_CONCAT(array1, array2)
 (array1).ARRAY_CONCAT(array2)  # Chained function call equivalent
 
 SELECT SAFE.LEFT(x, count) AS result;      # Multi-part function name
-SELECT (x).(SAFE.LEFT)(count) AS result;   # Chained function call equivalent
-```
-
-Here are chained function call examples with multiple function calls:
-
-```
-SELECT "Two birds and one mouse"
+SELECT (x).(SAFE.LEFT)(count) AS
 ```

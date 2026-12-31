@@ -15,7 +15,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 您可以依據偏好儲存及分類內容。
 
-# 疑難排解配額與限制錯誤
+# 排解配額和限制錯誤
 
 BigQuery 設有各種[配額和限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw)，會限制不同要求和作業的頻率和數量。這些限制不僅能保護基礎架構，還能防範客戶意外使用。本文說明如何診斷及緩解因配額和限制而產生的特定錯誤。
 
@@ -49,8 +49,7 @@ update operations for this table`。
 * **`rateLimitExceeded`。**這個值代表短期限制。如要解決這些限制問題，請在幾秒後重試作業。在重試之間使用*指數輪詢*。也就是說，每次重試之間的延遲時間會以指數方式增加。
 * **`quotaExceeded`：**這個值代表長期限制。如果您達到長期配額上限，則至少應等待 10 分鐘，然後再重試作業。如果您持續達到其中一項長期配額限制，則應分析您的工作負載，以便找出緩解問題的方法。將工作負載最佳化或要求增加配額都有可能緩解問題。
 
-**注意事項：**部分配額會以每日配額表示。例如，[每個資料表的載入工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#load_jobs)數量設有每日配額。不過，這些配額會在 24 小時內逐步補充，因此達到上限後，您
-不必等待整整 24 小時。
+**注意事項：**部分配額會以每日配額表示。例如，[每個資料表的載入工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#load_jobs)數量設有每日配額。不過，這些配額會在 24 小時內逐步補充，因此達到上限後，您不必等待整整 24 小時。
 
 如有 `quotaExceeded` 錯誤，請查看錯誤訊息，瞭解哪些配額已超過上限。接著，分析工作負載，看看是否能避免達到配額。
 
@@ -107,11 +106,11 @@ Your project exceeded quota for free query bytes scanned
 
 如要繼續使用 BigQuery，請[將帳戶升級為 Cloud Billing 付費帳戶](https://docs.cloud.google.com/free/docs/gcp-free-tier?hl=zh-tw#how-to-upgrade)。
 
-### 串流資料即時插入配額錯誤
+### 串流資料插入配額錯誤
 
 本節提供疑難排解提示，協助您解決將資料串流至 BigQuery 時發生的配額錯誤。
 
-在特定區域，如果您未填入各資料列的 `insertId` 欄位，串流資料即時插入作業的配額會較高。如要進一步瞭解串流資料即時插入的配額，請參閱「[串流資料即時插入](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#streaming_inserts)」。BigQuery 串流的配額相關錯誤取決於 `insertId` 是否存在。
+在特定區域中，如果您並未在每個資料列的 `insertId` 欄位中填入資料，則串流資料插入會含有較高的配額。如要進一步瞭解串流資料插入的配額，請參閱[串流資料插入](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#streaming_inserts)。BigQuery 串流的配額相關錯誤取決於 `insertId` 是否存在。
 
 **錯誤訊息**
 
@@ -126,8 +125,8 @@ Your project exceeded quota for free query bytes scanned
 | 配額限制 | 錯誤訊息 |
 | --- | --- |
 | 每項專案每秒資料列數量 | 您在 REGION 的專案 PROJECT\_ID 超過每秒串流資料插入資料列的配額。 |
-| 每個資料表每秒資料列數量 | 您的資料表「TABLE\_ID」已超過每秒串流資料即時插入資料列數的配額。 |
-| 每個資料表每秒位元組數 | 您的資料表「TABLE\_ID」已超過每秒串流資料即時插入位元組數的配額。 |
+| 每個資料表每秒資料列數量 | 您的資料表 TABLE\_ID 超過每秒串流資料插入資料列的配額。 |
+| 每個資料表每秒位元組數 | 您的資料表 TABLE\_ID 超出每秒串流資料插入位元組數的配額。 |
 
 `insertId` 欄位的用途是簡化插入的資料列。如果同一個 `insertId` 的多個插入項目均於幾分鐘之內抵達，則 BigQuery 會寫入單一版本的記錄。但是，我們無法保證系統會自動刪除重複的內容。為了達到最大的串流總處理量，建議您不要加入 `insertId`，改成[手動刪除重複內容](https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery?hl=zh-tw#manually_removing_duplicates)。詳情請參閱[確保資料一致性](https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery?hl=zh-tw#dataconsistency)一文。
 
@@ -135,7 +134,7 @@ Your project exceeded quota for free query bytes scanned
 
 #### 診斷
 
-使用 [`STREAMING_TIMELINE_BY_*`](https://docs.cloud.google.com/bigquery/docs/information-schema-streaming?hl=zh-tw) 檢視表來分析串流流量。這些檢視表會以一分鐘為間隔，匯總串流統計資料，並依 `error_code` 分組。配額錯誤會顯示在結果中，`error_code` 等於 `RATE_LIMIT_EXCEEDED` 或 `QUOTA_EXCEEDED`。
+使用 [`STREAMING_TIMELINE_BY_*`](https://docs.cloud.google.com/bigquery/docs/information-schema-streaming?hl=zh-tw) 檢視表來分析串流流量。這些檢視表會以一分鐘為間隔，匯總串流統計資料，並依 `error_code` 分組。如果 `error_code` 等於 `RATE_LIMIT_EXCEEDED` 或 `QUOTA_EXCEEDED`，結果中會顯示配額錯誤。
 
 根據已達到的特定配額上限查看 `total_rows` 或 `total_input_bytes`。如果錯誤是資料表層級配額，請依 `table_id` 篩選。
 
@@ -165,7 +164,7 @@ ORDER BY 1 DESC
 * 如果您使用 `insertId` 欄位進行簡化，且專案位於支援較高串流配額的區域，建議您移除 `insertId` 欄位。這項解決方案可能需要額外步驟，才能手動簡化資料。詳情請參閱[手動移除重複內容](https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery?hl=zh-tw#manually_removing_duplicates)。
 * 如果您並非使用 `insertId`，或是無法加以移除，請監控 24 小時內的串流流量，並分析配額錯誤：
 
-  + 如果看到的大多是 `RATE_LIMIT_EXCEEDED` 錯誤，而非 `QUOTA_EXCEEDED` 錯誤，且整體流量低於配額的 80%，則錯誤可能代表暫時性尖峰。如要解決這類錯誤，請重試作業，並在重試之間採用指數輪詢策略。
+  + 如果看到的錯誤大多是 `RATE_LIMIT_EXCEEDED`，而非 `QUOTA_EXCEEDED`，且整體流量低於配額的 80%，則錯誤可能代表暫時性尖峰。如要解決這類錯誤，請重試作業，並在重試之間採用指數輪詢。
   + 如果您使用 Dataflow 工作插入資料，建議使用載入工作，而非串流資料即時插入。詳情請參閱「[設定插入方法](https://beam.apache.org/documentation/io/built-in/google-bigquery/#setting-the-insertion-method)」。如果您使用 Dataflow 搭配自訂 I/O 連接器，建議改用內建 I/O 連接器。詳情請參閱「[自訂 I/O 模式](https://beam.apache.org/documentation/patterns/custom-io/)」。
   + 如果看到 `QUOTA_EXCEEDED` 錯誤，或整體流量持續超過配額的 80%，請提交提高配額的要求。詳情請參閱「[要求調整配額](https://docs.cloud.google.com/docs/quotas/help/request_increase?hl=zh-tw)」。
   + 您也可以考慮將串流資料即時插入作業，改為使用較新的 [Storage Write API](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw)，這項 API 的處理量較高、價格較低，且提供許多實用功能。
@@ -203,7 +202,7 @@ Exceeded rate limits: too many concurrent queries with remote functions for
 this project
 ```
 
-這項限制可以提高。請先嘗試解決方法和最佳做法。
+這項上限可以提高。請先嘗試解決方法和最佳做法。
 
 #### 診斷
 
@@ -266,7 +265,7 @@ Your project exceeded quota for copies per project
 
 #### 解析度
 
-* 如果頻繁執行複製作業的目的是建立資料快照，建議改用[資料表快照](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)。相較於複製完整資料表，資料表快照是更便宜、更快速的替代方案。
+* 如果頻繁複製作業的目的是建立資料快照，建議改用[資料表快照](https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro?hl=zh-tw)。相較於複製完整資料表，資料表快照是更便宜、更快速的替代方案。
 * 如要要求提高配額，請與[支援團隊](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)或[銷售團隊](https://cloud.google.com/contact?hl=zh-tw)聯絡。審查及處理要求可能需要幾天時間。建議您在要求中說明優先順序、用途和專案 ID。
 
 ### 超出每日擷取位元組配額錯誤
@@ -326,9 +325,9 @@ Your usage exceeded quota for ExtractBytesPerDay
 
 如要瞭解如何匯出*超過* 50 TiB 的資料，請參閱「[擷取工作](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#export_jobs)」中的附註部分。
 
-### 每個專案每秒位元組數或要求數上限 (`tabledata.list`) 錯誤
+### 每個專案每秒位元組數或要求數上限 (`tabledata.list`) 配額錯誤
 
-如果錯誤訊息中提及的專案編號，達到專案每秒可透過 `tabledata.list` API 呼叫讀取的資料大小上限或要求數量上限 (QPS)，BigQuery 就會傳回這項錯誤。詳情請參閱「[每分鐘最多 `tabledata.list` 個位元組](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#tabledata_list_bytes_per_minute)」。
+如果錯誤訊息中提及的專案編號，達到每秒可透過專案中 `tabledata.list` API 呼叫讀取的資料大小上限或要求數量上限 (QPS)，BigQuery 就會傳回這項錯誤。詳情請參閱「[每分鐘最多 `tabledata.list` 個位元組](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#tabledata_list_bytes_per_minute)」。
 
 **錯誤訊息**
 
@@ -345,7 +344,7 @@ Exceeded rate limits: Your project:[project number] exceeded quota for tabledata
 如要解決這項錯誤，請執行下列操作：
 
 * 一般來說，建議您盡量不要超過這個上限。例如，在較長的時間內分散要求，並加入延遲。如果錯誤不常發生，只要實作指數輪詢重試機制，即可解決這個問題。
-* 如果您使用 `tabledata.list` 逐列或少量讀取資料，請增加批次大小 (例如使用 `maxResults`)，以便透過較少的 HTTP 要求擷取較大的資料區塊。
+* 如果您使用 `tabledata.list` 逐列或以小幅增量讀取資料，請增加批次大小 (例如使用 `maxResults`)，以便透過較少的 HTTP 要求擷取較大的區塊。
 * 如果用途需要快速且頻繁地從資料表讀取大量資料，建議使用 [BigQuery Storage Read API](https://docs.cloud.google.com/bigquery/docs/reference/storage?hl=zh-tw)，而非 `tabledata.list` API。
 * 如果上述建議無法解決問題，您可以按照下列步驟，在Google Cloud 控制台 API 資訊主頁中申請提高配額：
 
@@ -357,9 +356,9 @@ Exceeded rate limits: Your project:[project number] exceeded quota for tabledata
 
 ### API 要求數量上限錯誤
 
-當您達到每位使用者每種方法對 BigQuery API 的 API 要求數量頻率限制 (例如服務帳戶的 [`tables.get` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get?hl=zh-tw)呼叫，或不同使用者電子郵件的 [`jobs.insert` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw)呼叫)，或使用者超過 `INFORMATION_SCHEMA` 查詢的頻率限制時，BigQuery 就會傳回這項錯誤。
+當您達到每位使用者每種方法對 BigQuery API 的 API 要求數量頻率限制 (例如服務帳戶的 [`tables.get` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get?hl=zh-tw)呼叫，或不同使用者電子郵件的 [`jobs.insert` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert?hl=zh-tw)呼叫)，或使用者超過 `INFORMATION_SCHEMA` 查詢的頻率限制時，BigQuery 會傳回這項錯誤。
 
-大多數 BigQuery API 核心方法每秒最多可處理 100 個 API 要求 (每位使用者每種方法)；不過，部分核心方法可能有不同的頻率限制，例如：
+大多數 BigQuery API 核心方法，每位使用者每種方法每秒最多可提出 100 項 API 要求，但部分核心方法的頻率限制可能不同，例如：
 
 * [`jobs.get` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get?hl=zh-tw)限制每位使用者每秒最多 1000 個 API 要求。
 * [`projects.list` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/projects/list?hl=zh-tw)和 [`tables.insert` 方法](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert?hl=zh-tw)的限制都是每位使用者每秒 10 個要求。
@@ -410,7 +409,7 @@ per user per method.
 4. 如要查看更詳細的使用資訊，請選取「Metrics」(指標)，然後執行下列操作：
 
    1. 在「選取圖表」部分，選取「依 API 方法劃分的流量」。
-   2. 依服務帳戶的憑證篩選圖表。在發現錯誤的日期範圍內，您可能會看到某個方法的高點。
+   2. 依服務帳戶的憑證篩選圖表。在您發現錯誤的日期範圍內，某個方法可能會出現尖峰。
 
 **API 呼叫**
 
@@ -528,7 +527,7 @@ for more details.`
 
 * **調整容器限制**：在 Cloud Monitoring 中查看 [Python UDF 指標](https://docs.cloud.google.com/bigquery/docs/user-defined-functions-python?hl=zh-tw#view_python_udf_metrics)，檢查 CPU 使用率、記憶體使用率和並行要求。如果 `container_request_concurrency` 設為較低的值，請調高這個值，讓每個容器執行個體能同時處理更多要求。如果 `container_cpu` 設為小於 `1.0` 個 vCPU，且未明確指定 `container_request_concurrency` 值，則並行數量在執行階段會預設為 `1`。詳情請參閱「[設定 Python UDF 的容器限制](https://docs.cloud.google.com/bigquery/docs/user-defined-functions-python?hl=zh-tw#configure-container-limits)」。
 * **最佳化 UDF 執行和查詢結構**：請按照 [Python UDF 最佳做法](https://docs.cloud.google.com/bigquery/docs/user-defined-functions-python?hl=zh-tw#best_practices)操作，縮短執行時間並減少每項查詢的要求量。例如，在叫用 UDF 前先篩選資料、保持輸入資料列酬載較小，以及建構查詢以支援批次處理。
-* **要求增加容量**：如果最佳化 UDF 後仍發生錯誤，請與[支援團隊](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)或[銷售人員](https://cloud.google.com/contact?hl=zh-tw)聯絡，要求提高容器擴充限制。請在要求中附上優先順序、用途和專案 ID。
+* **要求增加容量**：如果最佳化 UDF 後仍持續發生錯誤，請與[支援團隊](https://docs.cloud.google.com/bigquery/docs/getting-support?hl=zh-tw)或[銷售團隊](https://cloud.google.com/contact?hl=zh-tw)聯絡，要求提高容器擴充限制。請在要求中附上優先順序、用途和專案 ID。
 
 ### 自訂每日查詢配額錯誤
 
@@ -545,7 +544,7 @@ for more details.`
 
 如果查詢用量比預期更早達到自訂每日配額，請檢查下列常見原因：
 
-* **每日重設時間範圍和時區調整。**自訂每日查詢配額會在太平洋時間 (美國和加拿大) 午夜重設。如果當地時區與太平洋時間不同，在當地時區前一個日曆日執行的查詢，可能仍會落在目前的 24 小時太平洋時間配額時段內。
+* **每日重設時間範圍和時區調整。**自訂每日查詢配額會在太平洋時間 (美國和加拿大) 午夜重設。如果當地時區與太平洋時間不同，在當地時區前一個日曆日執行的查詢，可能仍會落在目前的 24 小時太平洋時間配額範圍內。
 * **BigQuery ML 陳述式的標準化用量。** Google Cloud 控制台的「Quotas & System Limits」(配額與系統限制) 頁面會回報正規化查詢用量，這可能高於 `INFORMATION_SCHEMA.JOBS` 中的計費位元組。某些 BigQuery ML 作業 (例如建立邏輯迴歸模型) 的計費費率較高，詳情請參閱「[BigQuery ML 定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#bqml)」。舉例來說，如果某項作業的定價是標準隨選費率的 50 倍，則在 `INFORMATION_SCHEMA.JOBS` 中回報 1 TiB `total_bytes_billed` 的 `CREATE MODEL` 工作，會計為 50 TiB 的查詢用量，計入自訂每日配額。詳情請參閱「[設定或修改自訂配額](https://docs.cloud.google.com/bigquery/docs/custom-quotas?hl=zh-tw#set-custom-quotas)」。
 
 如要找出在太平洋時間當天，哪些工作和使用者耗用最多計費位元組，請查詢 [`INFORMATION_SCHEMA.JOBS_BY_PROJECT`](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw) 檢視表：
@@ -621,7 +620,7 @@ Quota exceeded: concurrent number of jobs that can be in the pending state
 
 如要解決這項錯誤，請執行下列操作：
 
-* **降低提交頻率。**降低向 BigQuery 提交工作的頻率，並使用[截斷指數輪詢](https://cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#exponential-retry)重試失敗的工作提交作業。
+* **降低提交頻率。**降低向 BigQuery 提交工作的頻率，並使用[截斷指數輪詢](https://cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#exponential-retry)重試失敗的工作提交。
 * **限制並行作業，並批次處理較小的作業。**請避免同時提交大量工作，以免工作累積在 `PENDING` 狀態。請改為將較小的載入、複製或 DML 作業合併成較少的大型工作。
 * **檢查執行中和待處理的工作。**查詢 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw)，找出含有 `state IN ('PENDING', 'RUNNING')` 的工作，找出提交待處理工作的管道、使用者或服務帳戶。
 
@@ -644,7 +643,7 @@ that can be queued per project.
 * **分散執行時間。**將負載分散到更長的時間範圍。如果報表解決方案需要執行多個查詢，請嘗試在查詢開始時加入一些隨機性。例如，請勿同時啟動所有報表。
 * **最佳化查詢和資料模型。**通常，您可以重寫查詢，提高執行效率。
 
-  舉例來說，如果查詢包含*通用資料表運算式 (CTE)* (`WITH` 子句)，且在查詢中多次參照，則這項運算會執行多次。建議您將 CTE 執行的計算結果保留在暫存資料表中，然後在查詢中參照該資料表。
+  舉例來說，如果查詢包含*通用資料表運算式 (CTE)* (`WITH` 子句)，且在查詢中多次參照，則這項運算會執行多次。建議將 CTE 執行的計算結果保留在臨時資料表中，然後在查詢中參照。
 
   多個彙整也可能導致效率不彰。在這種情況下，建議您考慮使用[巢狀和重複資料欄](https://docs.cloud.google.com/bigquery/docs/nested-repeated?hl=zh-tw)。使用這項功能通常可以改善資料的局部性、免除部分彙整作業，並整體減少資源消耗量和查詢執行時間。
 
@@ -657,7 +656,7 @@ that can be queued per project.
   + **使用模擬測試模式。**在[模擬測試模式](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#dry-run)中執行查詢，估算讀取的位元組數，但不會實際處理查詢。
   + **預覽資料表資料。**如要實驗或探索資料，而非執行查詢，請使用 BigQuery 的[資料表預覽功能](https://docs.cloud.google.com/bigquery/docs/best-practices-costs?hl=zh-tw#preview-data)預覽資料表資料。
   + **使用[快取查詢結果](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw)。**
-    所有查詢結果 (包括互動式和批次查詢) 都會快取在暫存資料表中，快取時間約為 24 小時，但有部分[例外狀況](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw#cache-exceptions)。雖然執行快取查詢仍會計入並行查詢限制，但使用快取結果的查詢速度明顯快於不使用快取結果的查詢，因為 BigQuery 不需要計算結果集。
+    所有查詢結果 (包括互動式和批次查詢) 都會快取在暫存資料表中，保留約 24 小時，但有部分[例外狀況](https://docs.cloud.google.com/bigquery/docs/cached-results?hl=zh-tw#cache-exceptions)。雖然執行快取查詢仍會計入並行查詢限制，但使用快取結果的查詢速度明顯快於不使用快取結果的查詢，因為 BigQuery 不需要計算結果集。
   + **使用 BigQuery BI Engine。**如果您在使用商業智慧 (BI) 工具建立資訊主頁，以便查詢 BigQuery 中的資料時遇到這項錯誤，建議您使用 [BigQuery BI Engine](https://docs.cloud.google.com/bigquery/docs/bi-engine-intro?hl=zh-tw)。使用 BigQuery BI Engine 是這類用途的最佳選擇。
 * **使用批次優先順序的工作。**[批次查詢](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#batch)的佇列數量上限高於互動式查詢。
 * **分配查詢。**根據查詢性質和業務需求，在不同專案之間分配及分配負載。
@@ -682,7 +681,7 @@ that can be queued per project.
 
 * 減少同時提交的查詢數量、以[批次優先順序](https://docs.cloud.google.com/bigquery/docs/running-queries?hl=zh-tw#batch)執行非緊急工作負載，或調整[預留項目並行目標](https://docs.cloud.google.com/bigquery/docs/query-queues?hl=zh-tw#set_the_maximum_concurrency_target)。
 * 使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試失敗的作業。如果 `jobs.query` 或 `jobs.getQueryResults` 失敗並傳回 `jobRateLimitExceeded`，請使用新的 `jobId` 重新提交，因為在失敗的 `jobId` 上再次呼叫 `jobs.getQueryResults` 會傳回相同的錯誤。
-* **持續查詢：**只有在 `CONTINUOUS` 預留項目指派作業為每個並行持續查詢提供至少 10 個運算單元時，BigQuery 才會允許持續查詢。請提高預留項目的容量上限 (例如使用[運算單元自動調度資源](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#slots_autoscaling))，或減少同時執行的持續查詢數量。詳情請參閱「[預留項目限制](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#reservation_limitations)」。
+* **持續查詢：**只有在 `CONTINUOUS` 預留項目指派作業為每個並行持續查詢提供至少 10 個運算單元時，BigQuery 才會允許持續查詢。請增加預留項目的容量上限 (例如使用[運算單元自動調度資源](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#slots_autoscaling))，或減少同時執行的持續查詢數量。詳情請參閱「[預留項目限制](https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction?hl=zh-tw#reservation_limitations)」。
 
 ### 重組大小限制錯誤
 
@@ -720,7 +719,7 @@ Resources exceeded: Your project or organization exceeded the maximum
 
 如果查詢、載入、複製或 DML 作業嘗試建立的分區數量，超過[每個分區資料表 10,000 個分區的上限](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#max_partitions_per_table)，BigQuery 就會傳回這項錯誤。如果單一工作嘗試修改超過 [4,000 個分區](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#max_partition_mods_by_a_job)，也會收到分區限制錯誤。
 
-使用 [Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api-grpc?hl=zh-tw) 或 [Storage Write API (REST)](https://docs.cloud.google.com/bigquery/docs/write-api-rest?hl=zh-tw) 將資料串流至分區資料表時，BigQuery 會將傳入的資料列緩衝至 `__UNPARTITIONED__` 分區，並以非同步方式擷取至目標分區。為避免串流資料卡在緩衝區，當資料表達到 10,000 個分區時，背景分區擷取作業不會拒絕寫入。不過，如果資料表的分區超過 10,000 個，則會處於不支援狀態。如果超過 10,000 個分區，背景儲存空間壓縮和查詢效能就會降低。此外，後續的載入工作、查詢工作、多資料表複製工作，以及新增分區的 DML 陳述式都會失敗。
+使用 [Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api-grpc?hl=zh-tw) 或 [Storage Write API (REST)](https://docs.cloud.google.com/bigquery/docs/write-api-rest?hl=zh-tw) 將資料串流至分區資料表時，BigQuery 會將傳入的資料列緩衝至 `__UNPARTITIONED__` 分區，並以非同步方式擷取至目標分區。為避免串流資料卡在緩衝區，當資料表達到 10,000 個分區時，背景分區擷取作業不會拒絕寫入。不過，如果資料表的分區超過 10,000 個，則會處於不支援狀態。超過 10,000 個分區會降低背景儲存空間壓縮和查詢效能。此外，後續的載入工作、查詢工作、多資料表複製工作，以及新增分區的 DML 陳述式都會失敗。
 
 **錯誤訊息**
 
@@ -773,9 +772,9 @@ to read too many tables` 錯誤。
 
 10,000 個分區是系統限制，無法提高。如要最佳化工作負載，避免達到這項限制，請按照下列步驟操作：
 
-* **搭配分群功能，使用較粗略的分區精細程度。**請改用較粗略的時間單位 (例如每月而非每日，或每日而非每小時) 來分割資料表。將分區與分區資料欄或其他經常篩選的資料欄上的[分群](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)結合，以維持查詢剪枝效能。
+* **搭配分群功能，使用較粗略的分區精細程度。**以較粗略的時間單位 (例如每月而非每日，或每日而非每小時) 分割資料表。將分區與分區資料欄或其他經常篩選的資料欄上的[分群](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw)結合，以維持查詢剪枝效能。
 * **設定分區到期時間，或明確刪除舊分區。**設定[分區到期時間](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#partition-expiration)，讓 BigQuery 自動將舊分區設為到期。由於過期分區是由背景程序以非同步方式回收，因此在刪除完成前，這些分區仍會計入 10,000 個分區的限制。如要釋出分區容量，而不等待背景回收，請[明確刪除分區](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables?hl=zh-tw#delete_a_partition)。使用 `bq rm` 指令一次刪除一個分區，或使用 [DML `DELETE` 陳述式](https://docs.cloud.google.com/bigquery/docs/using-dml-with-partitioned-tables?hl=zh-tw#using_dml_delete_to_delete_partitions)，每項工作最多可刪除 4,000 個分區。只有在符合僅限中繼資料分區刪除的條件，且目標分區在 Storage Write API (REST) 串流緩衝區中不含任何資料列時，`DELETE` 陳述式才會移除整個分區。
-* **遷移分區數量超過 10,000 個的資料表。**如果使用 Storage Write API (gRPC) 或 Storage Write API (REST) 擷取的資料表已超過 10,000 個分區，請刪除不必要的分區，或以較粗略的分區精細度和分群重新建立資料表。
+* **遷移分區數量超過 10,000 個的資料表。**如果透過 Storage Write API (gRPC) 或 Storage Write API (REST) 擷取的資料表已超過 10,000 個分區，請刪除不必要的分區，或以較粗略的分區精細度和叢集重新建立資料表。
 * **將大型工作拆分為較小的分區範圍。**如果錯誤訊息顯示 `allowed 4000`，請分割查詢、載入或 DML 作業，讓每項工作修改 4,000 個以下的分區。
 
 ### 資料欄分區資料表的分區修改次數配額錯誤
@@ -797,11 +796,11 @@ Number of partition modifications to a column partitioned table
 
 * 變更資料表的分區，讓每個分區有更多資料，以減少分區總數。例如，從[按日分區變更為按月分區](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw#select_daily_hourly_monthly_or_yearly_partitioning)，或變更[資料表分區方式](https://docs.cloud.google.com/bigquery/docs/partitioned-tables?hl=zh-tw)。
 * 使用[分群](https://docs.cloud.google.com/bigquery/docs/clustered-tables?hl=zh-tw#when_to_use_clustering)而非分區。
-* 如果您經常從 Cloud Storage 儲存的多個小型檔案載入資料，且每個檔案都使用一項工作，請將多項載入工作合併為單一工作。您可以使用以半形逗號分隔的清單 (例如 `gs://my_path/file_1,gs://my_path/file_2`) 或萬用字元 (例如 `gs://my_path/*`)，從多個 Cloud Storage URI 載入資料。
+* 如果您經常從 Cloud Storage 儲存的多個小型檔案載入資料，且每個檔案都使用一項工作，請將多項載入工作合併為一項工作。您可以使用以半形逗號分隔的清單 (例如 `gs://my_path/file_1,gs://my_path/file_2`) 或萬用字元 (例如 `gs://my_path/*`)，從多個 Cloud Storage URI 載入資料。
 
   詳情請參閱「[批次載入資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#permissions-load-data-from-cloud-storage)」。
 * 舉例來說，如果您使用載入、選取或複製工作，將單一資料列附加至資料表，建議您將多項工作批次處理成一項工作。BigQuery 做為關聯式資料庫時，效能不佳。最佳做法是避免頻繁執行單列附加動作。
-* 如要快速附加資料，建議使用 [BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw)。建議用於高效能資料擷取。BigQuery Storage Write API (gRPC) 具備強大的功能，包括「僅傳送一次」語意。如要瞭解限制和配額，請參閱「[Storage Write API](https://cloud.google.com/bigquery/quotas?hl=zh-tw#write-api-limits)」；如要瞭解使用這個 API 的費用，請參閱「[BigQuery 資料擷取定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#data_ingestion_pricing)」。
+* 如要快速附加資料，建議使用 [BigQuery Storage Write API (gRPC)](https://docs.cloud.google.com/bigquery/docs/write-api?hl=zh-tw)。建議用於高效能資料擷取。BigQuery Storage Write API (gRPC) 具備強大的功能，包括單次傳送語意。如要瞭解限制和配額，請參閱「[Storage Write API](https://cloud.google.com/bigquery/quotas?hl=zh-tw#write-api-limits)」；如要瞭解使用這個 API 的費用，請參閱「[BigQuery 資料擷取定價](https://cloud.google.com/bigquery/pricing?hl=zh-tw#data_ingestion_pricing)」。
 * 如要監控資料表上修改的分區數量，請使用 [`INFORMATION_SCHEMA` 檢視表](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs?hl=zh-tw#partitions-modified-by)。
 * 如要瞭解如何最佳化資料表載入工作，避免達到配額限制，請參閱「[最佳化載入工作](https://docs.cloud.google.com/bigquery/docs/optimize-load-jobs?hl=zh-tw)」。
 
@@ -874,12 +873,12 @@ AND destination_table.table_id = "my_table"
 這項配額無法提高。如要解決這項配額錯誤，請按照下列步驟操作：
 
 * 降低資料表中繼資料的更新頻率。
-* 在工作或資料表作業之間加入延遲時間，確保更新率不超過限制，並使用截斷指數輪詢重試失敗的作業。
+* 在工作或資料表作業之間加入延遲時間，確保更新率不超過限制，並以截斷指數輪詢重試失敗的作業。
 * 將連續的 DDL 陳述式 (例如多個 `ALTER TABLE` 陳述式) 合併為單一 [`CREATE OR REPLACE TABLE` 陳述式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=zh-tw#create_table_statement)，或將結構定義變更批次處理為單一資料表中繼資料更新，而非執行連續的中繼資料更新指令。
 * 如要插入或修改資料，建議使用 DML 作業。DML 作業不受「**每個資料表的中繼資料更新作業頻率上限**」頻率限制影響。
 
   DML 作業有其他[限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#data-manipulation-language-statements)和配額。詳情請參閱「[使用 data manipulation language (DML)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language?hl=zh-tw)」。
-* 如果您經常從 Cloud Storage 儲存的多個小型檔案載入資料，且每個檔案都使用一項工作，請將多項載入工作合併為單一工作。您可以使用以半形逗號分隔的清單 (例如 `gs://my_path/file_1,gs://my_path/file_2`) 或萬用字元 (例如 `gs://my_path/*`)，從多個 Cloud Storage URI 載入資料。
+* 如果您經常從 Cloud Storage 儲存的多個小型檔案載入資料，且每個檔案都使用一項工作，請將多項載入工作合併為一項工作。您可以使用以半形逗號分隔的清單 (例如 `gs://my_path/file_1,gs://my_path/file_2`) 或萬用字元 (例如 `gs://my_path/*`)，從多個 Cloud Storage URI 載入資料。
 
   詳情請參閱「[批次載入資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#permissions-load-data-from-cloud-storage)」。
 * 舉例來說，如果您使用載入、選取或複製工作，將單一資料列附加至資料表，建議您將多項工作批次處理成一項工作。BigQuery 做為關聯式資料庫時，效能不佳。最佳做法是避免頻繁執行單列附加動作。
@@ -939,7 +938,7 @@ AND destination_table.table_id = "my_table"
   ，找出查詢為何會改為建立工作 (例如
   `LARGE_RESULTS` 或 `LONG_RUNNING`)，並最佳化這些查詢，以傳回
   較小的結果集或加快執行速度。或者，如果工作負載一律需要建立完整工作，請將 [`jobCreationMode`](https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query?hl=zh-tw#JobCreationMode) 設為 `JOB_CREATION_REQUIRED` (預設值)，並調整工作提交速率。
-* **減少運算單元爭用情形，或增加預留容量。**如果預留項目中執行的查詢因運算單元爭用而改用 `LONG_RUNNING`，請平均分配查詢並行作業，或[增加預留項目大小](https://docs.cloud.google.com/bigquery/docs/reservations-tasks?hl=zh-tw#update_reservations)。
+* **減少運算單元爭用情形，或增加預留容量。**如果預留項目中執行的查詢因運算單元爭用而改用 `LONG_RUNNING`，請平緩查詢並行作業，或[增加預留項目大小](https://docs.cloud.google.com/bigquery/docs/reservations-tasks?hl=zh-tw#update_reservations)。
 
 ### 資料表匯入或查詢附加配額錯誤
 
@@ -982,7 +981,7 @@ Your table exceeded quota for imports or query appends per table
 
 這項配額無法提高。如要解決這項配額錯誤，請按照下列步驟操作：
 
-* 如果您經常從 Cloud Storage 儲存的多個小型檔案載入資料，且每個檔案都使用一項工作，請將多項載入工作合併為單一工作。您可以使用以半形逗號分隔的清單 (例如 `gs://my_path/file_1,gs://my_path/file_2`) 或萬用字元 (例如 `gs://my_path/*`)，從多個 Cloud Storage URI 載入資料。
+* 如果您經常從 Cloud Storage 儲存的多個小型檔案載入資料，且每個檔案都使用一項工作，請將多項載入工作合併為一項工作。您可以使用以半形逗號分隔的清單 (例如 `gs://my_path/file_1,gs://my_path/file_2`) 或萬用字元 (例如 `gs://my_path/*`)，從多個 Cloud Storage URI 載入資料。
 
   詳情請參閱「[批次載入資料](https://docs.cloud.google.com/bigquery/docs/batch-loading-data?hl=zh-tw#permissions-load-data-from-cloud-storage)」。
 * 舉例來說，如果您使用載入、選取或複製工作，將單一資料列附加至資料表，建議您將多項工作批次處理成一項工作。BigQuery 做為關聯式資料庫時，效能不佳。最佳做法是避免頻繁執行單列附加動作。
@@ -1012,14 +1011,14 @@ Quota exceeded for quota metric 'Authorized Views per dataset' and limit '2500'.
 statements outstanding against table
 PROJECT_ID:DATASET.TABLE, limit is 20.`
 
-這項錯誤表示，在單一資料表中，處於 `PENDING` 狀態的[並行異動 DML 陳述式](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#update_delete_merge_dml_concurrency) (`UPDATE`、`DELETE` 和 `MERGE`) 數量加上 `TRUNCATE TABLE` 陳述式數量，已超過 20 個[data manipulation language (DML) 配額限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#data-manipulation-language-statements)。`INSERT` 陳述式會使用獨立佇列，上限為 100。
+這項錯誤表示[並行變動 DML 陳述式](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#update_delete_merge_dml_concurrency) (`UPDATE`、`DELETE` 和 `MERGE`) 的數量，加上針對單一資料表排入 `PENDING` 狀態佇列的 `TRUNCATE TABLE` 陳述式，已超過 20 個[data manipulation language (DML) 配額限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#data-manipulation-language-statements)。`INSERT` 陳述式會使用獨立佇列，上限為 100。
 
 #### 解析度
 
-* 查詢 `RUNNING` 和 `PENDING` 工作的 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries?hl=zh-tw#too_many_DML)，並使用 `statement_type IN ('UPDATE', 'DELETE',
-  'MERGE', 'TRUNCATE_TABLE')` 找出填滿資料表 DML 佇列的工作。
+* 查詢 [`INFORMATION_SCHEMA.JOBS` 檢視表](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries?hl=zh-tw#too_many_DML)，找出 `RUNNING` 和 `PENDING` 工作，以及 `statement_type IN ('UPDATE', 'DELETE',
+  'MERGE', 'TRUNCATE_TABLE')`，找出填滿資料表 DML 佇列的工作。
 * 將多個較小的變動 DML 作業分組為較少、較大的工作，例如將個別的 `UPDATE` 陳述式合併為單一 `UPDATE ...
-  SET column = CASE WHEN ... END` 陳述式，或將頻繁更新暫存在個別資料表中，並定期使用單一 `MERGE` 陳述式將更新套用至目標資料表。請參閱「[避免使用更新或插入單一資料列的 DML 陳述式](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw#avoid-dml-update-single-rows)」和「[DML 陳述式過多](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries?hl=zh-tw#too_many_DML)」。
+  SET column = CASE WHEN ... END` 陳述式，或將頻繁更新暫存在個別資料表中，並定期使用單一 `MERGE` 陳述式將這些更新套用至目標資料表。請參閱「[避免使用更新或插入單一資料列的 DML 陳述式](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute?hl=zh-tw#avoid-dml-update-single-rows)」和「[DML 陳述式過多](https://docs.cloud.google.com/bigquery/docs/troubleshoot-queries?hl=zh-tw#too_many_DML)」。
 * 將目標資料表分區或分群，提高 DML 執行速度，加快佇列工作的處理速度。詳情請參閱「[DML 陳述式的最佳做法](https://docs.cloud.google.com/bigquery/docs/data-manipulation-language?hl=zh-tw#best_practices)」。
 
 ### 載入 CSV 檔案配額錯誤
@@ -1137,7 +1136,7 @@ Your user exceeded quota for concurrent project.lists requests
 Power BI 的服務帳戶會執行查詢，並從資料表讀取資料。在每個包含 Power BI 必須存取資料的 Google Cloud 專案中，將下列角色授予服務帳戶。如要進一步瞭解這些角色，請參閱「[BigQuery 角色](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery-roles)」。
 
 * [**BigQuery 資料檢視者**](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.dataViewer)：提供資料集、資料表和檢視表的唯讀存取權。
-* [**BigQuery 工作使用者**](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.jobUser)：提供執行工作的權限，包括查詢，這是 Power BI 執行要求的必要權限。
+* [**BigQuery 工作使用者**](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.jobUser)：提供執行工作的權限，包括查詢，這是 Power BI 執行要求的必要條件。
 
 DataHub 擷取作業的服務帳戶只需要讀取中繼資料，例如資料表名稱、結構定義和說明，不需要讀取資料表中的資料。在專案層級，為 DataHub 掃描的每個專案授予下列角色。如要進一步瞭解這些角色，請參閱「[BigQuery 的 IAM 角色](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw)」。
 
@@ -1170,6 +1169,44 @@ DataHub 擷取作業的服務帳戶只需要讀取中繼資料，例如資料表
 
 管理員應該會看到這項特定 API 呼叫的使用量大幅且永久下降，確認修正成功。
 
+### 並行 Python UDF 建構作業數量上限
+
+BigQuery 設有[系統限制](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#udf_max_concurrent_builds)，每個專案在各區域最多只能同時建構 50 個 Python UDF。如果同時執行的 Python UDF 容器映像檔建構作業超過 50 項，BigQuery 會延遲其他建構作業。如果延遲的建構作業無法在一小時的重試時間範圍內啟動，建構作業就會失敗，並顯示下列錯誤：
+
+**錯誤訊息**
+
+```
+Exceeded rate limits: too many concurrent Python UDF builds for this
+project:PROJECT_NUMBER
+```
+
+#### 解析度
+
+這項系統限制無法提高。如要解決這項錯誤，請執行下列操作：
+
+* 限制同時執行的 `CREATE FUNCTION` 或 `CREATE OR REPLACE FUNCTION` 陳述式，以及 `routines.insert` 或 `routines.update` API 呼叫，每個專案在每個區域最多只能有 50 個並行建構作業。
+* 在 CI/CD 管道和指令碼中，錯開部署批次，並使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試失敗的建構作業。
+* 在 `INFORMATION_SCHEMA.ROUTINES` 或 Google Cloud 控制台監控[容器建構狀態](https://docs.cloud.google.com/bigquery/docs/user-defined-functions-python?hl=zh-tw#container_build_status)，並等待進行中的建構作業完成，再重試。
+
+### 每分鐘 Python UDF 異動次數上限
+
+建立或更新 Python UDF 時，BigQuery 會佈建基礎 Cloud Storage 資源。建立或更新 Python UDF 的速度，如果超過[系統限制 (每項專案在各區域每分鐘 30 次異動)](https://docs.cloud.google.com/bigquery/quotas?hl=zh-tw#udf_mutation_limit)，就會觸發基礎 Cloud Storage bucket 建立作業的節流機制。發生這種節流情況時，BigQuery 會傳回下列錯誤：
+
+**錯誤訊息**
+
+```
+Quota exceeded: Your project: PROJECT_NUMBER exceeded quota for
+Python UDF mutation per region per project.
+```
+
+#### 解析度
+
+基礎 Cloud Storage bucket 建立節流機制會強制執行這項系統限制，因此您無法提高限制。如要解決這項錯誤，請執行下列操作：
+
+* 每項專案在每個區域每分鐘建立或更新 Python UDF 的要求數，請保持在 30 次以下。
+* 在 CI/CD 管道、Terraform 執行作業和指令碼中，新增延遲或並行控制項，在相同區域部署多個 Python UDF。
+* 在用戶端程式碼中擷取錯誤，並使用[截斷指數輪詢](https://docs.cloud.google.com/monitoring/api/troubleshooting?hl=zh-tw#retry)重試失敗的要求。
+
 ### 工作超過頻率限制
 
 錯誤字串：
@@ -1191,11 +1228,11 @@ DataHub 擷取作業的服務帳戶只需要讀取中繼資料，例如資料表
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-21 (世界標準時間)。
+上次更新時間：2026-12-31 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-21 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-31 (世界標準時間)。"],[],[]]

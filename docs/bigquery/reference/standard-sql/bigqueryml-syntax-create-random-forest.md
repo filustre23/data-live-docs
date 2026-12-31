@@ -444,3 +444,16 @@ If you are running hyperparameter tuning, use one of the following options:
 
 When running hyperparameter tuning, the valid range is `[0, ∞)`, there
 is no default range, and the scale type is `LINEAR`.
+
+### `SUBSAMPLE`
+
+**Syntax**
+
+`SUBSAMPLE = { float64_value | HPARAM_RANGE(range) | HPARAM_CANDIDATES([candidates]) }`
+
+**Description**
+
+The subsample ratio of the training instances during construction of each tree.
+Setting this value to `0.5` means that training randomly samples half of the
+training data prior to growing trees, which prevents overfitting. This is
+independent of the training-test da
