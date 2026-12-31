@@ -7,6 +7,18 @@ hide:
 
 ## Latest Changes
 
+## 0.170.8 (2026-12-30)
+
+### Fixes
+
+* 🐛 Fix OpenAPI generation with more than 128 parameter models. PR [#17076](https://github.com/fastapi/fastapi/pull/17076) by [@tiangolo](https://github.com/tiangolo).
+
+## 0.170.7 (2026-12-30)
+
+### Fixes
+
+* 🐛 Fix OpenAPI callbacks from included routers. PR [#17074](https://github.com/fastapi/fastapi/pull/17074) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.170.6 (2026-12-30)
 
 ### Fixes

@@ -65,7 +65,7 @@ Hex has one agent you can use wherever you work: in Threads, inside a project, i
 
 info
 
-For workflows outside Hex, ask a workspace Admin about [Hex Agent in Slack](https://learn.hex.tech/docs/share-insights/hex-agent-in-slack), [MCP server](https://learn.hex.tech/docs/api-integrations/mcp-server), and the [CLI](https://learn.hex.tech/docs/api-integrations/cli) (the CLI and MCP server need API access enabled by an Admin).
+For workflows outside Hex, ask a workspace Admin about [Hex Agent in Slack](https://learn.hex.tech/docs/share-insights/hex-agent-in-slack), [MCP server](https://learn.hex.tech/docs/api-integrations/mcp-server), and the [CLI](https://learn.hex.tech/docs/api-integrations/cli).
 
 ## 4. 📊 Collaborate and share results 📊[​](#4--collaborate-and-share-results- "Direct link to 4. 📊 Collaborate and share results 📊")
 

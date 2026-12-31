@@ -7,11 +7,11 @@ Interact with Hex via the command line.
 info
 
 * Available on the Team and Enterprise [plans](https://hex.tech/pricing/).
-* Requires a [personal access token](/docs/api-integrations/api/overview#personal-access-tokens). Admins must enable API access from the **Integrations** tab in Workspace settings before users can create tokens. See [Workspace assets](/docs/administration/workspace_settings/workspace-assets).
+* To sign in with your Hex account, you'll need an Editor role or higher and API access enabled by your workspace admin. Run `hex auth login` to authenticate through your browser. For CI, you can also authenticate with a [workspace token](/docs/api-integrations/api/overview#workspace-tokens).
 * Hex CLI is being actively developed. Commands and configuration are subject to change.
-* CLI tool calls do not currently consume [Credits](/docs/administration/credits). Credit consumption may apply in the future.
+* Most CLI commands don't use Hex [credits](/docs/administration/credits). Actions that use the Hex agent or other credit-consuming AI features are subject to the same credit usage as in Hex.
 
-The Hex CLI manages Hex projects, cells, runs, data connections, and workspace resources from the command line. This can be used directly or via a local AI agent to automate Hex workflows, create and modify notebook cells, trigger project runs, and inspect workspace state.
+Use the Hex CLI to build and edit 4.0 projects, run SQL against your workspace's data connections, inspect results, and preview and publish apps. You can also manage classic notebooks, trigger project runs, and administer workspace resources. Use the CLI directly, in scripts, or with a coding agent like Claude Code, Cursor, or Codex.
 
 ## Installation[​](#installation "Direct link to Installation")
 
@@ -70,7 +70,7 @@ hex auth status
 
 
 
-hex projects list
+hex project default-type
 ```
 
 ### Using the CLI with multiple accounts or workspaces[​](#using-the-cli-with-multiple-accounts-or-workspaces "Direct link to Using the CLI with multiple accounts or workspaces")
@@ -124,71 +124,123 @@ Usage: hex [options] [command]
 
 
 
+Start here (for AI agents):
+
+
+
+hex install agent-skill --claude   # or --codex
+
+
+
+Installs a version-matched skill with workflow patterns, command
+
+
+
+recipes, and JSON output examples for driving Hex from the CLI.
+
+
+
+Prefer this over guessing commands from flag docs alone.
+
+
+
 Commands:
 
 
 
-app               Manage and run Hex apps
+agent                   Report work an external agent does in Hex
 
 
 
-auth              Manage authentication with Hex
+agent-usage             Inspect per-run agent credit usage
 
 
 
-cell              Manage project cells
+app                     Manage and run Hex apps
 
 
 
-collection        Manage project collections
+auth                    Manage authentication with Hex
 
 
 
-config            Manage CLI configuration
+cell                    Manage project cells
 
 
 
-connection        Manage data connections
+code-project            Build Hex code projects
 
 
 
-group             Manage workspace groups
+collection              Manage project collections
 
 
 
-install           Manage additional tools provided by the Hex CLI
+config                  Manage CLI configuration
 
 
 
-project           Manage and run Hex projects
+connection              Manage data connections
 
 
 
-run               Manage running Hex projects and apps
+context                 Manage context
 
 
 
-suggestion        Manage context suggestions from the Context Studio
+credit-grant            Inspect the workspace's credit grants
 
 
 
-thread            Manage Hex agent threads
+eval                    Manage evals
 
 
 
-user              Manage workspace users
+folder                  Inspect workspace folders
 
 
 
-guide             Manage guides
+group                   Manage workspace groups
 
 
 
-context           Manage context
+guide                   Manage guides
 
 
 
-help              Print this message or the help of the given subcommand(s)
+install                 Manage additional tools provided by the Hex CLI
+
+
+
+ossie                   Manage local Ossie conversion tooling
+
+
+
+project                 Manage and run Hex projects
+
+
+
+run                     Manage running Hex projects and apps
+
+
+
+statuses                Workspace statuses
+
+
+
+suggestion              Manage context suggestions from the Context Studio
+
+
+
+thread                  Manage Hex agent threads
+
+
+
+user                    Manage workspace users
+
+
+
+help                    Print this message or the help of the given subcommand(s)
 
 
 
@@ -196,31 +248,59 @@ Options:
 
 
 
--V, --version         output the version number
+-V, --version           output the version number
 
 
 
---profile <name>  Profile to use (from config) (env: HEX_PROFILE)
+--profile <name>        Profile to use (from config) (env: HEX_PROFILE)
 
 
 
---json            Output as JSON (for scripting) (default: false)
+--json                  Output as JSON (for scripting) (default: false)
 
 
 
--q, --quiet           Suppress non-essential output (default: false)
+-q, --quiet             Suppress non-essential output (default: false)
 
 
 
--v, --verbose         Show verbose output for debugging (default: false)
+-v, --verbose           Show verbose output for debugging. When supported, increase verbosity by specifying multiple
 
 
 
---no-color        Disable colored output
+times for more detailed output.
 
 
 
--h, --help            Print help
+--expand                Print tables in a vertical, one-field-per-line layout
+
+
+
+--no-expand             Print tables in a horizontal, one-row-per-line layout. May extend past the width of the
+
+
+
+terminal window.
+
+
+
+--no-color              Disable colored output
+
+
+
+--agent-thread-id <id>  Agent thread ID from `hex agent create-run`. With --agent-run-id, Hex records supported
+
+
+
+commands onto that run (env: HEX_AGENT_THREAD_ID)
+
+
+
+--agent-run-id <id>     Agent run ID from `hex agent create-run`. Pass with --agent-thread-id (env: HEX_AGENT_RUN_ID)
+
+
+
+-h, --help              Print help
 ```
 
 ### Configuration for AI agents[​](#configuration-for-ai-agents "Direct link to Configuration for AI agents")
@@ -230,7 +310,7 @@ AI agents that can interact with your command line, such as Claude Code, Cursor,
 * Install the general Hex CLI skill with `hex install agent-skill --claude` (or `--codex` / `--path <dir>`).
 * To rebuild Tableau or Looker dashboards in Hex, install the [Hex migration skills](/docs/migrate-to-hex).
 
-Agents that connect to Hex remotely rather than through your command line can create and edit projects through the [Hex MCP server](/docs/api-integrations/mcp-server#project-editing-tools) instead.
+Agents that connect to Hex remotely rather than through your command line can create and edit projects through the [Hex MCP server](/docs/api-integrations/mcp-server#building-and-publishing-a-project) instead.
 
 ## Troubleshooting[​](#troubleshooting "Direct link to Troubleshooting")
 

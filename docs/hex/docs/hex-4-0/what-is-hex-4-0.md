@@ -34,7 +34,7 @@ Connect your preferred external agent of choice to Hex through the [Hex MCP serv
 
 info
 
-**What about the CLI?** 4.0 support for the CLI is in progress and coming soon! In the meantime, we encourage you to try the MCP; creating, editing, and publishing projects are all now possible via the MCP.
+**What about the CLI?** You can also build, edit, and publish 4.0 projects with the [Hex CLI](/docs/api-integrations/cli).
 
 Using the MCP, external agents can:
 
