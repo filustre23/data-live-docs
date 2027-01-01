@@ -21,7 +21,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 事前準備
 
-- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗實際使用我們產品的成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，請[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，評估產品的實際應用成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
 
@@ -102,7 +102,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 **注意：**在專案中獲派程式碼建立者角色的使用者，可以使用 Dataform API 或 Dataform 指令列介面 (CLI)，列出該專案中的程式碼資產名稱。
 
-您或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，取得必要權限。如要查看建立及執行 Notebook 的確切必要權限，請展開「Required permissions」(必要權限) 部分：
+您或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，取得必要權限。如要查看建立及執行筆記本所需的確切權限，請展開「Required permissions」(必要權限) 部分：
 
 #### 所需權限
 
@@ -128,9 +128,9 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 * `aiplatform.notebookRuntimes.list`
 * `aiplatform.operations.list`
 
-**注意：**建立筆記本時，BigQuery 會授予您該筆記本的 [Dataform 管理員角色](https://docs.cloud.google.com/iam/docs/roles-permissions/dataform?hl=zh-tw#dataform.admin) (`roles/dataform.admin`)。凡是具備 Google Cloud 專案 Dataform 管理員角色的使用者，都擁有該專案中所有 Notebook 的擁有者存取權。如要覆寫這項行為，請參閱「[在建立資源時授予特定角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#grant-specific-role)」。
+**注意：**建立筆記本時，BigQuery 會授予您該筆記本的 [Dataform 管理員角色](https://docs.cloud.google.com/iam/docs/roles-permissions/dataform?hl=zh-tw#dataform.admin) (`roles/dataform.admin`)。凡是具備 Google Cloud 專案 Dataform 管理員角色的使用者，都擁有該專案中所有筆記本的擁有者存取權。如要覆寫這項行為，請參閱「[在建立資源時授予特定角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#grant-specific-role)」。
 
-#### 編輯筆記本的角色
+#### 可編輯 Notebook 的角色
 
 如要編輯及執行 Notebook，您必須具備下列 IAM 角色：
 
@@ -150,12 +150,13 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 #### 筆記本的安全性考量
 
-BigQuery 中的程式碼資產是由 Dataform 提供，因此請考量下列安全性影響，再決定是否讓使用者存取這些資產：
+BigQuery 中的程式碼資產是由 Dataform 提供，因此請考量下列安全性影響，再決定是否授予使用者這些資產的存取權：
 
-* 程式碼資產的瀏覽權限由專案層級的 Dataform 權限控管。使用者只要具備 `dataform.repositories.list` 權限 (包含在 [BigQuery 工作使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.jobUser)、[BigQuery Studio 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.studioUser)和 [BigQuery 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.user)等標準 BigQuery 角色中)，就能在 Google Cloud 專案的「Explorer」面板中查看所有程式碼資產，無論這些資產是否由他們建立或與他們共用。如要限制瀏覽權限，可以建立不含 `dataform.repositories.list` 權限的[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)。
+* 程式碼資產的瀏覽權限由專案層級的 Dataform 權限控管。使用者只要具備 `dataform.repositories.list` 權限 (包含在標準 BigQuery 角色中，例如 [BigQuery 工作使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.jobUser)、[BigQuery Studio 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.studioUser)和 [BigQuery 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.user))，就能在 Google Cloud 專案的「Explorer」面板中查看所有程式碼資產，無論這些資產是否由他們建立或與他們共用。如要限制瀏覽權限，可以建立不含 `dataform.repositories.list` 權限的[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)。
 * BigQuery 工作使用者、BigQuery Studio 使用者和 BigQuery 使用者等標準 BigQuery 角色也包含 `dataform.repositories.create` 權限，可讓使用者在 Google Cloud 專案中建立 Dataform 存放區。使用者只要能建立、更新、編輯或編譯 Dataform 存放區，就能在 Google Cloud 專案中，參照或存取與 Dataform 服務代理共用的資源。這項存取權不需要共用資源的直接 IAM 權限，例如 Secret Manager 密鑰、Developer Connect Git 存放區連結，以及用於存放區快照的 Cloud Storage bucket。為保護憑證和儲存空間 bucket，請僅將 Dataform 存放區建立、編輯和編譯權限授予信任的使用者。強制執行 [`constraints/dataform.restrictGitRemotes` 組織政策限制](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)，並將 Dataform 服務代理的權限範圍限制在必要資源。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」和「[安裝套件期間的 Secret 存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#secret-access-risk)」。
+* 使用者建立程式碼資產時，Dataform 會自動授予建立者該資產的 [Dataform 管理員](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#dataform.admin) (`roles/dataform.admin`) 角色。移除主體的專案層級 IAM 角色，並不會自動撤銷個別程式碼資產上授予的資源層級 `roles/dataform.admin` 角色。因此，即使您撤銷主體的專案層級角色，主體仍可保留其建立的程式碼資產存取權。如需資源層級允許政策在資源階層中如何保留的範例，請參閱「[資源階層存取控管](https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control?hl=zh-tw#example_cloud_pubsub)」。如要覆寫建立資源時授予的角色，請參閱「[在建立資源時授予特定角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#grant-specific-role)」。如要防止主體存取 Google Cloud 專案中的任何資源，包括具有資源層級角色授權的程式碼資產，請使用 [IAM 拒絕政策](https://docs.cloud.google.com/iam/docs/deny-overview?hl=zh-tw)。
 
-詳情請參閱「[Dataform 權限的安全性考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
+詳情請參閱「[Dataform 權限的安全考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
 
 ## 建立筆記本
 
@@ -172,25 +173,25 @@ Google Cloud 專案中的所有新程式碼資產都會使用預設區域。資�
 1. 前往「BigQuery」頁面
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 在左側窗格中，按一下「folder Files」(檔案)，開啟檔案瀏覽器：
+2. 按一下左側窗格中的 folder「Files」(檔案)，開啟檔案瀏覽器：
 3. 按一下專案名稱旁的 more\_vert「View files panel actions」(查看檔案面板動作) >「Switch code region」(切換程式碼區域)。
 4. 選取要設為預設值的程式碼區域。
 5. 按一下「儲存」。
 
-如需支援的地區清單，請參閱「[BigQuery Studio 位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#bqstudio-loc)」。
+如要查看支援的地區清單，請參閱「[BigQuery Studio 位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#bqstudio-loc)」。
 
 ### 使用筆記本庫建立筆記本
 
-Google Cloud 控制台中的 BigQuery 筆記本庫是探索及使用預先建構筆記本範本的中心。
+BigQuery 的 Google Cloud 控制台筆記本庫是探索及使用預先建構筆記本範本的中心。
 
 如要使用筆記本庫中的範本建立筆記本，請按照下列步驟操作：
 
 1. 前往 Google Cloud 控制台的「BigQuery Studio」。
 
    [前往 BigQuery Studio](https://console.cloud.google.com/bigquery?hl=zh-tw)
-2. 如要開啟筆記本庫，請在編輯器窗格的分頁列中，按一下
+2. 如要開啟範本庫，請在編輯器窗格的分頁列中，按一下「SQL 查詢」
    add\_box
-   「SQL 查詢」 旁的
+   旁的
    arrow\_drop\_down
    箭頭，然後依序點選「筆記本」>「所有範本」。
 3. 在筆記本庫中選取範本。例如，您可以選取「**開始使用 BigQuery DataFrames**」。
@@ -198,7 +199,7 @@ Google Cloud 控制台中的 BigQuery 筆記本庫是探索及使用預先建構
    新的筆記本隨即開啟，其中包含的儲存格會顯示針對 `bigquery-public-data.ml_datasets.penguins` 公開資料集的範例查詢。
 4. 或者，您也可以點選
    add\_box
-   **「SQL 查詢」** 旁邊的
+   **「SQL 查詢」**旁邊的
    arrow\_drop\_down
    箭頭，然後依序點選**「筆記本」>「空白筆記本」**、
    **「筆記本」>「BigQuery 範本」**或
@@ -206,8 +207,8 @@ Google Cloud 控制台中的 BigQuery 筆記本庫是探索及使用預先建構
 5. 如要從範本建立可執行的筆記本，請按一下「Use this template」(使用這個範本)。
 6. 選用：如要查看筆記本詳細資料或[版本記錄](#create_a_notebook_from_an_existing_notebook)、新增註解、回覆或取得現有註解的連結，請使用下列工具列：
 
-   「Comments」(註解) 工具列功能目前為[預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)。如要提供意見回饋或尋求支援，請傳送電子郵件至 [bqui-workspace-pod@google.com](mailto:bqui-workspace-pod@google.com)。
-7. 選用：在「註解」工具列中，您可以使用「參考資料」面板預覽資料表、快照、檢視表或 materialized view 的結構定義詳細資料，或是在新分頁中開啟這些項目。面板也會列出近期和已加星號的資源。
+   「Comments」(註解) 工具列功能目前為[預先發布版](https://cloud.google.com/products?hl=zh-tw#product-launch-stages)。如要提供意見或尋求支援，請傳送電子郵件至 [bqui-workspace-pod@google.com](mailto:bqui-workspace-pod@google.com)。
+7. 選用：在「Comments」(註解) 工具列中，您可以使用「Reference」(參考資料) 面板預覽資料表、快照、檢視表或 materialized view 的結構定義詳細資料，或是在新分頁中開啟這些項目。面板也會列出近期和已加星號的資源。
 
 ### 從資料表建立筆記本
 
@@ -236,7 +237,7 @@ Google Cloud 控制台中的 BigQuery 筆記本庫是探索及使用預先建構
 2. 在編輯器窗格中執行查詢，產生查詢結果。
 3. 在**「查詢結果」**窗格中，依序點選**「開啟方式」>「Notebook」**。
 
-   新的筆記本會開啟，其中包含程式碼儲存格，可傳回查詢 SQL 和查詢結果。
+   新筆記本會開啟，其中包含程式碼儲存格，可傳回查詢 SQL 和查詢結果。
 
 ### 根據現有筆記本建立筆記本
 
@@ -246,7 +247,7 @@ Google Cloud 控制台中的 BigQuery 筆記本庫是探索及使用預先建構
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，然後按一下「Notebooks」。
+3. 在「Explorer」窗格中展開專案，然後點選「Notebooks」。
 4. 選取筆記本。
 5. 按一下「schedule 版本記錄」。
 6. 按一下筆記本版本旁的 more\_vert「View actions」(查看動作)，然後點選「Open as new Python notebook」(開啟為新的 Python 筆記本)。
@@ -265,8 +266,8 @@ Google Cloud 控制台中的 BigQuery 筆記本庫是探索及使用預先建構
 2. 點選左側窗格中的 explore「Explorer」。
 3. 在「Explorer」窗格中展開專案，然後執行下列任一操作：
 
-   * 按一下「筆記本」旁的 more\_vert「查看動作」>「上傳筆記本」。
-   * 按一下 Google Cloud 專案名稱旁的more\_vert「View actions」(查看動作) >「Upload to project」(上傳至專案) >「Notebook」。
+   * 按一下「Notebooks」旁的 more\_vert「View actions」>「Upload notebook」。
+   * 按一下 Google Cloud 專案名稱旁的more\_vert「查看動作」「上傳至專案」「筆記本」。
 4. 在「Upload Notebook」(上傳筆記本) 對話方塊的「Notebook」(筆記本) 欄位中，按一下「Browse」(瀏覽)，然後選取要上傳的筆記本。
 5. 選用：在「Notebook name」(筆記本名稱) 欄位中，編輯筆記本名稱。
 6. 在「Region」(區域) 欄位中，選取要上傳筆記本的區域。
@@ -276,11 +277,11 @@ Google Cloud 控制台中的 BigQuery 筆記本庫是探索及使用預先建構
 
 ## 連線到執行階段
 
-請參閱下列各節，瞭解如何將筆記本連結至 [Gemini Enterprise Agent Platform 執行階段](https://docs.cloud.google.com/colab/docs/create-runtime?hl=zh-tw)。執行階段是運算資源，用於執行筆記本中的程式碼。執行階段必須與筆記本位於相同區域。
+請參閱下列各節，瞭解如何將筆記本連結至 [Gemini Enterprise Agent Platform 執行階段](https://docs.cloud.google.com/colab/docs/create-runtime?hl=zh-tw)。執行階段是執行筆記本程式碼的運算資源。執行階段必須與筆記本位於相同區域。
 
 如要進一步瞭解執行階段，請參閱「[執行階段和執行階段範本](https://docs.cloud.google.com/colab/docs/runtimes?hl=zh-tw)」。
 
-**注意：**如果您使用 [VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview?hl=zh-tw)，請務必先[設定 Private Google Access 搭配 VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/private-connectivity?hl=zh-tw)，再連線至執行階段。否則，服務會傳回錯誤 `Failed to connect to Runtime Network
+**注意：**如果您使用 [VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview?hl=zh-tw)，請務必先設定 [Private Google Access 搭配 VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/private-connectivity?hl=zh-tw)，再連線至執行階段。否則，服務會傳回錯誤 `Failed to connect to Runtime Network
 projects/projectid/global/networks/default' was not found.`
 
 ### 連線至預設執行階段
@@ -293,9 +294,9 @@ projects/projectid/global/networks/default' was not found.`
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，然後按一下「Notebooks」。
+3. 在「Explorer」窗格中展開專案，然後點選「Notebooks」。
 4. 按一下筆記本名稱即可開啟。
-5. 在筆記本中，點選「連線」，或執行筆記本中的任何儲存格。
+5. 在筆記本中點選「Connect」，或執行筆記本中的任何儲存格。
 
    如果沒有啟用的執行階段，可能需要幾分鐘才能連線至預設執行階段。
 
@@ -309,9 +310,9 @@ projects/projectid/global/networks/default' was not found.`
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，然後按一下「Notebooks」。
+3. 在「Explorer」窗格中展開專案，然後點選「Notebooks」。
 4. 按一下筆記本名稱即可開啟。
-5. 在筆記本中，按一下「Connect」(連線) 旁邊的 arrow\_drop\_down 下拉式選單，然後點選「Connect to a runtime」(連線至執行階段)。
+5. 在筆記本中，按一下「Connect」(連線) 旁的 arrow\_drop\_down 下拉式選單，然後點選「Connect to a runtime」(連線至執行階段)。
 6. 按一下「連線至現有的執行階段」。
 7. 在「Runtimes」(執行階段) 中，選取要使用的執行階段。執行階段必須與筆記本位於相同位置。
 8. 點選「連線」。
@@ -324,9 +325,9 @@ projects/projectid/global/networks/default' was not found.`
 
    [前往「BigQuery」](https://console.cloud.google.com/bigquery?hl=zh-tw)
 2. 點選左側窗格中的 explore「Explorer」。
-3. 在「Explorer」窗格中展開專案，然後按一下「Notebooks」。
+3. 在「Explorer」窗格中展開專案，然後點選「Notebooks」。
 4. 按一下筆記本名稱即可開啟。
-5. 在筆記本中，按一下「Connect」(連線) 旁邊的 arrow\_drop\_down 下拉式選單，然後點選「Connect to a runtime」(連線至執行階段)。
+5. 在筆記本中，按一下「Connect」(連線) 旁的 arrow\_drop\_down 下拉式選單，然後點選「Connect to a runtime」(連線至執行階段)。
 6. 按一下「建立新的執行階段」。
 7. 在「Runtime Template」(執行階段範本) 中，選取要使用的 [Agent Platform 執行階段範本](https://docs.cloud.google.com/colab/docs/create-runtime-template?hl=zh-tw)。
 8. 在「Runtime name」(執行階段名稱) 中，輸入執行階段的名稱。
@@ -350,11 +351,11 @@ projects/projectid/global/networks/default' was not found.`
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2027-01-01 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2027-01-01 (世界標準時間)。"],[],[]]

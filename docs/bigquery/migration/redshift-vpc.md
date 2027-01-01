@@ -19,24 +19,24 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 本文說明如何使用虛擬私有雲，將資料從 Amazon Redshift 遷移至 BigQuery。
 
-如果您在 AWS 中有私人 Amazon Redshift 執行個體，可以建立[虛擬私有雲網路 (VPC 網路)](https://docs.cloud.google.com/vpc/docs/overview?hl=zh-tw)，並將其與 Amazon Redshift VPC 網路連線，將資料遷移至 BigQuery。資料遷移程序如下：
+如果您在 AWS 中有私人 Amazon Redshift 執行個體，可以建立[虛擬私有雲網路](https://docs.cloud.google.com/vpc/docs/overview?hl=zh-tw)，並將其與 Amazon Redshift VPC 網路連線，將資料遷移至 BigQuery。資料遷移程序如下：
 
-1. 在要用於移轉作業的專案中建立虛擬私有雲網路。虛擬私有雲網路不得為[Shared VPC](https://docs.cloud.google.com/vpc/docs/shared-vpc?hl=zh-tw)網路。
+1. 在要用於移轉作業的專案中建立虛擬私有雲網路。虛擬私有雲網路不得為[共用虛擬私有雲](https://docs.cloud.google.com/vpc/docs/shared-vpc?hl=zh-tw)網路。
 2. 設定[虛擬私人網路 (VPN)](https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview?hl=zh-tw)，並連結專案虛擬私有雲網路和 Amazon Redshift 虛擬私有雲網路。
-3. 設定移轉作業時，您必須指定專案虛擬私有雲網路和預留 IP 範圍。
+3. 設定移轉作業時，請指定專案虛擬私有雲網路和預留 IP 範圍。
 4. BigQuery 資料移轉服務會建立租戶專案，並附加至您用於移轉作業的專案。
 5. BigQuery 資料移轉服務會使用您指定的預留 IP 範圍，在租戶專案中建立具有一個子網路的虛擬私有雲網路。
 6. BigQuery 資料移轉服務會在專案虛擬私有雲網路和租戶專案虛擬私有雲網路之間建立[虛擬私有雲對接](https://docs.cloud.google.com/vpc/docs/vpc-peering?hl=zh-tw)。
-7. BigQuery 資料移轉服務遷移作業會在租戶專案中執行。這項作業會觸發卸載作業，將資料從 Amazon Redshift 卸載至 Amazon S3 bucket 中的暫存區。卸載速度取決於叢集設定。
+7. BigQuery 資料移轉服務遷移作業會在租戶專案中執行。這項作業會觸發從 Amazon Redshift 到 Amazon S3 bucket 中暫存區的卸載作業。卸載速度取決於叢集設定。
 8. BigQuery 資料移轉服務會將資料從 Amazon S3 bucket 移轉至 BigQuery。
 
 **注意：**BigQuery 和 Amazon Redshift 之間的通訊，是透過對等互連虛擬私有雲網路之間的 VPN 進行。不過，從 Amazon S3 到 BigQuery 的資料移動作業是透過公開網際網路進行。
 
-如要透過公開 IP 從 Amazon Redshift 執行個體移轉資料，請按照[這些操作說明](https://docs.cloud.google.com/bigquery/docs/migration/redshift?hl=zh-tw)，將 Amazon Redshift 資料遷移至 BigQuery。
+如要透過公開 IP 從 Amazon Redshift 執行個體移轉資料，請[按照這些操作說明，將 Amazon Redshift 資料遷移至 BigQuery](https://docs.cloud.google.com/bigquery/docs/migration/redshift?hl=zh-tw)。
 
 ## 事前準備
 
-- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗實際使用我們產品的成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，請[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，評估產品的實際應用成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
 
@@ -105,7 +105,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 建立 Amazon Redshift 移轉作業前，請先完成下列步驟：
 
-1. 確認建立移轉作業的使用者在 BigQuery 中具備下列必要的 Identity and Access Management (IAM) 權限：
+1. 請確認移轉作業建立者在 BigQuery 中具備下列必要的 Identity and Access Management (IAM) 權限：
 
    * `bigquery.transfers.update` 權限，以建立移轉作業
    * 目標資料集的 `bigquery.datasets.update` 權限
@@ -115,7 +115,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 3. 將建立及刪除虛擬私有雲網路對接的適當 [IAM 權限](https://docs.cloud.google.com/iam/docs/roles-permissions?hl=zh-tw)，授予設定移轉作業的使用者。服務會使用個人的 Google Cloud 使用者憑證建立虛擬私有雲對接連線。
 
    * 建立虛擬私有雲對等互連的權限：`compute.networks.addPeering`
-   * 刪除虛擬私有雲對等互連的權限：`compute.networks.removePeering`
+   * 刪除虛擬私有雲對接的權限：`compute.networks.removePeering`
 
    `roles/project.owner`、`roles/project.editor` 和 `roles/compute.networkAdmin` 預先定義的 IAM 角色預設包含 `compute.networks.addPeering` 和 `compute.networks.removePeering` 權限。
 
@@ -125,7 +125,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ### 授予 Amazon Redshift 叢集的存取權
 
-如要允許來自 Amazon Redshift 叢集的連線，請設定傳入安全性群組規則，允許透過 TCP 在叢集使用的通訊埠上傳入連線。根據預設，Amazon Redshift 會使用通訊埠 `5439`。如要查看或驗證叢集的通訊埠，請在 Amazon Redshift 控制台中查看叢集屬性的「Endpoint」(端點) 欄位。
+如要允許來自 Amazon Redshift 叢集的連線，請設定傳入安全性群組規則，允許透過叢集使用的通訊埠，在 TCP 上傳入連線。根據預設，Amazon Redshift 會使用通訊埠 `5439`。如要查看或驗證叢集的通訊埠，請在 Amazon Redshift 控制台中，查看叢集屬性的「Endpoint」(端點) 欄位。
 
 [設定安全性群組規則](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-security-group-rules.html)，將執行移轉作業的虛擬私有雲網路私人 IP 範圍 (以 CIDR 標記法表示)，新增至叢集安全性群組的傳入規則。在後續步驟中，您會在設定移轉作業時指定這個私人 IP 範圍。
 
@@ -138,22 +138,22 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ### 使用獨立遷移佇列設定工作負載控制
 
-您也可以[定義用於遷移的 Amazon Redshift 佇列](https://docs.aws.amazon.com/redshift/latest/dg/cm-c-modifying-wlm-configuration.html)，限制及分隔用於遷移的資源。您可以設定這個遷移佇列的並行查詢數量上限。接著，您可以將特定[遷移使用者群組](https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_GROUP.html)與佇列建立關聯，並在設定遷移作業時使用這些憑證，將資料移轉至 BigQuery。Transfer Service 只能存取遷移佇列。
+您也可以[定義用於遷移的 Amazon Redshift 佇列](https://docs.aws.amazon.com/redshift/latest/dg/cm-c-modifying-wlm-configuration.html)，限制及分隔用於遷移的資源。您可以設定這個遷移佇列，並指定並行查詢數量上限。接著，您可以將特定[遷移使用者群組](https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_GROUP.html)與佇列建立關聯，並在設定遷移作業時使用這些憑證，將資料移轉至 BigQuery。Transfer Service 服務只能存取遷移佇列。
 
 ### 收集轉移資訊
 
 收集使用 BigQuery 資料移轉服務設定遷移作業所需的資訊：
 
-* 取得 Amazon Redshift 的虛擬私有雲和保留 IP 範圍。
+* 在 Amazon Redshift 中取得虛擬私有雲和保留的 IP 範圍。
 
 * 請按照[這些操作說明](https://docs.aws.amazon.com/redshift/latest/mgmt/configure-jdbc-connection.html#obtain-jdbc-url)取得 JDBC 網址。
 * 取得具備 Amazon Redshift 資料庫適當權限的使用者名稱和密碼。
-* 請按照「[授予 Amazon S3 bucket 存取權](#grant_access_to_your_S3_bucket)」一文的操作說明，取得 AWS 存取金鑰組。
+* 請按照「[授予 Amazon S3 bucket 存取權](#grant_access_to_your_S3_bucket)」一節的操作說明，取得 AWS 存取金鑰組。
 * 取得要用於移轉作業的 Amazon S3 bucket URI。建議您為這個 bucket 設定[生命週期](https://docs.aws.amazon.com/AmazonS3/latest/user-guide/create-lifecycle.html)政策，以免產生不必要的費用。建議的到期時間為 24 小時，以便有足夠的時間將所有資料移轉到 BigQuery。
 
 ### 評估資料
 
-在資料移轉過程中，BigQuery 資料移轉服務會將 Amazon Redshift 的資料以 CSV 檔案的形式寫入 Cloud Storage。如果這些檔案含有 ASCII 0 字元，就無法載入 BigQuery。建議您評估資料，判斷這是否會對您造成問題。如果是，您可以將資料匯出至 Amazon S3 做為 Parquet 檔案，然後使用 BigQuery 資料移轉服務匯入這些檔案，藉此解決這個問題。詳情請參閱「[Amazon S3 資料移轉簡介](https://docs.cloud.google.com/bigquery/docs/s3-transfer-intro?hl=zh-tw)」。
+在資料移轉過程中，BigQuery 資料移轉服務會將 Amazon Redshift 的資料，以 CSV 檔案的形式寫入 Cloud Storage。如果這些檔案包含 ASCII 0 字元，就無法載入 BigQuery。建議您評估資料，判斷這是否會對您造成問題。如果是，您可以將資料匯出至 Amazon S3 做為 Parquet 檔案，然後使用 BigQuery 資料移轉服務匯入這些檔案，藉此解決這個問題。詳情請參閱「[Amazon S3 資料移轉簡介](https://docs.cloud.google.com/bigquery/docs/s3-transfer-intro?hl=zh-tw)」。
 
 ### 設定虛擬私有雲網路和 VPN
 
@@ -170,7 +170,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ### 將預留 IP 做為自訂路由 advertise
 
-在移轉設定中提供預留 IP 位址範圍時，您必須先[將 IP 範圍新增為自訂路由，並加入現有的 Cloud Router 或 BGP 工作階段 advertise](https://docs.cloud.google.com/network-connectivity/docs/router/how-to/advertising-custom-ip?hl=zh-tw)。
+在移轉設定中提供預留 IP 位址範圍時，必須先[將 IP 範圍新增為自訂路由，再新增至現有的 Cloud Router 或 BGP 工作階段 advertise](https://docs.cloud.google.com/network-connectivity/docs/router/how-to/advertising-custom-ip?hl=zh-tw)。
 
 ## 設定 Amazon Redshift 移轉作業
 
@@ -182,7 +182,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 2. 按一下「資料移轉」。
 3. 按一下「Create transfer」(建立移轉作業)。
 4. 在「Source type」(來源類型) 部分，從「Source」(來源) 清單中選取「Migration: Amazon Redshift」(遷移：Amazon Redshift)。
-5. 在「Transfer config name」(移轉設定名稱) 部分，於「Display name」(顯示名稱) 欄位輸入移轉作業名稱，例如 `My migration`。顯示名稱可以是任何值，方便您日後需要修改時辨識移轉作業。
+5. 在「Transfer config name」(移轉設定名稱) 部分，於「Display name」(顯示名稱) 欄位輸入移轉作業名稱，例如 `My migration`。顯示名稱可以是任何值，只要日後需要修改時能識別移轉作業即可。
 6. 在「Destination settings」(目的地設定) 部分，從「Dataset」(資料集) 清單中選擇[您建立的資料集](#create_a_dataset)。
 7. 在「Data source details」(資料來源詳細資料) 部分執行下列操作：
 
@@ -191,8 +191,8 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
    3. 在「Password of your database」(資料庫密碼) 部分，輸入資料庫密碼。
 
       **注意：**提供 Amazon 憑證，即代表您確認 BigQuery 資料移轉服務是您的代理，僅限用於存取資料以進行移轉。
-   4. 在「Access key ID」(存取金鑰 ID) 和「Secret access key」(私密存取金鑰) 中，輸入您在「[授予 S3 bucket 存取權](#grant_access_to_your_S3_bucket)」中取得的金鑰組。
-   5. 在「Amazon S3 URI」，輸入要用作暫存區的 [S3 bucket URI](#s3_uri)。
+   4. 在「Access key ID」(存取金鑰 ID) 和「Secret access key」(私密存取金鑰) 中，輸入您從「[授予 S3 bucket 存取權](#grant_access_to_your_S3_bucket)」取得的金鑰組。
+   5. 在「Amazon S3 URI」，輸入要用做暫存區的 [S3 bucket URI](#s3_uri)。
    6. 在「Amazon Redshift Schema」(Amazon Redshift 結構定義) 中，輸入要遷移的 Amazon Redshift 結構定義。
    7. 在「Table name patterns」(資料表名稱模式) 中，指定名稱或模式，用於比對結構定義中的資料表名稱。您可以使用規則運算式，以 `<table1Regex>;<table2Regex>` 格式指定模式。模式應遵循 Java 規則運算式語法。例如：
 
@@ -202,8 +202,8 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
       將這個欄位留空，即可從指定結構定義遷移所有資料表。
 
       **注意：**如果是非常大的資料表，建議一次移轉一個資料表。[BigQuery 的載入配額為每項載入工作 15 TB](#quotas_and_limits)。
-   8. 在「VPC and the reserved IP range」(虛擬私有雲和保留的 IP 範圍) 部分，指定虛擬私有雲網路名稱，以及要在租戶專案虛擬私有雲網路中使用的私人 IP 位址範圍。將 IP 位址範圍指定為 CIDR 區塊。
+   8. 在「VPC and the reserved IP range」(虛擬私有雲和保留的 IP 範圍) 部分，指定虛擬私有雲網路名稱，以及要在租戶專案虛擬私有雲網路中使用的私人 IP 位址範圍。以 CIDR 區塊的形式指定 IP 位址範圍。
 
-      * IP 位址必須先以自訂路徑的形式 advertise。詳情請參閱「[將保留的 IP 設為自訂路由 advertise](#advertise-routes)」。
+      * IP 位址必須先以自訂路徑的形式 advertise。詳情請參閱「[將預留 IP 設為自訂路由](#advertise-routes)」。
       * 格式為 `VPC_network_name:CIDR`，例如 `my_vpc:10.251.1.0/24`。
-      * 請使用 CIDR 標記法中的標準私人虛擬私有雲網路
+      * 請以 CIDR 標記法使用標準私人虛

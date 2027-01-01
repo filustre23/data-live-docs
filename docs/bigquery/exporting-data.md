@@ -968,4 +968,4 @@ extract_job.result()  # Waits for job to complete.
    * TABLE：來源 BigQuery 資料表的名稱。
 
    匯出至每次嘗試的暫存前置字串，可將外送前置字串與工作內備份任務隔離。如果將 `overwrite` 選項設為 `false`，內部查詢重試或意外重複使用前置字元會立即失敗，而不會混合多次嘗試的檔案。
-2. 匯出工作成功後，請將物件從 `staging/RUN_ID/` 前置字串複製到相同 Cloud Storage bucket 中的 `outbound/RUN_ID/` 前置字串。您可以使用 Google Cloud CLI、Cloud Storage JSON API `objects.rewrite` 方法或 Apache Airflow `GCSToGCSOperator` 轉移運算子複製物件
+2. 匯出工作成功後，請將物件從 `staging/RUN_ID/` 前置字串複製到相同 Cloud Storage bucket 中的 `outbound/RUN_ID/` 前置字串。您可以使用 Google Cloud CLI、Cloud Storage JSON API `objects.rewrite` 方法或 Apache Airflow `GCSToGCSOperator` 轉移運算子複製物

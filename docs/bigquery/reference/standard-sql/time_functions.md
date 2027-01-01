@@ -350,5 +350,5 @@ behaves like `TIMESTAMP_DIFF(TIMESTAMP, TIMESTAMP, PART)`.
 ```
 SELECT
   TIME "15:30:00" as first_time,
-  TIME "14:35:00" as
+  TIME "14:35:00"
 ```

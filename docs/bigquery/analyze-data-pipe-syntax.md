@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用管道語法分析資料
 
-GoogleSQL 的管道語法可讓您以線性方式建構查詢，讓複雜的資料分析更容易讀取、編寫及維護。在本教學課程中，您將使用公開的 [`bigquery-public-data.austin_bikeshare.bikeshare_trips` 資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=austin_bikeshare&%3Bt=bikeshare_trips&%3Bpage=table&hl=zh-tw)建立查詢，篩選、匯總及分析單車行程資料。如需概念背景和運算子規格，請參閱「[使用管道查詢語法](https://docs.cloud.google.com/bigquery/docs/pipe-syntax-guide?hl=zh-tw)」和「[管道查詢語法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw)」。
+GoogleSQL 的管道語法可讓您以線性方式建構查詢，讓複雜的資料分析更容易讀取、編寫及維護。在本教學課程中，您將使用公開提供的 [`bigquery-public-data.austin_bikeshare.bikeshare_trips` 資料表](https://console.cloud.google.com/bigquery?p=bigquery-public-data&%3Bd=austin_bikeshare&%3Bt=bikeshare_trips&%3Bpage=table&hl=zh-tw)建構查詢，篩選、匯總及分析單車行程資料。如需概念背景和運算子規格，請參閱「[使用管道查詢語法](https://docs.cloud.google.com/bigquery/docs/pipe-syntax-guide?hl=zh-tw)」和「[管道查詢語法](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw)」。
 
 ## 目標
 
@@ -32,7 +32,7 @@ GoogleSQL 的管道語法可讓您以線性方式建構查詢，讓複雜的資�
 
 您必須先建立或選取專案，才能開始使用 BigQuery 公開資料集。我們免費為您提供每月 1 TB 的資料處理量，讓您無需啟用計費功能就能開始查詢公開資料集。如果您想要進行的運用會超出[免費方案](https://cloud.google.com/bigquery/pricing?hl=zh-tw#free-tier)的範圍，則必須啟用計費功能。
 
-- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗實際使用我們產品的成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，請[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，評估產品的實際應用成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
 
@@ -81,7 +81,7 @@ GoogleSQL 的管道語法可讓您以線性方式建構查詢，讓複雜的資�
 
    **啟用 API 所需的角色**
 
-   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過「擁有者」角色 (`roles/owner`) 取得這項權限。否則，您可以透過「Service Usage 管理員」角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery&hl=zh-tw)
 
@@ -154,7 +154,7 @@ FROM `bigquery-public-data.austin_bikeshare.bikeshare_trips`;
 
 您可以依日期分組，找出每天的總行程數和使用的單車數。
 
-* 使用[`AGGREGATE` 管道運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw#aggregate_pipe_operator)和 `COUNT` 函式，找出行程總數和使用的單車數量。
+* 使用 [`AGGREGATE` 管道運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw#aggregate_pipe_operator)和 `COUNT` 函式，找出行程總數和使用的單車數量。
 * 使用 `GROUP BY` 子句，依日期將結果分組。
 
 ### Pipe 語法
@@ -232,11 +232,11 @@ ORDER BY date DESC;
 +------------+-------+----------------+
 ```
 
-在管道語法中，您可以直接將排序後置字串新增至 `GROUP BY` 子句，而不必使用 [`ORDER BY` 管道運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw#order_by_pipe_operator)。在 `GROUP BY` 子句中加入後置字串，是管道語法支援的幾種選用[簡寫排序功能 (搭配 `AGGREGATE`)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw#shorthand_order_pipe_syntax) 之一。在標準語法中，這是不可能的，您必須使用 `ORDER BY` 子句進行排序。
+在管道語法中，您可以直接在 `GROUP BY` 子句中加入排序後置字串，不必使用 [`ORDER BY` 管道運算子](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw#order_by_pipe_operator)。在 `GROUP BY` 子句中加入後置字串，是管道語法支援的幾種選用[簡寫排序功能 (搭配 `AGGREGATE`)](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/pipe-syntax?hl=zh-tw#shorthand_order_pipe_syntax) 之一。在標準語法中，這是不可能的，您必須使用 `ORDER BY` 子句進行排序。
 
 ## 匯總每週資料
 
-現在您已取得每天使用的單車數量資料，可以進一步查詢每七天使用的不重複單車數量。
+現在您已取得每天使用的單車數量資料，可以進一步查詢每七天內使用的不重複單車數量。
 
 如要更新資料表中的資料列，以顯示週數而非天數，請在 `GROUP BY` 子句中使用 [`DATE_TRUNC` 函式](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions?hl=zh-tw#date_trunc)，並將精細程度設為 `WEEK`：
 
@@ -278,9 +278,9 @@ ORDER BY date DESC;
 
 ## 在滑動視窗中匯總
 
-上一節的結果顯示開始和結束日期之間的「固定時間範圍」內的行程，例如 `2024-06-23` 到 `2024-06-29`。您可能想在*滑動時間範圍*內查看行程，也就是隨著新的一天到來，時間範圍也會向前移動。換句話說，您可能想知道任何指定日期後一週內的行程數和單車使用量。
+上一節的結果顯示開始和結束日期之間「固定時間範圍」內的行程，例如 `2024-06-23` 到 `2024-06-29`。您可能想改用*滑動時間範圍*查看行程，也就是以七天為一個週期，每天向前推進。換句話說，您可能想知道任何指定日期後續一週的行程數和單車使用量。
 
-如要對資料套用滑動時間範圍，請先將每趟行程從開始日期起，往後複製六個額外的「有效」天數。接著，使用 `DATE_ADD` 函式計算活躍天數的日期。最後，匯總每個活動日的行程和單車 ID。
+如要對資料套用滑動時間範圍，請先將每趟行程從開始日期起往後複製六個額外的「有效」天數。接著，使用 `DATE_ADD` 函式計算活躍天數的日期。最後，匯總每個活動日的行程和單車 ID。
 
 1. 如要向前複製資料，請使用 `GENERATE_ARRAY` 函式和 cross join：
 
@@ -323,7 +323,7 @@ ORDER BY date DESC;
    ```
 
    舉例來說，如果行程從 `2024-05-20` 開始，則到 `2024-05-26` 為止的每一天，行程都會視為有效。
-3. 最後，匯總行程 ID 和單車 ID，並依 `active_date` 分組：
+3. 最後，匯總行程 ID 和單車 ID，並依 `active_date` 分組依據：
 
    ### Pipe 語法
 
@@ -365,7 +365,7 @@ ORDER BY date DESC;
    +-------------+-----------------+-----------------+
    ```
 
-## 篩除未來日期
+## 篩選未來日期
 
 在上述查詢中，日期會延伸至未來，最多可超過資料中最後一個日期六天。如要篩除超出資料結束日期的日期，請在查詢中設定日期上限：
 
@@ -434,11 +434,11 @@ ORDER BY active_date DESC;
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2027-01-01 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2027-01-01 (世界標準時間)。"],[],[]]

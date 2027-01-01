@@ -333,5 +333,11 @@ images:
 CREATE OR REPLACE EXTERNAL TABLE mydataset.product_images
   WITH CONNECTION DEFAULT OPTIONS (
     object_metadata = 'SIMPLE',
-    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/im
+    uris = ['gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/*.png']);
+
+SELECT
+  uri,
+  signed_url,
+  image_description,
+  entities_in_the
 ```

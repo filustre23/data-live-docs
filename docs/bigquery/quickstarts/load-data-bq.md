@@ -17,7 +17,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 # 使用 bq 工具
 
-在本教學課程中，您將瞭解如何使用 BigQuery 專用的 Python 指令列介面 (CLI) 工具 `bq` 建立資料集、載入範例資料，以及查詢資料表。完成本教學課程後，您將熟悉 `bq`，以及如何使用 CLI 處理 BigQuery。
+在本教學課程中，您將瞭解如何使用 `bq` (BigQuery 的 Python 指令列介面 (CLI) 工具) 建立資料集、載入範例資料及查詢資料表。完成本教學課程後，您將熟悉 `bq`，並瞭解如何使用 CLI 操作 BigQuery。
 
 如需所有 `bq` 指令和旗標的完整參考資料，請參閱 [bq 指令列工具參考資料](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference?hl=zh-tw)。
 
@@ -31,7 +31,7 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
 
 ## 事前準備
 
-- 登入 Google Cloud 帳戶。如果您是 Google Cloud新手，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗產品的實際應用成效。新客戶還能獲得價值 $300 美元的免費抵免額，能用於執行、測試及部署工作負載。
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，請[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，評估產品的實際應用成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
 
@@ -78,18 +78,17 @@ Google 會運用 AI 技術將內容翻譯成您偏好的語言，但可能會出
   the permissions required to complete this guide](#required_roles). If you created a new
   project, then you already have the required permissions.
 
-1. 如果尚未啟用 BigQuery API，請啟用。
+1. 啟用 BigQuery API (如果尚未啟用)。
 
-   **啟用 API 時所需的角色**
+   **啟用 API 所需的角色**
 
-   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過「擁有者」角色 (`roles/owner`) 取得這項權限。否則，您可以透過「服務使用管理員」角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
+   如要啟用 API，您必須具備 `serviceusage.services.enable` 權限。如果您建立了專案，可能已透過擁有者角色 (`roles/owner`) 取得這項權限。否則，您可以透過 Service Usage 管理員角色 (`roles/serviceusage.serviceUsageAdmin`) 取得這項權限。[瞭解如何授予角色](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)。
 
    [啟用 API](https://console.cloud.google.com/apis/enableflow?apiid=bigquery&hl=zh-tw)
 
    如果是新專案，系統會自動啟用 BigQuery API。
-2. 選用：
-   [啟用專案的計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw)。即使不想啟用帳單或提供信用卡，本文中的步驟仍適用。BigQuery 提供沙箱，方便您執行這些步驟。詳情請參閱「[啟用 BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw#setup)」。
-   **注意：**如果專案有帳單帳戶，且您想使用 BigQuery 沙箱，請[停用專案的帳單](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw#disable_billing_for_a_project)。
+2. 選用：為專案[啟用計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw)。如果您不想啟用計費功能或提供信用卡，仍可按照本文件中的步驟操作。BigQuery 提供沙箱，方便您執行步驟。詳情請參閱「[啟用 BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw#setup)」。
+   **注意：**如果專案有帳單帳戶，而您想使用 BigQuery 沙箱，請[停用專案的計費功能](https://docs.cloud.google.com/billing/docs/how-to/modify-project?hl=zh-tw#disable_billing_for_a_project)。
 
 在 Google Cloud 控制台啟用 Cloud Shell。
 
@@ -99,11 +98,10 @@ Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.co
 
 ### 必要的角色
 
-如要取得建立資料集、資料表、載入資料及查詢資料所需的權限，請要求管理員授予您專案的下列 IAM 角色：
+如要取得建立資料集、建立資料表、載入資料及查詢資料所需的權限，請要求管理員授予您專案的下列 IAM 角色：
 
-* 執行載入工作和查詢工作：
-  [BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser)  (`roles/bigquery.jobUser`)
-* 建立資料集、建立資料表、將資料載入資料表，以及查詢資料表：[BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor)  (`roles/bigquery.dataEditor`)
+* 執行載入工作和查詢工作：[BigQuery 工作使用者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.jobUser) (`roles/bigquery.jobUser`)
+* 建立資料集、建立資料表、將資料載入資料表，以及查詢資料表：[BigQuery 資料編輯者](https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery?hl=zh-tw#bigquery.dataEditor) (`roles/bigquery.dataEditor`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
@@ -124,7 +122,7 @@ Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.co
 
    如要進一步瞭解資料集結構定義，請查看解壓縮後的 `NationalReadMe.pdf` 檔案。
 3. 如要查看資料樣貌，請開啟 `yob2024.txt` 檔案。這個逗號分隔值檔案內含名字、出生時判定的性別，以及同名的新生兒人數，這個檔案沒有標題列。
-4. 將該檔案移到目前使用的目錄。
+4. 將該檔案移到工作目錄。
 
    * 如果使用 Cloud Shell，請依序點選 more\_vert「More」(顯示更多項目) >「Upload」(上傳)，按一下「Choose Files」(選擇檔案) 後再選取 `yob2024.txt` 檔案，最後點選「Upload」(上傳)。
    * 如果使用本機殼層，請將 `yob2024.txt` 檔案複製或移到執行 bq 工具的目錄。
@@ -278,13 +276,13 @@ Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.co
 
 ### 刪除專案
 
-如果您使用 [BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw)查詢公開資料集，則專案不會啟用帳單功能，因此您不需要刪除專案。
+如果您使用 [BigQuery 沙箱](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=zh-tw)查詢公開資料集，則專案未啟用計費功能，您不需要刪除專案。
 
 如要避免付費，最簡單的方法就是刪除您為了本教學課程所建立的專案。
 
 刪除專案的方法如下：
 
-**警告**：刪除專案會造成以下影響：
+**警告**：刪除專案會出現以下結果：
 
 * **專案中的所有內容都會遭到刪除。**如果使用現有專案來進行本文中的任務，刪除專案將一併移除當中已完成的其他任務'。
 * **自訂專案 ID 會消失。**當您之前建立這個專案時，可能建立了想要在日後使用的自訂專案 ID。如要保留使用該專案 ID 的網址 (例如 `appspot.com` 網址)，請刪除在該專案中選取的資源，而不是刪除整個專案。
@@ -330,11 +328,11 @@ Google Cloud 控制台底部會開啟 [Cloud Shell](https://docs.cloud.google.co
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2027-01-01 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2027-01-01 (世界標準時間)。"],[],[]]

@@ -28,11 +28,11 @@ BigQuery 存放區可讓您控管程式碼檔案的版本，並與團隊協作�
 
 如要使用資料夾版本管控功能，建議您使用 [BigQuery Studio Git 存放區](https://docs.cloud.google.com/bigquery/docs/git-repositories?hl=zh-tw)。這項整合功能可讓您直接在 BigQuery Studio 檔案瀏覽器中使用 Git 分支版本，並一次複製多個存放區，不必管理個別工作區。
 
-**重要事項：**如果您在 BigQuery 存放區中建立資產 (例如查詢、筆記本 (包括含有 Apache Spark 工作的筆記本)、BigQuery 管道或 Dataform 工作流程)，則無法在 BigQuery 存放區中排定執行時間。如要排定及執行 Dataform 工作流程，則須使用 Dataform 存放區。如要排定查詢和筆記本，請使用 BigQuery Studio。詳情請參閱「[排定查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)」、「[排定筆記本](https://docs.cloud.google.com/bigquery/docs/orchestrate-notebooks?hl=zh-tw)」和「[排定管道](https://docs.cloud.google.com/bigquery/docs/schedule-pipelines?hl=zh-tw)」。
+**重要事項：**如果您在 BigQuery 存放區中建立資產 (例如查詢、Notebook (包括含有 Apache Spark 工作的 Notebook)、BigQuery 管道或 Dataform 工作流程)，就無法在 BigQuery 存放區中排定執行時間。如要排定及執行 Dataform 工作流程，請使用 Dataform 存放區。如要排定查詢和筆記本，請使用 BigQuery Studio。詳情請參閱「[排定查詢](https://docs.cloud.google.com/bigquery/docs/scheduling-queries?hl=zh-tw)」、「[排定筆記本](https://docs.cloud.google.com/bigquery/docs/orchestrate-notebooks?hl=zh-tw)」和「[排定管道](https://docs.cloud.google.com/bigquery/docs/schedule-pipelines?hl=zh-tw)」。
 
 ## 事前準備
 
-- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，歡迎[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，親自體驗實際使用我們產品的成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
+- 登入 Google Cloud 帳戶。如果您未曾使用過 Google Cloud，請[建立帳戶](https://console.cloud.google.com/freetrial?hl=zh-tw)，評估產品的實際應用成效。新客戶還能獲得價值 $300 美元的免費抵免額，用於執行、測試及部署工作負載。
 - In the Google Cloud console, on the project selector page,
   select or create a Google Cloud project.
 
@@ -105,24 +105,25 @@ BigQuery 存放區可讓您控管程式碼檔案的版本，並與團隊協作�
 * 在共用存放區中建立及刪除工作區：[程式碼編輯器](https://docs.cloud.google.com/iam/docs/roles-permissions/dataform?hl=zh-tw#dataform.codeEditor) (`roles/dataform.codeEditor`)
 * 在共用存放區的工作區中建立、修改及版本管控檔案：[程式碼編輯器](https://docs.cloud.google.com/iam/docs/roles-permissions/dataform?hl=zh-tw#dataform.codeEditor) (`roles/dataform.codeEditor`)
 * 查看工作區和共用存放區中的檔案：[程式碼檢視者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataform?hl=zh-tw#dataform.codeViewer) (`roles/dataform.codeViewer`)
-* 建立及管理私人存放區，包括私人存放區中工作區和檔案的所有動作：[程式碼建立者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataform?hl=zh-tw#dataform.codeCreator) (`roles/dataform.codeCreator`)
+* 建立及管理私人存放區，包括私人存放區中與工作區和檔案相關的所有動作：[程式碼建立者](https://docs.cloud.google.com/iam/docs/roles-permissions/dataform?hl=zh-tw#dataform.codeCreator) (`roles/dataform.codeCreator`)
 
 如要進一步瞭解如何授予角色，請參閱「[管理專案、資料夾和組織的存取權](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access?hl=zh-tw)」。
 
 您或許也能透過[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)或其他[預先定義的角色](https://docs.cloud.google.com/iam/docs/roles-overview?hl=zh-tw#predefined)，取得必要權限。
 
-在存放區中具備程式碼編輯器角色的主體，可以編輯存放區中的所有工作區。
+如果主體具備存放區的程式碼編輯器角色，就能編輯存放區中的所有工作區。
 
-不過，如果主體在專案層級具備 BigQuery 管理員或 BigQuery Studio 管理員角色，仍可查看您建立的私人存放區。這些主體可以與其他使用者共用您的私人存放區。
+您建立的私人存放區仍會顯示給在專案層級具備 BigQuery 管理員或 BigQuery Studio 管理員角色的主體。這些主體可以與其他使用者共用您的私人存放區。
 
 #### 存放區的安全性考量
 
-BigQuery 中的程式碼資產是由 Dataform 提供，因此請考量下列安全性影響，再決定是否讓使用者存取這些資產：
+BigQuery 中的程式碼資產是由 Dataform 提供，因此請考量下列安全性影響，再決定是否授予使用者這些資產的存取權：
 
-* 程式碼資產的瀏覽權限由專案層級的 Dataform 權限控管。使用者只要具備 `dataform.repositories.list` 權限 (包含在 [BigQuery 工作使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.jobUser)、[BigQuery Studio 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.studioUser)和 [BigQuery 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.user)等標準 BigQuery 角色中)，就能在 Google Cloud 專案的「Explorer」面板中查看所有程式碼資產，無論這些資產是否由他們建立或與他們共用。如要限制瀏覽權限，可以建立不含 `dataform.repositories.list` 權限的[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)。
+* 程式碼資產的瀏覽權限由專案層級的 Dataform 權限控管。使用者只要具備 `dataform.repositories.list` 權限 (包含在標準 BigQuery 角色中，例如 [BigQuery 工作使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.jobUser)、[BigQuery Studio 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.studioUser)和 [BigQuery 使用者](https://docs.cloud.google.com/bigquery/docs/access-control?hl=zh-tw#bigquery.user))，就能在 Google Cloud 專案的「Explorer」面板中查看所有程式碼資產，無論這些資產是否由他們建立或與他們共用。如要限制瀏覽權限，可以建立不含 `dataform.repositories.list` 權限的[自訂角色](https://docs.cloud.google.com/iam/docs/creating-custom-roles?hl=zh-tw)。
 * BigQuery 工作使用者、BigQuery Studio 使用者和 BigQuery 使用者等標準 BigQuery 角色也包含 `dataform.repositories.create` 權限，可讓使用者在 Google Cloud 專案中建立 Dataform 存放區。使用者只要能建立、更新、編輯或編譯 Dataform 存放區，就能在 Google Cloud 專案中，參照或存取與 Dataform 服務代理共用的資源。這項存取權不需要共用資源的直接 IAM 權限，例如 Secret Manager 密鑰、Developer Connect Git 存放區連結，以及用於存放區快照的 Cloud Storage bucket。為保護憑證和儲存空間 bucket，請僅將 Dataform 存放區建立、編輯和編譯權限授予信任的使用者。強制執行 [`constraints/dataform.restrictGitRemotes` 組織政策限制](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)，並將 Dataform 服務代理的權限範圍限制在必要資源。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」和「[安裝套件期間的 Secret 存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#secret-access-risk)」。
+* 使用者建立程式碼資產時，Dataform 會自動授予建立者該資產的 [Dataform 管理員](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#dataform.admin) (`roles/dataform.admin`) 角色。移除主體的專案層級 IAM 角色，並不會自動撤銷個別程式碼資產上授予的資源層級 `roles/dataform.admin` 角色。因此，即使您撤銷主體的專案層級角色，主體仍可保留其建立的程式碼資產存取權。如需資源層級允許政策在資源階層中如何保留的範例，請參閱「[資源階層存取控管](https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control?hl=zh-tw#example_cloud_pubsub)」。如要覆寫建立資源時授予的角色，請參閱「[在建立資源時授予特定角色](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#grant-specific-role)」。如要防止主體存取 Google Cloud 專案中的任何資源，包括具有資源層級角色授權的程式碼資產，請使用 [IAM 拒絕政策](https://docs.cloud.google.com/iam/docs/deny-overview?hl=zh-tw)。
 
-詳情請參閱「[Dataform 權限的安全性考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
+詳情請參閱「[Dataform 權限的安全考量](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#security-considerations-permissions)」。
 
 ### 服務帳戶
 
@@ -134,7 +135,7 @@ service-PROJECT_NUMBER@gcp-sa-dataform.iam.gserviceaccount.com
 
 將 `<var>PROJECT_NUMBER</var>` 替換為 Google Cloud 專案編號。
 
-系統會強制執行[嚴格的「以…身分執行」模式](https://docs.cloud.google.com/dataform/docs/strict-act-as-mode?hl=zh-tw)，要求所有存放區使用自訂服務帳戶或 Google 帳戶的使用者憑證，排定管道和 Notebook 的執行時間。
+系統會強制執行[嚴格「以…身分執行」模式](https://docs.cloud.google.com/dataform/docs/strict-act-as-mode?hl=zh-tw)，要求所有存放區使用自訂服務帳戶或 Google 帳戶的使用者憑證，排定管道和筆記本。
 
 ## 建立存放區
 
@@ -150,16 +151,16 @@ service-PROJECT_NUMBER@gcp-sa-dataform.iam.gserviceaccount.com
 4. 在「Create repository」(建立存放區) 窗格的「Repository ID」(存放區 ID) 欄位中，輸入專屬 ID。
 
    ID 只能使用數字、英文字母、連字號和底線。
-5. 在「Region」(區域) 下拉式選單中，選取要儲存存放區及其內容的 BigQuery 區域。選取最靠近您所在位置的 BigQuery 區域。
+5. 在「Region」(區域) 下拉式選單中，選取要儲存存放區及其內容的 BigQuery 區域。選取離您最近的 BigQuery 區域。
 
-   如要查看可用的 BigQuery 區域清單，請參閱「[BigQuery Studio 位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#bqstudio-loc)」。存放區區域不一定要與 BigQuery 資料集的位置相同。
+   如需可用的 BigQuery 區域清單，請參閱「[BigQuery Studio 位置](https://docs.cloud.google.com/bigquery/docs/locations?hl=zh-tw#bqstudio-loc)」。存放區區域不一定要與 BigQuery 資料集的位置相符。
 6. 點選「建立」。
 
 ## 連結至第三方存放區
 
 本節說明如何將 BigQuery 存放區連結至遠端存放區。連結存放區後，您就可以對存放區所含工作區中的檔案執行 Git 動作。例如從遠端存放區提取更新，以及將變更推送至遠端存放區。
 
-建議您為每個連線的遠端存放區建立專屬的 BigQuery 存放區。為 BigQuery 存放區命名時，請使用與遠端存放區類似的名稱，以便清楚對應。
+建議您為每個連線的遠端存放區，建立專屬的 BigQuery 存放區。為 BigQuery 存放區命名時，請使用與遠端存放區類似的名稱，以便清楚對應。
 
 您可以透過 HTTPS 或 SSH 連線至遠端存放區。如果遠端存放區未開放給公開網際網路 (例如位於防火牆後方)，將 BigQuery 存放區連結至遠端存放區可能會失敗。下表列出支援的 Git 供應商，以及其存放區可用的連線方法：
 
@@ -170,19 +171,19 @@ service-PROJECT_NUMBER@gcp-sa-dataform.iam.gserviceaccount.com
 | GitHub | SSH 或 HTTPS |
 | GitLab | SSH 或 HTTPS |
 
-**重要事項：**如要建立 BigQuery 存放區，並連線至未列入 `dataform.restrictGitRemotes` 政策許可清單的遠端 Git 存放區，請先將遠端 Git 存放區新增至政策中的 `allowedValues` 清單，然後建立新的 BigQuery 存放區，並連線至遠端存放區。詳情請參閱「[限制遠端存放區](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)」。
+**重要事項：**如要建立 BigQuery 存放區，並連線至未列入 `dataform.restrictGitRemotes` 政策許可清單的遠端 Git 存放區，請先將遠端 Git 存放區新增至政策的 `allowedValues` 清單，然後建立新的 BigQuery 存放區，並連線至遠端存放區。詳情請參閱「[限制遠端存放區](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)」。
 
 ### 透過 SSH 連線至遠端存放區
 
-如要透過 SSH 連線至遠端存放區，您必須產生安全殼層金鑰和 Secret Manager 密鑰。安全殼層金鑰包含公開安全殼層金鑰和私密安全殼層金鑰。您必須將公開安全殼層金鑰提供給 Git 供應商，並使用私密安全殼層金鑰建立 Secret Manager 密鑰。接著，與 Dataform 服務代理共用密鑰。
+如要透過 SSH 連線至遠端存放區，您必須產生安全殼層金鑰和 Secret Manager 密鑰。安全殼層金鑰包含公開和私密安全殼層金鑰。您必須將公開安全殼層金鑰提供給 Git 供應商，並使用私密安全殼層金鑰建立 Secret Manager 密鑰。接著，請與 Dataform 服務代理共用密鑰。
 
-BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，代表使用者修訂變更。BigQuery 會使用使用者的 Google Cloud 電子郵件地址進行這些修訂，因此您可以知道是誰進行了每次修訂。
+BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，代表使用者提交變更。BigQuery 會使用使用者的 Google Cloud 電子郵件地址進行這些修訂，因此您可以知道是誰進行了每次修訂。
 
-**警告：**BigQuery 會使用 Dataform 服務代理，而非呼叫使用者的憑證，存取含有安全殼層金鑰的 Secret Manager 密鑰。在Google Cloud 專案中，具備`dataform.repositories.create`或`dataform.repositories.update`權限的使用者可以附加 Dataform 服務代理可存取的任何密鑰，如果未強制執行[`constraints/dataform.restrictGitRemotes`](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)組織政策，則可公開附加的密鑰。在已連結的存放區中，有權擷取遠端分支、建立/讀取/提取工作區，或編譯程式碼/發布設定的使用者，可以讀取遠端存放區，而具備 `dataform.workspaces.push` 權限的使用者則可推送變更。在 Git 供應商中建立專用機器使用者，範圍僅限必要的遠端存放區，強制執行 `constraints/dataform.restrictGitRemotes`，並限制 Dataform 服務代理可存取的 Secret。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」。
+**警告：**BigQuery 會使用 Dataform 服務代理，而非呼叫使用者的憑證，存取含有安全殼層金鑰的 Secret Manager 密鑰。在Google Cloud 專案中，具備`dataform.repositories.create`或`dataform.repositories.update`權限的使用者可以附加 Dataform 服務代理可存取的任何密鑰，如果未強制執行[`constraints/dataform.restrictGitRemotes`](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)組織政策，則可公開附加的密鑰。在連結的存放區中，使用者如有權限擷取遠端分支、建立/讀取/提取工作區，或編譯程式碼/發布設定，就能讀取遠端存放區，而具備 `dataform.workspaces.push` 權限的使用者則可推送變更。在 Git 供應商中建立專用機器使用者，範圍僅限必要的遠端存放區，強制執行 `constraints/dataform.restrictGitRemotes`，並限制 Dataform 服務代理可存取的 Secret。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」。
 
 如要透過 SSH 將遠端存放區連結至 BigQuery 存放區，請按照下列步驟操作：
 
-1. 在 Git 供應商中，執行下列操作：
+1. 在 Git 供應商平台執行下列操作：
 
    ### Azure DevOps Services
 
@@ -197,7 +198,7 @@ BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，
    ### GitHub
 
    1. 在 GitHub 中[檢查現有的安全殼層金鑰](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys)。
-   2. 如果您沒有任何現有的安全殼層金鑰，或想使用新金鑰，請[建立私人安全殼層金鑰](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)。
+   2. 如果沒有任何現有的安全殼層金鑰，或想使用新金鑰，請[建立私人安全殼層金鑰](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)。
    3. [將 GitHub 公開安全殼層金鑰上傳](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)至 GitHub 存放區。
 
    ### GitLab
@@ -206,8 +207,8 @@ BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，
    2. 將 [GitLab 公開安全殼層金鑰](https://docs.gitlab.com/ee/user/ssh.html#add-an-ssh-key-to-your-gitlab-account)上傳至 GitLab 存放區。
 2. 在 Secret Manager 中[建立密鑰](https://docs.cloud.google.com/secret-manager/docs/creating-and-accessing-secrets?hl=zh-tw#create)，並貼上私人安全殼層金鑰做為密鑰值。您的私人安全殼層金鑰應儲存在類似 `~/.ssh/id_ed25519` 的檔案中。為密鑰命名，方便日後尋找。
 
-   **注意：**BigQuery 存放區僅支援[全域 Secret Manager 密鑰](https://docs.cloud.google.com/secret-manager/docs/secret-manager-secrets-comparison?hl=zh-tw)。不支援區域性密鑰。如要限制 Secret 資料的儲存位置，請建立全域 Secret，並套用[使用者管理的複製政策](https://docs.cloud.google.com/secret-manager/docs/choosing-replication?hl=zh-tw#user-managed)，然後選取允許的區域。
-3. [將 Secret 的存取權授予 Dataform 服務代理](https://docs.cloud.google.com/secret-manager/docs/manage-access-to-secrets?hl=zh-tw)。
+   **注意：**BigQuery 存放區僅支援[全域 Secret Manager 密鑰](https://docs.cloud.google.com/secret-manager/docs/secret-manager-secrets-comparison?hl=zh-tw)。不支援區域性密鑰。如需限制 Secret 資料的儲存位置，請建立全域 Secret，並採用[使用者自行管理的複製政策](https://docs.cloud.google.com/secret-manager/docs/choosing-replication?hl=zh-tw#user-managed)，然後選取允許的區域。
+3. [將 Secret 存取權授予 Dataform 服務代理](https://docs.cloud.google.com/secret-manager/docs/manage-access-to-secrets?hl=zh-tw)。
 
    Dataform 服務代理 ID 的格式如下：
 
@@ -254,7 +255,7 @@ BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，
        ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7Hr1oTWqNqOlzGJOfGJ4NakVyIzf1rXYd4d7wo6jBlkLvCA4odBlL0mDUyZ0/QUfTTqeu+tm22gOsv+VrVTMk6vwRU75gY/y9ut5Mb3bR5BV58dKXyq9A9UeB5Cakehn5Zgm6x1mKoVyf+FFn26iYqXJRgzIZZcZ5V6hrE0Qg39kZm4az48o0AUbf6Sp4SLdvnuMa2sVNwHBboS7EJkm57XQPVU3/QpyNLHbWDdzwtrlS+ez30S3AdYhLKEOxAG8weOnyrtLJAUen9mTkol8oII1edf7mWWbWVf0nBmly21+nZcmCTISQBtdcyPaEno7fFQMDD26/s0lfKob4Kw8H
        ```
 
-       請確認這組金鑰仍與 Azure DevOps Services 保持同步。
+       請確認這組金鑰仍與 Azure DevOps Services 同步。
 
     ### Bitbucket
 
@@ -263,7 +264,7 @@ BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，
        ```
        curl https://bitbucket.org/site/ssh
        ```
-    2. 這個指令會傳回公開主機金鑰清單。從清單中選擇其中一個金鑰並複製，但省略行首的 `bitbucket.org`。複製的值必須採用以下格式：
+    2. 這個指令會傳回公開主機金鑰清單。從清單中選擇其中一個金鑰並複製，省略行首的 `bitbucket.org`。複製的值必須採用以下格式：
 
        ```
        ALGORITHM BASE64_KEY_VALUE
@@ -275,7 +276,7 @@ BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，
        ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIazEu89wgQZ4bqs3d63QSMzYVa0MuJ2e2gKTKqu+UUO
        ```
 
-       請確認這組金鑰仍與 Bitbucket 保持同步。
+       請確認這組金鑰仍與 Bitbucket 同步。
 
     ### GitHub
 
@@ -292,7 +293,7 @@ BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，
        ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
        ```
 
-       請確認這個金鑰仍與 GitHub 同步。
+       請確認這組金鑰仍與 GitHub 保持同步。
 
     ### GitLab
 
@@ -312,27 +313,27 @@ BigQuery 會使用含有私人安全殼層金鑰的密鑰登入 Git 供應商，
        請確認這組金鑰與 GitLab 上的金鑰一致。
 15. 點選「連線」。
 
-### 透過 HTTPS 連線至遠端存放區
+### 透過 HTTPS 連結遠端存放區
 
 如要透過 HTTPS 連結遠端存放區，您必須使用個人存取權杖建立 Secret Manager 密鑰，並與 Dataform 服務代理共用該密鑰。
 
 BigQuery 接著會使用存取權杖登入 Git 供應商，代表使用者提交變更。BigQuery 會使用使用者的 Google Cloud 電子郵件地址進行這些修訂，因此您可以知道是誰進行了每次修訂。
 
-**警告：**BigQuery 會使用 Dataform 服務代理，而非呼叫使用者的憑證，存取含有 HTTPS 權杖的 Secret Manager 密鑰。在Google Cloud 專案中，具備`dataform.repositories.create`或`dataform.repositories.update`權限的使用者可以附加 Dataform 服務代理可存取的任何密鑰，如果未強制執行[`constraints/dataform.restrictGitRemotes`](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)組織政策，則可公開附加的密鑰。在已連結的存放區中，有權擷取遠端分支、建立/讀取/提取工作區，或編譯程式碼/發布設定的使用者，可以讀取遠端存放區，而具備 `dataform.workspaces.push` 權限的使用者則可推送變更。在 Git 供應商中建立專用機器使用者，範圍僅限必要的遠端存放區，強制執行 `constraints/dataform.restrictGitRemotes`，並限制 Dataform 服務代理可存取的 Secret。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」。
+**警告：**BigQuery 會使用 Dataform 服務代理，而非呼叫使用者的憑證，存取含有 HTTPS 權杖的 Secret Manager 密鑰。在Google Cloud 專案中，具備`dataform.repositories.create`或`dataform.repositories.update`權限的使用者可以附加 Dataform 服務代理可存取的任何密鑰，如果未強制執行[`constraints/dataform.restrictGitRemotes`](https://docs.cloud.google.com/dataform/docs/restrict-git-remotes?hl=zh-tw)組織政策，則可公開附加的密鑰。在連結的存放區中，使用者如有權限擷取遠端分支、建立/讀取/提取工作區，或編譯程式碼/發布設定，就能讀取遠端存放區，而具備 `dataform.workspaces.push` 權限的使用者則可推送變更。在 Git 供應商中建立專用機器使用者，範圍僅限必要的遠端存放區，強制執行 `constraints/dataform.restrictGitRemotes`，並限制 Dataform 服務代理可存取的 Secret。詳情請參閱「[透過 Dataform 服務代理共用資源存取權](https://docs.cloud.google.com/dataform/docs/access-control?hl=zh-tw#service-agent-shared-access)」。
 
 如要透過 HTTPS 將遠端存放區連結至 BigQuery 存放區，請按照下列步驟操作：
 
-1. 在 Git 供應商中，執行下列操作：
+1. 在 Git 供應商平台執行下列操作：
 
    ### GitHub
 
-   1. 在 GitHub 中，建立[精細的個人存取權杖](https://github.blog/2022-10-18-introducing-fine-grained-personal-access-tokens-for-github/)或[傳統個人存取權杖](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token#about-personal-access-tokens)。
+   1. 在 GitHub 中，建立[精細個人存取權杖](https://github.blog/2022-10-18-introducing-fine-grained-personal-access-tokens-for-github/)或[傳統版個人存取權杖](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token#about-personal-access-tokens)。
 
-      * 如要建立精細的 GitHub 個人存取權杖，請按照下列步驟操作：
+      * 如要使用精細的 GitHub 個人存取權杖，請按照下列步驟操作：
       1. 選取存放區存取權，僅限所選存放區，然後選取要連結的存放區。
       2. 授予存放區內容的讀取和寫入權限。
       3. 請根據需求設定適當的權杖到期時間。
-      * 如要使用傳統 GitHub 個人存取權杖，請按照下列步驟操作：
+      * 如要使用傳統版 GitHub 個人存取權杖，請按照下列步驟操作：
       1. 將 `repo` 權限授予 BigQuery。
       2. 請根據需求設定適當的權杖到期時間。
    2. 如果貴組織使用 SAML 單一登入 (SSO)，請[授權權杖](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on)。
@@ -343,10 +344,10 @@ BigQuery 接著會使用存取權杖登入 Git 供應商，代表使用者提交
    2. 將權杖命名為 `dataform` (必要)。
    3. 授予 BigQuery `api`、`read_repository` 和 `write_repository` 權限。
    4. 請根據需求設定適當的權杖到期時間。
-2. 在 Secret Manager 中，[建立密鑰](https://docs.cloud.google.com/secret-manager/docs/creating-and-accessing-secrets?hl=zh-tw#create)，其中包含遠端存放區的個人存取權杖。
+2. 在 Secret Manager 中，[建立包含遠端存放區個人存取權杖的密鑰](https://docs.cloud.google.com/secret-manager/docs/creating-and-accessing-secrets?hl=zh-tw#create)。
 
-   **注意：**BigQuery 存放區僅支援[全域 Secret Manager 密鑰](https://docs.cloud.google.com/secret-manager/docs/secret-manager-secrets-comparison?hl=zh-tw)。不支援區域性密鑰。如要限制 Secret 資料的儲存位置，請建立全域 Secret，並套用[使用者管理的複製政策](https://docs.cloud.google.com/secret-manager/docs/choosing-replication?hl=zh-tw#user-managed)，然後選取允許的區域。
-3. [將 Secret 的存取權授予 Dataform 服務代理](https://docs.cloud.google.com/secret-manager/docs/manage-access-to-secrets?hl=zh-tw)。
+   **注意：**BigQuery 存放區僅支援[全域 Secret Manager 密鑰](https://docs.cloud.google.com/secret-manager/docs/secret-manager-secrets-comparison?hl=zh-tw)。不支援區域性密鑰。如需限制 Secret 資料的儲存位置，請建立全域 Secret，並採用[使用者自行管理的複製政策](https://docs.cloud.google.com/secret-manager/docs/choosing-replication?hl=zh-tw#user-managed)，然後選取允許的區域。
+3. [將 Secret 存取權授予 Dataform 服務代理](https://docs.cloud.google.com/secret-manager/docs/manage-access-to-secrets?hl=zh-tw)。
 
    Dataform 服務代理 ID 的格式如下：
 
@@ -399,7 +400,7 @@ BigQuery 接著會使用存取權杖登入 Git 供應商，代表使用者提交
    如果沒有看到左側窗格，請按一下 last\_page「Expand left pane」(展開左側窗格)，開啟窗格。
 3. 找出要共用的存放區。
 4. 按一下 more\_vert「Open actions」(開啟動作)，然後點選「Share」(共用)。
-5. 在「共用權限」窗格中，按一下「新增使用者/群組」。
+5. 在「Share permissions」(共用權限) 窗格中，按一下「Add User/Group」(新增使用者/群組)。
 6. 在「Add User/Group」(新增使用者/群組) 窗格的「New Principals」(新增主體) 欄位中，輸入一或多個使用者或群組名稱，並以半形逗號分隔。
 7. 在「Role」(角色) 欄位中，選擇要指派給新主體的角色。
 8. 按一下「儲存」。
@@ -408,7 +409,7 @@ BigQuery 接著會使用存取權杖登入 Git 供應商，代表使用者提交
 
 ## 刪除存放區
 
-如要刪除存放區和當中所有內容，請按照下列步驟操作：
+如要刪除存放區及其中所有內容，請按照下列步驟操作：
 
 1. 前往 Google Cloud 控制台的「BigQuery」頁面。
 
@@ -433,11 +434,11 @@ BigQuery 接著會使用存取權杖登入 Git 供應商，代表使用者提交
 
 除非另有註明，否則本頁面中的內容是採用[創用 CC 姓名標示 4.0 授權](https://creativecommons.org/licenses/by/4.0/)，程式碼範例則為[阿帕契 2.0 授權](https://www.apache.org/licenses/LICENSE-2.0)。詳情請參閱《[Google Developers 網站政策](https://developers.google.com/site-policies?hl=zh-tw)》。Java 是 Oracle 和/或其關聯企業的註冊商標。
 
-上次更新時間：2026-12-04 (世界標準時間)。
+上次更新時間：2027-01-01 (世界標準時間)。
 
 
 
 
 想進一步說明嗎？
 
-[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2026-12-04 (世界標準時間)。"],[],[]]
+[[["容易理解","easyToUnderstand","thumb-up"],["確實解決了我的問題","solvedMyProblem","thumb-up"],["其他","otherUp","thumb-up"]],[["難以理解","hardToUnderstand","thumb-down"],["資訊或程式碼範例有誤","incorrectInformationOrSampleCode","thumb-down"],["缺少我需要的資訊/範例","missingTheInformationSamplesINeed","thumb-down"],["翻譯問題","translationIssue","thumb-down"],["其他","otherDown","thumb-down"]],["上次更新時間：2027-01-01 (世界標準時間)。"],[],[]]
